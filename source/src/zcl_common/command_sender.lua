@@ -1,3 +1,7 @@
+local TYPE_STRING = "string"
+local TYPE_FUNCTION = "function"
+local TYPE_NUMBER = "number"
+local TYPE_TABLE = "table"
 
 local function load_command_sender(zcl)
 
@@ -113,7 +117,7 @@ local function load_command_sender(zcl)
   end
 
   local function clamp_encoded_for_write_type(encoded, write_type, meta)
-    if type(encoded) ~= "number" or type(write_type) ~= "table" then
+    if type(encoded) ~= TYPE_NUMBER or type(write_type) ~= TYPE_TABLE then
       return encoded
     end
 
@@ -150,12 +154,12 @@ local function load_command_sender(zcl)
   end
 
   local function write_type_name(write_type)
-    return type(write_type) == "table" and write_type.NAME or nil
+    return type(write_type) == TYPE_TABLE and write_type.NAME or nil
   end
 
   local function is_integer_like_write_type(write_type)
     local name = write_type_name(write_type)
-    if type(name) ~= "string" then
+    if type(name) ~= TYPE_STRING then
       return false
     end
 
@@ -163,7 +167,7 @@ local function load_command_sender(zcl)
   end
 
   local function should_prefer_plain_attribute_write(meta)
-    if type(meta) ~= "table" then
+    if type(meta) ~= TYPE_TABLE then
       return false
     end
 
@@ -181,7 +185,7 @@ local function load_command_sender(zcl)
       return true
     end
 
-    if type(meta.attribute_id) == "number" and meta.attribute_id >= 0x8000 then
+    if type(meta.attribute_id) == TYPE_NUMBER and meta.attribute_id >= 0x8000 then
       return true
     end
 
@@ -210,9 +214,9 @@ local function load_command_sender(zcl)
       encoded = meta.to_device(value, device, mapping_context, mapping)
     end
 
-    if type(encoded) == "string" and type(mapping) == "table" then
-      local converter = type(mapping.converter) == "table" and mapping.converter or nil
-      local fallback_to_device = converter and type(converter.to) == "function" and converter.to or nil
+    if type(encoded) == TYPE_STRING and type(mapping) == TYPE_TABLE then
+      local converter = type(mapping.converter) == TYPE_TABLE and mapping.converter or nil
+      local fallback_to_device = converter and type(converter.to) == TYPE_FUNCTION and converter.to or nil
       if fallback_to_device ~= nil then
         local fallback_encoded = fallback_to_device(encoded, device, mapping_context, mapping)
         if fallback_encoded ~= nil then
@@ -225,7 +229,7 @@ local function load_command_sender(zcl)
       return nil
     end
 
-    if type(encoded) == "number" and type(meta.scale) == "number" and meta.scale ~= 0 and meta.scale ~= 1 then
+    if type(encoded) == TYPE_NUMBER and type(meta.scale) == TYPE_NUMBER and meta.scale ~= 0 and meta.scale ~= 1 then
       encoded = encoded * meta.scale
     end
 
@@ -239,23 +243,23 @@ local function load_command_sender(zcl)
       return encoded
     end
 
-    if type(encoded) == "number" then
+    if type(encoded) == TYPE_NUMBER then
       return encoded
     end
 
-    local raw_value = type(mapping_context) == "table" and mapping_context.raw_value or encoded
-    local converter = type(mapping) == "table" and type(mapping.converter) == "table" and mapping.converter or nil
-    local converter_to = converter and type(converter.to) == "function" and converter.to or nil
+    local raw_value = type(mapping_context) == TYPE_TABLE and mapping_context.raw_value or encoded
+    local converter = type(mapping) == TYPE_TABLE and type(mapping.converter) == TYPE_TABLE and mapping.converter or nil
+    local converter_to = converter and type(converter.to) == TYPE_FUNCTION and converter.to or nil
 
     if converter_to ~= nil then
       local converted = converter_to(raw_value, device, mapping_context, mapping)
-      if type(converted) == "number" then
+      if type(converted) == TYPE_NUMBER then
         return converted
       end
     end
 
     local numeric = tonumber(encoded)
-    if type(numeric) == "number" then
+    if type(numeric) == TYPE_NUMBER then
       return numeric
     end
 
@@ -271,17 +275,17 @@ local function load_command_sender(zcl)
   end
 
   local function retry_encoded_with_converter(device, mapping, mapping_context, meta, encoded)
-    if type(mapping) ~= "table" then
+    if type(mapping) ~= TYPE_TABLE then
       return encoded
     end
 
-    local converter = type(mapping.converter) == "table" and mapping.converter or nil
-    local converter_to = converter and type(converter.to) == "function" and converter.to or nil
+    local converter = type(mapping.converter) == TYPE_TABLE and mapping.converter or nil
+    local converter_to = converter and type(converter.to) == TYPE_FUNCTION and converter.to or nil
     if converter_to == nil then
       return encoded
     end
 
-    local raw_value = type(mapping_context) == "table" and mapping_context.raw_value or encoded
+    local raw_value = type(mapping_context) == TYPE_TABLE and mapping_context.raw_value or encoded
     local retried = converter_to(raw_value, device, mapping_context, mapping)
     if retried ~= nil then
       return retried
@@ -309,7 +313,7 @@ local function load_command_sender(zcl)
       return {}
     end
 
-    if type(encoded) == "table" and encoded[1] ~= nil then
+    if type(encoded) == TYPE_TABLE and encoded[1] ~= nil then
       return encoded
     end
 
@@ -337,11 +341,11 @@ local function load_command_sender(zcl)
         zcl.get_generated_server_command(meta.cluster_id, meta.tx_command_id) or nil
     end
 
-    if generated_command ~= nil and type(encoded) ~= "string" then
+    if generated_command ~= nil and type(encoded) ~= TYPE_STRING then
       return send_request(device, generated_command(device, table.unpack(normalize_command_args(encoded))), mapping_context.endpoint)
     end
 
-    if type(encoded) ~= "string" and encoded ~= nil then
+    if type(encoded) ~= TYPE_STRING and encoded ~= nil then
       log.warn(string.format(
         "ZCL generic command fallback requires string payload for cluster 0x%04X command 0x%02X name '%s'",
         meta.cluster_id,
@@ -398,7 +402,7 @@ local function load_command_sender(zcl)
       return false
     end
 
-    if type(encoded) ~= "number" then
+    if type(encoded) ~= TYPE_NUMBER then
       encoded = retry_encoded_with_converter(device, mapping, mapping_context, meta, encoded)
     end
 
@@ -407,11 +411,11 @@ local function load_command_sender(zcl)
       return false
     end
 
-    if type(encoded) == "number" and is_integer_like_write_type(write_type) then
+    if type(encoded) == TYPE_NUMBER and is_integer_like_write_type(write_type) then
       encoded = math.floor(encoded + 0.5)
     end
 
-    if type(encoded) == "string" and is_integer_like_write_type(write_type) then
+    if type(encoded) == TYPE_STRING and is_integer_like_write_type(write_type) then
       log.warn(string.format(
         "ZCL write aborted because encoded value is still non-numeric for cluster 0x%04X attribute 0x%04X name '%s': %s",
         meta.cluster_id or 0,
@@ -451,7 +455,7 @@ local function load_command_sender(zcl)
       return false
     end
 
-    if not should_prefer_plain_attribute_write(meta) and meta.attribute_def ~= nil and type(meta.attribute_def.write) == "function" then
+    if not should_prefer_plain_attribute_write(meta) and meta.attribute_def ~= nil and type(meta.attribute_def.write) == TYPE_FUNCTION then
       local ok, result = pcall(write_generated_attribute, device, meta.attribute_def, encoded, mapping_context.endpoint)
       if ok then
         return result
@@ -491,12 +495,12 @@ local function load_command_sender(zcl)
   end
 
   local function schedule_zll_switch_refresh(device, label)
-    if type(device) ~= "table" or
-      type(device.get_profile_id) ~= "function" or
+    if type(device) ~= TYPE_TABLE or
+      type(device.get_profile_id) ~= TYPE_FUNCTION or
       device:get_profile_id() ~= zigbee_constants.ZLL_PROFILE_ID or
-      type(device.thread) ~= "table" or
-      type(device.thread.call_with_delay) ~= "function" or
-      type(device.refresh) ~= "function" then
+      type(device.thread) ~= TYPE_TABLE or
+      type(device.thread.call_with_delay) ~= TYPE_FUNCTION or
+      type(device.refresh) ~= TYPE_FUNCTION then
       return
     end
 
@@ -506,21 +510,21 @@ local function load_command_sender(zcl)
   end
 
   local function send_on_off(device, on_off, mapping_context)
-    local component_id = type(mapping_context) == "table" and mapping_context.component_id or nil
-    local endpoint = type(mapping_context) == "table" and mapping_context.endpoint or nil
+    local component_id = type(mapping_context) == TYPE_TABLE and mapping_context.component_id or nil
+    local endpoint = type(mapping_context) == TYPE_TABLE and mapping_context.endpoint or nil
     local request = on_off and
       zcl_clusters.OnOff.server.commands.On(device) or
       zcl_clusters.OnOff.server.commands.Off(device)
 
-    if type(component_id) == "string" and component_id ~= "" and type(device.send_to_component) == "function" then
-      local target = type(request.to_component) == "function" and request:to_component(device, component_id) or request
+    if type(component_id) == TYPE_STRING and component_id ~= "" and type(device.send_to_component) == TYPE_FUNCTION then
+      local target = type(request.to_component) == TYPE_FUNCTION and request:to_component(device, component_id) or request
       on_off_ack.remember(device, on_off, mapping_context, target)
       device:send_to_component(component_id, request)
       schedule_zll_switch_refresh(device, on_off and "on delayed read" or "off delayed read")
       return true
     end
 
-    local target = endpoint ~= nil and type(request.to_endpoint) == "function" and request:to_endpoint(endpoint) or request
+    local target = endpoint ~= nil and type(request.to_endpoint) == TYPE_FUNCTION and request:to_endpoint(endpoint) or request
     on_off_ack.remember(device, on_off, mapping_context, target)
     if send_request(device, request, endpoint) then
       schedule_zll_switch_refresh(device, on_off and "on delayed read" or "off delayed read")
@@ -636,7 +640,7 @@ local function load_command_sender(zcl)
   local function send_thermostat_setpoint(device, temperature_celsius, endpoint)
     local attribute_def = zcl.get_generated_attribute and
       zcl.get_generated_attribute(zcl.CLUSTER_THERMOSTAT, zcl.ATTR_OCCUPIED_HEATING_SETPOINT) or nil
-    if attribute_def ~= nil and type(attribute_def.write) == "function" then
+    if attribute_def ~= nil and type(attribute_def.write) == TYPE_FUNCTION then
       return write_generated_attribute(device, attribute_def, math.floor(temperature_celsius * 100), endpoint)
     end
 
@@ -653,7 +657,7 @@ local function load_command_sender(zcl)
   local function send_thermostat_mode(device, mode, endpoint)
     local attribute_def = zcl.get_generated_attribute and
       zcl.get_generated_attribute(zcl.CLUSTER_THERMOSTAT, zcl.ATTR_SYSTEM_MODE) or nil
-    if attribute_def ~= nil and type(attribute_def.write) == "function" then
+    if attribute_def ~= nil and type(attribute_def.write) == TYPE_FUNCTION then
       return write_generated_attribute(device, attribute_def, mode, endpoint)
     end
 
@@ -672,7 +676,7 @@ local function load_command_sender(zcl)
   ---@param attribute_id number|nil
   ---@param sender function
   function zcl.register_sender(cluster_id, attribute_id, sender)
-    if cluster_id == nil or type(sender) ~= "function" then
+    if cluster_id == nil or type(sender) ~= TYPE_FUNCTION then
       log.warn(string.format(
         "skip invalid zcl sender registration cluster=%s attribute=%s sender=%s",
         tostring(cluster_id),
@@ -706,7 +710,7 @@ local function load_command_sender(zcl)
 
   zcl.register_sender(zcl.CLUSTER_LEVEL_CONTROL, zcl.ATTR_LEVEL_CURRENT_LEVEL, function(device, mapping, value, mapping_context)
     local encoded = encode_command_value(device, mapping, value, mapping_context)
-    if type(encoded) ~= "number" then
+    if type(encoded) ~= TYPE_NUMBER then
       return false
     end
 
@@ -716,12 +720,12 @@ local function load_command_sender(zcl)
 -- BUILD_FEATURE window_shade_commands BEGIN
 -- CONTRACT_SECTION cover_sender_registration
   zcl.register_sender(zcl.CLUSTER_WINDOW_COVERING, nil, function(device, mapping, value, mapping_context)
-    if type(value) == "string" then
+    if type(value) == TYPE_STRING then
       return send_cover_command(device, value, mapping_context.endpoint)
     end
 
     local encoded = encode_command_value(device, mapping, value, mapping_context)
-    if type(encoded) == "number" then
+    if type(encoded) == TYPE_NUMBER then
       return send_cover_position(device, encoded, mapping_context.endpoint)
     end
 
@@ -730,7 +734,7 @@ local function load_command_sender(zcl)
 
   zcl.register_sender(zcl.CLUSTER_WINDOW_COVERING, zcl.ATTR_CURRENT_POSITION_TILT_PERCENTAGE, function(device, mapping, value, mapping_context)
     local encoded = encode_command_value(device, mapping, value, mapping_context)
-    if type(encoded) == "number" then
+    if type(encoded) == TYPE_NUMBER then
       return send_cover_tilt(device, encoded, mapping_context.endpoint)
     end
 
@@ -740,7 +744,7 @@ local function load_command_sender(zcl)
 -- BUILD_FEATURE window_shade_commands END
   zcl.register_sender(zcl.CLUSTER_THERMOSTAT, zcl.ATTR_OCCUPIED_HEATING_SETPOINT, function(device, mapping, value, mapping_context)
     local encoded = encode_command_value(device, mapping, value, mapping_context)
-    if type(encoded) ~= "number" then
+    if type(encoded) ~= TYPE_NUMBER then
       return false
     end
 

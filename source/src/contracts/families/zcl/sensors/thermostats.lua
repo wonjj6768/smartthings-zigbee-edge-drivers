@@ -1,3 +1,4 @@
+local DANFOSS = "Danfoss"
 local zcl = require "protocol.zcl"
 local device_helpers = require "contracts.helpers.family"
 local fp = device_helpers.create_fingerprint
@@ -184,18 +185,18 @@ register(thermostat_battery, {
 })
 
 register(danfoss_icon, {
-  fp("Danfoss", "0x0042"),
-  fp("Danfoss", "0x0200"),
-  fp("Danfoss", "0x0210"),
-  fp("Danfoss", "0x0211"),
-  fp("Danfoss", "0x8020"),
-  fp("Danfoss", "0x8021"),
-  fp("Danfoss", "0x8030"),
-  fp("Danfoss", "0x8031"),
-  fp("Danfoss", "0x8034"),
-  fp("Danfoss", "0x8035"),
-  fp("Danfoss", "0x8040"),
-  fp("Danfoss", "0x8041"),
+  fp(DANFOSS, "0x0042"),
+  fp(DANFOSS, "0x0200"),
+  fp(DANFOSS, "0x0210"),
+  fp(DANFOSS, "0x0211"),
+  fp(DANFOSS, "0x8020"),
+  fp(DANFOSS, "0x8021"),
+  fp(DANFOSS, "0x8030"),
+  fp(DANFOSS, "0x8031"),
+  fp(DANFOSS, "0x8034"),
+  fp(DANFOSS, "0x8035"),
+  fp(DANFOSS, "0x8040"),
+  fp(DANFOSS, "0x8041"),
 })
 
 register(centralite_thermostat, {
@@ -204,7 +205,7 @@ register(centralite_thermostat, {
 })
 
 register(thermostat, {
-  fp("Danfoss", "devi_f"),
+  fp(DANFOSS, "devi_f"),
   fp( "devi", "devi_f"),
   fp("computime", "PUMM01102"),
 })

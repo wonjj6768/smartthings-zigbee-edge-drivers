@@ -84,6 +84,14 @@ kctw1z.magic_packet = false
 kctw1z.query_on_configure = false
 kctw1z.force_time_updates = true
 for _, mapping in ipairs(kctw1z.zcl_clusters) do
+  if mapping.cluster_id == 0x0405 and mapping.attribute_id == 0 then
+    mapping.scale = nil
+    mapping.from_device = function(value, device)
+      local standard = device:supports_server_cluster(0x0020, 1)
+        and not device:supports_server_cluster(0xE002, 1)
+      return value / (standard and 100 or 10)
+    end
+  end
   mapping.minimum_interval, mapping.maximum_interval, mapping.reportable_change = nil, nil, nil
   mapping.read_on_configure = mapping.cluster_id == 0x0001
   if mapping.attribute_id == 0x0021 and mapping.cluster_id == 0x0001 then

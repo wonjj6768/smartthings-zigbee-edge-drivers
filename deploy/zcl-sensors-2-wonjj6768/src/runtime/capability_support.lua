@@ -1,45 +1,45 @@
-local b={}
-function b.is_callable(m)
-if type(m)=="function"then
+local a,c="table",{}
+function c.is_callable(n)
+if type(n)=="function"then
 return true
 end
-if type(m)~="table"then
+if type(n)~=a then
 return false
 end
-local l=getmetatable(m)return type(l)=="table"and type(l.__call)=="function"
+local m=getmetatable(n)return type(m)==a and type(m.__call)=="function"
 end
-local function g(d)
-if type(d)~="table"then
+local function h(e)
+if type(e)~=a then
 return nil
 end
-local h=d.profile
-if type(h)~="table"and type(d.st_store)=="table"then
-h=d.st_store.profile
+local i=e.profile
+if type(i)~=a and type(e.st_store)==a then
+i=e.st_store.profile
 end
-return type(h)=="table"and h.components or nil
+return type(i)==a and i.components or nil
 end
-local function e(f,a)
-local i=type(f)=="table"and f.capabilities or nil
-if type(i)~="table"then
+local function f(g,b)
+local j=type(g)==a and g.capabilities or nil
+if type(j)~=a then
 return false
 end
-if i[a]~=nil then
+if j[b]~=nil then
 return true
 end
-for _,j in pairs(i)do
-if type(j)=="table"and j.id==a then
+for _,k in pairs(j)do
+if type(k)==a and k.id==b then
 return true
 end
 end
 return false
 end
-function b.supports(d,a,c)
-if type(d)~="table"or type(a)~="string"or a==""then
+function c.supports(e,b,d)
+if type(e)~=a or type(b)~="string"or b==""then
 return false
 end
-c=c or"main"if type(d.supports_capability_by_id)=="function"then
-return d:supports_capability_by_id(a,c)end
-local k=g(d)local f=type(k)=="table"and k[c]or nil
-return e(f,a)
+d=d or"main"if type(e.supports_capability_by_id)=="function"then
+return e:supports_capability_by_id(b,d)end
+local l=h(e)local g=type(l)==a and l[d]or nil
+return f(g,b)
 end
-return b
+return c

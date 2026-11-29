@@ -1,14 +1,15 @@
+local TYPE_FUNCTION = "function"
 local on_off_ack = {}
 local FIELD = "__zcl_pending_on_off"
 
 function on_off_ack.get(device, endpoint)
-  if type(device.get_field) ~= "function" then return nil end
+  if type(device.get_field) ~= TYPE_FUNCTION then return nil end
   local pending = device:get_field(FIELD)
   return pending and pending[endpoint] or nil
 end
 
 function on_off_ack.clear(device, endpoint)
-  if endpoint == nil or type(device.get_field) ~= "function" then return end
+  if endpoint == nil or type(device.get_field) ~= TYPE_FUNCTION then return end
   local pending = device:get_field(FIELD)
   if pending ~= nil then
     pending[endpoint] = nil
@@ -17,7 +18,7 @@ function on_off_ack.clear(device, endpoint)
 end
 
 function on_off_ack.remember(device, on_off, context, request)
-  if type(device.get_field) ~= "function" or type(device.set_field) ~= "function" then return end
+  if type(device.get_field) ~= TYPE_FUNCTION or type(device.set_field) ~= TYPE_FUNCTION then return end
   local mapping = context and context.mapping
   if mapping == nil or mapping.name ~= "switch" or mapping.write_only == true or mapping.mfg_code ~= nil then return end
   local address = request.address_header

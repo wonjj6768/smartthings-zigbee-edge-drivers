@@ -1,14 +1,14 @@
-local t=require"runtime.battery_refresh"
-local function q(x,O)
-function x.build_named_map(S,Q)
-local T={}for _,a in ipairs(S or{})do
-local U=a[Q or"name"]if U~=nil then T[U]=a end
+local g,u="function",require"runtime.battery_refresh"
+local function r(y,P)
+function y.build_named_map(T,R)
+local U={}for _,a in ipairs(T or{})do
+local V=a[R or"name"]if V~=nil then U[V]=a end
 end
-return T
+return U
 end
-local C,K,I={[x.GET_DATA]=true,[x.SET_DATA_RESPONSE]=true,[x.REPORT_STATUS]=true,[x.ACTIVE_STATUS_REPORT]=true},1,2
+local D,L,J={[y.GET_DATA]=true,[y.SET_DATA_RESPONSE]=true,[y.REPORT_STATUS]=true,[y.ACTIVE_STATUS_REPORT]=true},1,2
 
-local function E(c)
+local function F(c)
 if type(c)=="string"then
 return c
 end
@@ -17,144 +17,144 @@ return nil
 end
 return c.body and c.body.zcl_body and c.body.zcl_body.body_bytes or nil
 end
-local function p(c)
+local function q(c)
 if type(c)~="table"then
 return nil
 end
 return c.body and c.body.zcl_header and
 c.body.zcl_header.cmd and c.body.zcl_header.cmd.value or nil
 end
-local function s(c)
+local function t(c)
 if type(c)~="table"then
 return nil
 end
-local n=c.address_header and c.address_header.src_endpoint and
+local o=c.address_header and c.address_header.src_endpoint and
 c.address_header.src_endpoint.value or nil
-return type(n)=="number"and n or nil
+return type(o)=="number"and o or nil
 end
-local function w(r)
-if type(r)~="string"or #r<1 then
+local function x(s)
+if type(s)~="string"or #s<1 then
 return nil
 end
-local l=0
-for V=1,#r do
-l=l*256+string.byte(r,V)end
-return l
+local m=0
+for W=1,#s do
+m=m*256+string.byte(s,W)end
+return m
 end
-local function H(r)
-local y=w(r)if y==nil then
+local function I(s)
+local z=x(s)if z==nil then
 return nil
 end
-local N=2 ^(#r*8)if y>=N/2 then
-return y-N
+local O=2 ^(#s*8)if z>=O/2 then
+return z-O
 end
-return y
+return z
 end
-local function M(h,e)
-if h==K then
-local l=string.byte(e,1)if l==0 then return false end
-if l==1 then return true end
+local function N(i,e)
+if i==L then
+local m=string.byte(e,1)if m==0 then return false end
+if m==1 then return true end
 return nil
 end
-if h==I then
-if #e==4 then return H(e)end
-return w(e)end
-if O and h==4 and #e==1 then
+if i==J then
+if #e==4 then return I(e)end
+return x(e)end
+if P and i==4 and #e==1 then
 return string.byte(e,1)end
 return nil
 end
-local function G(f,k)
-if #f<k+3 then
+local function H(f,l)
+if #f<l+3 then
 return nil
 end
-local R,B=string.byte(f,k+2)*256+string.byte(f,k+3),k+4
-local v=B+R
-if v-1>#f then
+local S,C=string.byte(f,l+2)*256+string.byte(f,l+3),l+4
+local w=C+S
+if w-1>#f then
 return nil
 end
-local h,e=string.byte(f,k+1),string.sub(f,B,v-1)return{dp=string.byte(f,k),datatype=h,length=R,value_bytes=e,value=M(h,e),int_value=w(e),signed_value=H(e),next_index=v}
+local i,e=string.byte(f,l+1),string.sub(f,C,w-1)return{dp=string.byte(f,l),datatype=i,length=S,value_bytes=e,value=N(i,e),int_value=x(e),signed_value=I(e),next_index=w}
 end
-function x.parse_read_only_datapoint_report(c)
-local f=E(c)if type(f)~="string"or #f<2 then
+function y.parse_read_only_datapoint_report(c)
+local f=F(c)if type(f)~="string"or #f<2 then
 return nil
 end
-local j,k={command_id=p(c),endpoint=s(c),status=string.byte(f,1),transaction=string.byte(f,2),payload=f,datapoints={}},3
-while k<=#f do
-local b=G(f,k)if b==nil then
+local k,l={command_id=q(c),endpoint=t(c),status=string.byte(f,1),transaction=string.byte(f,2),payload=f,datapoints={}},3
+while l<=#f do
+local b=H(f,l)if b==nil then
 return nil
 end
-b.endpoint=j.endpoint
-j.datapoints[#j.datapoints+1]=b
-k=b.next_index
+b.endpoint=k.endpoint
+k.datapoints[#k.datapoints+1]=b
+l=b.next_index
 end
-return j
+return k
 end
-local function L(u,Y)
-for _,a in ipairs(u or{})do
-if a.dp==Y and a.write_only~=true then
+local function M(v,Z)
+for _,a in ipairs(v or{})do
+if a.dp==Z and a.write_only~=true then
 return a
 end
 end
 return nil
 end
-local function F(d,a,j,b)
-local n,g=b.endpoint or j.endpoint,a.component
+local function G(d,a,k,b)
+local o,h=b.endpoint or k.endpoint,a.component
 
-if g==nil and n~=nil and type(d.get_component_id_for_endpoint)=="function"then
-g=d:get_component_id_for_endpoint(n)end
-return{mapping=a,value=b.value,dp=b.dp,frame=j,endpoint=n,component_id=g,component=g and d.profile and d.profile.components and
-d.profile.components[g]or nil}
+if h==nil and o~=nil and type(d.get_component_id_for_endpoint)==g then
+h=d:get_component_id_for_endpoint(o)end
+return{mapping=a,value=b.value,dp=b.dp,frame=k,endpoint=o,component_id=h,component=h and d.profile and d.profile.components and
+d.profile.components[h]or nil}
 end
-local function D(d,o,i)
-if not o then
+local function E(d,p,j)
+if not p then
 return
 end
-t.maybe_schedule_after_event(d,o)if i.component~=nil and type(d.emit_component_event)=="function"then
-d:emit_component_event(i.component,o)elseif i.endpoint~=nil and type(d.emit_event_for_endpoint)=="function"then
-d:emit_event_for_endpoint(i.endpoint,o)else
-d:emit_event(o)end
+u.maybe_schedule_after_event(d,p)if j.component~=nil and type(d.emit_component_event)==g then
+d:emit_component_event(j.component,p)elseif j.endpoint~=nil and type(d.emit_event_for_endpoint)==g then
+d:emit_event_for_endpoint(j.endpoint,p)else
+d:emit_event(p)end
 end
-local function J(d,a,j,b)
-local m=a.datatype==b.datatype
-for _,h in ipairs(a.receive_datatypes or{})do
-m=m or h==b.datatype
+local function K(d,a,k,b)
+local n=a.datatype==b.datatype
+for _,i in ipairs(a.receive_datatypes or{})do
+n=n or i==b.datatype
 end
-if not m or b.value==nil then
+if not n or b.value==nil then
 return
 end
-local i,z=F(d,a,j,b),type(a.converter)=="table"and a.converter or nil
-local A=type(a.from_device)=="function"and a.from_device or
-(z and type(z.from)=="function"and z.from or nil)local l=b.value
-if A~=nil then
-l=A(l,d,b,i)end
+local j,A=G(d,a,k,b),type(a.converter)=="table"and a.converter or nil
+local B=type(a.from_device)==g and a.from_device or
+(A and type(A.from)==g and A.from or nil)local m=b.value
+if B~=nil then
+m=B(m,d,b,j)end
 if type(a.field)=="string"and a.field~=""then
-d:set_field(a.field,l,{persist=a.persist==true})end
-if l==nil then
+d:set_field(a.field,m,{persist=a.persist==true})end
+if m==nil then
 return
 end
 if a.name=="battery"or a.name=="battery_voltage"then
-t.note_report(d)end
-if type(a.emit)=="function"then
-local o=a.emit(d,l,b,i)if type(o)=="table"and o[1]~=nil then
-for _,W in ipairs(o)do
-D(d,W,i)end
+u.note_report(d)end
+if type(a.emit)==g then
+local p=a.emit(d,m,b,j)if type(p)=="table"and p[1]~=nil then
+for _,X in ipairs(p)do
+E(d,X,j)end
 else
-D(d,o,i)end
+E(d,p,j)end
 end
 end
-function x.apply_read_only_datapoints(d,c,u)
-local P=p(c)if C[P]~=true then
+function y.apply_read_only_datapoints(d,c,v)
+local Q=q(c)if D[Q]~=true then
 return false
 end
-local j=x.parse_read_only_datapoint_report(c)if j==nil then
+local k=y.parse_read_only_datapoint_report(c)if k==nil then
 return false
 end
-for _,b in ipairs(j.datapoints)do
-local a=L(u,b.dp)if a~=nil then
-J(d,a,j,b)end
+for _,b in ipairs(k.datapoints)do
+local a=M(v,b.dp)if a~=nil then
+K(d,a,k,b)end
 end
 return true
 end
-return x
+return y
 end
-return q
+return r

@@ -1,35 +1,50 @@
-local i,f=require"generated.package_registry",{}local a
-local function c(g)
-local j={}if type(g)~="table"then
-return j
+local n,h=require"generated.package_registry",{}local a
+local function c(k)
+local o={}if type(k)~="table"then
+return o
 end
-for m,l in pairs(g)do
-if m~="fingerprints"then
-j[m]=l
+for r,q in pairs(k)do
+if r~="fingerprints"then
+o[r]=q
 end
 end
-return j
+return o
 end
-local function e()
+local function g()
 if a then
 return a
 end
-a={}for _,g in ipairs(i)do
-for _,n in ipairs(g.fingerprints)do
-local b,h=n.manufacturer,n.model
+a={}for _,k in ipairs(n)do
+for _,s in ipairs(k.fingerprints)do
+local b,f=s.manufacturer,s.model
 
-if h~=nil and b~=nil then
-a[b]=a[b]or{}a[b][h]=c(g)end
+if f~=nil and b~=nil then
+a[b]=a[b]or{}a[b][f]=c(k)end
 end
 end
 return a
 end
-function f.find(b,h)
-local k=e()local d=k[b]if d and d[h]then
-return d[h]end
+function h.find(b,f,j)
+local p=g()local d=p[b]if d and d[f]then
+local i=d[f]if j and type(j.supports_server_cluster)=="function"then
+for _,e in ipairs(i.device_variants or{})do
+if e.manufacturer==b and e.model==f then
+local m=true
+for _,l in ipairs(e.server_clusters or{})do
+if not j:supports_server_cluster(l,e.endpoint)then m=false end
+end
+for _,l in ipairs(e.absent_server_clusters or{})do
+if j:supports_server_cluster(l,e.endpoint)then m=false end
+end
+if m then return e.definition end
+end
+end
+end
+return i
+end
 return nil
 end
-function f.all()
-return e()
+function h.all()
+return g()
 end
-return f
+return h

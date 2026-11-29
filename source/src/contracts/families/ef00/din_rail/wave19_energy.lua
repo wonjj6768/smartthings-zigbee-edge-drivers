@@ -9,6 +9,7 @@ local emit = require "capabilities.events.all"
 local device_helpers = require "contracts.helpers.family"
 local din_common = require "contracts.helpers.ef00_din_rail"
 local capabilities = require "st.capabilities"
+local base64 = require "base64"
 
 local device_definitions, register_device_definition = device_helpers.definition_registry()
 local converter = tuya.converter
@@ -336,6 +337,7 @@ local INCHING_ITEMS = {
 }
 
 local function inching_from_device(kind, value)
+  if type(value) == "string" and #value ~= 3 then value = base64.decode(value) end
   if type(value) ~= "string" or #value < 3 then return nil end
   if kind == "state" then return string.byte(value, 1) == 1 and "ON" or "OFF" end
   local total = u16be(value, 2)
@@ -354,11 +356,11 @@ local function inching_to_device(kind, value, device)
   local total = math.max(1, (tonumber(minutes) or 0) * 60 + (tonumber(seconds) or 0))
   if total > 65535 then total = 65535 end
   total = math.floor(total + 0.5)
-  return string.char(state == "ON" and 1 or 0, math.floor(total / 0x100), total % 0x100)
+  return base64.encode(string.char(state == "ON" and 1 or 0, math.floor(total / 0x100), total % 0x100))
 end
 
 local function inching_mapping(kind, name, emitter)
-  return tuya.dp_raw(109, {
+  return tuya.dp_string(109, {
     name = name,
     transaction = 1,
     converter = converter.from_to(

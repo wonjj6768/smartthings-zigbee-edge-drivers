@@ -1,3 +1,4 @@
+local TYPE_FUNCTION = "function"
 -- This leaf intentionally owns no transmit/configuration behavior.  It consumes
 -- the actual device-definition mappings so converter, field, and emit function
 -- identities remain the same as the canonical full Tuya runtime.
@@ -158,7 +159,7 @@ local function load_read_only_datapoints(tuya, allow_enum)
   local function mapping_context(device, mapping, frame, datapoint)
     local endpoint = datapoint.endpoint or frame.endpoint
     local component_id = mapping.component
-    if component_id == nil and endpoint ~= nil and type(device.get_component_id_for_endpoint) == "function" then
+    if component_id == nil and endpoint ~= nil and type(device.get_component_id_for_endpoint) == TYPE_FUNCTION then
       component_id = device:get_component_id_for_endpoint(endpoint)
     end
     return {
@@ -178,9 +179,9 @@ local function load_read_only_datapoints(tuya, allow_enum)
       return
     end
     battery_refresh.maybe_schedule_after_event(device, event)
-    if context.component ~= nil and type(device.emit_component_event) == "function" then
+    if context.component ~= nil and type(device.emit_component_event) == TYPE_FUNCTION then
       device:emit_component_event(context.component, event)
-    elseif context.endpoint ~= nil and type(device.emit_event_for_endpoint) == "function" then
+    elseif context.endpoint ~= nil and type(device.emit_event_for_endpoint) == TYPE_FUNCTION then
       device:emit_event_for_endpoint(context.endpoint, event)
     else
       device:emit_event(event)
@@ -201,8 +202,8 @@ local function load_read_only_datapoints(tuya, allow_enum)
 
     local context = mapping_context(device, mapping, frame, datapoint)
     local converter = type(mapping.converter) == "table" and mapping.converter or nil
-    local from_device = type(mapping.from_device) == "function" and mapping.from_device or
-      (converter and type(converter.from) == "function" and converter.from or nil)
+    local from_device = type(mapping.from_device) == TYPE_FUNCTION and mapping.from_device or
+      (converter and type(converter.from) == TYPE_FUNCTION and converter.from or nil)
     local value = datapoint.value
     if from_device ~= nil then
       value = from_device(value, device, datapoint, context)
@@ -218,7 +219,7 @@ local function load_read_only_datapoints(tuya, allow_enum)
     if mapping.name == "battery" or mapping.name == "battery_voltage" then
       battery_refresh.note_report(device)
     end
-    if type(mapping.emit) == "function" then
+    if type(mapping.emit) == TYPE_FUNCTION then
       local event = mapping.emit(device, value, datapoint, context)
       if type(event) == "table" and event[1] ~= nil then
         for _, item in ipairs(event) do

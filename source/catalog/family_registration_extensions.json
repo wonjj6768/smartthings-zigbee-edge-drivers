@@ -645,12 +645,14 @@
         "capabilities.events.all",
         "contracts.helpers.family",
         "contracts.helpers.ef00_din_rail",
-        "st.capabilities"
+        "st.capabilities",
+        "base64"
       ],
       "externalDependencies": [
         "protocol.tuya",
         "protocol.zcl",
-        "st.capabilities"
+        "st.capabilities",
+        "base64"
       ],
       "contractHelpers": [
         "contracts/helpers/family.lua",
@@ -674,10 +676,13 @@
         ],
         "st.capabilities": [
           "capabilities"
+        ],
+        "base64": [
+          "base64"
         ]
       },
       "converterDeclarations": 1,
-      "dynamicEventMemberSha256": "b7b28419906836458844e5d343f3095f6c8216f490ff5bab595f8c94cd83d2bb"
+      "dynamicEventMemberSha256": "264f378be57af15a5c182f42768ea73d7e5e35ce5a3661827f68cf37e96287cc"
     },
     "contracts.families.ef00.lights.wave19_exact": {
       "id": "ef00.lights.wave19.exact",
@@ -1168,7 +1173,7 @@
         ]
       },
       "converterDeclarations": 0,
-      "dynamicEventMemberSha256": "3156bd18d5bfa8bdcc0bdbb90c6b6db620adc4a3ad9dbf6c0f2a5b65cefbcfc2"
+      "dynamicEventMemberSha256": "4a28de74c058cea335e708b6b4fe5e8b1940cf02ecf94104435ec23bd9b74871"
     },
     "contracts.families.ef00.thermostats.wave19_exact_aliases": {
       "id": "ef00.thermostats.wave19_exact_aliases",
@@ -1335,7 +1340,7 @@
         ]
       },
       "converterDeclarations": 0,
-      "dynamicEventMemberSha256": "3cb97402eeec1205b8d4289115eff6037124e563cfdd8ddcdfd63fa613d2a6cf"
+      "dynamicEventMemberSha256": "2001ac6fd9fca1001eef62f79217cf5a535231c0af3a9fb811e1c737bfec23b8"
     },
     "contracts.families.zcl.sensors.hobeian": {
       "id": "zcl.sensors.hobeian",

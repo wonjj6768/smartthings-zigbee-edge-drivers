@@ -1,3 +1,7 @@
+local REUSED_LITERAL_45 = "[%s] Failed to send %s: %s"
+local TYPE_NUMBER = "number"
+local TYPE_STRING = "string"
+local TYPE_TABLE = "table"
 local capabilities = require "st.capabilities"
 local custom_capabilities = require "runtime.capability_metadata"
 local capability_support = require "runtime.capability_support"
@@ -27,7 +31,7 @@ local COMMAND_GROUPS = {
 }
 
 local function device_name(device)
-  if type(device) ~= "table" then
+  if type(device) ~= TYPE_TABLE then
     return "device"
   end
 
@@ -35,13 +39,13 @@ local function device_name(device)
 end
 
 local function profile_token(device)
-  if type(device) ~= "table" then
+  if type(device) ~= TYPE_TABLE then
     return UNKNOWN_PROFILE_TOKEN
   end
 
   local profile = device.profile
-  local profile_id = type(profile) == "table" and profile.id or nil
-  if type(profile_id) == "string" and profile_id ~= "" then
+  local profile_id = type(profile) == TYPE_TABLE and profile.id or nil
+  if type(profile_id) == TYPE_STRING and profile_id ~= "" then
     return profile_id
   end
 
@@ -65,7 +69,7 @@ local function resolve_capability_attribute(capability_id, attribute_name)
   local capability = capabilities[capability_id]
   local attribute = capability and capability[attribute_name] or nil
 
-  if not is_callable(attribute) and capability and type(capability.attributes) == "table" then
+  if not is_callable(attribute) and capability and type(capability.attributes) == TYPE_TABLE then
     attribute = capability.attributes[attribute_name]
   end
 
@@ -79,7 +83,7 @@ end
 local function resolve_metadata_range(definition, key, fallback)
   local metadata = custom_capabilities.by_range_key[key]
 
-  if metadata == nil and type(fallback) == "table" then
+  if metadata == nil and type(fallback) == TYPE_TABLE then
     metadata = {
       range_key = key,
       default_range = fallback,
@@ -93,15 +97,15 @@ local function resolve_enum_values(definition, metadata)
   local range = resolve_metadata_range(definition, metadata.range_key, {
     allowed_values = metadata.supported_values,
   })
-  return type(range) == "table" and range.allowed_values or metadata.supported_values
+  return type(range) == TYPE_TABLE and range.allowed_values or metadata.supported_values
 end
 
 local function round_to_step(value, minimum, step)
-  if type(step) ~= "number" or step <= 0 then
+  if type(step) ~= TYPE_NUMBER or step <= 0 then
     return value
   end
 
-  local base = type(minimum) == "number" and minimum or 0
+  local base = type(minimum) == TYPE_NUMBER and minimum or 0
   local decimals = tostring(step):match("%.(%d+)")
   local precision = decimals ~= nil and 10 ^ #decimals or 1
   local rounded = math.floor(((value * precision - base * precision) / (step * precision)) + 0.5)
@@ -115,14 +119,14 @@ local function round_to_step(value, minimum, step)
 end
 
 local function snap_to_allowed_values(value, allowed_values)
-  if type(allowed_values) ~= "table" or #allowed_values == 0 then
+  if type(allowed_values) ~= TYPE_TABLE or #allowed_values == 0 then
     return value
   end
 
   local best = nil
   local best_distance = nil
   for _, candidate in ipairs(allowed_values) do
-    if type(candidate) == "number" then
+    if type(candidate) == TYPE_NUMBER then
       local distance = math.abs(candidate - value)
       if best == nil or distance < best_distance then
         best = candidate
@@ -135,35 +139,35 @@ local function snap_to_allowed_values(value, allowed_values)
 end
 
 local function normalize_custom_numeric_value(raw_value, minimum, maximum, step, allowed_values)
-  if type(raw_value) ~= "number" then
+  if type(raw_value) ~= TYPE_NUMBER then
     return nil, false
   end
 
   local value = raw_value
-  if type(minimum) == "number" and value < minimum then
+  if type(minimum) == TYPE_NUMBER and value < minimum then
     value = minimum
   end
-  if type(maximum) == "number" and value > maximum then
+  if type(maximum) == TYPE_NUMBER and value > maximum then
     value = maximum
   end
 
   value = round_to_step(value, minimum, step)
   value = snap_to_allowed_values(value, allowed_values)
-  if type(minimum) == "number" and value < minimum then
+  if type(minimum) == TYPE_NUMBER and value < minimum then
     value = minimum
   end
-  if type(maximum) == "number" and value > maximum then
+  if type(maximum) == TYPE_NUMBER and value > maximum then
     value = maximum
   end
   return value, value ~= raw_value
 end
 
 local function normalize_custom_enum_value(raw_value, allowed_values)
-  if type(raw_value) ~= "string" or raw_value == "" then
+  if type(raw_value) ~= TYPE_STRING or raw_value == "" then
     return nil
   end
 
-  if type(allowed_values) ~= "table" or allowed_values[1] == nil then
+  if type(allowed_values) ~= TYPE_TABLE or allowed_values[1] == nil then
     return raw_value
   end
 
@@ -177,17 +181,17 @@ local function normalize_custom_enum_value(raw_value, allowed_values)
 end
 
 local function resolve_numeric_event_unit(metadata, range)
-  if type(range) == "table" and type(range.unit) == "string" and range.unit ~= "" then
+  if type(range) == TYPE_TABLE and type(range.unit) == TYPE_STRING and range.unit ~= "" then
     return range.unit
   end
 
-  if type(metadata) == "table" then
-    if type(metadata.event_unit) == "string" and metadata.event_unit ~= "" then
+  if type(metadata) == TYPE_TABLE then
+    if type(metadata.event_unit) == TYPE_STRING and metadata.event_unit ~= "" then
       return metadata.event_unit
     end
 
     local default_range = metadata.default_range
-    if type(default_range) == "table" and type(default_range.unit) == "string" and default_range.unit ~= "" then
+    if type(default_range) == TYPE_TABLE and type(default_range.unit) == TYPE_STRING and default_range.unit ~= "" then
       return default_range.unit
     end
   end
@@ -220,19 +224,19 @@ local function for_each_supported_metadata(device, definitions, component_id, ca
 end
 
 local function apply_numeric_metadata_bounds(metadata, minimum, maximum)
-  if type(metadata) ~= "table" then
+  if type(metadata) ~= TYPE_TABLE then
     return minimum, maximum
   end
 
-  if type(metadata.event_minimum) == "number" and (type(minimum) ~= "number" or minimum < metadata.event_minimum) then
+  if type(metadata.event_minimum) == TYPE_NUMBER and (type(minimum) ~= TYPE_NUMBER or minimum < metadata.event_minimum) then
     minimum = metadata.event_minimum
   end
 
-  if type(metadata.event_maximum) == "number" and (type(maximum) ~= "number" or maximum > metadata.event_maximum) then
+  if type(metadata.event_maximum) == TYPE_NUMBER and (type(maximum) ~= TYPE_NUMBER or maximum > metadata.event_maximum) then
     maximum = metadata.event_maximum
   end
 
-  if type(minimum) == "number" and type(maximum) == "number" and minimum > maximum then
+  if type(minimum) == TYPE_NUMBER and type(maximum) == TYPE_NUMBER and minimum > maximum then
     minimum = maximum
   end
 
@@ -259,7 +263,7 @@ local function create(options)
 
 
   local function log_missing_custom_binding(device, metadata, reason)
-    if type(device) ~= "table" or type(metadata) ~= "table" then
+    if type(device) ~= TYPE_TABLE or type(metadata) ~= TYPE_TABLE then
       return
     end
 
@@ -301,17 +305,17 @@ local function create(options)
   local function resolve_numeric_range(device, definition, metadata, component_id, fallback)
     local mapping_range = nil
     local preset = get_preset(device)
-    if preset ~= nil and type(preset.zcl_clusters) == "table" and type(metadata.mapping_name) == "string" and metadata.mapping_name ~= "" then
+    if preset ~= nil and type(preset.zcl_clusters) == TYPE_TABLE and type(metadata.mapping_name) == TYPE_STRING and metadata.mapping_name ~= "" then
       local mapping = zcl.find_mapping_by_name(preset.zcl_clusters, metadata.mapping_name, device, {
         component_id = component_id or MAIN_COMPONENT,
       })
-      if type(mapping) == "table" and type(mapping.numeric_range) == "table" then
+      if type(mapping) == TYPE_TABLE and type(mapping.numeric_range) == TYPE_TABLE then
         mapping_range = mapping.numeric_range
       end
     end
 
     local range = resolve_metadata_range(definition, metadata.range_key, fallback or mapping_range or metadata.default_range)
-    if type(range) ~= "table" then
+    if type(range) ~= TYPE_TABLE then
       return nil
     end
 
@@ -340,7 +344,7 @@ local function create(options)
 
   local function suppresses_state(device, component_id, mapping_name)
     local mapping = find_mapping(device, component_id, mapping_name)
-    return type(mapping) == "table" and mapping.suppress_optimistic_state == true
+    return type(mapping) == TYPE_TABLE and mapping.suppress_optimistic_state == true
   end
 
   local function is_latest_state_missing(device, component_id, metadata)
@@ -350,7 +354,7 @@ local function create(options)
 
 
   local function emit_driver_message(device, message)
-    if type(message) ~= "string" or message == "" then
+    if type(message) ~= TYPE_STRING or message == "" then
       return
     end
 
@@ -378,7 +382,7 @@ local function create(options)
   end
 
   local function emit_custom_numeric_state(device, component_id, metadata, value, unit)
-    if type(metadata) ~= "table" or type(metadata.attribute_name) ~= "string" or value == nil then
+    if type(metadata) ~= TYPE_TABLE or type(metadata.attribute_name) ~= TYPE_STRING or value == nil then
       return
     end
 
@@ -393,7 +397,7 @@ local function create(options)
   end
 
   local function emit_custom_enum_state(device, component_id, metadata, value)
-    if type(metadata) ~= "table" or type(metadata.attribute_name) ~= "string" or type(value) ~= "string" or value == "" then
+    if type(metadata) ~= TYPE_TABLE or type(metadata.attribute_name) ~= TYPE_STRING or type(value) ~= TYPE_STRING or value == "" then
       return
     end
 
@@ -407,8 +411,8 @@ local function create(options)
   end
 
   local function emit_custom_text_state(device, component_id, metadata, value)
-    if type(metadata) ~= "table" or type(metadata.attribute_name) ~= "string"
-      or type(value) ~= "string" then
+    if type(metadata) ~= TYPE_TABLE or type(metadata.attribute_name) ~= TYPE_STRING
+      or type(value) ~= TYPE_STRING then
       return
     end
 
@@ -423,7 +427,7 @@ local function create(options)
 
 
   local function refresh_profile_definitions(device)
-    if type(device) ~= "table" then
+    if type(device) ~= TYPE_TABLE then
       return
     end
 
@@ -436,7 +440,7 @@ local function create(options)
     local incomplete_refresh = false
 
     local function refresh(capability_id)
-      if type(capability_id) ~= "string" or capability_id == "" or seen[capability_id] then
+      if type(capability_id) ~= TYPE_STRING or capability_id == "" or seen[capability_id] then
         return
       end
       if not profile_supports_capability(device, MAIN_COMPONENT, capability_id) then
@@ -498,14 +502,14 @@ local function create(options)
       local attribute = resolve_attribute_binding(device, metadata, metadata.supported_attribute_name, false)
       local allowed_values = resolve_enum_values(definition, metadata)
 
-      if attribute ~= nil and type(allowed_values) == "table" and allowed_values[1] ~= nil then
+      if attribute ~= nil and type(allowed_values) == TYPE_TABLE and allowed_values[1] ~= nil then
         emit_event(device, MAIN_COMPONENT, attribute({ value = allowed_values }))
       end
     end)
   end
 
   local function diagnose_bindings(device)
-    if type(device) ~= "table" then
+    if type(device) ~= TYPE_TABLE then
       return
     end
 
@@ -590,13 +594,13 @@ local function create(options)
   local function resolve_numeric_optimistic_value(device, component_id, mapping_name, value)
     local preset = get_preset(device)
     local datapoints = preset and preset.datapoints or nil
-    if type(datapoints) ~= "table" then
+    if type(datapoints) ~= TYPE_TABLE then
       return value
     end
 
     local selected_component = component_id or MAIN_COMPONENT
     for _, mapping in ipairs(datapoints) do
-      if type(mapping) == "table"
+      if type(mapping) == TYPE_TABLE
         and (mapping.name == mapping_name or mapping.key == mapping_name)
         and (mapping.component == nil or mapping.component == selected_component)
         and type(mapping.optimistic_value) == "function" then
@@ -606,7 +610,7 @@ local function create(options)
           device,
           { component_id = selected_component, mapping = mapping }
         )
-        if ok and type(resolved) == "number" then
+        if ok and type(resolved) == TYPE_NUMBER then
           return resolved
         end
         return value
@@ -654,7 +658,7 @@ local function create(options)
       local send_ok, handled = pcall(send, device, command, metadata.mapping_name, normalized)
       if not send_ok then
         reject_numeric_command(device, metadata, "command failed.")
-        log.error(string.format("[%s] Failed to send %s: %s", device_name(device), metadata.capability_id, tostring(handled)))
+        log.error(string.format(REUSED_LITERAL_45, device_name(device), metadata.capability_id, tostring(handled)))
         return
       end
 
@@ -693,7 +697,7 @@ local function create(options)
       local normalized = normalize_custom_enum_value(raw_value, allowed_values)
 
       if normalized == nil then
-        local supported_label = type(allowed_values) == "table" and table.concat(allowed_values, ", ") or "none"
+        local supported_label = type(allowed_values) == TYPE_TABLE and table.concat(allowed_values, ", ") or "none"
         emit_driver_message(device, string.format("%s value is invalid. Supported values: %s.", metadata.label, supported_label))
         return
       end
@@ -701,7 +705,7 @@ local function create(options)
       local send_ok, handled = pcall(send, device, command, metadata.mapping_name, normalized)
       if not send_ok then
         emit_driver_message(device, string.format("%s command failed. No change applied.", metadata.label))
-        log.error(string.format("[%s] Failed to send %s: %s", device_name(device), metadata.capability_id, tostring(handled)))
+        log.error(string.format(REUSED_LITERAL_45, device_name(device), metadata.capability_id, tostring(handled)))
         return
       end
 
@@ -725,14 +729,14 @@ local function create(options)
     handlers[metadata.capability_id][metadata.command_name] = function(_, device, command)
       local component_id = command.component or MAIN_COMPONENT
       local raw_value = command.args and command.args[metadata.argument_name] or nil
-      if type(raw_value) ~= "string" then
+      if type(raw_value) ~= TYPE_STRING then
         return
       end
 
       local maximum_length = metadata.maximum_length
       local character_length = utf8_text.length(raw_value)
       if character_length == nil
-        or (type(maximum_length) == "number" and character_length > maximum_length) then
+        or (type(maximum_length) == TYPE_NUMBER and character_length > maximum_length) then
         return
       end
 
@@ -742,7 +746,7 @@ local function create(options)
 
       local send_ok, handled = pcall(send, device, command, metadata.mapping_name, raw_value)
       if not send_ok then
-        log.error(string.format("[%s] Failed to send %s: %s", device_name(device), metadata.capability_id, tostring(handled)))
+        log.error(string.format(REUSED_LITERAL_45, device_name(device), metadata.capability_id, tostring(handled)))
         return
       end
 
@@ -763,8 +767,8 @@ local function create(options)
       local definitions = group.definitions
       local kind = group.kind
       for _, metadata in ipairs(definitions) do
-        if type(metadata.command_name) == "string" and metadata.command_name ~= ""
-          and type(metadata.mapping_name) == "string" and metadata.mapping_name ~= "" then
+        if type(metadata.command_name) == TYPE_STRING and metadata.command_name ~= ""
+          and type(metadata.mapping_name) == TYPE_STRING and metadata.mapping_name ~= "" then
           if kind == "numeric" then
             register_numeric_handler(handlers, metadata)
           elseif kind == "enum" then

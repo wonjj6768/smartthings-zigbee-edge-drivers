@@ -1,85 +1,85 @@
-local c,j,W,aa,Q,ak,n=require"st.capabilities",require"runtime.capability_metadata",require"runtime.battery_refresh",require"runtime.energy_reset",require"runtime.utf8_text",require"log",{}local u,q,w,p=j.by_emit_name.last_power_response_time,"_tuya_last_power_response_at","waiting",require"runtime.capability_support".is_callable
+local r,j,h,c,l,Z,ad,T,an,p="string","number","table",require"st.capabilities",require"runtime.capability_metadata",require"runtime.battery_refresh",require"runtime.energy_reset",require"runtime.utf8_text",require"log",{}local x,t,z,s=l.by_emit_name.last_power_response_time,"_tuya_last_power_response_at","waiting",require"runtime.capability_support".is_callable
 
-local function h(v,L)
-local f=c[v]local l=f and f[L]or nil
-if not p(l)and f and type(f.attributes)=="table"then
-l=f.attributes[L]end
-return f,l
+local function i(y,O)
+local f=c[y]local n=f and f[O]or nil
+if not s(n)and f and type(f.attributes)==h then
+n=f.attributes[O]end
+return f,n
 end
-local function s(l,ah)
-if type(l)~="table"or type(l.schema)~="table"then
+local function v(n,ak)
+if type(n)~=h or type(n.schema)~=h then
 return nil
 end
-local ab=l.schema
-if type(ab.properties)~="table"or type(ab.properties.value)~="table"then
+local ae=n.schema
+if type(ae.properties)~=h or type(ae.properties.value)~=h then
 return nil
 end
-local R,Z=ab.properties.value,ah or"maximum"
-if type(R[Z])=="number"then
-return R[Z]end
+local U,ac=ae.properties.value,ak or"maximum"
+if type(U[ac])==j then
+return U[ac]end
 return nil
 end
-local function P(e,v)
-if type(e)~="table"or type(v)~="string"then
+local function S(e,y)
+if type(e)~=h or type(y)~=r then
 return false
 end
-local X=e.profile and e.profile.components or nil
-local aj=type(X)=="table"and X.main or nil
-local I=type(aj)=="table"and aj.capabilities or nil
-if type(I)~="table"then
+local aa=e.profile and e.profile.components or nil
+local am=type(aa)==h and aa.main or nil
+local L=type(am)==h and am.capabilities or nil
+if type(L)~=h then
 return false
 end
-for _,f in ipairs(I)do
-if type(f)=="table"and f.id==v then
+for _,f in ipairs(L)do
+if type(f)==h and f.id==y then
 return true
 end
 end
 return false
 end
-local function D(S)
-if type(S)~="number"or S<=0 then
-return w
+local function G(V)
+if type(V)~=j or V<=0 then
+return z
 end
-return os.date("!%Y-%m-%d %H:%M:%S UTC",S)
+return os.date("!%Y-%m-%d %H:%M:%S UTC",V)
 end
-local function E(e)
-local a=u
-if type(a)~="table"or not P(e,a.capability_id)then
+local function H(e)
+local a=x
+if type(a)~=h or not S(e,a.capability_id)then
 return nil
 end
-local _,l=h(a.capability_id,a.attribute_name)if not p(l)then
+local _,n=i(a.capability_id,a.attribute_name)if not s(n)then
 return nil
 end
-local S=os.time()if type(S)=="number"then
-e:set_field(q,S,{persist=false})end
-return l{value=D(e:get_field(q))}
+local V=os.time()if type(V)==j then
+e:set_field(t,V,{persist=false})end
+return n{value=G(e:get_field(t))}
 end
-local function d(e,a,ag)
-if type(e)~="table"or type(a)~="table"then
+local function d(e,a,aj)
+if type(e)~=h or type(a)~=h then
 return
 end
-local ah=string.format("__custom_emit_missing__:%s:%s",a.capability_id or"unknown",ag or"unknown")if e.get_field~=nil and e.set_field~=nil and e:get_field(ah)then
+local ak=string.format("__custom_emit_missing__:%s:%s",a.capability_id or"unknown",aj or"unknown")if e.get_field~=nil and e.set_field~=nil and e:get_field(ak)then
 return
 end
 if e.set_field~=nil then
-e:set_field(ah,true,{persist=false})end
-ak.error(string.format("[%s] Custom capability emit binding missing (%s): %s.%s",e.label or e.id or"device",ag or"unknown",a.capability_id or"unknown",a.attribute_name or"unknown"))
+e:set_field(ak,true,{persist=false})end
+an.error(string.format("[%s] Custom capability emit binding missing (%s): %s.%s",e.label or e.id or"device",aj or"unknown",a.capability_id or"unknown",a.attribute_name or"unknown"))
 end
-function n.switch()
+function p.switch()
 return function(_,b)
 if b then
 return c.switch.switch.on()else
 return c.switch.switch.off()end
 end
 end
-function n.occupancy()
+function p.occupancy()
 return function(_,b)
 if b then
 return c.occupancySensor.occupancy.occupied()else
 return c.occupancySensor.occupancy.unoccupied()end
 end
 end
-function n.alarm()
+function p.alarm()
 return function(_,b)
 if b=="strobe"then
 return c.alarm.alarm.strobe()elseif b=="both"then
@@ -89,148 +89,150 @@ return c.alarm.alarm.siren()else
 return c.alarm.alarm.off()end
 end
 end
-function n.temperature(N)
-N=N or"C"
+function p.temperature(Q)
+Q=Q or"C"
 return function(_,b)
 if b~=nil then
-return c.temperatureMeasurement.temperature{value=b,unit=N}end
+return c.temperatureMeasurement.temperature{value=b,unit=Q}end
 end
 end
-function n.humidity()
+function p.humidity()
 return function(_,b)
-if type(b)=="number"and b>=0 and b<=100 then
+if type(b)==j and b>=0 and b<=100 then
 return c.relativeHumidityMeasurement.humidity{value=b}end
 end
 end
-function n.battery()
+function p.battery()
 return function(e,b)
 if b~=nil then
-W.note_report(e)local i=b<0 and 0 or(b>100 and 100 or b)local ai=math.floor(i+0.5)return c.battery.battery(ai)end
+Z.note_report(e)local k=b<0 and 0 or(b>100 and 100 or b)local al=math.floor(k+0.5)return c.battery.battery(al)end
 end
 end
-function n.illuminance()
+function p.illuminance()
 return function(_,b)
 if b~=nil then
 return c.illuminanceMeasurement.illuminance{value=b}end
 end
 end
-local function k(m)
-if type(m)~="table"then
+local function m(o)
+if type(o)~=h then
 return nil
 end
-if type(m.component_id)=="string"and m.component_id~=""then
-return m.component_id
+if type(o.component_id)==r and o.component_id~=""then
+return o.component_id
 end
-if type(m.component)=="table"and type(m.component.id)=="string"and m.component.id~=""then
-return m.component.id
-end
-return nil
-end
-local function o(m)
-if type(m)=="table"and type(m.component)=="string"and m.component~=""then
-return m.component
+if type(o.component)==h
+and type(o.component.id)==r
+and o.component.id~=""then
+return o.component.id
 end
 return nil
 end
-function n.power()
-return function(e,b,t,r)
+local function q(o)
+if type(o)==h and type(o.component)==r and o.component~=""then
+return o.component
+end
+return nil
+end
+function p.power()
+return function(e,b,w,u)
 if b~=nil then
-local K,A=c.powerMeter.power{value=b,unit="W"},E(e)if A~=nil then
-local x=k(r)or k(t)or o(r)or o(t)if x~=nil and x~="main"then
-e:emit_event(A)return K
+local N,D=c.powerMeter.power{value=b,unit="W"},H(e)if D~=nil then
+local A=m(u)or m(w)or q(u)or q(w)if A~=nil and A~="main"then
+e:emit_event(D)return N
 end
-return{K,A}end
-return K
+return{N,D}end
+return N
 end
 end
 end
-function n.energy()
-return function(e,b,t,r)
+function p.energy()
+return function(e,b,w,u)
 if b~=nil then
-local x=k(r)or k(t)or o(r)or o(t)return c.energyMeter.energy{value=aa.apply_report(e,b,x),unit="kWh"}end
+local A=m(u)or m(w)or q(u)or q(w)return c.energyMeter.energy{value=ad.apply_report(e,b,A),unit="kWh"}end
 end
 end
-function n.voltage()
+function p.voltage()
 return function(_,b)
 if b~=nil then
 return c.voltageMeasurement.voltage{value=b,unit="V"}end
 end
 end
-function n.current()
+function p.current()
 return function(_,b)
 if b~=nil then
 return c.currentMeasurement.current{value=b,unit="A"}end
 end
 end
-function n.level()
+function p.level()
 return function(_,b)
 if b~=nil then
-local i=b<0 and 0 or(b>100 and 100 or b)return c.switchLevel.level(math.floor(i+0.5))end
+local k=b<0 and 0 or(b>100 and 100 or b)return c.switchLevel.level(math.floor(k+0.5))end
 end
 end
-local function O(a)
+local function R(a)
 return function(e,b)
 if b==nil then
 return
 end
-local i,G,F=b,a.event_minimum or(a.default_range and a.default_range.minimum or nil),a.event_maximum or(a.default_range and a.default_range.maximum or nil)
-local _,g=h(a.capability_id,a.attribute_name)local C,B=s(g,"minimum"),s(g)if type(C)=="number"then
-if type(G)~="number"or C>G then
-G=C
+local k,J,I=b,a.event_minimum or(a.default_range and a.default_range.minimum or nil),a.event_maximum or(a.default_range and a.default_range.maximum or nil)
+local _,g=i(a.capability_id,a.attribute_name)local F,E=v(g,"minimum"),v(g)if type(F)==j then
+if type(J)~=j or F>J then
+J=F
 end
 end
-if type(B)=="number"then
-if type(F)~="number"or B<F then
-F=B
+if type(E)==j then
+if type(I)~=j or E<I then
+I=E
 end
 end
-if type(G)=="number"and i<G then
-i=G
+if type(J)==j and k<J then
+k=J
 end
-if type(F)=="number"and i>F then
-i=F
+if type(I)==j and k>I then
+k=I
 end
-local f=c[a.capability_id]if not p(g)and f and type(f.attributes)=="table"then
+local f=c[a.capability_id]if not s(g)and f and type(f.attributes)==h then
 g=f.attributes[a.attribute_name]end
-if not p(g)then
+if not s(g)then
 if f==nil then
 d(e,a,"capability")else
 d(e,a,"attribute")end
 return
 end
-local N=a.event_unit or(a.default_range and a.default_range.unit or nil)if N~=nil then
-return g{value=i,unit=N}end
-return g{value=i}
+local Q=a.event_unit or(a.default_range and a.default_range.unit or nil)if Q~=nil then
+return g{value=k,unit=Q}end
+return g{value=k}
 end
 end
-local function U(a)
+local function X(a)
 return function(e,b)
-if type(b)=="boolean"and type(a.supported_values)=="table"then
-local af,ae,Y,ad,y=false,false,false,false,0
+if type(b)=="boolean"and type(a.supported_values)==h then
+local ai,ah,ab,ag,B=false,false,false,false,0
 
 
 
 
-for _,J in ipairs(a.supported_values)do
-y=y+1
-if J=="on"then
-af=true
-elseif J=="off"then
-ae=true
-elseif J=="normal"then
-Y=true
-elseif J=="low"then
-ad=true
+for _,M in ipairs(a.supported_values)do
+B=B+1
+if M=="on"then
+ai=true
+elseif M=="off"then
+ah=true
+elseif M=="normal"then
+ab=true
+elseif M=="low"then
+ag=true
 end
 end
-if af and ae then
-b=b and"on"or"off"elseif y==2 and Y and ad then
+if ai and ah then
+b=b and"on"or"off"elseif B==2 and ab and ag then
 b=b and"low"or"normal"end
 end
-if type(b)~="string"or b==""then
+if type(b)~=r or b==""then
 return
 end
-local f,g=h(a.capability_id,a.attribute_name)if not p(g)then
+local f,g=i(a.capability_id,a.attribute_name)if not s(g)then
 if f==nil then
 d(e,a,"capability")else
 d(e,a,"attribute")end
@@ -239,92 +241,92 @@ end
 return g{value=b}
 end
 end
-local function V(a,T)
+local function Y(a,W)
 return function(e,b)
-if type(b)~="string"or(b==""and not(T and T.allow_empty))then
+if type(b)~=r or(b==""and not(W and W.allow_empty))then
 return
 end
-local f,g=h(a.capability_id,a.attribute_name)if not p(g)then
+local f,g=i(a.capability_id,a.attribute_name)if not s(g)then
 if f==nil then
 d(e,a,"capability")else
 d(e,a,"attribute")end
 return
 end
-local z=a.maximum_length or Q.length(b)local M=Q.truncate(b,z)if M==nil then
+local C=a.maximum_length or T.length(b)local P=T.truncate(b,C)if P==nil then
 return
 end
-return g{value=M}
+return g{value=P}
 end
 end
-for _,a in ipairs(j.numeric)do
-n[a.emit_name]=function()
-return O(a)
+for _,a in ipairs(l.numeric)do
+p[a.emit_name]=function()
+return R(a)
 end
 end
-for _,a in ipairs(j.enum)do
-n[a.emit_name]=function()
-return U(a)
+for _,a in ipairs(l.enum)do
+p[a.emit_name]=function()
+return X(a)
 end
 end
-for _,a in ipairs(j.text)do
-n[a.emit_name]=function(T)
-return V(a,T)
+for _,a in ipairs(l.text)do
+p[a.emit_name]=function(W)
+return Y(a,W)
 end
 end
-function n.driver_message()
+function p.driver_message()
 return function(e,b)
-if type(b)=="string"and b~=""then
-local a=j.driver_message
-local f,g=h(a.capability_id,a.attribute_name)if not p(g)then
+if type(b)==r and b~=""then
+local a=l.driver_message
+local f,g=i(a.capability_id,a.attribute_name)if not s(g)then
 if f==nil then
 d(e,a,"capability")else
 d(e,a,"attribute")end
 return
 end
-local z=a.maximum_length or 512
-local M=Q.truncate(b,z)if M==nil then
+local C=a.maximum_length or 512
+local P=T.truncate(b,C)if P==nil then
 return
 end
-return g{value=M}end
+return g{value=P}end
 end
 end
-function n.thermostat_operating_state()
+function p.thermostat_operating_state()
 return function(_,b)
 if b~=nil then
 return c.thermostatOperatingState.thermostatOperatingState(b)end
 end
 end
-function n.fan_mode()
+function p.fan_mode()
 return function(_,b)
 if b~=nil then
 return c.fanMode.fanMode(b)end
 end
 end
-function n.color_temperature()
+function p.color_temperature()
 return function(_,b)
 if b~=nil then
-local i=b<1 and 1 or(b>30000 and 30000 or b)return c.colorTemperature.colorTemperature(i)end
+local k=b<1 and 1 or(b>30000 and 30000 or b)return c.colorTemperature.colorTemperature(k)end
 end
 end
-function n.color_hue()
+function p.color_hue()
 return function(_,b)
 if b~=nil then
-local i=b<0 and 0 or(b>100 and 100 or b)return c.colorControl.hue(i)end
+local k=b<0 and 0 or(b>100 and 100 or b)return c.colorControl.hue(k)end
 end
 end
-function n.color_saturation()
+function p.color_saturation()
 return function(_,b)
 if b~=nil then
-local i=b<0 and 0 or(b>100 and 100 or b)return c.colorControl.saturation(i)end
+local k=b<0 and 0 or(b>100 and 100 or b)return c.colorControl.saturation(k)end
 end
 end
-function n.value(H,N)
+function p.value(K,Q)
 return function(_,b)
 if b~=nil then
-if N then
-return H{value=b,unit=N}else
-return H(b)end
+if Q then
+return K{value=b,unit=Q}else
+return K(b)end
 end
 end
 end
-return n
+return p

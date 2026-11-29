@@ -42,11 +42,26 @@ local function build_index()
   return fingerprint_index
 end
 
-function registry.find(manufacturer, model)
+function registry.find(manufacturer, model, device)
   local index = build_index()
   local by_manufacturer = index[manufacturer]
   if by_manufacturer and by_manufacturer[model] then
-    return by_manufacturer[model]
+    local definition = by_manufacturer[model]
+    if device and type(device.supports_server_cluster) == "function" then
+      for _, variant in ipairs(definition.device_variants or {}) do
+        if variant.manufacturer == manufacturer and variant.model == model then
+          local matches = true
+          for _, cluster in ipairs(variant.server_clusters or {}) do
+            if not device:supports_server_cluster(cluster, variant.endpoint) then matches = false end
+          end
+          for _, cluster in ipairs(variant.absent_server_clusters or {}) do
+            if device:supports_server_cluster(cluster, variant.endpoint) then matches = false end
+          end
+          if matches then return variant.definition end
+        end
+      end
+    end
+    return definition
   end
 
   return nil

@@ -1,179 +1,180 @@
-local function G(k)
-local t,j,aq,Z=require"capabilities.events.all",require"st.zigbee.data_types",require"st.zigbee.constants",require"st.utils.safe_xy_to_hsv"
-local function w(q,an)
-if type(q)~="table"then
-q={}end
-if type(an)~="table"then
-return q
+local u,ag,l="table","function","number"
+local function I(k)
+local v,j,at,ab=require"capabilities.events.all",require"st.zigbee.data_types",require"st.zigbee.constants",require"st.utils.safe_xy_to_hsv"
+local function A(r,aq)
+if type(r)~=u then
+r={}end
+if type(aq)~=u then
+return r
 end
-for ai,value in pairs(an)do
-q[ai]=value
+for al,value in pairs(aq)do
+r[al]=value
 end
-return q
+return r
 end
-local function h(q,f)
-if type(q)~="table"or type(f)~="table"then
-return q
+local function h(r,f)
+if type(r)~=u or type(f)~=u then
+return r
 end
-for ai,value in pairs(f)do
-if q[ai]==nil then
-q[ai]=value
+for al,value in pairs(f)do
+if r[al]==nil then
+r[al]=value
 end
 end
-return q
+return r
 end
-local function o(ap,...)
-local K=t[ap]if type(K)=="function"then
-return K(...)end
+local function p(as,...)
+local M=v[as]if type(M)==ag then
+return M(...)end
 return nil
 end
 local function d(c,e)
 local b={}if type(c)=="string"then
 b.name=c
 else
-w(b,c)end
-w(b,e)return b
+A(b,c)end
+A(b,e)return b
 end
-local function r(az,H,T,ag)
-local F={}for ai,value in pairs(az)do
-F[value]=ai
+local function s(aB,J,V,aj)
+local H={}for al,value in pairs(aB)do
+H[value]=al
 end
-if type(ag)=="table"then
-for ay,q in pairs(ag)do
-if F[q]~=nil then
-F[ay]=F[q]end
+if type(aj)==u then
+for aA,r in pairs(aj)do
+if H[r]~=nil then
+H[aA]=H[r]end
 end
 end
 return{
 from=function(value)
-local J=az[value]if J~=nil then
+local L=aB[value]if L~=nil then
+return L
+end
+if J~=nil then
 return J
 end
-if H~=nil then
-return H
-end
 return value
 end,
 to=function(value)
-local J=F[value]if J~=nil then
-return J
+local L=H[value]if L~=nil then
+return L
 end
-if T~=nil then
-return T
+if V~=nil then
+return V
 end
 return value
 end
 }
 end
-local function v(value,ad,ac)
-if value<ad then
-return ad
+local function z(value,af,ae)
+if value<af then
+return af
 end
-if value>ac then
-return ac
+if value>ae then
+return ae
 end
 return value
 end
-local function I()
+local function K()
 return{
 from=function(value)
-if type(value)~="number"then
+if type(value)~=l then
 return value
 end
-return math.floor(v(value,0,254)*100/254+0.5)
+return math.floor(z(value,0,254)*100/254+0.5)
 end,
 to=function(value)
-if type(value)~="number"then
+if type(value)~=l then
 return value
 end
-return math.floor(v(value,0,100)*254/100+0.5)
+return math.floor(z(value,0,100)*254/100+0.5)
 end
 }
 end
-local function n()
+local function o()
 return{
 from=function(value)
-if type(value)~="number"then
+if type(value)~=l then
 return value
 end
-return math.floor(v(value,0,254)*100/254+0.5)
+return math.floor(z(value,0,254)*100/254+0.5)
 end,
 to=function(value)
-if type(value)~="number"then
+if type(value)~=l then
 return value
 end
-return math.floor(v(value,0,100)*254/100+0.5)
+return math.floor(z(value,0,100)*254/100+0.5)
 end
 }
 end
-local function ae()
-return r{[0]="off",[1]="low",[2]="medium",[3]="high",[4]="on",[5]="auto",[6]="turbo"}
+local function ah()
+return s{[0]="off",[1]="low",[2]="medium",[3]="high",[4]="on",[5]="auto",[6]="turbo"}
+end
+local function F()
+return s({[0]="off",[1]="on",[2]="previous"},nil,nil,{restore="previous"})
 end
 local function D()
-return r({[0]="off",[1]="on",[2]="previous"},nil,nil,{restore="previous"})
+return s{[0]="momentary",[1]="toggle",[2]="state"}
 end
-local function B()
-return r{[0]="momentary",[1]="toggle",[2]="state"}
+local function W()
+return s{[0]="led",[1]="incandescent",[2]="halogen"}
 end
-local function U()
-return r{[0]="led",[1]="incandescent",[2]="halogen"}
+local function Q(value)
+local N=math.floor(z(tonumber(value)or 0,0,0xFFFFFFFF)+0.5)return string.char(N&255,(N>>8)&255,(N>>16)&255,(N>>24)&255)
 end
-local function O(value)
-local L=math.floor(v(tonumber(value)or 0,0,0xFFFFFFFF)+0.5)return string.char(L&255,(L>>8)&255,(L>>16)&255,(L>>24)&255)
-end
-local function s()
+local function t()
 return{
 from=function(value)
-if type(value)~="number"then
+if type(value)~=l then
 return value
 end
-return math.floor(v(value,0,1000)*254/1000+1+0.5)
+return math.floor(z(value,0,1000)*254/1000+1+0.5)
 end,
 to=function(value)
-if type(value)~="number"then
+if type(value)~=l then
 return value
 end
-return math.floor((v(value,1,255)-1)*1000/254+0.5)
+return math.floor((z(value,1,255)-1)*1000/254+0.5)
 end
 }
 end
-local function E(ak,af,f)
+local function G(an,ai,f)
 return function(c,e)
-local b,ab=d(c,e),f.converter_factory()h(b,{name=f.name,emit=f.emit,converter=ab,
+local b,ad=d(c,e),f.converter_factory()h(b,{name=f.name,emit=f.emit,converter=ad,
 to_device=function(value)
-return ab.to(value)
+return ad.to(value)
 end,
-data_type=j.Enum8,write_type=j.Enum8,attribute_name=f.attribute_name,mfg_code=f.mfg_code,read_on_configure=true})return k.cluster_attribute(ak,af,b)
+data_type=j.Enum8,write_type=j.Enum8,attribute_name=f.attribute_name,mfg_code=f.mfg_code,read_on_configure=true})return k.cluster_attribute(an,ai,b)
 end
 end
-local function C()
-local u=1000000
+local function E()
+local w=1000000
 return{
 from=function(value)
-if type(value)~="number"or value<=0 then
+if type(value)~=l or value<=0 then
 return value
 end
-return math.floor(u/value+0.5)
+return math.floor(w/value+0.5)
 end,
 to=function(value)
-if type(value)~="number"or value<=0 then
+if type(value)~=l or value<=0 then
 return value
 end
-return math.floor(u/value+0.5)
+return math.floor(w/value+0.5)
 end
 }
 end
-local function i(S,R,M)
-return{minimum_interval=S,maximum_interval=R,reportable_change=M,read_on_configure=true}
+local function i(U,T,O)
+return{minimum_interval=U,maximum_interval=T,reportable_change=O,read_on_configure=true}
 end
-local function m(...)
-local am={}for _,f in ipairs{...}do
-h(am,f)end
-return am
+local function n(...)
+local ap={}for _,f in ipairs{...}do
+h(ap,f)end
+return ap
 end
-local function l(ap,K,N)
-k[ap]=function(c,e)
-local b=d(c,e)local g,f=b.configure_reporting,N(b)
+local function m(as,M,P)
+k[as]=function(c,e)
+local b=d(c,e)local g,f=b.configure_reporting,P(b)
 b.configure_reporting=nil
 if g==false then
 f.minimum_interval=nil
@@ -182,146 +183,146 @@ f.reportable_change=nil
 f.physical_reportable_change=nil
 f.reporting_defaults=nil
 end
-h(b,f)return K(b)
+h(b,f)return M(b)
 end
 end
-l("switch",k.on_off,function(e)
+m("switch",k.on_off,function(e)
 local g=e.configure_reporting
 e.configure_reporting=nil
 if g==false then
-return{emit=t.switch()}end
-return m({emit=t.switch()},i(0,300,nil))
+return{emit=v.switch()}end
+return n({emit=v.switch()},i(0,300,nil))
 end)
-k.power_on_behavior=E(k.CLUSTER_ON_OFF,32770,{name="power_on_behavior",emit=o"power_on_behavior",attribute_name="tuyaPowerOnBehavior",converter_factory=D})
+k.power_on_behavior=G(k.CLUSTER_ON_OFF,32770,{name="power_on_behavior",emit=p"power_on_behavior",attribute_name="tuyaPowerOnBehavior",converter_factory=F})
 k.tuya_magic_packet=function(c,e)
 local b=d(c,e)h(b,{name="tuya_magic_packet",read_only=true,read_on_configure=true})return k.cluster_attribute(0,65534,b)
 end
 k.ts110e_countdown_timer=function(c,e)
-local b=d(c,e)local W=b.emit or o("countdownTsOneTenHours","s")h(b,{name="countdown_timer",emit=W,data_type=j.Uint32,tx_command_id=240,
+local b=d(c,e)local Y=b.emit or p("countdownTsOneTenHours","s")h(b,{name="countdown_timer",emit=Y,data_type=j.Uint32,tx_command_id=240,
 to_device=function(value)
-return O(v(tonumber(value)or 0,0,43200))
+return Q(z(tonumber(value)or 0,0,43200))
 end,
 numeric_range={minimum=0,maximum=43200,step=1,unit="s"},attribute_name="tuyaCountdown",read_on_configure=true})return k.cluster_attribute(k.CLUSTER_ON_OFF,16385,b)
 end
-l("level",k.level_control,function(e)
+m("level",k.level_control,function(e)
 local g=e.configure_reporting
 e.configure_reporting=nil
-local f={name="brightness",emit=t.level(),converter=I()}if g==false then return f end
-return m(f,i(1,3600,1))
+local f={name="brightness",emit=v.level(),converter=K()}if g==false then return f end
+return n(f,i(1,3600,1))
 end)
 k.tuya_dimmer_level=function(c,e)
-local b=d(c,e)h(b,{name="brightness",emit=t.level(),data_type=j.Uint16,write_type=j.Uint16,attribute_name="tuyaCurrentLevel",
+local b=d(c,e)h(b,{name="brightness",emit=v.level(),data_type=j.Uint16,write_type=j.Uint16,attribute_name="tuyaCurrentLevel",
 from_device=function(value)
-if type(value)~="number"then
+if type(value)~=l then
 return value
 end
-local as=v(value,10,1000)return math.floor((as-10)*100/990+0.5)
+return math.floor(z(value,0,1000)/10+0.5)
 end,
 to_device=function(value)
-if type(value)~="number"then
+if type(value)~=l then
 return value
 end
-local au=v(value,0,100)return math.floor(10+au*990/100+0.5)
+local aw=z(value,0,100)return math.floor(10+aw*990/100+0.5)
 end,
 read_on_configure=true})return k.cluster_attribute(k.CLUSTER_LEVEL_CONTROL,61440,b)
 end
-l("power",k.electrical_measurement_power,function()
-return m({emit=t.power(),metering_kind="power",poll_interval=300},i(5,300,1))
+m("power",k.electrical_measurement_power,function()
+return n({emit=v.power(),metering_kind="power",poll_interval=300},i(5,300,1))
 end)
-l("current",k.electrical_measurement_current,function()
-return m({emit=t.current(),scale=1000,metering_kind="current",poll_interval=300},i(5,300,1))
+m("current",k.electrical_measurement_current,function()
+return n({emit=v.current(),scale=1000,metering_kind="current",poll_interval=300},i(5,300,1))
 end)
-l("voltage",k.electrical_measurement_voltage,function()
-return m({emit=t.voltage(),metering_kind="voltage",poll_interval=300},i(5,300,1))
+m("voltage",k.electrical_measurement_voltage,function()
+return n({emit=v.voltage(),metering_kind="voltage",poll_interval=300},i(5,300,1))
 end)
-l("energy",k.simple_metering,function()
-return{emit=t.energy(),read_on_configure=true,metering_kind="energy",poll_interval=900}
+m("energy",k.simple_metering,function()
+return{emit=v.energy(),read_on_configure=true,metering_kind="energy",poll_interval=900}
 end)
-l("fan_mode",k.fan_control_mode,function()
-return m({name="fan_mode",emit=t.fan_mode(),converter=ae()},i(1,300,nil))
+m("fan_mode",k.fan_control_mode,function()
+return n({name="fan_mode",emit=v.fan_mode(),converter=ah()},i(1,300,nil))
 end)
-l("color_temperature",k.color_control_temperature,function(e)
+m("color_temperature",k.color_control_temperature,function(e)
 local g=e.configure_reporting
 e.configure_reporting=nil
-local f={name="color_temperature",emit=t.color_temperature(),converter=C(),tx_command_id=10}if g==false then return f end
-return m(f,i(1,300,1))
+local f={name="color_temperature",emit=v.color_temperature(),converter=E(),tx_command_id=10}if g==false then return f end
+return n(f,i(1,300,1))
 end)
 k.min_brightness=function(c,e)
-local b=d(c,e)h(b,{name="min_brightness",emit=o"minBrightnessZclThousand",data_type=j.Uint16,write_type=j.Uint16,attribute_name="tuyaMinBrightness",read_on_configure=true})return k.cluster_attribute(k.CLUSTER_LEVEL_CONTROL,64515,b)
+local b=d(c,e)h(b,{name="min_brightness",emit=p"minBrightnessZclThousand",data_type=j.Uint16,write_type=j.Uint16,attribute_name="tuyaMinBrightness",read_on_configure=true})return k.cluster_attribute(k.CLUSTER_LEVEL_CONTROL,64515,b)
 end
 k.ts110e_min_brightness=function(c,e)
-local b=d(c,e)h(b,{name="min_brightness",emit=o"minimumBrightnessTsOneTenMax",converter=s(),data_type=j.Uint16,write_type=j.Uint16,attribute_name="tuyaMinBrightness",read_on_configure=true})return k.cluster_attribute(k.CLUSTER_LEVEL_CONTROL,64515,b)
+local b=d(c,e)h(b,{name="min_brightness",emit=p"minimumBrightnessTsOneTenMax",converter=t(),data_type=j.Uint16,write_type=j.Uint16,attribute_name="tuyaMinBrightness",read_on_configure=true})return k.cluster_attribute(k.CLUSTER_LEVEL_CONTROL,64515,b)
 end
 k.ts110e_max_brightness=function(c,e)
-local b=d(c,e)h(b,{name="max_brightness",emit=o"maxBrightnessTsOneTenMax",converter=s(),data_type=j.Uint16,write_type=j.Uint16,attribute_name="tuyaMaxBrightness",read_on_configure=true})return k.cluster_attribute(k.CLUSTER_LEVEL_CONTROL,64516,b)
+local b=d(c,e)h(b,{name="max_brightness",emit=p"maxBrightnessTsOneTenMax",converter=t(),data_type=j.Uint16,write_type=j.Uint16,attribute_name="tuyaMaxBrightness",read_on_configure=true})return k.cluster_attribute(k.CLUSTER_LEVEL_CONTROL,64516,b)
 end
 k.ts110e_switch_type=function(c,e)
-local b=d(c,e)h(b,{name="switch_type",emit=o"switch_type",converter=B(),data_type=j.Enum8,write_type=j.Enum8,attribute_name="tuyaSwitchType",read_on_configure=true})return k.cluster_attribute(k.CLUSTER_LEVEL_CONTROL,64514,b)
+local b=d(c,e)h(b,{name="switch_type",emit=p"switch_type",converter=D(),data_type=j.Enum8,write_type=j.Enum8,attribute_name="tuyaSwitchType",read_on_configure=true})return k.cluster_attribute(k.CLUSTER_LEVEL_CONTROL,64514,b)
 end
 k.light_type=function(c,e)
-local b=d(c,e)h(b,{name="light_type",emit=o"light_type",converter=U(),data_type=j.Enum8,attribute_name="tuyaLightType",read_on_configure=true})return k.cluster_attribute(k.CLUSTER_LEVEL_CONTROL,64514,b)
+local b=d(c,e)h(b,{name="light_type",emit=p"light_type",converter=W(),data_type=j.Enum8,attribute_name="tuyaLightType",read_on_configure=true})return k.cluster_attribute(k.CLUSTER_LEVEL_CONTROL,64514,b)
 end
-l("color_hue",k.color_control_hue,function(e)
+m("color_hue",k.color_control_hue,function(e)
 local g=e.configure_reporting
 e.configure_reporting=nil
-local f={name="color_hue",emit=t.color_hue(),converter=n(),tx_command_id=0,
+local f={name="color_hue",emit=v.color_hue(),converter=o(),tx_command_id=0,
 to_device=function(value)
-local X=n().to(value)return{X,0,0,0,0}
+local Z=o().to(value)return{Z,0,0,0,0}
 end
 }if g==false then return f end
-return m(f,i(1,300,1))
+return n(f,i(1,300,1))
 end)
-l("color_saturation",k.color_control_saturation,function(e)
+m("color_saturation",k.color_control_saturation,function(e)
 local g=e.configure_reporting
 e.configure_reporting=nil
-local f={name="color_saturation",emit=t.color_saturation(),converter=n(),tx_command_id=3,
+local f={name="color_saturation",emit=v.color_saturation(),converter=o(),tx_command_id=3,
 to_device=function(value)
-local X=n().to(value)return{X,0,0,0}
+local Z=o().to(value)return{Z,0,0,0}
 end
 }if g==false then return f end
-return m(f,i(1,300,1))
+return n(f,i(1,300,1))
 end)
 k.color=function(c,e)
 local b=d(c,e)h(b,{name="color",cluster_id=k.CLUSTER_COLOR_CONTROL,attribute_id=k.ATTR_CURRENT_HUE,write_only=true,tx_command_id=6,
 to_device=function(value)
-if type(value)~="table"then
+if type(value)~=u then
 return value
 end
-local ar,z=n().to(value.hue),n().to(value.saturation)if type(ar)~="number"or type(z)~="number"then
+local au,B=o().to(value.hue),o().to(value.saturation)if type(au)~=l or type(B)~=l then
 return nil
 end
-return{ar,z,0,0,0}
+return{au,B,0,0,0}
 end
 })return k.cluster_attribute(b.cluster_id,b.attribute_id,b)
 end
 function k.color_xy(e)
-local function av(value,p,A,mapping)
-value=type(value)=="table"and value.value or value
-local V="_zcl_color_xy_"..tostring(A.endpoint or 1).."_"p:set_field(V..mapping.name,value)local x,y,aw=p:get_field(V.."color_x"),p:get_field(V.."color_y"),p:get_field(V.."color_mode")if x~=nil and y~=nil and(aw==nil or aw==1)then
-local ar,z=Z(x,y)local aa=A.component or{id=A.component_id or"main"}p:emit_component_event(aa,t.color_hue()(p,ar))p:emit_component_event(aa,t.color_saturation()(p,z))end
+local function ax(value,q,C,mapping)
+value=type(value)==u and value.value or value
+local X="_zcl_color_xy_"..tostring(C.endpoint or 1).."_"q:set_field(X..mapping.name,value)local x,y,ay=q:get_field(X.."color_x"),q:get_field(X.."color_y"),q:get_field(X.."color_mode")if x~=nil and y~=nil and(ay==nil or ay==1)then
+local au,B=ab(x,y)local ac=C.component or{id=C.component_id or"main"}q:emit_component_event(ac,v.color_hue()(q,au))q:emit_component_event(ac,v.color_saturation()(q,B))end
 end
-local Q={}for _,ao in ipairs{{"color_x",3},{"color_y",4},{"color_mode",8}}do
-local b=w({},e)b.name,b.read_only,b.from_device=ao[1],true,av
-b.data_type=ao[2]==8 and j.Enum8 or j.Uint16
-Q[#Q+1]=k.cluster_attribute(k.CLUSTER_COLOR_CONTROL,ao[2],b)end
-return Q
+local S={}for _,ar in ipairs{{"color_x",3},{"color_y",4},{"color_mode",8}}do
+local b=A({},e)b.name,b.read_only,b.from_device=ar[1],true,ax
+b.data_type=ar[2]==8 and j.Enum8 or j.Uint16
+S[#S+1]=k.cluster_attribute(k.CLUSTER_COLOR_CONTROL,ar[2],b)end
+return S
 end
-function k.send_light_effect(p,mapping,value,A)
-local P,ah,command,Y=A.endpoint or 1,3,64,nil
+function k.send_light_effect(q,mapping,value,C)
+local R,ak,command,aa=C.endpoint or 1,3,64,nil
 
 if value=="colorloop"or value=="stop_colorloop"then
-ah,command=768,1
-Y=string.char(value=="colorloop"and 1 or 0,value=="colorloop"and 17 or 1,0,0)else
-local al=({blink=0,breathe=1,okay=2,channel_change=11,finish_effect=254,stop_effect=255})[value]if al==nil then return false end
-Y=string.char(al,0)end
-local ax=k.send_raw_cluster_command(p,ah,command,Y,P)if ax~=false then
-p:emit_component_event({id=A.component_id or"main"},mapping.emit(p,value))if value=="stop_colorloop"then
-p.thread:call_with_delay(0.1,function()
-k.read_mapping(p,k.cluster_attribute(768,0,{endpoint=P}))k.read_mapping(p,k.cluster_attribute(768,8,{endpoint=P}))
+ak,command=768,1
+aa=string.char(value=="colorloop"and 1 or 0,value=="colorloop"and 17 or 1,0,0)else
+local ao=({blink=0,breathe=1,okay=2,channel_change=11,finish_effect=254,stop_effect=255})[value]if ao==nil then return false end
+aa=string.char(ao,0)end
+local az=k.send_raw_cluster_command(q,ak,command,aa,R)if az~=false then
+q:emit_component_event({id=C.component_id or"main"},mapping.emit(q,value))if value=="stop_colorloop"then
+q.thread:call_with_delay(0.1,function()
+k.read_mapping(q,k.cluster_attribute(768,0,{endpoint=R}))k.read_mapping(q,k.cluster_attribute(768,8,{endpoint=R}))
 end,"light colorloop stopped")
 end
 end
-return ax
+return az
 end
 end
-return G
+return I

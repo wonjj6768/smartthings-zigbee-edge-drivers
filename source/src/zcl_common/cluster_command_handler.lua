@@ -1,3 +1,7 @@
+local TYPE_NUMBER = "number"
+local TYPE_STRING = "string"
+local TYPE_FUNCTION = "function"
+local TYPE_TABLE = "table"
 
 local function load_cluster_command_handler(zcl)
 
@@ -47,7 +51,7 @@ local function load_cluster_command_handler(zcl)
   local send_default_response
 
   local function extract_source_endpoint(zb_rx)
-    if type(zb_rx) ~= "table" then
+    if type(zb_rx) ~= TYPE_TABLE then
       return nil
     end
 
@@ -59,7 +63,7 @@ local function load_cluster_command_handler(zcl)
   end
 
   local function extract_destination_address(zb_rx)
-    if type(zb_rx) ~= "table" then
+    if type(zb_rx) ~= TYPE_TABLE then
       return nil
     end
 
@@ -68,22 +72,22 @@ local function load_cluster_command_handler(zcl)
   end
 
   local function extract_mfg_code(zb_rx)
-    if type(zb_rx) ~= "table" then
+    if type(zb_rx) ~= TYPE_TABLE then
       return nil
     end
 
     local zcl_header = zb_rx.body and zb_rx.body.zcl_header or nil
     local frame_ctrl = zcl_header and zcl_header.frame_ctrl or nil
-    if frame_ctrl == nil or type(frame_ctrl.is_mfg_specific_set) ~= "function" or not frame_ctrl:is_mfg_specific_set() then
+    if frame_ctrl == nil or type(frame_ctrl.is_mfg_specific_set) ~= TYPE_FUNCTION or not frame_ctrl:is_mfg_specific_set() then
       return nil
     end
 
     local mfg_code = zcl_header.mfg_code and zcl_header.mfg_code.value or nil
-    return type(mfg_code) == "number" and mfg_code or nil
+    return type(mfg_code) == TYPE_NUMBER and mfg_code or nil
   end
 
   local function is_single_button_remote(device)
-    local model = type(device) == "table" and type(device.get_model) == "function" and device:get_model() or nil
+    local model = type(device) == TYPE_TABLE and type(device.get_model) == TYPE_FUNCTION and device:get_model() or nil
     return model == "TS0041" or model == "TS0041A"
   end
 
@@ -98,8 +102,8 @@ local function load_cluster_command_handler(zcl)
   -- BUILD_FEATURE zcl_dynamic_commands BEGIN
   -- COMMAND_SURFACE component_capability
   local function supports_component_capability(device, capability_id, component_id)
-    return type(device) == "table" and
-      type(device.supports_capability_by_id) == "function" and
+    return type(device) == TYPE_TABLE and
+      type(device.supports_capability_by_id) == TYPE_FUNCTION and
       device:supports_capability_by_id(capability_id, component_id or "main")
   end
   -- BUILD_FEATURE zcl_dynamic_commands FALLBACK
@@ -109,9 +113,9 @@ local function load_cluster_command_handler(zcl)
   -- COMMAND_SURFACE endpoint_component
   local function resolve_endpoint_component(device, src_endpoint, fallback_component)
     local component_id = fallback_component or "main"
-    if src_endpoint ~= nil and type(device) == "table" and type(device.get_component_id_for_endpoint) == "function" then
+    if src_endpoint ~= nil and type(device) == TYPE_TABLE and type(device.get_component_id_for_endpoint) == TYPE_FUNCTION then
       local resolved = device:get_component_id_for_endpoint(src_endpoint)
-      if type(resolved) == "string" and resolved ~= "" then
+      if type(resolved) == TYPE_STRING and resolved ~= "" then
         component_id = resolved
       end
     end
@@ -123,9 +127,9 @@ local function load_cluster_command_handler(zcl)
   -- BUILD_FEATURE zcl_dynamic_commands BEGIN
   -- COMMAND_SURFACE scene_component
   local function resolve_scene_component(device, preset, scene_index, src_endpoint)
-    local scene_component_map = type(preset) == "table" and preset.scene_component_map or nil
-    local component_id = type(scene_component_map) == "table" and (scene_component_map[scene_index] or scene_component_map[src_endpoint]) or nil
-    if type(component_id) ~= "string" or component_id == "" then
+    local scene_component_map = type(preset) == TYPE_TABLE and preset.scene_component_map or nil
+    local component_id = type(scene_component_map) == TYPE_TABLE and (scene_component_map[scene_index] or scene_component_map[src_endpoint]) or nil
+    if type(component_id) ~= TYPE_STRING or component_id == "" then
       component_id = resolve_endpoint_component(device, src_endpoint, scene_index == 1 and "main" or ("button" .. tostring(scene_index)))
     end
     return component_id
@@ -157,7 +161,7 @@ local function load_cluster_command_handler(zcl)
   -- BUILD_FEATURE zcl_dynamic_commands END
 
   local function should_emit_remote_action(device, component_id, action, seqno)
-    if type(action) ~= "string" or action == "" then
+    if type(action) ~= TYPE_STRING or action == "" then
       return false
     end
 
@@ -167,7 +171,7 @@ local function load_cluster_command_handler(zcl)
       tostring(seqno or "nil"),
     }, "|")
 
-    local last_key = type(device) == "table" and device:get_field(LAST_REMOTE_ACTION_FIELD) or nil
+    local last_key = type(device) == TYPE_TABLE and device:get_field(LAST_REMOTE_ACTION_FIELD) or nil
     if last_key == dedupe_key then
       return false
     end
@@ -183,7 +187,7 @@ local function load_cluster_command_handler(zcl)
     local metadata = remote_action_metadata
   -- BUILD_FEATURE zcl_dynamic_commands BEGIN
   -- COMMAND_SURFACE remote_metadata_override
-    if type(preset) == "table" and type(preset.remote_action_emit_name) == "string" then
+    if type(preset) == TYPE_TABLE and type(preset.remote_action_emit_name) == TYPE_STRING then
       metadata = custom_capabilities.by_emit_name[preset.remote_action_emit_name] or metadata
     end
   -- BUILD_FEATURE zcl_dynamic_commands FALLBACK
@@ -198,7 +202,7 @@ local function load_cluster_command_handler(zcl)
       return false
     end
     local metadata = security_remote_action_metadata
-    if type(preset) == "table" and type(preset.security_remote_action_emit_name) == "string" then
+    if type(preset) == TYPE_TABLE and type(preset.security_remote_action_emit_name) == TYPE_STRING then
       metadata = custom_capabilities.by_emit_name[preset.security_remote_action_emit_name] or metadata
     end
     return custom_capability_binding.emit_state(device, "main", metadata, action)
@@ -207,7 +211,7 @@ local function load_cluster_command_handler(zcl)
   -- BUILD_FEATURE zcl_dynamic_commands END
 
   local function extract_member_value(value)
-    if type(value) == "table" and value.value ~= nil then
+    if type(value) == TYPE_TABLE and value.value ~= nil then
       return value.value
     end
     return value
@@ -215,7 +219,7 @@ local function load_cluster_command_handler(zcl)
 
   local function extract_body_member(zb_rx, ...)
     local zcl_body = zb_rx and zb_rx.body and zb_rx.body.zcl_body or nil
-    if type(zcl_body) ~= "table" then
+    if type(zcl_body) ~= TYPE_TABLE then
       return nil
     end
 
@@ -234,16 +238,16 @@ local function load_cluster_command_handler(zcl)
   -- BUILD_FEATURE zcl_dynamic_commands BEGIN
   -- COMMAND_SURFACE action_metadata
   local function emit_standard_action_metadata(device, preset, component_id, zb_rx, cluster_id, command_id)
-    local emit_names = type(preset) == "table" and preset.standard_action_metadata_emit_names or nil
-    if type(emit_names) ~= "table" then
+    local emit_names = type(preset) == TYPE_TABLE and preset.standard_action_metadata_emit_names or nil
+    if type(emit_names) ~= TYPE_TABLE then
       return false
     end
 
     local emitted = false
     local function emit_value(property, value)
       local emit_name = emit_names[property]
-      local metadata = type(emit_name) == "string" and custom_capabilities.by_emit_name[emit_name] or nil
-      if metadata ~= nil and type(value) == "number" then
+      local metadata = type(emit_name) == TYPE_STRING and custom_capabilities.by_emit_name[emit_name] or nil
+      if metadata ~= nil and type(value) == TYPE_NUMBER then
         emitted = custom_capability_binding.emit_state(device, component_id, metadata, value, { state_change = true }) or emitted
       end
     end
@@ -254,7 +258,7 @@ local function load_cluster_command_handler(zcl)
     -- truthy-group-only behavior without mistaking a coordinator unicast for
     -- a group action.
     local destination = extract_destination_address(zb_rx)
-    if type(destination) == "number" and destination >= 0x0001 and destination <= 0xFFF7 then
+    if type(destination) == TYPE_NUMBER and destination >= 0x0001 and destination <= 0xFFF7 then
       emit_value("action_group", destination)
     end
 
@@ -265,7 +269,7 @@ local function load_cluster_command_handler(zcl)
     if command_id == 0x00 or command_id == 0x04 then
       emit_value("action_level", extract_body_member(zb_rx, "level"))
       local transition_time = extract_body_member(zb_rx, "transition_time", "transtime")
-      if type(transition_time) == "number" then
+      if type(transition_time) == TYPE_NUMBER then
         emit_value("action_transition_time", transition_time / 10)
       end
     elseif command_id == 0x01 or command_id == 0x05 then
@@ -274,7 +278,7 @@ local function load_cluster_command_handler(zcl)
       local step = extract_body_member(zb_rx, "step_size", "stepsize")
       emit_value("action_step_size", step)
       local transition_time = extract_body_member(zb_rx, "transition_time", "transtime")
-      if type(transition_time) == "number" then
+      if type(transition_time) == TYPE_NUMBER then
         emit_value("action_transition_time", transition_time / 10)
       end
     end
@@ -285,21 +289,21 @@ local function load_cluster_command_handler(zcl)
   -- BUILD_FEATURE zcl_dynamic_commands END
 
   local function handle_advanced_remote_action(device, preset, zb_rx, action, component_id)
-    if type(preset) ~= "table" or preset.advanced_remote ~= true or type(action) ~= "string" then
+    if type(preset) ~= TYPE_TABLE or preset.advanced_remote ~= true or type(action) ~= TYPE_STRING then
       return false
     end
 
     local target_component = component_id or "main"
   -- BUILD_FEATURE zcl_dynamic_commands BEGIN
   -- COMMAND_SURFACE advanced_action_hooks
-    local button_event = type(preset.standard_action_button_events) == "table" and
+    local button_event = type(preset.standard_action_button_events) == TYPE_TABLE and
       preset.standard_action_button_events[action] or nil
     local action_emitted, action_accepted = emit_remote_action(device, preset, target_component, action, extract_seqno(zb_rx))
-    if action_accepted and type(button_event) == "string" then
+    if action_accepted and type(button_event) == TYPE_STRING then
       emit_button_event(device, target_component, button_event)
     end
     if action_emitted then
-      if type(preset.remote_action_handler) == "function" then
+      if type(preset.remote_action_handler) == TYPE_FUNCTION then
         preset.remote_action_handler(device, target_component, action, zb_rx)
       end
       local cluster_id = zb_rx and zb_rx.address_header and zb_rx.address_header.cluster and zb_rx.address_header.cluster.value or nil
@@ -315,7 +319,7 @@ local function load_cluster_command_handler(zcl)
   -- BUILD_FEATURE zcl_dynamic_commands BEGIN
   -- COMMAND_SURFACE security_action
   local function handle_security_remote_action(device, preset, zb_rx, action)
-    if type(preset) ~= "table" or preset.security_remote ~= true or type(action) ~= "string" then
+    if type(preset) ~= TYPE_TABLE or preset.security_remote ~= true or type(action) ~= TYPE_STRING then
       return false
     end
 
@@ -326,14 +330,14 @@ local function load_cluster_command_handler(zcl)
   end
 
   local function handle_ias_ace_arm(device, preset, zb_rx)
-    if type(preset) ~= "table" or preset.security_remote ~= true then
+    if type(preset) ~= TYPE_TABLE or preset.security_remote ~= true then
       return false
     end
 
     local arm_mode = extract_body_member(zb_rx, "armmode", "arm_mode")
-    local action_map = type(preset.arm_mode_action_map) == "table" and preset.arm_mode_action_map or ARM_MODE_ACTIONS
+    local action_map = type(preset.arm_mode_action_map) == TYPE_TABLE and preset.arm_mode_action_map or ARM_MODE_ACTIONS
     local action = action_map[arm_mode]
-    if type(action) ~= "string" then
+    if type(action) ~= TYPE_STRING then
       return false
     end
 
@@ -345,13 +349,13 @@ local function load_cluster_command_handler(zcl)
   -- BUILD_FEATURE zcl_dynamic_commands BEGIN
   -- COMMAND_SURFACE ias_action
   local function handle_ias_zone_action(device, preset, zb_rx)
-    if type(preset) ~= "table" or preset.advanced_remote ~= true or type(preset.ias_zone_action_map) ~= "table" then
+    if type(preset) ~= TYPE_TABLE or preset.advanced_remote ~= true or type(preset.ias_zone_action_map) ~= TYPE_TABLE then
       return false
     end
 
     local zone_status = extract_body_member(zb_rx, "zonestatus", "zone_status")
     local action = preset.ias_zone_action_map[zone_status]
-    if type(action) ~= "string" then
+    if type(action) ~= TYPE_STRING then
       return false
     end
 
@@ -363,7 +367,7 @@ local function load_cluster_command_handler(zcl)
   -- BUILD_FEATURE zcl_dynamic_commands BEGIN
   -- COMMAND_SURFACE ias_emergency
   local function handle_ias_ace_emergency(device, preset, zb_rx)
-    if type(preset) ~= "table" or preset.security_remote ~= true then
+    if type(preset) ~= TYPE_TABLE or preset.security_remote ~= true then
       return false
     end
 
@@ -377,13 +381,13 @@ local function load_cluster_command_handler(zcl)
   local function resolve_advanced_remote_component(device, preset, zb_rx)
     local src_endpoint = extract_source_endpoint(zb_rx)
     local destination_address = extract_destination_address(zb_rx)
-    local group_component_map = type(preset) == "table" and preset.group_component_map or nil
-    local group_component = type(group_component_map) == "table" and group_component_map[destination_address] or nil
-    if type(group_component) == "string" and group_component ~= "" then
+    local group_component_map = type(preset) == TYPE_TABLE and preset.group_component_map or nil
+    local group_component = type(group_component_map) == TYPE_TABLE and group_component_map[destination_address] or nil
+    if type(group_component) == TYPE_STRING and group_component ~= "" then
       return group_component
     end
 
-    if type(preset) == "table" and preset.knob_remote == true then
+    if type(preset) == TYPE_TABLE and preset.knob_remote == true then
       return "main"
     end
 
@@ -393,13 +397,13 @@ local function load_cluster_command_handler(zcl)
   -- BUILD_FEATURE zcl_dynamic_commands END
 
   local function handle_advanced_remote_standard_command(device, preset, zb_rx)
-    if type(preset) ~= "table" or preset.advanced_remote ~= true then
+    if type(preset) ~= TYPE_TABLE or preset.advanced_remote ~= true then
       return false
     end
 
     local cluster_id = zb_rx and zb_rx.address_header and zb_rx.address_header.cluster and zb_rx.address_header.cluster.value or nil
     local command_id = extract_command_id(zb_rx)
-    if type(cluster_id) ~= "number" or type(command_id) ~= "number" then
+    if type(cluster_id) ~= TYPE_NUMBER or type(command_id) ~= TYPE_NUMBER then
       return false
     end
 
@@ -408,7 +412,7 @@ local function load_cluster_command_handler(zcl)
   -- COMMAND_SURFACE standard_resolver
     local resolved_component = nil
     local resolver_handled = false
-    if type(preset.standard_command_action_resolver) == "function" then
+    if type(preset.standard_command_action_resolver) == TYPE_FUNCTION then
       action, resolved_component, resolver_handled = preset.standard_command_action_resolver(
         zb_rx,
         cluster_id,
@@ -416,7 +420,7 @@ local function load_cluster_command_handler(zcl)
         extract_source_endpoint(zb_rx),
         device
       )
-      if resolver_handled == true and type(action) ~= "string" then
+      if resolver_handled == true and type(action) ~= TYPE_STRING then
         return false
       end
     end
@@ -519,13 +523,13 @@ local function load_cluster_command_handler(zcl)
       end
     end
 
-    if type(action) ~= "string" then
+    if type(action) ~= TYPE_STRING then
       return false
     end
 
   -- BUILD_FEATURE zcl_dynamic_commands BEGIN
   -- COMMAND_SURFACE standard_component
-    local component_id = type(resolved_component) == "string" and resolved_component or
+    local component_id = type(resolved_component) == TYPE_STRING and resolved_component or
       resolve_advanced_remote_component(device, preset, zb_rx)
     local src_endpoint = extract_source_endpoint(zb_rx)
     if preset.standard_action_endpoint_suffix == true and src_endpoint ~= nil then
@@ -553,13 +557,13 @@ local function load_cluster_command_handler(zcl)
   end
 
   function send_default_response(device, zb_rx, command_id)
-    if type(device) ~= "table" or type(zb_rx) ~= "table" then
+    if type(device) ~= TYPE_TABLE or type(zb_rx) ~= TYPE_TABLE then
       return false
     end
 
     local zcl_header = zb_rx.body and zb_rx.body.zcl_header or nil
     local frame_ctrl = zcl_header and zcl_header.frame_ctrl or nil
-    if frame_ctrl ~= nil and type(frame_ctrl.is_disable_default_response_set) == "function" and frame_ctrl:is_disable_default_response_set() then
+    if frame_ctrl ~= nil and type(frame_ctrl.is_disable_default_response_set) == TYPE_FUNCTION and frame_ctrl:is_disable_default_response_set() then
       return false
     end
     local destination = extract_destination_address(zb_rx)
@@ -576,10 +580,10 @@ local function load_cluster_command_handler(zcl)
     end
 
     local response_frame_ctrl = FrameCtrl(0x10)
-    if frame_ctrl ~= nil and type(frame_ctrl.get_direction) == "function" and frame_ctrl:get_direction() == 0 then
+    if frame_ctrl ~= nil and type(frame_ctrl.get_direction) == TYPE_FUNCTION and frame_ctrl:get_direction() == 0 then
       response_frame_ctrl:set_direction()
     end
-    if frame_ctrl ~= nil and type(frame_ctrl.is_mfg_specific_set) == "function" and frame_ctrl:is_mfg_specific_set() then
+    if frame_ctrl ~= nil and type(frame_ctrl.is_mfg_specific_set) == TYPE_FUNCTION and frame_ctrl:is_mfg_specific_set() then
       response_frame_ctrl:set_mfg_specific()
     end
 
@@ -615,7 +619,7 @@ local function load_cluster_command_handler(zcl)
   zcl.send_default_response = send_default_response
 
   local function normalize_extracted_value(extracted)
-    if type(extracted) == "table" and (
+    if type(extracted) == TYPE_TABLE and (
       extracted.raw_value ~= nil or
       extracted.typed_value ~= nil or
       extracted.attribute_id ~= nil
@@ -623,7 +627,7 @@ local function load_cluster_command_handler(zcl)
       return extracted
     end
 
-    local raw_value = type(extracted) == "table" and extracted.value or extracted
+    local raw_value = type(extracted) == TYPE_TABLE and extracted.value or extracted
     return {
       raw_value = raw_value,
       typed_value = extracted,
@@ -707,7 +711,7 @@ local function load_cluster_command_handler(zcl)
   end
 
   function zcl.register_cluster_command_handler(cluster_id, command_id, handler)
-    if cluster_id == nil or command_id == nil or type(handler) ~= "function" then
+    if cluster_id == nil or command_id == nil or type(handler) ~= TYPE_FUNCTION then
       log.warn(string.format(
         "skip invalid zcl cluster command handler registration cluster=%s command=%s handler=%s",
         tostring(cluster_id),
@@ -723,12 +727,12 @@ local function load_cluster_command_handler(zcl)
   end
 
   function zcl.register_cluster_commands_from_mappings(zcl_clusters)
-    if type(zcl_clusters) ~= "table" then
+    if type(zcl_clusters) ~= TYPE_TABLE then
       return zcl_clusters
     end
 
     for _, mapping in ipairs(zcl_clusters) do
-      if type(mapping) == "table" then
+      if type(mapping) == TYPE_TABLE then
         local meta = zcl.mapping_meta(mapping)
         if meta ~= nil and meta.cluster_id ~= nil and meta.command_id ~= nil and meta.command_extractor ~= nil then
           add_command_registration(mapped_commands, meta.cluster_id, meta.command_id)
@@ -816,12 +820,12 @@ local function load_cluster_command_handler(zcl)
       [0x0000] = {
         [0x02] = function(_, device, zb_rx)
           local preset = get_preset(device)
-          if type(preset) ~= "table" or preset.accept_basic_write_attributes ~= true then
+          if type(preset) ~= TYPE_TABLE or preset.accept_basic_write_attributes ~= true then
             return
           end
 
           local records = zb_rx and zb_rx.body and zb_rx.body.zcl_body and zb_rx.body.zcl_body.attr_records or nil
-          if type(records) ~= "table" then
+          if type(records) ~= TYPE_TABLE then
             return
           end
 
@@ -829,8 +833,8 @@ local function load_cluster_command_handler(zcl)
           for _, record in ipairs(records) do
             local attribute_id = record.attr_id and record.attr_id.value or nil
             local data = record.data
-            local raw_value = type(data) == "table" and data.value or data
-            if type(attribute_id) == "number" then
+            local raw_value = type(data) == TYPE_TABLE and data.value or data
+            if type(attribute_id) == TYPE_NUMBER then
               zcl.apply_attribute(device, preset.zcl_clusters, 0x0000, attribute_id, raw_value, {
                 zb_rx = zb_rx,
                 endpoint = src_endpoint,
@@ -857,7 +861,7 @@ local function load_cluster_command_handler(zcl)
       return false
     end
 
-    if type(preset.ias_zone_enroll_response) == "function" then
+    if type(preset.ias_zone_enroll_response) == TYPE_FUNCTION then
       return preset.ias_zone_enroll_response(device, zb_rx) ~= false
     end
 
@@ -878,10 +882,10 @@ local function load_cluster_command_handler(zcl)
     local seqno = extract_seqno(zb_rx)
     local command_id = extract_command_id(zb_rx) or 0xFD
 
-    if type(zcl_body) == "table" then
+    if type(zcl_body) == TYPE_TABLE then
       if zcl_body.value ~= nil then
         raw_value = zcl_body.value.value or zcl_body.value
-      elseif type(zcl_body.body_bytes) == "string" and #zcl_body.body_bytes >= 1 then
+      elseif type(zcl_body.body_bytes) == TYPE_STRING and #zcl_body.body_bytes >= 1 then
   -- BUILD_FEATURE zcl_dynamic_commands BEGIN
   -- COMMAND_SURFACE tuya_value_offset
         raw_value = string.byte(zcl_body.body_bytes, preset.tuya_action_value_offset or 1)
@@ -893,12 +897,12 @@ local function load_cluster_command_handler(zcl)
 
   -- BUILD_FEATURE zcl_dynamic_commands BEGIN
   -- COMMAND_SURFACE scene_action
-    if type(preset) == "table" and preset.scene_switch == true then
-      local scene_key = type(preset.scene_action_map) == "table" and (preset.scene_action_map[src_endpoint] or preset.scene_action_map[raw_value]) or src_endpoint or raw_value
+    if type(preset) == TYPE_TABLE and preset.scene_switch == true then
+      local scene_key = type(preset.scene_action_map) == TYPE_TABLE and (preset.scene_action_map[src_endpoint] or preset.scene_action_map[raw_value]) or src_endpoint or raw_value
       if scene_key ~= nil then
-        local action_name_map = type(preset.scene_action_name_map) == "table" and preset.scene_action_name_map or nil
-        local action = type(action_name_map) == "table" and (action_name_map[src_endpoint] or action_name_map[scene_key]) or nil
-        if type(action) ~= "string" or action == "" then
+        local action_name_map = type(preset.scene_action_name_map) == TYPE_TABLE and preset.scene_action_name_map or nil
+        local action = type(action_name_map) == TYPE_TABLE and (action_name_map[src_endpoint] or action_name_map[scene_key]) or nil
+        if type(action) ~= TYPE_STRING or action == "" then
           action = "scene_" .. tostring(scene_key)
         end
 
@@ -913,18 +917,18 @@ local function load_cluster_command_handler(zcl)
   -- BUILD_FEATURE zcl_dynamic_commands FALLBACK
   -- BUILD_FEATURE zcl_dynamic_commands END
 
-    if type(preset) == "table" and preset.advanced_remote == true then
+    if type(preset) == TYPE_TABLE and preset.advanced_remote == true then
   -- BUILD_FEATURE zcl_dynamic_commands BEGIN
   -- COMMAND_SURFACE tuya_named
-      local mapped_action = type(preset.tuya_action_map) == "table" and preset.tuya_action_map[raw_value] or nil
-      if type(mapped_action) ~= "string" and type(preset.tuya_action_name) == "string" then
+      local mapped_action = type(preset.tuya_action_map) == TYPE_TABLE and preset.tuya_action_map[raw_value] or nil
+      if type(mapped_action) ~= TYPE_STRING and type(preset.tuya_action_name) == TYPE_STRING then
         mapped_action = preset.tuya_action_name
       end
-      if type(mapped_action) == "string" then
-        local mapped_component = type(preset.tuya_action_components) == "table" and preset.tuya_action_components[raw_value] or nil
-        local component_id = type(mapped_component) == "string" and mapped_component or resolve_endpoint_component(device, src_endpoint, "main")
-        local button_event = type(preset.tuya_action_button_events) == "table" and preset.tuya_action_button_events[raw_value] or nil
-        if type(button_event) == "string" then
+      if type(mapped_action) == TYPE_STRING then
+        local mapped_component = type(preset.tuya_action_components) == TYPE_TABLE and preset.tuya_action_components[raw_value] or nil
+        local component_id = type(mapped_component) == TYPE_STRING and mapped_component or resolve_endpoint_component(device, src_endpoint, "main")
+        local button_event = type(preset.tuya_action_button_events) == TYPE_TABLE and preset.tuya_action_button_events[raw_value] or nil
+        if type(button_event) == TYPE_STRING then
           emit_button_event(device, component_id, button_event)
         end
         emit_remote_action(device, preset, component_id, mapped_action, seqno)
@@ -955,7 +959,7 @@ local function load_cluster_command_handler(zcl)
         if preset.knob_remote == true then
           local action_emitted, action_accepted = emit_remote_action(device, preset, "main", base_action, seqno)
           if action_emitted then
-            if type(preset.remote_action_handler) == "function" then
+            if type(preset.remote_action_handler) == TYPE_FUNCTION then
               preset.remote_action_handler(device, "main", base_action, zb_rx)
             end
           end
@@ -974,7 +978,7 @@ local function load_cluster_command_handler(zcl)
   -- BUILD_FEATURE zcl_dynamic_commands END
   -- BUILD_FEATURE zcl_dynamic_commands BEGIN
   -- COMMAND_SURFACE tuya_button_index
-          local button_index = type(preset.button_count) == "number" and src_endpoint or src_endpoint
+          local button_index = type(preset.button_count) == TYPE_NUMBER and src_endpoint or src_endpoint
   -- BUILD_FEATURE zcl_dynamic_commands FALLBACK
           --| local button_index = src_endpoint
   -- BUILD_FEATURE zcl_dynamic_commands END
@@ -1025,14 +1029,14 @@ local function load_cluster_command_handler(zcl)
     end
 
     local component_id = "main"
-    if not is_single_button_remote(device) and src_endpoint ~= nil and type(device.get_component_id_for_endpoint) == "function" then
+    if not is_single_button_remote(device) and src_endpoint ~= nil and type(device.get_component_id_for_endpoint) == TYPE_FUNCTION then
       local resolved = device:get_component_id_for_endpoint(src_endpoint)
-      if type(resolved) == "string" and resolved ~= "" then
+      if type(resolved) == TYPE_STRING and resolved ~= "" then
         component_id = resolved
       end
     end
 
-    if type(device.supports_capability_by_id) == "function" and not device:supports_capability_by_id(capabilities.button.ID, component_id) then
+    if type(device.supports_capability_by_id) == TYPE_FUNCTION and not device:supports_capability_by_id(capabilities.button.ID, component_id) then
       component_id = "main"
     end
 
@@ -1097,7 +1101,7 @@ local function load_cluster_command_handler(zcl)
   -- COMMAND_SURFACE ir_registration
   for _, command_id in ipairs({ 0x00, 0x02, 0x03, 0x04, 0x05 }) do
     zcl.register_cluster_command_handler(0xED00, command_id, function(device, preset, zb_rx)
-      if type(preset) ~= "table" or preset.ir_controller ~= true or zcl.handle_ir_transmit_command == nil then
+      if type(preset) ~= TYPE_TABLE or preset.ir_controller ~= true or zcl.handle_ir_transmit_command == nil then
         return false
       end
 

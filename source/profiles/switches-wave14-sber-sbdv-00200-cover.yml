@@ -12,7 +12,6 @@ components:
       - {id: concertmirror08464.sber200CoverMode, version: 1}
       - {id: concertmirror08464.sber200CalibrationTime, version: 1}
       - {id: concertmirror08464.sber200MotorTimeout, version: 1}
-      - {id: concertmirror08464.sber200ButtonsMode, version: 1}
       - {id: concertmirror08464.sber200CoverIdentify, version: 1}
       - {id: concertmirror08464.sber200CoverLedOffEnabled, version: 1}
       - {id: concertmirror08464.sber200CoverLedOffHue, version: 1}

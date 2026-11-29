@@ -1,4 +1,4 @@
-local aT,y,ba,I,capabilities,bU,bt,aa,R,ah,au,bJ,aq,bn,bj=require"protocol.tuya",require"protocol.zcl",require"core.registry",require"runtime.capability_metadata",require"st.capabilities",require"st.device",require"st.zigbee.data_types",require"st.zigbee.generated.zcl_clusters",require"app.component_mapping",require"app.custom_capability_runtime",require"runtime.battery_refresh",require"runtime.energy_reset",require"app.switch_command_router",require"st.zigbee.defaults.switch_defaults.on",require"st.zigbee.defaults.switch_defaults.off"local f,q,p,P,ag,K,ak,o,A,N,O,ay,ao,V,S,B,z,at,ae,ax,bi=I.by_emit_name.power_poll_interval,I.by_emit_name.learn_ir_code,I.by_emit_name.ir_code_to_send,"_presetLevel",50,"_tuya_power_poll_interval_seconds",300,5,3600,5,"s",1282,0,3,0,3,300,"statelessSwitchLevelStep","stepLevel",19,setmetatable({},{__mode="k"})
+local o,ab,aa,q,j,aZ,B,bg,L,capabilities,ce,bA,af,bv,U,an,aA,bS,aw,bt,bq="main","string","number","function","table",require"protocol.tuya",require"protocol.zcl",require"core.registry",require"runtime.capability_metadata",require"st.capabilities",require"st.device",require"st.zigbee.data_types",require"st.zigbee.generated.zcl_clusters",require"runtime.standard_invalid",require"app.component_mapping",require"app.custom_capability_runtime",require"runtime.battery_refresh",require"runtime.energy_reset",require"app.switch_command_router",require"st.zigbee.defaults.switch_defaults.on",require"st.zigbee.defaults.switch_defaults.off"local g,t,s,S,am,N,aq,r,D,Q,R,aE,au,Y,V,E,C,az,ak,aD,bp=L.by_emit_name.power_poll_interval,L.by_emit_name.learn_ir_code,L.by_emit_name.ir_code_to_send,"_presetLevel",50,"_tuya_power_poll_interval_seconds",300,5,3600,5,"s",1282,0,3,0,3,300,"statelessSwitchLevelStep","stepLevel",19,setmetatable({},{__mode="k"})
 
 
 
@@ -14,590 +14,605 @@ local aT,y,ba,I,capabilities,bU,bt,aa,R,ah,au,bJ,aq,bn,bj=require"protocol.tuya"
 
 
 
-local function aD()
-local bq,x=ba.all(),{}for _,bZ in pairs(bq)do
-for _,g in pairs(bZ)do
-for _,bV in ipairs(g.additional_zcl_profiles or{})do
-x[bV]=true
+local function aJ()
+local bx,A=bg.all(),{}
+local function bY(f)
+for _,cf in ipairs(f.additional_zcl_profiles or{})do
+A[cf]=true
 end
-if g.zcl_clusters then
-y.register_attributes_from_mappings(g.zcl_clusters)y.register_cluster_commands_from_mappings(g.zcl_clusters)y.prepare_mappings(g.zcl_clusters)end
+if f.zcl_clusters then
+B.register_attributes_from_mappings(f.zcl_clusters)B.register_cluster_commands_from_mappings(f.zcl_clusters)B.prepare_mappings(f.zcl_clusters)end
+for _,bK in ipairs(f.device_variants or{})do bY(bK.definition)end
 end
+for _,ci in pairs(bx)do
+for _,f in pairs(ci)do
+bY(f)end
 end
-return x
+return A
 end
-local x=aD()
+local A=aJ()
 local function h(a)
-local bW=bi[a]if bW then
-return bW
-end
-local bh,cf=a:get_manufacturer(),a:get_model()if not bh or not cf then
+local bR,bo,co=bp[a],a:get_manufacturer(),a:get_model()if not bo or not co then
 return nil
 end
-local g=ba.find(bh,cf)if not g then
+local f=bg.find(bo,co,a)if not f then
 return nil
 end
-local b=aT.build_base_preset(g)for ci,m in pairs(g)do
-if ci~="fingerprints"and b[ci]==nil then
-b[ci]=m
+if bR and bR._definition==f then return bR end
+local b=aZ.build_base_preset(f)for cr,n in pairs(f)do
+if cr~="fingerprints"and b[cr]==nil then
+b[cr]=n
 end
 end
 if b.zcl_clusters then
-y.prepare_mappings(b.zcl_clusters)end
-bi[a]=b
+B.prepare_mappings(b.zcl_clusters)end
+b._definition=f
+bp[a]=b
 return b
 end
-local function aR(_,a)
+local function aX(_,a)
 local b=h(a)if b==nil then
 return false
 end
 return b:apply_announce(a)
 end
-au.set_requester(function(a)
-local bN=h(a).zcl_clusters
-if y.find_mapping(bN,1,32)==nil then
-local bx=y.find_mapping(bN,1,33)if bx~=nil then
-return y.read_mapping(a,bx,{endpoint=a:get_endpoint(1)})end
+aA.set_requester(function(a)
+local bW=h(a).zcl_clusters
+if B.find_mapping(bW,1,32)==nil then
+local bE=B.find_mapping(bW,1,33)if bE~=nil then
+return B.read_mapping(a,bE,{endpoint=a:get_endpoint(1)})end
 end
-return y.read_attribute(a,1,32,a:get_endpoint(1))
+return B.read_attribute(a,1,32,a:get_endpoint(1))
 end,function(a)
 local b=h(a)return b~=nil and b.zcl_clusters~=nil and
-y.has_cluster(b.zcl_clusters,y.CLUSTER_POWER_CONFIGURATION)
+B.has_cluster(b.zcl_clusters,B.CLUSTER_POWER_CONFIGURATION)
 end)
-local av=require"runtime.capability_support".is_callable
-local function an(a,t)
-if type(a)~="table"or type(t)~="string"then
+local aB=require"runtime.capability_support".is_callable
+local function at(a,w)
+if type(a)~=j or type(w)~=ab then
 return false
 end
-local bs=a.profile and a.profile.components or nil
-local cj=type(bs)=="table"and bs.main or nil
-local aM=type(cj)=="table"and cj.capabilities or nil
-if type(aM)~="table"then
+local bz=a.profile and a.profile.components or nil
+local cs=type(bz)==j and bz.main or nil
+local aS=type(cs)==j and cs.capabilities or nil
+if type(aS)~=j then
 return false
 end
-for _,s in ipairs(aM)do
-if type(s)=="table"and s.id==t then
+for _,v in ipairs(aS)do
+if type(v)==j and v.id==w then
 return true
 end
 end
 return false
 end
-local function v(m)
-local r=tonumber(m)if r==nil then
+local function y(n)
+local u=tonumber(n)if u==nil then
 return nil
 end
-r=math.floor(r+0.5)if r<o then
-r=o
-elseif r>A then
-r=A
+u=math.floor(u+0.5)if u<r then
+u=r
+elseif u>D then
+u=D
 end
-local bF=r%N
-if bF~=0 then
-r=r-bF
-if r<o then
-r=o
+local bN=u%Q
+if bN~=0 then
+u=u-bN
+if u<r then
+u=r
 end
 end
-return r
-end
-local function C(a,b)
-return type(b)=="table"and b.zcl_clusters==nil
-and type(b.datapoints)=="table"and f~=nil
-and an(a,f.capability_id)
+return u
 end
 local function F(a,b)
-local ce,bB=v(a:get_field(K)),v(b and b.default_power_poll_interval_seconds)return ce or bB or ak
+return type(b)==j
+and b.zcl_clusters==nil
+and type(b.datapoints)==j
+and g~=nil
+and at(a,g.capability_id)
 end
-local function Q(a,b)
-if not C(a,b)then
+local function I(a,b)
+local cn,bJ=y(a:get_field(N)),y(b and b.default_power_poll_interval_seconds)return cn or bJ or aq
+end
+local function T(a,b)
+if not F(a,b)then
 return false
 end
-local s=capabilities[f.capability_id]local aL=s and s[f.attribute_name]or nil
-if not av(aL)and s and type(s.attributes)=="table"then
-aL=s.attributes[f.attribute_name]end
-if not av(aL)then
+local v=capabilities[g.capability_id]local aR=v and v[g.attribute_name]or nil
+if not aB(aR)and v and type(v.attributes)==j then
+aR=v.attributes[g.attribute_name]end
+if not aB(aR)then
 return false
 end
-local Y=s and s[f.range_attribute_name]or nil
-if not av(Y)and s and type(s.attributes)=="table"then
-Y=s.attributes[f.range_attribute_name]end
-if av(Y)then
-a:emit_event(Y{value={minimum=o,maximum=A,step=N},unit=O})end
-a:emit_event(aL{value=F(a,b),unit=O})return true
+local ad=v and v[g.range_attribute_name]or nil
+if not aB(ad)and v and type(v.attributes)==j then
+ad=v.attributes[g.range_attribute_name]end
+if aB(ad)then
+a:emit_event(ad{value={minimum=r,maximum=D,step=Q},unit=R})end
+a:emit_event(aR{value=I(a,b),unit=R})return true
 end
-local function ad(a,b)
-if not C(a,b)then
+local function aj(a,b)
+if not F(a,b)then
 return false
 end
-b:start_query_timer(a,F(a,b))Q(a,b)return true
+b:start_query_timer(a,I(a,b))T(a,b)return true
 end
-local function aj(e)
-return string.format("%s:%s",P,tostring(e or"main"))
+local function ap(e)
+return string.format("%s:%s",S,tostring(e or o))
 end
-local function E(a,e)
-e=e or"main"local bY=a:get_latest_state(e,capabilities.windowShadePreset.ID,"position")if type(bY)=="number"then
-return bY
+local function H(a,e)
+e=e or o
+local ch=a:get_latest_state(e,capabilities.windowShadePreset.ID,"position")if type(ch)==aa then
+return ch
 end
-local bz=a:get_field(aj(e))if type(bz)~="number"then
-bz=a:get_field(P)end
-if type(bz)=="number"then
-return bz
+local bG=a:get_field(ap(e))if type(bG)~=aa then
+bG=a:get_field(S)end
+if type(bG)==aa then
+return bG
 end
-local by=a.preferences and a.preferences.presetPosition or nil
-if type(by)=="number"then
-return by
+local bF=a.preferences and a.preferences.presetPosition or nil
+if type(bF)==aa then
+return bF
 end
-return ag
+return am
 end
-local function L(a)
-for _,e in ipairs(R.sorted_profile_component_ids(a))do
+local function O(a)
+for _,e in ipairs(U.sorted_profile_component_ids(a))do
 if a:supports_capability_by_id(capabilities.windowShadePreset.ID,e)then
-a:emit_component_event({id=e},capabilities.windowShadePreset.position(E(a,e)))end
+a:emit_component_event({id=e},capabilities.windowShadePreset.position(H(a,e)))end
 end
 end
-local function aZ(a,g)
-if type(g)~="table"or type(g.button_actions)~="table"then
+local function bf(a,f)
+if type(f)~=j or type(f.button_actions)~=j then
 return
 end
-local bp=g.button_actions
-for _,e in ipairs(R.sorted_profile_component_ids(a))do
+local bw=f.button_actions
+for _,e in ipairs(U.sorted_profile_component_ids(a))do
 if a:supports_capability_by_id(capabilities.button.ID,e)then
-a:emit_component_event({id=e},capabilities.button.supportedButtonValues(bp))a:emit_component_event({id=e},capabilities.button.numberOfButtons{value=1})end
+a:emit_component_event({id=e},capabilities.button.supportedButtonValues(bw))a:emit_component_event({id=e},capabilities.button.numberOfButtons{value=1})end
 end
 end
-local function H(_,a,bC)
+local function K(_,a,bL)
 local b=h(a)if b then
-b:apply_message(a,bC)end
+b:apply_message(a,bL)end
 end
-local function aP()
-local i,bc={[aT.EF00_CLUSTER]={[aT.GET_DATA]=H,[aT.SET_DATA_RESPONSE]=H,[aT.REPORT_STATUS]=H,[aT.ACTIVE_STATUS_REPORT]=H,[aT.SET_TIME]=H,[aT.CONNECTION_STATUS]=H,[aT.MCU_VERSION_RESPONSE]=H}},y.build_zigbee_cluster_handlers(h)for aW,bo in pairs(bc)do
-i[aW]=i[aW]or{}for bT,cg in pairs(bo)do
-i[aW][bT]=cg
+local function aV()
+local i,bj={[aZ.EF00_CLUSTER]={[aZ.GET_DATA]=K,[aZ.SET_DATA_RESPONSE]=K,[aZ.REPORT_STATUS]=K,[aZ.ACTIVE_STATUS_REPORT]=K,[aZ.SET_TIME]=K,[aZ.CONNECTION_STATUS]=K,[aZ.MCU_VERSION_RESPONSE]=K}},B.build_zigbee_cluster_handlers(h)for bc,bu in pairs(bj)do
+i[bc]=i[bc]or{}for cd,cp in pairs(bu)do
+i[bc][cd]=cp
 end
 end
 return i
 end
-local bf={{capabilities.switch.ID,"on","switch",true},{capabilities.switch.ID,"off","switch",false},{capabilities.audioVolume.ID,"setVolume","volume","volume"},{capabilities.doorControl.ID,"open","door_control",true},{capabilities.doorControl.ID,"close","door_control",false},{capabilities.valve.ID,"open","valve","open"},{capabilities.valve.ID,"close","valve","closed"},{capabilities.switchLevel.ID,"setLevel","brightness","level"},{capabilities.windowShade.ID,"open","cover_state","open"},{capabilities.windowShade.ID,"close","cover_state","close"},{capabilities.windowShade.ID,"pause","cover_state","stop"},{capabilities.windowShadeLevel.ID,"setShadeLevel","cover_position","shadeLevel"},{capabilities.windowShadeTiltLevel.ID,"setShadeTiltLevel","cover_tilt","level"},{capabilities.thermostatHeatingSetpoint.ID,"setHeatingSetpoint","current_heating_setpoint","setpoint"},{capabilities.thermostatCoolingSetpoint.ID,"setCoolingSetpoint","current_cooling_setpoint","setpoint"},{capabilities.thermostatMode.ID,"setThermostatMode","system_mode","mode"},{capabilities.thermostatMode.ID,"auto","system_mode","auto"},{capabilities.thermostatMode.ID,"cool","system_mode","cool"},{capabilities.thermostatMode.ID,"emergencyHeat","system_mode","emergency heat"},{capabilities.thermostatMode.ID,"heat","system_mode","heat"},{capabilities.thermostatMode.ID,"off","system_mode","off"},{capabilities.fanMode.ID,"setFanMode","fan_mode","fanMode"},{capabilities.colorTemperature.ID,"setColorTemperature","color_temperature","temperature",true},{capabilities.colorControl.ID,"setHue","color_hue","hue",true},{capabilities.colorControl.ID,"setSaturation","color_saturation","saturation",true},
+local bm={{capabilities.switch.ID,"on","switch",true},{capabilities.switch.ID,"off","switch",false},{capabilities.audioVolume.ID,"setVolume","volume","volume"},{capabilities.doorControl.ID,"open","door_control",true},{capabilities.doorControl.ID,"close","door_control",false},{capabilities.valve.ID,"open","valve","open"},{capabilities.valve.ID,"close","valve","closed"},{capabilities.switchLevel.ID,"setLevel","brightness","level"},{capabilities.windowShade.ID,"open","cover_state","open"},{capabilities.windowShade.ID,"close","cover_state","close"},{capabilities.windowShade.ID,"pause","cover_state","stop"},{capabilities.windowShadeLevel.ID,"setShadeLevel","cover_position","shadeLevel"},{capabilities.windowShadeTiltLevel.ID,"setShadeTiltLevel","cover_tilt","level"},{capabilities.thermostatHeatingSetpoint.ID,"setHeatingSetpoint","current_heating_setpoint","setpoint"},{capabilities.thermostatCoolingSetpoint.ID,"setCoolingSetpoint","current_cooling_setpoint","setpoint"},{capabilities.thermostatMode.ID,"setThermostatMode","system_mode","mode"},{capabilities.thermostatMode.ID,"auto","system_mode","auto"},{capabilities.thermostatMode.ID,"cool","system_mode","cool"},{capabilities.thermostatMode.ID,"emergencyHeat","system_mode","emergency heat"},{capabilities.thermostatMode.ID,"heat","system_mode","heat"},{capabilities.thermostatMode.ID,"off","system_mode","off"},{capabilities.fanMode.ID,"setFanMode","fan_mode","fanMode"},{capabilities.colorTemperature.ID,"setColorTemperature","color_temperature","temperature",true},{capabilities.colorControl.ID,"setHue","color_hue","hue",true},{capabilities.colorControl.ID,"setSaturation","color_saturation","saturation",true},
 {capabilities.colorControl.ID,"setColor","color",function(d)
 return d.args and d.args.color or nil
 end,true}
-}local aF={[capabilities.audioVolume.ID ..":"..capabilities.audioVolume.commands.setVolume.NAME]={"volume"},[capabilities.colorTemperature.ID ..":"..capabilities.colorTemperature.commands.setColorTemperature.NAME]={"color_temperature"},[capabilities.colorControl.ID ..":"..capabilities.colorControl.commands.setHue.NAME]={"color_hue"},[capabilities.colorControl.ID ..":"..capabilities.colorControl.commands.setSaturation.NAME]={"color_saturation"},[capabilities.colorControl.ID ..":"..capabilities.colorControl.commands.setColor.NAME]={"color_hue","color_saturation"}}
-local function bw(a)
-return type(a)=="table"and(a.network_type==bU.NETWORK_TYPE_CHILD or
-type(a.parent_assigned_child_key)=="string")
+}local aL={[capabilities.audioVolume.ID ..":"..capabilities.audioVolume.commands.setVolume.NAME]={"volume"},[capabilities.colorTemperature.ID ..":"..capabilities.colorTemperature.commands.setColorTemperature.NAME]={"color_temperature"},[capabilities.colorControl.ID ..":"..capabilities.colorControl.commands.setHue.NAME]={"color_hue"},[capabilities.colorControl.ID ..":"..capabilities.colorControl.commands.setSaturation.NAME]={"color_saturation"},[capabilities.colorControl.ID ..":"..capabilities.colorControl.commands.setColor.NAME]={"color_hue","color_saturation"}}
+local function bD(a)
+return type(a)==j and(a.network_type==ce.NETWORK_TYPE_CHILD or
+type(a.parent_assigned_child_key)==ab)
 end
-local function ai(n,a)
-if type(n)~="table"or type(a)~="table"or type(n.try_delete_device)~="function"then
+local function ao(p,a)
+if type(p)~="table"or type(a)~="table"or type(p.try_delete_device)~="function"then
 return
 end
 if a.thread~=nil and type(a.thread.call_with_delay)=="function"then
 a.thread:call_with_delay(1,function()
-n:try_delete_device(a.id)
+p:try_delete_device(a.id)
 end,string.format("delete unexpected child %s",tostring(a.id)))
 return
 end
-n:try_delete_device(a.id)
+p:try_delete_device(a.id)
 end
-local function aJ(a,d,bO,m)
+local function aP(a,d,bX,n)
 local b=h(a)if b==nil then
 return false
 end
-local j=false
+local k=false
 if b.datapoints then
-j=b:send_named_mapping(a,bO,m,{component_id=d.component})or j
+k=b:send_named_mapping(a,bX,n,{component_id=d.component})or k
 end
 if b.zcl_clusters then
-j=y.send_named_command(a,b.zcl_clusters,bO,m,{component_id=d.component,zcl_clusters=b.zcl_clusters,transition_time=bO=="brightness"and d.args and d.args.rate or nil})or j
+k=B.send_named_command(a,b.zcl_clusters,bX,n,{component_id=d.component,zcl_clusters=b.zcl_clusters,transition_time=bX=="brightness"and d.args and d.args.rate or nil})or k
 end
-if not j and b.protocol_writers and b.protocol_writers[bO]then
-j=b.protocol_writers[bO](a,m,d)==true
+if not k and b.protocol_writers and b.protocol_writers[bX]then
+k=b.protocol_writers[bX](a,n,d)==true
 end
-return j
+return k
 end
-local function ac(a)
-return ba.find(a:get_manufacturer(),a:get_model())
+local function ai(a)
+return bg.find(a:get_manufacturer(),a:get_model(),a)
 end
-local function aO(a)
-local b=h(a)return b~=nil and b.zcl_clusters~=nil and y.has_cluster(b.zcl_clusters,y.CLUSTER_ON_OFF)
+local function aU(a)
+local b=h(a)return b~=nil and b.zcl_clusters~=nil and B.has_cluster(b.zcl_clusters,B.CLUSTER_ON_OFF)
 end
-local function aA(a,e)
-if type(a)~="table"or type(a.get_endpoint_for_component_id)~="function"then
+local function aG(a,e)
+if type(a)~=j or type(a.get_endpoint_for_component_id)~=q then
 return 1
 end
-local am=a:get_endpoint_for_component_id(e or"main")if type(am)=="table"then
-am=am[1]end
-if type(am)~="number"then
+local as=a:get_endpoint_for_component_id(e or o)if type(as)==j then
+as=as[1]end
+if type(as)~=aa then
 return 1
 end
-return am
+return as
 end
-local function aw(a)
-local b=h(a)return b~=nil and b.zcl_clusters~=nil and y.has_cluster(b.zcl_clusters,ay)
+local function aC(a)
+local b=h(a)return b~=nil and b.zcl_clusters~=nil and B.has_cluster(b.zcl_clusters,aE)
 end
-local function U(a,e,m)
-local l=e or"main"if type(a)~="table"or not a:supports_capability_by_id(capabilities.alarm.ID,l)then
+local function X(a,e,n)
+local m=e or o
+if type(a)~=j or not a:supports_capability_by_id(capabilities.alarm.ID,m)then
 return
 end
-a:emit_component_event({id=l},capabilities.alarm.alarm[m]())
+a:emit_component_event({id=m},capabilities.alarm.alarm[n]())
 end
-local function M(a,d,ck)
-local b,m=h(a),ck~="off"if b~=nil and b.alarm_command_modes==true then
-m=ck
+local function P(a,d,ct)
+local b,n=h(a),ct~="off"if b~=nil and b.alarm_command_modes==true then
+n=ct
 end
-return aJ(a,d,"alarm",m)
+return aP(a,d,"alarm",n)
 end
-local function w(a,e,bP,aV,bQ,cc)
-if not aw(a)then
+local function z(a,e,bZ,bb,ca,cl)
+if not aC(a)then
 return false
 end
-local J=aa.IASWD.types.SirenConfiguration(0)J:set_warning_mode(bP)J:set_strobe(aV and 1 or 0)J:set_siren_level(bQ)local am,d=aA(a,e),aa.IASWD.server.commands.StartWarning(a,J,bt.Uint16(cc or 0),bt.Uint8(0),aa.IASWD.types.IaswdLevel(aV and B or S))a:send(d:to_endpoint(am))return true
+local M=af.IASWD.types.SirenConfiguration(0)M:set_warning_mode(bZ)M:set_strobe(bb and 1 or 0)M:set_siren_level(ca)local as,d=aG(a,e),af.IASWD.server.commands.StartWarning(a,M,bA.Uint16(cl or 0),bA.Uint8(0),af.IASWD.types.IaswdLevel(bb and E or V))a:send(d:to_endpoint(as))return true
 end
-local k=ah.create{get_preset=h,send=aJ,resolve_definition=ac}
-local function al(n,a,b)
+local l=an.create{get_preset=h,send=aP,resolve_definition=ai}
+local function ar(p,a,b)
 if b==nil then
 return
 end
-if type(b.configure)=="function"then
-b.configure(n,a)end
-b:start_configuration(a,n)if b.zcl_clusters and b.zcl_configure~=false then
-y.start_configuration(a,b.zcl_clusters)end
-if type(b.zcl_initial_writes)=="table"then
-for _,ch in ipairs(b.zcl_initial_writes)do
-y.send_named_command(a,b.zcl_clusters,ch.name,ch.value)end
+if type(b.configure)==q then
+b.configure(p,a)end
+b:start_configuration(a,p)if b.zcl_clusters and b.zcl_configure~=false then
+B.start_configuration(a,b.zcl_clusters)end
+if type(b.zcl_initial_writes)==j then
+for _,cq in ipairs(b.zcl_initial_writes)do
+B.send_named_command(a,b.zcl_clusters,cq.name,cq.value)end
 end
 end
-local function bb(a,b)
+local function bh(a,b)
 if b and b.zcl_clusters then
-y.start_runtime(a,b.zcl_clusters)y.emit_power_polling_state(a,b.zcl_clusters)if y.emit_ir_state~=nil then
-y.emit_ir_state(a,b)end
-if a.thread~=nil and type(a.thread.call_with_delay)=="function"then
+B.start_runtime(a,b.zcl_clusters)B.emit_power_polling_state(a,b.zcl_clusters)if B.emit_ir_state~=nil then
+B.emit_ir_state(a,b)end
+if a.thread~=nil and type(a.thread.call_with_delay)==q then
 a.thread:call_with_delay(2,function()
-y.emit_power_polling_state(a,b.zcl_clusters)if y.emit_ir_state~=nil then
-y.emit_ir_state(a,b)end
+B.emit_power_polling_state(a,b.zcl_clusters)if B.emit_ir_state~=nil then
+B.emit_ir_state(a,b)end
 end,"zcl initial power polling state")
 end
 else
-ad(a,b)end
+aj(a,b)end
 if b~=nil and b.configure_options~=nil and
 b.configure_options.query_interval_seconds~=nil then
 b:start_query_timer(a)end
-if b~=nil and type(b.runtime_start)=="function"then
+if b~=nil and type(b.runtime_start)==q then
 b.runtime_start(a,b)end
 end
-local function ab(a,g,bl)
-k.refresh_definitions(a)if bl then
-k.diagnose_bindings(a)end
-aZ(a,g)k.emit_numeric_metadata(a,g)k.emit_enum_metadata(a,g)
+local function ag(a,f,br)
+l.refresh_definitions(a)if br then
+l.diagnose_bindings(a)end
+bf(a,f)l.emit_numeric_metadata(a,f)l.emit_enum_metadata(a,f)
 end
-local function aI(a,e,az,bA)
-if type(az)~="table"or az[1]==nil or a.thread==nil or type(a.thread.call_with_delay)~="function"then
+local function aO(a,e,aF,bI)
+if type(aF)~=j or aF[1]==nil or a.thread==nil or type(a.thread.call_with_delay)~=q then
 return
 end
 local b=h(a)if b==nil or b.zcl_clusters==nil then
 return
 end
-a.thread:call_with_delay(bA or 2,function()
-for _,bM in ipairs(az)do
-y.read_named_attribute(a,b.zcl_clusters,bM,{component_id=e})end
-end,string.format("zcl delayed read %s",tostring(e or"main")))
+a.thread:call_with_delay(bI or 2,function()
+for _,bV in ipairs(aF)do
+B.read_named_attribute(a,b.zcl_clusters,bV,{component_id=e})end
+end,string.format("zcl delayed read %s",tostring(e or o)))
 end
-local function aQ(a,e,m)
-local l=e or"main"if type(a)~="table"or not a:supports_capability_by_id(capabilities.switch.ID,l)then
+local function aW(a,e,n)
+local m=e or o
+if type(a)~=j or not a:supports_capability_by_id(capabilities.switch.ID,m)then
 return
 end
-local cl=m and capabilities.switch.switch.on()or capabilities.switch.switch.off()a:emit_component_event({id=l},cl)
+local cu=n and capabilities.switch.switch.on()or capabilities.switch.switch.off()a:emit_component_event({id=m},cu)
 end
-local function T(a,bA,cm)
-if type(a)~="table"or a.thread==nil or type(a.thread.call_with_delay)~="function"then
+local function W(a,bI,cv)
+if type(a)~=j or a.thread==nil or type(a.thread.call_with_delay)~=q then
 return
 end
-a.thread:call_with_delay(bA,function()
+a.thread:call_with_delay(bI,function()
 local b=h(a)if b~=nil and b.datapoints~=nil then
 b:send_state_request(a)end
-end,cm or"ef00 delayed state request")
+end,cv or"ef00 delayed state request")
 end
-local function u(a,d,m)
-local e,b=d and d.component or"main",h(a)if b==nil or b.datapoints==nil then
+local function x(a,d,n)
+local e,b=d and d.component or o,h(a)
+if b==nil or b.datapoints==nil then
 return
 end
-local bH=b and b.named_mappings_by_name
-if bH==nil and b and b.datapoints then
-bH=aT.build_named_map(b.datapoints,"name")end
-local bR=bH and bH.switch
-if bR==nil or bR.suppress_optimistic_state~=true then
-aQ(a,e,m)end
+local bP=b and b.named_mappings_by_name
+if bP==nil and b and b.datapoints then
+bP=aZ.build_named_map(b.datapoints,"name")end
+local cb=bP and bP.switch
+if cb==nil or cb.suppress_optimistic_state~=true then
+aW(a,e,n)end
 if b.post_switch_state_query~=false then
-T(a,1,"ef00 switch state read 1s")T(a,3,"ef00 switch state read 3s")end
+W(a,1,"ef00 switch state read 1s")W(a,3,"ef00 switch state read 3s")end
 end
-local function Z(m)
-local r=tonumber(m)if r==nil then
+local function ae(n)
+local u=tonumber(n)if u==nil then
 return nil
 end
-r=math.floor(r+0.5)if r<0 then
+u=math.floor(u+0.5)if u<0 then
 return 0
 end
-if r>100 then
+if u>100 then
 return 100
 end
-return r
+return u
 end
-local function aX(a,e)
-if type(a)~="table"or type(a.get_latest_state)~="function"then
+local function bd(a,e)
+if type(a)~=j or type(a.get_latest_state)~=q then
 return 0
 end
-local aC=a:get_latest_state(e or"main",capabilities.switchLevel.ID,"level")return Z(aC)or 0
+local aI=a:get_latest_state(e or o,capabilities.switchLevel.ID,"level")return ae(aI)or 0
 end
-local function as(a,e)
-local l=e or"main"if type(a)~="table"then
+local function ay(a,e)
+local m=e or o
+if type(a)~=j then
 return 0
 end
-local b=h(a)local aG=I.by_emit_name[
-b and b.minimum_brightness_capability or"ef00Ts0601MinimumBrightness"]if type(aG)~="table"or not a:supports_capability_by_id(aG.capability_id,l)then
+local b=h(a)local aM=L.by_emit_name[
+b and b.minimum_brightness_capability or"ef00Ts0601MinimumBrightness"]if type(aM)~=j or not a:supports_capability_by_id(aM.capability_id,m)then
 return 0
 end
-local bm=a:get_latest_state(l,aG.capability_id,aG.attribute_name)local aS=tonumber(bm)if aS==nil or aS<=0 then
+local bs=a:get_latest_state(m,aM.capability_id,aM.attribute_name)local aY=tonumber(bs)if aY==nil or aY<=0 then
 return 0
 end
-return Z(math.ceil(aS*100/aG.default_range.maximum))or 0
+return ae(math.ceil(aY*100/aM.default_range.maximum))or 0
 end
-local function aK(a,e,aC)
-local l=e or"main"if type(a)~="table"or not a:supports_capability_by_id(capabilities.switchLevel.ID,l)then
+local function aQ(a,e,aI)
+local m=e or o
+if type(a)~=j or not a:supports_capability_by_id(capabilities.switchLevel.ID,m)then
 return
 end
-a:emit_component_event({id=l},capabilities.switchLevel.level(aC))
+a:emit_component_event({id=m},capabilities.switchLevel.level(aI))
 end
-local function af(a,d)
-local e,G=d and d.component or"main",d and d.args and d.args.stepSize or nil
-G=tonumber(G)if G==nil then
-return
-end
-G=math.floor(G+0.5)if G<-100 then
-G=-100
-elseif G>100 then
-G=100
-end
-local D=Z(aX(a,e)+G)if D==nil then
-return
-end
-local bd=as(a,e)if D<bd then
-D=bd
-end
-if D>0 then
-aJ(a,d,"switch",true)end
-local j=aJ(a,d,"brightness",D)if D==0 then
-j=aJ(a,d,"switch",false)or j
-end
-if j then
-aK(a,e,D)if D==0 then
-u(a,d,false)else
-u(a,d,true)end
-end
-end
-local function aB()
-local i={}for _,bX in ipairs(bf)do
-local br,cmd_name,cd,ap,bG=bX[1],bX[2],bX[3],bX[4],bX[5]if i[br]==nil then
-i[br]={}end
-i[br][cmd_name]=function(_,a,d)
-local m=ap
-if type(ap)=="function"then
-m=ap(d)elseif type(ap)=="string"and d.args and d.args[ap]~=nil then
-m=d.args[ap]end
-local b=h(a)if bG and(b==nil or b.auto_on_before_light_command~=false)then
-aJ(a,d,"switch",true)end
-local j=aJ(a,d,cd,m)if j then
-local bE=aF[br ..":"..cmd_name]if bE~=nil then
-aI(a,d.component,bE,2)end
-end
-end
-end
-k.register_handlers(i)local W={}for _,aY in pairs(ba.all())do
-for _,g in pairs(aY)do
-for _,aU in ipairs(g.capability_commands or{})do
-local t,command_name=aU.capability_id,aU.command_name
+local function al(a,d)
+local e,J=d and d.component or o,d and d.args and d.args.stepSize or nil
 
-local aH=t ..":"..command_name
-if not W[aH]then
-W[aH]=true
-i[t]=i[t]or{}local bK=i[t][command_name]
-i[t][command_name]=function(n,a,d)
-local b=h(a)for _,X in ipairs(b and b.capability_commands or{})do
-if X.capability_id==t and X.command_name==command_name then
-local m=X.value
-if X.argument_name~=nil then
-m=d.args and d.args[X.argument_name]or nil
+J=tonumber(J)if J==nil then
+return
 end
-return aJ(a,d,X.mapping_name,m)end
+J=math.floor(J+0.5)if J<-100 then
+J=-100
+elseif J>100 then
+J=100
 end
-if bK~=nil then return bK(n,a,d)end
+local G=ae(bd(a,e)+J)if G==nil then
+return
+end
+local bk=ay(a,e)if G<bk then
+G=bk
+end
+if G>0 then
+aP(a,d,"switch",true)end
+local k=aP(a,d,"brightness",G)if G==0 then
+k=aP(a,d,"switch",false)or k
+end
+if k then
+aQ(a,e,G)if G==0 then
+x(a,d,false)else
+x(a,d,true)end
+end
+end
+local function aH()
+local i={}for _,cg in ipairs(bm)do
+local by,cmd_name,cm,av,bO=cg[1],cg[2],cg[3],cg[4],cg[5]if i[by]==nil then
+i[by]={}end
+i[by][cmd_name]=function(_,a,d)
+local n=av
+if type(av)==q then
+n=av(d)elseif type(av)==ab and d.args and d.args[av]~=nil then
+n=d.args[av]end
+local b=h(a)if bO and(b==nil or b.auto_on_before_light_command~=false)then
+aP(a,d,"switch",true)end
+local k=aP(a,d,cm,n)if k then
+local bM=aL[by ..":"..cmd_name]if bM~=nil then
+aO(a,d.component,bM,2)end
 end
 end
 end
+l.register_handlers(i)local Z={}
+local function ah(f)
+for _,ba in ipairs(f.capability_commands or{})do
+local w,command_name=ba.capability_id,ba.command_name
+
+local aN=w ..":"..command_name
+if not Z[aN]then
+Z[aN]=true
+i[w]=i[w]or{}local bT=i[w][command_name]
+i[w][command_name]=function(p,a,d)
+local b=h(a)for _,ac in ipairs(b and b.capability_commands or{})do
+if ac.capability_id==w and ac.command_name==command_name then
+local n=ac.value
+if ac.argument_name~=nil then
+n=d.args and d.args[ac.argument_name]or nil
 end
+return aP(a,d,ac.mapping_name,n)end
+end
+if bT~=nil then return bT(p,a,d)end
+end
+end
+end
+for _,bK in ipairs(f.device_variants or{})do ah(bK.definition)end
+end
+for _,be in pairs(bg.all())do
+for _,f in pairs(be)do ah(f)end
 end
 i[capabilities.switch.ID]=i[capabilities.switch.ID]or{}
-i[capabilities.switch.ID][capabilities.switch.commands.on.NAME]=function(n,a,d)
-aq.route{driver=n,device=a,command=d,value=true,uses_zcl_on_off=aO,send_named=aJ,
-begin_power_poll_burst=function(be)
-local b=h(be)if b~=nil and b.zcl_clusters~=nil and y.begin_power_poll_burst~=nil then
-y.begin_power_poll_burst(be,b.zcl_clusters)end
+i[capabilities.switch.ID][capabilities.switch.commands.on.NAME]=function(p,a,d)
+aw.route{driver=p,device=a,command=d,value=true,uses_zcl_on_off=aU,send_named=aP,
+begin_power_poll_burst=function(bl)
+local b=h(bl)if b~=nil and b.zcl_clusters~=nil and B.begin_power_poll_burst~=nil then
+B.begin_power_poll_burst(bl,b.zcl_clusters)end
 end,
-after_ef00_switch_command=u,default_handler=bn}
+after_ef00_switch_command=x,default_handler=bt}
 end
-i[capabilities.switch.ID][capabilities.switch.commands.off.NAME]=function(n,a,d)
-aq.route{driver=n,device=a,command=d,value=false,uses_zcl_on_off=aO,send_named=aJ,after_ef00_switch_command=u,default_handler=bj}
+i[capabilities.switch.ID][capabilities.switch.commands.off.NAME]=function(p,a,d)
+aw.route{driver=p,device=a,command=d,value=false,uses_zcl_on_off=aU,send_named=aP,after_ef00_switch_command=x,default_handler=bq}
 end
-i[at]={
-[ae]=function(_,a,d)
-af(a,d)
+i[az]={
+[ak]=function(_,a,d)
+al(a,d)
 end
 }i[capabilities.alarm.ID]={
 [capabilities.alarm.commands.off.NAME]=function(_,a,d)
-local j=w(a,d.component,ao,false,S,0)if not j then
-j=M(a,d,"off")end
-if j then
-U(a,d.component,"off")end
+local k=z(a,d.component,au,false,V,0)if not k then
+k=P(a,d,"off")end
+if k then
+X(a,d.component,"off")end
 end,
 [capabilities.alarm.commands.siren.NAME]=function(_,a,d)
-local j=w(a,d.component,V,false,B,z)if not j then
-j=M(a,d,"siren")end
-if j then
-U(a,d.component,"siren")end
+local k=z(a,d.component,Y,false,E,C)if not k then
+k=P(a,d,"siren")end
+if k then
+X(a,d.component,"siren")end
 end,
 [capabilities.alarm.commands.strobe.NAME]=function(_,a,d)
-local j=w(a,d.component,ao,true,S,z)if not j then
-j=M(a,d,"strobe")end
-if j then
-U(a,d.component,"strobe")end
+local k=z(a,d.component,au,true,V,C)if not k then
+k=P(a,d,"strobe")end
+if k then
+X(a,d.component,"strobe")end
 end,
 [capabilities.alarm.commands.both.NAME]=function(_,a,d)
-local j=w(a,d.component,V,true,B,z)if not j then
-j=M(a,d,"both")end
-if j then
-U(a,d.component,"both")end
+local k=z(a,d.component,Y,true,E,C)if not k then
+k=P(a,d,"both")end
+if k then
+X(a,d.component,"both")end
 end
 }i[capabilities.windowShadePreset.ID]={
 [capabilities.windowShadePreset.commands.setPresetPosition.NAME]=function(_,a,d)
-local aC=d.args and d.args.position or nil
-if type(aC)~="number"then
+local aI=d.args and d.args.position or nil
+if type(aI)~=aa then
 return
 end
-a:set_field(aj(d.component),aC,{persist=true})a:emit_component_event({id=d.component},capabilities.windowShadePreset.position(aC))
+a:set_field(ap(d.component),aI,{persist=true})a:emit_component_event({id=d.component},capabilities.windowShadePreset.position(aI))
 end,
 [capabilities.windowShadePreset.commands.presetPosition.NAME]=function(_,a,d)
-local aC=E(a,d.component)aJ(a,d,"cover_position",aC)
+local aI=H(a,d.component)aP(a,d,"cover_position",aI)
 end
 }i[capabilities.energyMeter.ID]=i[capabilities.energyMeter.ID]or{}i[capabilities.energyMeter.ID][capabilities.energyMeter.commands.resetEnergyMeter.NAME]=
-bJ.handle_reset
+bS.handle_reset
 i[capabilities.refresh.ID]={
-[capabilities.refresh.commands.refresh.NAME]=function(n,a)
+[capabilities.refresh.commands.refresh.NAME]=function(p,a)
 local b=h(a)if b==nil then
 return
 end
-if type(b.parent_refresh)=="function"then
-b.parent_refresh(a,b,n)return
+if type(b.parent_refresh)==q then
+b.parent_refresh(a,b,p)return
 end
 if b.datapoints and b.refresh_state_query~=false then
 b:send_state_request(a)end
 if b.zcl_clusters then
-if type(b.zcl_refresh_before_read_all)=="function"then
+if type(b.zcl_refresh_before_read_all)==q then
 b.zcl_refresh_before_read_all(a,b)end
-y.read_all_attributes(a,b.zcl_clusters)end
+B.read_all_attributes(a,b.zcl_clusters)end
 end
-}if f~=nil then
-i[f.capability_id]=i[f.capability_id]or{}
-i[f.capability_id][f.command_name]=function(_,a,d)
+}if g~=nil then
+i[g.capability_id]=i[g.capability_id]or{}
+i[g.capability_id][g.command_name]=function(_,a,d)
 local b=h(a)if b==nil then
 return
 end
-local m=d.args and d.args[f.argument_name]or nil
+local n=d.args and d.args[g.argument_name]or nil
 if b.zcl_clusters~=nil then
-y.set_power_poll_interval(a,b.zcl_clusters,m)return
+B.set_power_poll_interval(a,b.zcl_clusters,n)return
 end
-if not C(a,b)then
+if not F(a,b)then
 return
 end
-local bL=v(m)if bL==nil then
+local bU=y(n)if bU==nil then
 return
 end
-a:set_field(K,bL,{persist=true})ad(a,b)
+a:set_field(N,bU,{persist=true})aj(a,b)
 end
 end
-if q~=nil then
-i[q.capability_id]=i[q.capability_id]or{}
-i[q.capability_id][q.command_name]=function(_,a,d)
+if t~=nil then
+i[t.capability_id]=i[t.capability_id]or{}
+i[t.capability_id][t.command_name]=function(_,a,d)
 local b=h(a)if b==nil or b.ir_controller~=true then
 return
 end
-local m=d.args and d.args[q.argument_name]or nil
-if m=="start"then
-y.start_ir_learning(a,b)elseif m=="stop"then
-y.stop_ir_learning(a,b)end
+local n=d.args and d.args[t.argument_name]or nil
+if n=="start"then
+B.start_ir_learning(a,b)elseif n=="stop"then
+B.stop_ir_learning(a,b)end
 end
 end
-if p~=nil then
-i[p.capability_id]=i[p.capability_id]or{}
-i[p.capability_id][p.command_name]=function(_,a,d)
+if s~=nil then
+i[s.capability_id]=i[s.capability_id]or{}
+i[s.capability_id][s.command_name]=function(_,a,d)
 local b=h(a)if b==nil or b.ir_controller~=true then
 return
 end
-local bg=d.args or{}local m=bg[p.argument_name]if type(m)~="string"and type(bg.value)=="string"then
-m=bg.value
+local bn=d.args or{}local n=bn[s.argument_name]if type(n)~=ab and type(bn.value)==ab then
+n=bn.value
 end
-if type(m)~="string"or m==""then
+if type(n)~=ab or n==""then
 return
 end
-y.send_ir_code(a,b,m)
+B.send_ir_code(a,b,n)
 end
 end
 return i
 end
-local bv={supported_capabilities={},additional_zcl_profiles=x,zigbee_handlers={cluster=aP(),global=y.build_zigbee_global_handlers(h),attr=y.build_zigbee_attr_handlers(h),zdo={[ax]=aR}},lifecycle_handlers={
-init=function(n,a)
-if bw(a)then
-ai(n,a)return
+local bC={supported_capabilities={},additional_zcl_profiles=A,zigbee_handlers={cluster=aV(),global=B.build_zigbee_global_handlers(h),attr=B.build_zigbee_attr_handlers(h),zdo={[aD]=aX}},lifecycle_handlers={
+init=function(p,a)
+if bD(a)then
+ao(p,a)return
 end
-local g=ac(a)local ar=g and g.valid_parent_profiles
-if g and g.profile and a.profile.id~=g.profile and
-not(type(g.parent_profile_matches)=="function"and g.parent_profile_matches(a))and
-(type(ar)~="table"or ar[a.profile.id]~=true)then
-a:try_update_metadata{profile=g.profile}end
-R.apply(a,g)ab(a,g,true)k.emit_driver_message(a,"Custom motion controls initialized.")local b=h(a)bb(a,b)au.start_daily(a)L(a)k.maybe_request_initial_custom_state(a,b)
+local f=ai(a)local ax=f and f.valid_parent_profiles
+if f and f.profile and a.profile.id~=f.profile and
+not(type(f.parent_profile_matches)==q and f.parent_profile_matches(a))and
+(type(ax)~=j or ax[a.profile.id]~=true)then
+a:try_update_metadata{profile=f.profile}end
+U.apply(a,f)ag(a,f,true)l.emit_driver_message(a,"Custom motion controls initialized.")local b=h(a)bh(a,b)aA.start_daily(a)O(a)l.maybe_request_initial_custom_state(a,b)
 end,
-doConfigure=function(n,a)
-al(n,a,h(a))
+doConfigure=function(p,a)
+ar(p,a,h(a))
 end,
-driverSwitched=function(n,a)
+driverSwitched=function(p,a)
 local b=h(a)if b==nil then
 return
 end
-al(n,a,b)a:try_update_metadata{provisioning_state="PROVISIONED"}
+ar(p,a,b)a:try_update_metadata{provisioning_state="PROVISIONED"}
 end,
-infoChanged=function(n,a,_,bg)
-if not bg.old_st_store then
+infoChanged=function(p,a,_,bn)
+if not bn.old_st_store then
 return
 end
-local g,aN=ac(a),a.profile.id~=bg.old_st_store.profile.id
-if aN then
-R.apply(a,g)al(n,a,h(a))end
-local b=h(a)if g~=nil and type(g.preferences_changed)=="function"then
-g.preferences_changed(a,bg.old_st_store.preferences)end
+local f,aT=ai(a),a.profile.id~=bn.old_st_store.profile.id
+if aT then
+U.apply(a,f)ar(p,a,h(a))end
+local b=h(a)if f~=nil and type(f.preferences_changed)==q then
+f.preferences_changed(a,bn.old_st_store.preferences)end
 if b then
-b:apply_preferences_changed(a,bg.old_st_store.preferences)if b.zcl_clusters then
-y.emit_power_polling_state(a,b.zcl_clusters)else
-Q(a,b)end
+b:apply_preferences_changed(a,bn.old_st_store.preferences)if b.zcl_clusters then
+B.emit_power_polling_state(a,b.zcl_clusters)else
+T(a,b)end
 end
-au.start_daily(a)L(a)ab(a,g,aN)
+aA.start_daily(a)O(a)ag(a,f,aT)
 end
-},capability_handlers=aB(),health_check=false}local bI=require"st.zigbee"local n=bI("tuya-universal",bv)local bu=n.zigbee_message_dispatcher
-local cb=bu.dispatch
-function bu:dispatch(n,a,bk,...)
-if y.retry_reporting_on_rx then y.retry_reporting_on_rx(a,bk)end
+},capability_handlers=aH(),health_check=false}local bQ=require"st.zigbee"local p=bQ("tuya-universal",bC)local bB=p.zigbee_message_dispatcher
+local ck=bB.dispatch
+function bB:dispatch(p,a,bi,...)
+bv.filter(bi)if B.retry_reporting_on_rx then B.retry_reporting_on_rx(a,bi)end
 local b=h(a)if b and b.zigbee_message_handler then
-b.zigbee_message_handler(a,bk)end
-if a:supports_capability_by_id(capabilities.signalStrength.ID,"main")then
-local bS={visibility={displayed=false}}a:emit_event(capabilities.signalStrength.lqi(bk.lqi.value,bS))if bk.rssi.value<=0 then
-a:emit_event(capabilities.signalStrength.rssi({value=bk.rssi.value,unit="dBm"},bS))end
+b.zigbee_message_handler(a,bi)end
+if a:supports_capability_by_id(capabilities.signalStrength.ID,o)then
+local cc={visibility={displayed=false}}a:emit_event(capabilities.signalStrength.lqi(bi.lqi.value,cc))if bi.rssi.value<=0 then
+a:emit_event(capabilities.signalStrength.rssi({value=bi.rssi.value,unit="dBm"},cc))end
 end
-return cb(self,n,a,bk,...)
+return ck(self,p,a,bi,...)
 end
-n:run()
+p:run()

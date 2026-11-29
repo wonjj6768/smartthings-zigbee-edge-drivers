@@ -1,3 +1,8 @@
+local SHARED_VALUE_0 = "TS0202"
+local SHARED_VALUE_1 = "Heiman"
+local SHARED_VALUE_2 = "Sunricher"
+local SHARED_VALUE_3 = "TS0203"
+local HEIMAN = "HEIMAN"
 local zcl = require "protocol.zcl"
 local device_helpers = require "contracts.helpers.family"
 local emit = require "capabilities.events.all"
@@ -598,11 +603,11 @@ local co_alarm12_sensor = {
 }
 
 register_device_definition(contact_tamper_battery_low_battery_voltage_sensor, {
-  fp("_TZ3000_qrldbmfn", "TS0203"),
+  fp("_TZ3000_qrldbmfn", SHARED_VALUE_3),
   { manufacturer = "AOYAN  ", model = "AY-101Z" },
 })
 
-register_device_definition(contact_tamper_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints("TS0203", {
+register_device_definition(contact_tamper_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_3, {
   "_TZ3000_7d8yme6f",
   "_TZ3000_8yhypbo7",
   "_TZ3000_decxrtwa",
@@ -613,13 +618,13 @@ register_device_definition(contact_tamper_battery_low_battery_voltage_sensor, de
   "_TZ3000_wbrlnkm9",
 }))
 
-register_device_definition(contact_tamper_battery_voltage_sensor, device_helpers.create_fingerprints("TS0203", {
+register_device_definition(contact_tamper_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_3, {
   "_TZ3000_26fmupbb",
   "_TZ3000_oxslv1c9",
   "_TZ3000_osu834un",
 }))
 
-register_device_definition(contact_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints("TS0203", {
+register_device_definition(contact_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_3, {
   "_TZ3000_2mbfxlzr",
   "_TZ3000_4ugnzsli",
   "_TZ3000_996rpfy6",
@@ -631,7 +636,7 @@ register_device_definition(contact_battery_low_battery_voltage_sensor, device_he
   "_TZ3000_yfekcy3n",
 }))
 
-register_device_definition(contact_battery_voltage_sensor, device_helpers.create_fingerprints("TS0203", {
+register_device_definition(contact_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_3, {
   "_TZ3000_timx9ivq",
 }))
 
@@ -639,7 +644,7 @@ register_device_definition(whd02_motion_sensor, device_helpers.create_fingerprin
   "_TZ1800_fcdjzz3s",
 }))
 
-register_device_definition(tuya_scene_contact_sensor, device_helpers.create_fingerprints("TS0203", {
+register_device_definition(tuya_scene_contact_sensor, device_helpers.create_fingerprints(SHARED_VALUE_3, {
   "_TZ3210_jowhpxop",
 }))
 
@@ -647,15 +652,15 @@ register_device_definition(contact_temp_battery_low_sensor, {
   fp("frient A/S", "WISZB-131"),
 })
 
-register_device_definition(c3007_pressure_sensor, device_helpers.create_fingerprints("TS0203", {
+register_device_definition(c3007_pressure_sensor, device_helpers.create_fingerprints(SHARED_VALUE_3, {
   "_TZ3000_pjb1ua0m",
 }))
 
-register_device_definition(tuya_motion_illuminance_sensor, device_helpers.create_fingerprints("TS0202", {
+register_device_definition(tuya_motion_illuminance_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
   "_TYZB01_vwqnz1sn",
 }))
 
-register_device_definition(motion_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints("TS0202", {
+register_device_definition(motion_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
   "_TYZB01_jytabjkb",
   "_TZ3000_lltemgsf",
   "_TYZB01_5nr7ncpl",
@@ -663,7 +668,7 @@ register_device_definition(motion_battery_low_battery_voltage_sensor, device_hel
   "_TZ3000_bsvqrxru",
 }))
 
-register_device_definition(motion_tamper_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints("TS0202", {
+register_device_definition(motion_tamper_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
   "_TZ3000_hktqahrq",
   "_TZ3040_wqmtjsyk",
   "_TZ3000_otvn3lne",
@@ -674,31 +679,31 @@ register_device_definition(motion_tamper_battery_low_battery_voltage_sensor, dev
   "_TZ3000_lf56vpxj",
 }))
 
-register_device_definition(motion_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints("TS0202", {
+register_device_definition(motion_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
   "_TZ3000_nss8amz9",
 }))
 
-register_device_definition(zm35hq_motion_sensor, device_helpers.create_fingerprints("TS0202", {
+register_device_definition(zm35hq_motion_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
   "_TZ3040_fwxuzcf4",
   "_TZ3040_msl6wxk9",
 }))
 
-register_device_definition(ih012_rt01_motion_sensor, device_helpers.create_fingerprints("TS0202", {
+register_device_definition(ih012_rt01_motion_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
   "_TZ3000_mcxw5ehu",
   "_TZ3000_6ygjfyll",
   "_TZ3040_6ygjfyll",
   "_TZ3000_msl6wxk9",
 }))
 
-register_device_definition(ih012_rt02_motion_sensor, device_helpers.create_fingerprints("TS0202", {
+register_device_definition(ih012_rt02_motion_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
   "_TZ3000_o4mkahkc",
 }))
 
-register_device_definition(motion_tamper_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints("TS0202", {
+register_device_definition(motion_tamper_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
   "_TYZB01_qjqgmqxr",
 }))
 
-register_device_definition(motion_battery_low_sensor, device_helpers.create_fingerprints("TS0202", {
+register_device_definition(motion_battery_low_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
   "_TZ3000_mwd3c2at",
 }))
 
@@ -706,11 +711,11 @@ register_device_definition(motion_sensor, {
   fp("TUYATEC-smmlguju", "RH3040"),
 })
 
-register_device_definition(motion_battery_voltage_sensor, device_helpers.create_fingerprints("TS0202", {
+register_device_definition(motion_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
   "_TZ3210_cwamkvua",
 }))
 
-register_device_definition(motion_illuminance_temp_humidity_tamper_sensor, device_helpers.create_fingerprints("TS0202", {
+register_device_definition(motion_illuminance_temp_humidity_tamper_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
   "_TZ3210_0aqbrnts",
   "_TZ3210_jijr1sss",
   "_TZ3210_m3mxv66l",
@@ -722,7 +727,7 @@ register_device_definition(motion_illuminance_temp_humidity_tamper_sensor, devic
 }))
 
 register_device_definition(sunricher_4in1_sensor, {
-  fp("Sunricher", "HK-SENSOR-4IN1-A"),
+  fp(SHARED_VALUE_2, "HK-SENSOR-4IN1-A"),
 })
 
 register_device_definition(namron_4512771_multisensor, {
@@ -745,28 +750,28 @@ register_device_definition(motion_battery_low_battery_voltage_sensor, device_hel
 }))
 
 register_device_definition(heiman_pirill_sensor, {
-  fp("HEIMAN", "PIRILLSensor-EF-3.0"),
+  fp(HEIMAN, "PIRILLSensor-EF-3.0"),
 })
 
 register_device_definition(motion_tamper_battery_low_sensor, {
-  fp("Heiman", "PIR_TPV13"),
-  fp("Heiman", "PIR_TPV16"),
-  fp("HEIMAN", "PIRSensor-N"),
-  fp("HEIMAN", "PIRSensor-N-3.0"),
-  fp("HEIMAN", "PIRSensor-EM"),
-  fp("HEIMAN", "PIRSensor-EF-3.0"),
-  fp("HEIMAN", "PIR_TPV13"),
-  fp("HEIMAN", "PIR_TPV16"),
-  fp("HEIMAN", "TY0202"),
+  fp(SHARED_VALUE_1, "PIR_TPV13"),
+  fp(SHARED_VALUE_1, "PIR_TPV16"),
+  fp(HEIMAN, "PIRSensor-N"),
+  fp(HEIMAN, "PIRSensor-N-3.0"),
+  fp(HEIMAN, "PIRSensor-EM"),
+  fp(HEIMAN, "PIRSensor-EF-3.0"),
+  fp(HEIMAN, "PIR_TPV13"),
+  fp(HEIMAN, "PIR_TPV16"),
+  fp(HEIMAN, "TY0202"),
 })
 
 register_device_definition(motion_illuminance_tamper_battery_low_battery_sensor, {
-  fp("HEIMAN", "HS9MS-E"),
+  fp(HEIMAN, "HS9MS-E"),
   fp("Shyugj", "MotionSensor-ZB3.0"),
 })
 
 register_device_definition(whd02_motion_sensor, {
-  fp("HEIMAN", "PIR_TPV12"),
+  fp(HEIMAN, "PIR_TPV12"),
 })
 
 register_device_definition(whd02_motion_sensor, {
@@ -800,24 +805,24 @@ register_device_definition(water_tamper_battery_low_battery_sensor, {
 })
 
 register_device_definition(water_tamper_battery_low_battery_sensor, {
-  fp("HEIMAN", "WaterSensor-N"),
-  fp("HEIMAN", "WaterSensor-EM"),
-  fp("HEIMAN", "WaterSensor-N-3.0"),
-  fp("HEIMAN", "WaterSensor-EF-3.0"),
-  fp("HEIMAN", "WATER_TPV13"),
-  fp("HEIMAN", "TY0207"),
+  fp(HEIMAN, "WaterSensor-N"),
+  fp(HEIMAN, "WaterSensor-EM"),
+  fp(HEIMAN, "WaterSensor-N-3.0"),
+  fp(HEIMAN, "WaterSensor-EF-3.0"),
+  fp(HEIMAN, "WATER_TPV13"),
+  fp(HEIMAN, "TY0207"),
 })
 
 register_device_definition(water_temp_battery_low_battery_sensor, {
-  fp("HEIMAN", "WaterSensor2-EF-3.0"),
+  fp(HEIMAN, "WaterSensor2-EF-3.0"),
 })
 
 register_device_definition(water_alarm12_tamper_battery_low_battery_sensor, {
-  fp("Sunricher", "HK-SENSOR-WT1"),
+  fp(SHARED_VALUE_2, "HK-SENSOR-WT1"),
 })
 
 register_device_definition(sunricher_water_temp_sensor, {
-  fp("Sunricher", "HK-SENSOR-WT2"),
+  fp(SHARED_VALUE_2, "HK-SENSOR-WT2"),
 })
 
 register_device_definition(solar_rain_sensor, device_helpers.create_fingerprints("TS0207", {
@@ -832,9 +837,9 @@ register_device_definition(tuya_vibration_sensor, {
 })
 
 register_device_definition(heiman_vibration_sensor, {
-  fp("HEIMAN", "Vibration-EF-3.0"),
-  fp("HEIMAN", "Vibration-EF_3.0"),
-  fp("HEIMAN", "Vibration-N"),
+  fp(HEIMAN, "Vibration-EF-3.0"),
+  fp(HEIMAN, "Vibration-EF_3.0"),
+  fp(HEIMAN, "Vibration-N"),
 })
 
 register_device_definition(third_reality_vibration_sensor, {
@@ -847,38 +852,38 @@ register_device_definition(tuya_smoke_sensor, device_helpers.create_fingerprints
 }))
 
 register_device_definition(smoke_battery_low_battery_sensor, {
-  fp("Heiman", "b5db59bfd81e4f1f95dc57fdbba17931"),
-  fp("Heiman", "SMOK_HV14"),
-  fp("Heiman", "SMOK_V16"),
-  fp("Heiman", "SMOK_YDLV10"),
-  fp("HEIMAN", "SMOK_V16"),
-  fp("HEIMAN", "SMOK_V15"),
-  fp("HEIMAN", "b5db59bfd81e4f1f95dc57fdbba17931"),
-  fp("HEIMAN", "98293058552c49f38ad0748541ee96ba"),
-  fp("HEIMAN", "SMOK_YDLV10"),
-  fp("HEIMAN", "FB56-SMF02HM1.4"),
-  fp("HEIMAN", "SmokeSensor-N-3.0"),
-  fp("HEIMAN", "319fa36e7384414a9ea62cba8f6e7626"),
-  fp("HEIMAN", "c3442b4ac59b4ba1a83119d938f283ab"),
-  fp("HEIMAN", "SmokeSensor-EF-3.0"),
-  fp("HEIMAN", "SMOK_HV14"),
-  fp("HEIMAN", "SMOK_YDLV10N"),
-  fp("HEIMAN", "SmokeSensor-N"),
-  fp("HEIMAN", "SmokeSensor-EM"),
-  fp("HEIMAN", "HS2SA-EF-3.0"),
-  fp("HEIMAN", "HS15A-M"),
-  fp("HEIMAN", "Smokesensor-EF2-3.0"),
+  fp(SHARED_VALUE_1, "b5db59bfd81e4f1f95dc57fdbba17931"),
+  fp(SHARED_VALUE_1, "SMOK_HV14"),
+  fp(SHARED_VALUE_1, "SMOK_V16"),
+  fp(SHARED_VALUE_1, "SMOK_YDLV10"),
+  fp(HEIMAN, "SMOK_V16"),
+  fp(HEIMAN, "SMOK_V15"),
+  fp(HEIMAN, "b5db59bfd81e4f1f95dc57fdbba17931"),
+  fp(HEIMAN, "98293058552c49f38ad0748541ee96ba"),
+  fp(HEIMAN, "SMOK_YDLV10"),
+  fp(HEIMAN, "FB56-SMF02HM1.4"),
+  fp(HEIMAN, "SmokeSensor-N-3.0"),
+  fp(HEIMAN, "319fa36e7384414a9ea62cba8f6e7626"),
+  fp(HEIMAN, "c3442b4ac59b4ba1a83119d938f283ab"),
+  fp(HEIMAN, "SmokeSensor-EF-3.0"),
+  fp(HEIMAN, "SMOK_HV14"),
+  fp(HEIMAN, "SMOK_YDLV10N"),
+  fp(HEIMAN, "SmokeSensor-N"),
+  fp(HEIMAN, "SmokeSensor-EM"),
+  fp(HEIMAN, "HS2SA-EF-3.0"),
+  fp(HEIMAN, "HS15A-M"),
+  fp(HEIMAN, "Smokesensor-EF2-3.0"),
   fp("Trust", "SmokeSensor-EM"),
   fp("Trust", "ZSDR-850"),
 })
 
 register_device_definition(heiman_plus_smoke_sensor, {
-  fp("HEIMAN", "HS1SA-EF-3.0"),
-  fp("HEIMAN", "HS1SA-E-PLUS"),
+  fp(HEIMAN, "HS1SA-EF-3.0"),
+  fp(HEIMAN, "HS1SA-E-PLUS"),
 })
 
 register_device_definition(sunricher_smoke_sensor, {
-  fp("Sunricher", "HK-SENSOR-SMO"),
+  fp(SHARED_VALUE_2, "HK-SENSOR-SMO"),
 })
 
 register_device_definition(fireangel_co_sensor, {
@@ -894,56 +899,56 @@ register_device_definition(gas_tamper_alarm12_battery_low_sensor, device_helpers
 }))
 
 register_device_definition(gas_tamper_battery_low_sensor, {
-  fp("HEIMAN", "GASSensor-EN"),
-  fp("HEIMAN", "HY0022"),
-  fp("HEIMAN", "RH3070"),
-  fp("HEIMAN", "GASSensor-EM"),
-  fp("HEIMAN", "358e4e3e03c644709905034dae81433e"),
+  fp(HEIMAN, "GASSensor-EN"),
+  fp(HEIMAN, "HY0022"),
+  fp(HEIMAN, "RH3070"),
+  fp(HEIMAN, "GASSensor-EM"),
+  fp(HEIMAN, "358e4e3e03c644709905034dae81433e"),
 })
 
 register_device_definition(gas_tamper_alarm2_battery_low_sensor, {
-  fp("Heiman", "GAS_V15"),
-  fp("HEIMAN", "GASSensor-N"),
-  fp("HEIMAN", "GASSensor-N-3.0"),
-  fp("HEIMAN", "d90d7c61c44d468a8e906ca0841e0a0c"),
-  fp("HEIMAN", "GAS_V15"),
-  fp("HEIMAN", "GASSensor-EFR-3.0"),
-  fp("HEIMAN", "GASSensor-EF-3.0"),
+  fp(SHARED_VALUE_1, "GAS_V15"),
+  fp(HEIMAN, "GASSensor-N"),
+  fp(HEIMAN, "GASSensor-N-3.0"),
+  fp(HEIMAN, "d90d7c61c44d468a8e906ca0841e0a0c"),
+  fp(HEIMAN, "GAS_V15"),
+  fp(HEIMAN, "GASSensor-EFR-3.0"),
+  fp(HEIMAN, "GASSensor-EF-3.0"),
 })
 
 register_device_definition(gas_tamper_alarm12_battery_low_sensor, {
-  fp("Sunricher", "HK-SENSOR-GAS"),
+  fp(SHARED_VALUE_2, "HK-SENSOR-GAS"),
 })
 
 register_device_definition(contact_tamper_battery_low_battery_sensor, {
-  fp("HEIMAN", "DoorSensor-N"),
-  fp("HEIMAN", "DoorSensor-N-3.0"),
-  fp("HEIMAN", "D1-EF2-3.0"),
-  fp("HEIMAN", "DoorSensor-EM"),
-  fp("HEIMAN", "DoorSensor-EF-3.0"),
+  fp(HEIMAN, "DoorSensor-N"),
+  fp(HEIMAN, "DoorSensor-N-3.0"),
+  fp(HEIMAN, "D1-EF2-3.0"),
+  fp(HEIMAN, "DoorSensor-EM"),
+  fp(HEIMAN, "DoorSensor-EF-3.0"),
 })
 
 register_device_definition(contact_battery_low_battery_sensor, {
-  fp("HEIMAN", "HS8DS-EF2-3.0"),
+  fp(HEIMAN, "HS8DS-EF2-3.0"),
 })
 
 register_device_definition(contact_tamper_battery_low_sensor, {
-  fp("HEIMAN", "DOOR_TPV13"),
-  fp("HEIMAN", "DOOR_TPV12"),
+  fp(HEIMAN, "DOOR_TPV13"),
+  fp(HEIMAN, "DOOR_TPV12"),
 })
 
 register_device_definition(co_sensor, {
   fp("_TYZB01_wpmo3ja3", "TS0212"),
-  fp("Heiman", "CO_CTPG"),
-  fp("Heiman", "CO_V15"),
-  fp("Heiman", "CO_V16"),
-  fp("HEIMAN", "COSensor-EM"),
-  fp("HEIMAN", "COSensor-N"),
-  fp("HEIMAN", "COSensor-EF-3.0"),
+  fp(SHARED_VALUE_1, "CO_CTPG"),
+  fp(SHARED_VALUE_1, "CO_V15"),
+  fp(SHARED_VALUE_1, "CO_V16"),
+  fp(HEIMAN, "COSensor-EM"),
+  fp(HEIMAN, "COSensor-N"),
+  fp(HEIMAN, "COSensor-EF-3.0"),
 })
 
 register_device_definition(co_alarm12_sensor, {
-  fp("Sunricher", "HK-SENSOR-CO"),
+  fp(SHARED_VALUE_2, "HK-SENSOR-CO"),
 })
 
 -- ZCL REPORTING CAPABILITIES BEGIN

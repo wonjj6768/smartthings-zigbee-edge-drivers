@@ -61,10 +61,19 @@ local function siren_volume_to_device(value)
   return math.floor(clamp(mapped, 10, 100) + 0.5)
 end
 
+local function tuya_siren_report()
+  return zcl.cluster_attribute(0x0502, 0xF000, {
+      name = "tuya_siren_alarm_report", data_type = data_types.Uint8,
+      read_only = true, read_on_configure = false, read_on_refresh = false,
+      from_device = function(value) return value ~= 0 end, emit = emit.alarm(),
+    })
+end
+
 local ias_siren = {
   profile = "safety-alarm-battery-volume",
   zcl_clusters = {
     zcl.alarm(),
+    tuya_siren_report(),
     zcl.battery(),
     zcl.cluster_attribute(IAS_WARNING_DEVICE_CLUSTER, IAS_WARNING_VOLUME_ATTRIBUTE, {
       name = "volume",
@@ -82,6 +91,7 @@ local ias_siren_no_battery = {
   profile = "safety-alarm-volume",
   zcl_clusters = {
     zcl.alarm(),
+    tuya_siren_report(),
     zcl.cluster_attribute(IAS_WARNING_DEVICE_CLUSTER, IAS_WARNING_VOLUME_ATTRIBUTE, {
       name = "volume",
       emit = emit.audio_volume(),
@@ -149,7 +159,6 @@ register_device_definition(ias_siren_no_battery, device_helpers.create_fingerpri
 register_device_definition(ias_siren_basic, device_helpers.create_fingerprints("TS0216", {
   "_TYZB01_4obovpbi",
   "_TYZB01_8scntis1",
-  "_TYZB01_sbpc1zrb",
 }))
 
 register_device_definition(ias_siren_basic, {
@@ -161,6 +170,15 @@ register_device_definition(frient_sirzb112, {
   device_helpers.create_fingerprint("frient A/S", "SIRZB-112"),
 })
 
+local hejhome_siren = {}
+for key, value in pairs(ias_siren_basic) do hejhome_siren[key] = value end
+hejhome_siren.zcl_clusters = {}
+for _, mapping in ipairs(ias_siren_basic.zcl_clusters) do
+  hejhome_siren.zcl_clusters[#hejhome_siren.zcl_clusters + 1] = mapping
+end
+hejhome_siren.zcl_clusters[#hejhome_siren.zcl_clusters + 1] = tuya_siren_report()
+register_device_definition(hejhome_siren, device_helpers.create_fingerprints("TS0216", { "_TYZB01_sbpc1zrb" }))
+
 -- ZCL REPORTING CAPABILITIES BEGIN
 zcl.attach_reporting_capabilities(device_definitions, {
   {1, "rpt-tbv"},
@@ -168,6 +186,7 @@ zcl.attach_reporting_capabilities(device_definitions, {
   {3, "rpt-tiuv"},
   {4, "rpt-tiuv"},
   {5, "rpt-swk"},
+  {6, "rpt-tiuv"},
 })
 -- ZCL REPORTING CAPABILITIES END
 

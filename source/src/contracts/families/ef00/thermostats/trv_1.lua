@@ -616,7 +616,7 @@ local thermostat_trv603_wz = {
   -- Z2M keeps DP47 before DP114 and its generic writer selects the first
   -- matching property, so DP47 is the TX route while both DPs are RX aliases.
   tuya.dp_local_temperature_calibration(47, { scale = 10, emit = emit.trv603wzLocalTempCalibration() }),
-  tuya.dp_valve_state(49, { name = "valve_status", emit = emit.trv603wzValveStatus() }),
+  tuya.dp_valve_state(49, { name = "valve_status", emit = emit.trv603wzValveStatus(), converter = converter.lookup_from_to({ closed = 0, open = 1 }) }),
   tuya.dp_boost_heating(101, {  converter = tuya.converter.lookup_from_to({["off"] = false, ["on"] = true}), emit = emit.trv603wzBoostHeating() }),
   tuya.dp_boost_time(102, { emit = emit.trv603wzBoostTime() }),
   tuya.dp_raw(103, { name = "schedule_monday", converter = trv603_schedule, emit = emit.trv603Monday() }),

@@ -752,6 +752,12 @@ register(snzb04_classic, {
   fp("SONOFF", "CK-TLSR8656-SS5-01(7003)"),
 })
 
+device_definitions[#device_definitions - 1].device_variants = {{
+  manufacturer = "eWeLink", model = "TH01", endpoint = 1,
+  server_clusters = {0x0500, 0x0001}, absent_server_clusters = {0x0402, 0x0405},
+  definition = device_definitions[#device_definitions],
+}}
+
 -- ZCL REPORTING CAPABILITIES BEGIN
 zcl.attach_reporting_capabilities(device_definitions, {
   {1, "rpt-slf"},

@@ -1,3 +1,4 @@
+local TYPE_NUMBER = "number"
 
 local function load_component_helper(zcl)
 
@@ -15,7 +16,7 @@ local function load_component_helper(zcl)
   end
 
   local function normalize_endpoints(endpoints_or_count)
-    if type(endpoints_or_count) == "number" and endpoints_or_count % 1 == 0 and endpoints_or_count > 0 then
+    if type(endpoints_or_count) == TYPE_NUMBER and endpoints_or_count % 1 == 0 and endpoints_or_count > 0 then
       local endpoints = {}
       for endpoint = 1, endpoints_or_count do
         endpoints[#endpoints + 1] = endpoint
@@ -26,7 +27,7 @@ local function load_component_helper(zcl)
     if type(endpoints_or_count) == "table" then
       local endpoints = {}
       for _, endpoint in ipairs(endpoints_or_count) do
-        if type(endpoint) == "number" and endpoint % 1 == 0 and endpoint > 0 then
+        if type(endpoint) == TYPE_NUMBER and endpoint % 1 == 0 and endpoint > 0 then
           endpoints[#endpoints + 1] = endpoint
         end
       end
@@ -56,14 +57,14 @@ local function load_component_helper(zcl)
     options = options or {}
 
     local component_prefix = type(prefix) == "string" and prefix ~= "" and prefix or "switch"
-    local main_endpoint = type(options.main_endpoint) == "number" and options.main_endpoint or 1
+    local main_endpoint = type(options.main_endpoint) == TYPE_NUMBER and options.main_endpoint or 1
     local main_component = type(options.main_component) == "string" and options.main_component ~= "" and options.main_component or "main"
     local default_component = options.default_component
-    local index_offset = type(options.index_offset) == "number" and options.index_offset or 0
+    local index_offset = type(options.index_offset) == TYPE_NUMBER and options.index_offset or 1
 
     return function(_, _, context)
       local endpoint = context and (context.endpoint or context.src_endpoint) or nil
-      if type(endpoint) ~= "number" then
+      if type(endpoint) ~= TYPE_NUMBER then
         return default_component
       end
 

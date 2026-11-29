@@ -1,469 +1,471 @@
-local aL,s,ac,ba,aS,bA,by,d,B,S,C=require"st.capabilities",require"runtime.capability_metadata",require"runtime.capability_support",require"runtime.utf8_text",require"log",require"protocol.tuya",require"protocol.zcl","main","__initialCustomStateQueryRequested","__unknown_profile__",{}local H,Q,as,l=s.numeric,s.enum,s.text,s.driver_message
+local P,k,l,e,aP,v,ag,be,aW,bE,bC,d,E,W,F="[%s] Failed to send %s: %s","number","string","table",require"st.capabilities",require"runtime.capability_metadata",require"runtime.capability_support",require"runtime.utf8_text",require"log",require"protocol.tuya",require"protocol.zcl","main","__initialCustomStateQueryRequested","__unknown_profile__",{}local K,U,aw,o=v.numeric,v.enum,v.text,v.driver_message
 
 
 
-local au,aY={{kind="numeric",definitions=H},{kind="enum",definitions=Q},{kind="text",definitions=as}},{{kind="numeric",definitions=H},{kind="enum",definitions=Q},{kind="text",definitions=as}}
-local function v(b)
-if type(b)~="table"then
+local ay,bc={{kind="numeric",definitions=K},{kind="enum",definitions=U},{kind="text",definitions=aw}},{{kind="numeric",definitions=K},{kind="enum",definitions=U},{kind="text",definitions=aw}}
+local function y(b)
+if type(b)~=e then
 return"device"end
 return b.label or b.id or"device"
 end
-local function bb(b)
-if type(b)~="table"then
-return S
+local function bf(b)
+if type(b)~=e then
+return W
 end
-local bi=b.profile
-local aH=type(bi)=="table"and bi.id or nil
-if type(aH)=="string"and aH~=""then
-return aH
+local bm=b.profile
+local aL=type(bm)==e and bm.id or nil
+if type(aL)==l and aL~=""then
+return aL
 end
-return S
+return W
 end
-local function al(b)
-local bp=bb(b)local bd=C[bp]if bd==nil then
-bd={}C[bp]=bd
+local function ap(b)
+local bt=bf(b)local bh=F[bt]if bh==nil then
+bh={}F[bt]=bh
 end
-return bd
+return bh
 end
-local aR=ac.is_callable
-local function aa(j,J)
-local D=aL[j]local f=D and D[J]or nil
-if not aR(f)and D and type(D.attributes)=="table"then
-f=D.attributes[J]end
-return D,f
+local aV=ag.is_callable
+local function ae(m,M)
+local G=aP[m]local g=G and G[M]or nil
+if not aV(g)and G and type(G.attributes)==e then
+g=G.attributes[M]end
+return G,g
 end
-local function o(b,c,j)
-return ac.supports(b,j,c)
+local function r(b,c,m)
+return ag.supports(b,m,c)
 end
-local function N(q,bk,aE)
-local a=s.by_range_key[bk]if a==nil and type(aE)=="table"then
-a={range_key=bk,default_range=aE}end
-return s.resolve_range(q,a)
+local function R(t,bo,aI)
+local a=v.by_range_key[bo]if a==nil and type(aI)==e then
+a={range_key=bo,default_range=aI}end
+return v.resolve_range(t,a)
 end
-local function Y(q,a)
-local p=N(q,a.range_key,{allowed_values=a.supported_values})return type(p)=="table"and p.allowed_values or a.supported_values
+local function ac(t,a)
+local s=R(t,a.range_key,{allowed_values=a.supported_values})return type(s)==e and s.allowed_values or a.supported_values
 end
-local function bc(g,r,aU)
-if type(aU)~="number"or aU<=0 then
-return g
+local function bg(h,u,aY)
+if type(aY)~=k or aY<=0 then
+return h
 end
-local bt,aD=type(r)=="number"and r or 0,tostring(aU):match"%.(%d+)"
-local aN=aD~=nil and 10 ^ #aD or 1
-local bs=math.floor(((g*aN-bt*aN)/(aU*aN))+0.5)local an=bt+(bs*aU)if aD~=nil then
-an=tonumber(string.format("%."..tostring(#aD).."f",an))end
-return an
+local bx,aH=type(u)==k and u or 0,tostring(aY):match"%.(%d+)"
+local aR=aH~=nil and 10 ^ #aH or 1
+local bw=math.floor(((h*aR-bx*aR)/(aY*aR))+0.5)local ar=bx+(bw*aY)if aH~=nil then
+ar=tonumber(string.format("%."..tostring(#aH).."f",ar))end
+return ar
 end
-local function ay(g,e)
-if type(e)~="table"or #e==0 then
-return g
+local function aC(h,f)
+if type(f)~=e or #f==0 then
+return h
 end
-local bl
-local aJ
-for _,ab in ipairs(e)do
-if type(ab)=="number"then
-local be=math.abs(ab-g)if bl==nil or be<aJ then
-bl=ab
-aJ=be
+local bp
+local aN
+for _,af in ipairs(f)do
+if type(af)==k then
+local bi=math.abs(af-h)if bp==nil or bi<aN then
+bp=af
+aN=bi
 end
 end
 end
-return bl or g
+return bp or h
 end
-local function W(k,r,x,aU,e)
-if type(k)~="number"then
+local function aa(n,u,A,aY,f)
+if type(n)~=k then
 return nil,false
 end
-local g=k
-if type(r)=="number"and g<r then
-g=r
+local h=n
+if type(u)==k and h<u then
+h=u
 end
-if type(x)=="number"and g>x then
-g=x
+if type(A)==k and h>A then
+h=A
 end
-g=bc(g,r,aU)g=ay(g,e)if type(r)=="number"and g<r then
-g=r
+h=bg(h,u,aY)h=aC(h,f)if type(u)==k and h<u then
+h=u
 end
-if type(x)=="number"and g>x then
-g=x
+if type(A)==k and h>A then
+h=A
 end
-return g,g~=k
+return h,h~=n
 end
-local function ae(k,e)
-if type(k)~="string"or k==""then
+local function ai(n,f)
+if type(n)~=l or n==""then
 return nil
 end
-if type(e)~="table"or e[1]==nil then
-return k
+if type(f)~=e or f[1]==nil then
+return n
 end
-for _,ab in ipairs(e)do
-if k==ab then
-return k
+for _,af in ipairs(f)do
+if n==af then
+return n
 end
 end
 return nil
 end
-local function aj(a,p)
-if type(p)=="table"and type(p.unit)=="string"and p.unit~=""then
-return p.unit
+local function an(a,s)
+if type(s)==e and type(s.unit)==l and s.unit~=""then
+return s.unit
 end
-if type(a)=="table"then
-if type(a.event_unit)=="string"and a.event_unit~=""then
+if type(a)==e then
+if type(a.event_unit)==l and a.event_unit~=""then
 return a.event_unit
 end
-local O=a.default_range
-if type(O)=="table"and type(O.unit)=="string"and O.unit~=""then
-return O.unit
+local S=a.default_range
+if type(S)==e and type(S.unit)==l and S.unit~=""then
+return S.unit
 end
 end
 return nil
 end
-local function K(b,c,bo)
+local function N(b,c,bs)
 c=c or d
 if c==d then
-b:emit_event(bo)else
-b:emit_component_event({id=c},bo)end
+b:emit_event(bs)else
+b:emit_component_event({id=c},bs)end
 end
-local function I(Z)
-for _,aG in ipairs(au)do
-Z(aG.definitions,aG.kind)end
+local function L(ad)
+for _,aK in ipairs(ay)do
+ad(aK.definitions,aK.kind)end
 end
-local function E(b,y,c,Z)
+local function H(b,B,c,ad)
 c=c or d
-for _,a in ipairs(y)do
-if o(b,c,a.capability_id)then
-Z(a,c)end
+for _,a in ipairs(B)do
+if r(b,c,a.capability_id)then
+ad(a,c)end
 end
 end
-local function X(a,r,x)
-if type(a)~="table"then
-return r,x
+local function ab(a,u,A)
+if type(a)~=e then
+return u,A
 end
-if type(a.event_minimum)=="number"and(type(r)~="number"or r<a.event_minimum)then
-r=a.event_minimum
+if type(a.event_minimum)==k and(type(u)~=k or u<a.event_minimum)then
+u=a.event_minimum
 end
-if type(a.event_maximum)=="number"and(type(x)~="number"or x>a.event_maximum)then
-x=a.event_maximum
+if type(a.event_maximum)==k and(type(A)~=k or A>a.event_maximum)then
+A=a.event_maximum
 end
-if type(r)=="number"and type(x)=="number"and r>x then
-r=x
+if type(u)==k and type(A)==k and u>A then
+u=A
 end
-return r,x
+return u,A
 end
-local function aI(b,br,bx,Z)
-if type(Z)~="function"then
+local function aM(b,bv,bB,ad)
+if type(ad)~="function"then
 return false
 end
 if b~=nil and b.thread~=nil and type(b.thread.call_with_delay)=="function"then
-b.thread:call_with_delay(br,Z,bx)return true
+b.thread:call_with_delay(bv,ad,bB)return true
 end
 return false
 end
-local function bu(am)
-local aF,bn,ag=assert(am and am.get_preset,"custom capability runtime requires get_preset"),assert(am and am.send,"custom capability runtime requires send"),assert(am and am.resolve_definition,"custom capability runtime requires resolve_definition")
-local function G(b,a,aW)
-if type(b)~="table"or type(a)~="table"then
+local function by(aq)
+local aJ,br,ak=assert(aq and aq.get_preset,"custom capability runtime requires get_preset"),assert(aq and aq.send,"custom capability runtime requires send"),assert(aq and aq.resolve_definition,"custom capability runtime requires resolve_definition")
+local function J(b,a,ba)
+if type(b)~=e or type(a)~=e then
 return
 end
-local bk=string.format("__custom_driver_missing__:%s:%s",a.capability_id or"unknown",aW or"unknown")if b.get_field~=nil and b.set_field~=nil and b:get_field(bk)then
+local bo=string.format("__custom_driver_missing__:%s:%s",a.capability_id or"unknown",ba or"unknown")if b.get_field~=nil and b.set_field~=nil and b:get_field(bo)then
 return
 end
 if b.set_field~=nil then
-b:set_field(bk,true,{persist=false})end
-aS.error(string.format("[%s] Custom capability driver binding missing (%s): %s.%s",v(b),aW or"unknown",a.capability_id or"unknown",a.attribute_name or"unknown"))
+b:set_field(bo,true,{persist=false})end
+aW.error(string.format("[%s] Custom capability driver binding missing (%s): %s.%s",y(b),ba or"unknown",a.capability_id or"unknown",a.attribute_name or"unknown"))
 end
-local function h(b,a,J,bh)
-local D,f=aa(a.capability_id,J)if aR(f)then
-return f
+local function i(b,a,M,bl)
+local G,g=ae(a.capability_id,M)if aV(g)then
+return g
 end
-if bh then
-if D==nil then
-G(b,a,"capability")else
-G(b,a,"attribute")end
+if bl then
+if G==nil then
+J(b,a,"capability")else
+J(b,a,"attribute")end
 end
 return nil
 end
-local function U(b,q,a,c,aE)
-local aK
-local n=aF(b)if n~=nil and type(n.zcl_clusters)=="table"and type(a.mapping_name)=="string"and a.mapping_name~=""then
-local m=by.find_mapping_by_name(n.zcl_clusters,a.mapping_name,b,{component_id=c or d})if type(m)=="table"and type(m.numeric_range)=="table"then
-aK=m.numeric_range
+local function Y(b,t,a,c,aI)
+local aO
+local q=aJ(b)if q~=nil and type(q.zcl_clusters)==e and type(a.mapping_name)==l and a.mapping_name~=""then
+local p=bC.find_mapping_by_name(q.zcl_clusters,a.mapping_name,b,{component_id=c or d})if type(p)==e and type(p.numeric_range)==e then
+aO=p.numeric_range
 end
 end
-local p=N(q,a.range_key,aE or aK or a.default_range)if type(p)~="table"then
+local s=R(t,a.range_key,aI or aO or a.default_range)if type(s)~=e then
 return nil
 end
-p.minimum,p.maximum=X(a,p.minimum,p.maximum)return p
+s.minimum,s.maximum=ab(a,s.minimum,s.maximum)return s
 end
-local function ap(b,c,w)
-local n=aF(b)local bf=n
-and(n.named_mappings_by_name or n.named_mappings or n.datapoints)local m=bf and bf[w]if m==nil and n and n.datapoints then
-m=bA.build_named_map(n.datapoints,"name")[w]end
-if m==nil and n and n.zcl_clusters then
-m=by.find_mapping_by_name(n.zcl_clusters,w,b,{component_id=c or d})end
-if m==nil and n and n.protocol_writers then
-m=n.protocol_writers[w]end
-return m
+local function at(b,c,z)
+local q=aJ(b)local bj=q
+and(q.named_mappings_by_name or q.named_mappings or q.datapoints)local p=bj and bj[z]if p==nil and q and q.datapoints then
+p=bE.build_named_map(q.datapoints,"name")[z]end
+if p==nil and q and q.zcl_clusters then
+p=bC.find_mapping_by_name(q.zcl_clusters,z,b,{component_id=c or d})end
+if p==nil and q and q.protocol_writers then
+p=q.protocol_writers[z]end
+return p
 end
-local function F(b,c,w)
-local m=ap(b,c,w)return type(m)=="table"and m.suppress_optimistic_state==true
+local function I(b,c,z)
+local p=at(b,c,z)return type(p)==e and p.suppress_optimistic_state==true
 end
-local function at(b,c,a)
-return not F(b,c,a.mapping_name)and b:get_latest_state(c,a.capability_id,a.attribute_name)==nil
+local function ax(b,c,a)
+return not I(b,c,a.mapping_name)and b:get_latest_state(c,a.capability_id,a.attribute_name)==nil
 end
-local function i(b,aZ)
-if type(aZ)~="string"or aZ==""then
+local function j(b,bd)
+if type(bd)~=l or bd==""then
 return
 end
-if not o(b,d,l.capability_id)then
+if not r(b,d,o.capability_id)then
 return
 end
-local f=h(b,l,l.attribute_name,true)if f==nil then
+local g=i(b,o,o.attribute_name,true)if g==nil then
 return
 end
-local L=l.maximum_length or 512
-local t=ba.truncate(aZ,L)if t==nil then
+local O=o.maximum_length or 512
+local w=be.truncate(bd,O)if w==nil then
 return
 end
-aS.info(string.format("[%s] Driver message emit requested: %s",v(b),t))K(b,d,f{value=t})
+aW.info(string.format("[%s] Driver message emit requested: %s",y(b),w))N(b,d,g{value=w})
 end
-local function ak(b,c,a,g,bw)
-if type(a)~="table"or type(a.attribute_name)~="string"or g==nil then
+local function ao(b,c,a,h,bA)
+if type(a)~=e or type(a.attribute_name)~=l or h==nil then
 return
 end
-local f=h(b,a,a.attribute_name,true)if f==nil then
+local g=i(b,a,a.attribute_name,true)if g==nil then
 return
 end
-local aO=bw~=nil and{value=g,unit=bw}or{value=g}aS.info(string.format("[%s] Custom numeric emit requested: %s=%s",v(b),a.capability_id,tostring(g)))K(b,c,f(aO))
+local aS=bA~=nil and{value=h,unit=bA}or{value=h}aW.info(string.format("[%s] Custom numeric emit requested: %s=%s",y(b),a.capability_id,tostring(h)))N(b,c,g(aS))
 end
-local function aw(b,c,a,g)
-if type(a)~="table"or type(a.attribute_name)~="string"or type(g)~="string"or g==""then
+local function aA(b,c,a,h)
+if type(a)~=e or type(a.attribute_name)~=l or type(h)~=l or h==""then
 return
 end
-local f=h(b,a,a.attribute_name,true)if f==nil then
+local g=i(b,a,a.attribute_name,true)if g==nil then
 return
 end
-aS.info(string.format("[%s] Custom enum emit requested: %s=%s",v(b),a.capability_id,tostring(g)))K(b,c,f{value=g})
+aW.info(string.format("[%s] Custom enum emit requested: %s=%s",y(b),a.capability_id,tostring(h)))N(b,c,g{value=h})
 end
-local function ax(b,c,a,g)
-if type(a)~="table"or type(a.attribute_name)~="string"or type(g)~="string"then
+local function aB(b,c,a,h)
+if type(a)~=e or type(a.attribute_name)~=l
+or type(h)~=l then
 return
 end
-local f=h(b,a,a.attribute_name,true)if f==nil then
+local g=i(b,a,a.attribute_name,true)if g==nil then
 return
 end
-aS.info(string.format("[%s] Custom text emit requested: %s=%s",v(b),a.capability_id,g))K(b,c,f{value=g})
+aW.info(string.format("[%s] Custom text emit requested: %s=%s",y(b),a.capability_id,h))N(b,c,g{value=h})
 end
-local function af(b)
-if type(b)~="table"then
+local function aj(b)
+if type(b)~=e then
 return
 end
-local P=al(b)if P.__complete==true then
+local T=ap(b)if T.__complete==true then
 return
 end
-local bv,ad={},false
-local function bj(j)
-if type(j)~="string"or j==""or bv[j]then
+local bz,ah={},false
+local function bn(m)
+if type(m)~=l or m==""or bz[m]then
 return
 end
-if not o(b,d,j)then
+if not r(b,d,m)then
 return
 end
-if P[j]==true then
+if T[m]==true then
 return
 end
-bv[j]=true
-local ok,bB=pcall(aL.get_capability_definition,j,1,true)if not ok then
-ad=true
-aS.warn(string.format("[%s] Failed to refresh capability definition for %s: %s",v(b),j,tostring(bB)))return
+bz[m]=true
+local ok,bF=pcall(aP.get_capability_definition,m,1,true)if not ok then
+ah=true
+aW.warn(string.format("[%s] Failed to refresh capability definition for %s: %s",y(b),m,tostring(bF)))return
 end
-P[j]=true
+T[m]=true
 end
-I(function(y)
-for _,a in ipairs(y)do
-bj(a.capability_id)end
+L(function(B)
+for _,a in ipairs(B)do
+bn(a.capability_id)end
 end)
-bj(l.capability_id)if not ad then
-P.__complete=true
+bn(o.capability_id)if not ah then
+T.__complete=true
 end
 end
-local function az(b,q)
-E(b,H,d,function(a)
-local p,av=U(b,q,a,d),h(b,a,a.range_attribute_name,false)if p~=nil and av~=nil then
-local aO={value={minimum=p.minimum,maximum=p.maximum,step=p.step}}if p.unit~=nil then
-aO.unit=p.unit
+local function aD(b,t)
+H(b,K,d,function(a)
+local s,az=Y(b,t,a,d),i(b,a,a.range_attribute_name,false)if s~=nil and az~=nil then
+local aS={value={minimum=s.minimum,maximum=s.maximum,step=s.step}}if s.unit~=nil then
+aS.unit=s.unit
 end
-K(b,d,av(aO))end
-end)
-end
-local function aM(b,q)
-E(b,Q,d,function(a)
-local f,e=h(b,a,a.supported_attribute_name,false),Y(q,a)if f~=nil and type(e)=="table"and e[1]~=nil then
-K(b,d,f{value=e})end
+N(b,d,az(aS))end
 end)
 end
-local function aP(b)
-if type(b)~="table"then
+local function aQ(b,t)
+H(b,U,d,function(a)
+local g,f=i(b,a,a.supported_attribute_name,false),ac(t,a)if g~=nil and type(f)==e and f[1]~=nil then
+N(b,d,g{value=f})end
+end)
+end
+local function aT(b)
+if type(b)~=e then
 return
 end
-local function aq(a,c)
+local function au(a,c)
 c=c or d
-if not o(b,c,a.capability_id)then
+if not r(b,c,a.capability_id)then
 return
 end
-local f=h(b,a,a.attribute_name,true)if f==nil then
+local g=i(b,a,a.attribute_name,true)if g==nil then
 return
 end
-aS.info(string.format("[%s] Custom capability ready: %s.%s",v(b),a.capability_id,a.attribute_name))
+aW.info(string.format("[%s] Custom capability ready: %s.%s",y(b),a.capability_id,a.attribute_name))
 end
-I(function(y)
-for _,a in ipairs(y)do
-aq(a)end
+L(function(B)
+for _,a in ipairs(B)do
+au(a)end
 end)
-aq(l)
+au(o)
 end
-local function ai(b,y)
-for _,a in ipairs(y)do
-if o(b,d,a.capability_id)and at(b,d,a)then
+local function am(b,B)
+for _,a in ipairs(B)do
+if r(b,d,a.capability_id)and ax(b,d,a)then
 return true
 end
 end
 return false
 end
-local function V(b)
-for _,aG in ipairs(au)do
-if ai(b,aG.definitions)then
+local function Z(b)
+for _,aK in ipairs(ay)do
+if am(b,aK.definitions)then
 return true
 end
 end
 return false
 end
-local function M(b,n)
-if n==nil or n.datapoints==nil then
+local function Q(b,q)
+if q==nil or q.datapoints==nil then
 return false
 end
-if n.initial_custom_state_query==false then
+if q.initial_custom_state_query==false then
 return false
 end
-if not V(b)then
+if not Z(b)then
 return false
 end
-if b:get_field(B)then
+if b:get_field(E)then
 return false
 end
-b:set_field(B,true,{persist=false})i(b,"Initial custom state query requested.")
-if aI(b,2,"initial custom state query",function()
-n:send_state_request(b)i(b,"Initial custom state query sent.")
+b:set_field(E,true,{persist=false})j(b,"Initial custom state query requested.")
+if aM(b,2,"initial custom state query",function()
+q:send_state_request(b)j(b,"Initial custom state query sent.")
 end)then
 return true
 end
-n:send_state_request(b)i(b,"Initial custom state query sent.")return true
+q:send_state_request(b)j(b,"Initial custom state query sent.")return true
 end
-local function R(b,c,w,g)
-local n=aF(b)local aV=n and n.datapoints or nil
-if type(aV)~="table"then
-return g
+local function V(b,c,z,h)
+local q=aJ(b)local aZ=q and q.datapoints or nil
+if type(aZ)~=e then
+return h
 end
-local ah=c or d
-for _,m in ipairs(aV)do
-if type(m)=="table"and(m.name==w or m.key==w)and(m.component==nil or m.component==ah)and type(m.optimistic_value)=="function"then
-local ok,bg=pcall(m.optimistic_value,g,b,{component_id=ah,mapping=m})if ok and type(bg)=="number"then
-return bg
+local al=c or d
+for _,p in ipairs(aZ)do
+if type(p)==e
+and(p.name==z or p.key==z)and(p.component==nil or p.component==al)and type(p.optimistic_value)=="function"then
+local ok,bk=pcall(p.optimistic_value,h,b,{component_id=al,mapping=p})if ok and type(bk)==k then
+return bk
 end
-return g
+return h
 end
 end
-return g
+return h
 end
-local function z(b,a,aW)
-i(b,string.format("%s %s No change applied.",a.label,aW))
+local function C(b,a,ba)
+j(b,string.format("%s %s No change applied.",a.label,ba))
 end
-local function ar(u,a)
-u[a.capability_id]=u[a.capability_id]or{}
-u[a.capability_id][a.command_name]=function(_,b,A)
-local c=A.component or d
-if not ap(b,c,a.mapping_name)then
-z(b,a,"is not supported by this device.")return
+local function av(x,a)
+x[a.capability_id]=x[a.capability_id]or{}
+x[a.capability_id][a.command_name]=function(_,b,D)
+local c=D.component or d
+if not at(b,c,a.mapping_name)then
+C(b,a,"is not supported by this device.")return
 end
-local k,q=A.args and A.args[a.argument_name]or nil,ag(b)
-local p=U(b,q,a,c)local t,an=W(k,p and p.minimum or nil,p and p.maximum or nil,p and p.step or nil,p and p.allowed_values or nil)if t==nil then
-z(b,a,"value is invalid.")return
+local n,t=D.args and D.args[a.argument_name]or nil,ak(b)
+local s=Y(b,t,a,c)local w,ar=aa(n,s and s.minimum or nil,s and s.maximum or nil,s and s.step or nil,s and s.allowed_values or nil)if w==nil then
+C(b,a,"value is invalid.")return
 end
-if an then
-i(b,string.format("%s adjusted from %s to %s.",a.label,tostring(k),tostring(t)))end
-local aC,T=pcall(bn,b,A,a.mapping_name,t)if not aC then
-z(b,a,"command failed.")aS.error(string.format("[%s] Failed to send %s: %s",v(b),a.capability_id,tostring(T)))return
+if ar then
+j(b,string.format("%s adjusted from %s to %s.",a.label,tostring(n),tostring(w)))end
+local aG,X=pcall(br,b,D,a.mapping_name,w)if not aG then
+C(b,a,"command failed.")aW.error(string.format(P,y(b),a.capability_id,tostring(X)))return
 end
-if not T then
-z(b,a,"is not supported by this device.")return
+if not X then
+C(b,a,"is not supported by this device.")return
 end
-if F(b,c,a.mapping_name)then
+if I(b,c,a.mapping_name)then
 return
 end
-local aT=R(b,c,a.mapping_name,t)ak(b,c,a,aT,aj(a,p))
+local aX=V(b,c,a.mapping_name,w)ao(b,c,a,aX,an(a,s))
 end
 end
-local function aA(u,a)
-u[a.capability_id]=u[a.capability_id]or{}
-u[a.capability_id][a.command_name]=function(_,b,A)
-local q,k=ag(b),A.args and A.args[a.argument_name]or nil
-local e=Y(q,a)local t=ae(k,e)if t==nil then
-local aX=type(e)=="table"and table.concat(e,", ")or"none"i(b,string.format("%s value is invalid. Supported values: %s.",a.label,aX))return
+local function aE(x,a)
+x[a.capability_id]=x[a.capability_id]or{}
+x[a.capability_id][a.command_name]=function(_,b,D)
+local t,n=ak(b),D.args and D.args[a.argument_name]or nil
+local f=ac(t,a)local w=ai(n,f)if w==nil then
+local bb=type(f)==e and table.concat(f,", ")or"none"j(b,string.format("%s value is invalid. Supported values: %s.",a.label,bb))return
 end
-local aC,T=pcall(bn,b,A,a.mapping_name,t)if not aC then
-i(b,string.format("%s command failed. No change applied.",a.label))aS.error(string.format("[%s] Failed to send %s: %s",v(b),a.capability_id,tostring(T)))return
+local aG,X=pcall(br,b,D,a.mapping_name,w)if not aG then
+j(b,string.format("%s command failed. No change applied.",a.label))aW.error(string.format(P,y(b),a.capability_id,tostring(X)))return
 end
-if not T then
-i(b,string.format("%s is not supported by this device. No change applied.",a.label))return
+if not X then
+j(b,string.format("%s is not supported by this device. No change applied.",a.label))return
 end
-local c=A.component or d
-if F(b,c,a.mapping_name)then
+local c=D.component or d
+if I(b,c,a.mapping_name)then
 return
 end
-aw(b,c,a,t)
+aA(b,c,a,w)
 end
 end
-local function aB(u,a)
-u[a.capability_id]=u[a.capability_id]or{}
-u[a.capability_id][a.command_name]=function(_,b,A)
-local c,k=A.component or d,A.args and A.args[a.argument_name]or nil
+local function aF(x,a)
+x[a.capability_id]=x[a.capability_id]or{}
+x[a.capability_id][a.command_name]=function(_,b,D)
+local c,n=D.component or d,D.args and D.args[a.argument_name]or nil
 
-if type(k)~="string"then
+if type(n)~=l then
 return
 end
-local L,ao=a.maximum_length,ba.length(k)
-if ao==nil
-or(type(L)=="number"and ao>L)then
+local O,as=a.maximum_length,be.length(n)
+if as==nil
+or(type(O)==k and as>O)then
 return
 end
-if not ap(b,c,a.mapping_name)then
+if not at(b,c,a.mapping_name)then
 return
 end
-local aC,T=pcall(bn,b,A,a.mapping_name,k)if not aC then
-aS.error(string.format("[%s] Failed to send %s: %s",v(b),a.capability_id,tostring(T)))return
+local aG,X=pcall(br,b,D,a.mapping_name,n)if not aG then
+aW.error(string.format(P,y(b),a.capability_id,tostring(X)))return
 end
-if not T then
+if not X then
 return
 end
-if F(b,c,a.mapping_name)then
+if I(b,c,a.mapping_name)then
 return
 end
-ax(b,c,a,k)
+aB(b,c,a,n)
 end
 end
-local function aQ(u)
-for _,aG in ipairs(aY)do
-local y,bm=aG.definitions,aG.kind
+local function aU(x)
+for _,aK in ipairs(bc)do
+local B,bq=aK.definitions,aK.kind
 
-for _,a in ipairs(y)do
-if type(a.command_name)=="string"and a.command_name~=""and type(a.mapping_name)=="string"and a.mapping_name~=""then
-if bm=="numeric"then
-ar(u,a)elseif bm=="enum"then
-aA(u,a)elseif bm=="text"then
-aB(u,a)end
+for _,a in ipairs(B)do
+if type(a.command_name)==l and a.command_name~=""and type(a.mapping_name)==l and a.mapping_name~=""then
+if bq=="numeric"then
+av(x,a)elseif bq=="enum"then
+aE(x,a)elseif bq=="text"then
+aF(x,a)end
 end
 end
 end
 end
-return{diagnose_bindings=aP,emit_driver_message=i,emit_enum_metadata=aM,emit_numeric_metadata=az,maybe_request_initial_custom_state=M,refresh_definitions=af,register_handlers=aQ}
+return{diagnose_bindings=aT,emit_driver_message=j,emit_enum_metadata=aQ,emit_numeric_metadata=aD,maybe_request_initial_custom_state=Q,refresh_definitions=aj,register_handlers=aU}
 end
-return{create=bu}
+return{create=by}

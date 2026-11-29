@@ -1,3 +1,8 @@
+local SHARED_VALUE_0 = "eWeLink"
+local SHARED_VALUE_1 = "HEIMAN"
+local SHARED_VALUE_2 = "Schneider Electric"
+local THIRD_REALITY = "Third Reality, Inc"
+local CONST_1 = "third_ws_application_version"
 local zcl = require "protocol.zcl"
 local versioned_battery = require "contracts.helpers.versioned_battery"
 local device_helpers = require "contracts.helpers.family"
@@ -223,12 +228,12 @@ local third_reality_water_sensor = {
     zcl.battery({endpoint=1,read_only=true,minimum_interval=3600,maximum_interval=65000,reportable_change=10,
       from_device=function(value,device,context)
         if context.raw_value==255 then return nil end
-        local version=device:get_field("third_ws_application_version")
+        local version=device:get_field(CONST_1)
         return version and version<=0x17 and context.raw_value or value
       end}),
-    zcl.cluster_attribute(0,1,{name="third_ws_application_version",endpoint=1,data_type=data_types.Uint8,
+    zcl.cluster_attribute(0,1,{name=CONST_1,endpoint=1,data_type=data_types.Uint8,
       read_only=true,read_on_configure=true,emit=function(device,value)
-        device:set_field("third_ws_application_version",value,{persist=true})
+        device:set_field(CONST_1,value,{persist=true})
       end}),
     zcl.cluster_attribute(0xFF01,0x10,{name="third_ws_buzzer",endpoint=1,data_type=data_types.Uint8,
       write_type=data_types.Uint8,mfg_code=0x1233,read_on_configure=true,suppress_optimistic_state=true,
@@ -555,10 +560,10 @@ register(occupancy_motion_illuminance_sensor, {
 })
 
 register(ewelink_motion_sensor, {
-  fp("eWeLink", "CK-TLSR8656-SS5-01(7002)"),
-  fp("eWeLink", "MS01"),
-  fp("eWeLink", "MSO1"),
-  fp("eWeLink", "SNZB-03"),
+  fp(SHARED_VALUE_0, "CK-TLSR8656-SS5-01(7002)"),
+  fp(SHARED_VALUE_0, "MS01"),
+  fp(SHARED_VALUE_0, "MSO1"),
+  fp(SHARED_VALUE_0, "SNZB-03"),
   -- User-directed SONOFF manufacturer exacts for the same ZHC definition.
   -- The observed eWeLink identities remain registered alongside them.
   fp("SONOFF", "CK-TLSR8656-SS5-01(7002)"),
@@ -588,8 +593,8 @@ register(shyugj_contact_sensor, {
 })
 
 register(ewelink_contact_sensor, {
-  fp("eWeLink", "CK-TLSR8656-SS5-01(7003)"),
-  fp("eWeLink", "SNZB-04"),
+  fp(SHARED_VALUE_0, "CK-TLSR8656-SS5-01(7003)"),
+  fp(SHARED_VALUE_0, "SNZB-04"),
 })
 
 register(water_sensor, {
@@ -597,17 +602,17 @@ register(water_sensor, {
 })
 
 register(third_reality_water_sensor, {
-  fp("Third Reality, Inc", "3RWS18BZ"),
+  fp(THIRD_REALITY, "3RWS18BZ"),
   fp("THIRDREALITY", "3RWS18BZ"),
 })
 
 register(water_sensor, {
-  fp("Third Reality, Inc", "3RWS0218Z"),
+  fp(THIRD_REALITY, "3RWS0218Z"),
 })
 
 register(water_battery_low_battery_sensor, {
-  fp("eWeLink", "CK-TLSR8656-SS5-01(7019)"),
-  fp("eWeLink", "SNZB-05"),
+  fp(SHARED_VALUE_0, "CK-TLSR8656-SS5-01(7019)"),
+  fp(SHARED_VALUE_0, "SNZB-05"),
 })
 
 register(temp_humidity_sensor, {
@@ -619,24 +624,24 @@ register(frient_temp_humidity_sensor, {
 })
 
 register(third_reality_3rths_sensor, {
-  fp("Third Reality, Inc", "3RTHS24BZ"),
-  fp("Third Reality, Inc", "3RTHS0224Z"),
+  fp(THIRD_REALITY, "3RTHS24BZ"),
+  fp(THIRD_REALITY, "3RTHS0224Z"),
 })
 
 register(third_reality_3rths0324_sensor, {
-  fp("Third Reality, Inc", "3RTHS0324Z"),
+  fp(THIRD_REALITY, "3RTHS0324Z"),
 })
 
 register(heiman_ht_em_sensor, {
-  fp("HEIMAN", "HT-EM"),
-  fp("HEIMAN", "TH-EM"),
-  fp("HEIMAN", "TH-T_V14"),
+  fp(SHARED_VALUE_1, "HT-EM"),
+  fp(SHARED_VALUE_1, "TH-EM"),
+  fp(SHARED_VALUE_1, "TH-T_V14"),
 })
 
 register(heiman_ht_n_sensor, {
-  fp("HEIMAN", "HT-N"),
-  fp("HEIMAN", "HT-EF-3.0"),
-  fp("HEIMAN", "HS3HT-EFA-3.0"),
+  fp(SHARED_VALUE_1, "HT-N"),
+  fp(SHARED_VALUE_1, "HT-EF-3.0"),
+  fp(SHARED_VALUE_1, "HS3HT-EFA-3.0"),
 })
 
 register(sunricher_zg9032b_sensor, {
@@ -644,13 +649,13 @@ register(sunricher_zg9032b_sensor, {
 })
 
 register(temp_humidity_voltage_sensor, {
-  fp("eWeLink", "CK-TLSR8656-SS5-01(7014)"),
+  fp(SHARED_VALUE_0, "CK-TLSR8656-SS5-01(7014)"),
   fp("Zbeacon", "TH01"),
 })
 
 register(heiman_air_quality, {
-  fp("HEIMAN", "HS2AQ-EM"),
-  fp("HEIMAN", "HS2AQ-EM-3.0"),
+  fp(SHARED_VALUE_1, "HS2AQ-EM"),
+  fp(SHARED_VALUE_1, "HS2AQ-EM-3.0"),
 })
 
 register(terncy_dc01, {
@@ -662,29 +667,29 @@ register(sunricher_terncy_dc01, {
 })
 
 register(schneider_smoke_sensor, {
-  fp("Schneider Electric", "755WSA"),
-  fp("Schneider Electric", "W599501"),
-  fp("Schneider Electric", "W599001"),
+  fp(SHARED_VALUE_2, "755WSA"),
+  fp(SHARED_VALUE_2, "W599501"),
+  fp(SHARED_VALUE_2, "W599001"),
 })
 
 register(third_reality_3rms_motion_sensor, {
-  fp("Third Reality, Inc", "3RMS16BZ"),
+  fp(THIRD_REALITY, "3RMS16BZ"),
 })
 
 register(third_reality_3rsmr_motion_sensor, {
-  fp("Third Reality, Inc", "3RSMR01067Z"),
+  fp(THIRD_REALITY, "3RSMR01067Z"),
 })
 
 register(third_reality_3rps_presence_sensor, {
-  fp("Third Reality, Inc", "3RPS01083Z"),
+  fp(THIRD_REALITY, "3RPS01083Z"),
 })
 
 register(third_reality_door_sensor, {
-  fp("Third Reality, Inc", "3RDS17BZ"),
+  fp(THIRD_REALITY, "3RDS17BZ"),
 })
 
 register(third_reality_tilt_sensor, {
-  fp("Third Reality, Inc", "3RDTS01056Z"),
+  fp(THIRD_REALITY, "3RDTS01056Z"),
 })
 
 -- ZCL REPORTING CAPABILITIES BEGIN

@@ -1,3 +1,9 @@
+local SHARED_VALUE_0 = "LUMI"
+local REUSED_LITERAL_20 = "lumi_basic"
+local CONST_1 = "__lumi_motion_timer"
+local CONST_2 = "__lumi_detection_interval"
+local TYPE_NUMBER = "number"
+local TYPE_TABLE = "table"
 local zcl = require "protocol.zcl"
 local device_helpers = require "contracts.helpers.family"
 local fp = device_helpers.create_fingerprint
@@ -22,7 +28,7 @@ local function battery_percent_from_voltage(voltage_mv)
 end
 
 local function lumi_table_value(source, key)
-  if type(source) ~= "table" then
+  if type(source) ~= TYPE_TABLE then
     return nil
   end
   if source[key] ~= nil then return source[key] end
@@ -51,21 +57,21 @@ local function lumi_tlv(fields)
 end
 
 local function lumi_temperature(value)
-  if type(value) == "number" and value > -65 and value < 65 then return value end
+  if type(value) == TYPE_NUMBER and value > -65 and value < 65 then return value end
 end
 
 local function lumi_basic_events(_, value)
   local data = value
-  if type(data) == "table" and data.value ~= nil then
+  if type(data) == TYPE_TABLE and data.value ~= nil then
     data = data.value
   end
-  if type(data) == "table" and data[65281] ~= nil then
+  if type(data) == TYPE_TABLE and data[65281] ~= nil then
     data = data[65281]
-  elseif type(data) == "table" and data["65281"] ~= nil then
+  elseif type(data) == TYPE_TABLE and data["65281"] ~= nil then
     data = data["65281"]
   end
   data = lumi_tlv(data)
-  if type(data) ~= "table" then
+  if type(data) ~= TYPE_TABLE then
     return nil
   end
 
@@ -75,23 +81,23 @@ local function lumi_basic_events(_, value)
   local humidity = lumi_table_value(data, 101)
   local pressure = lumi_table_value(data, 102)
 
-  if type(voltage_mv) == "number" then
+  if type(voltage_mv) == TYPE_NUMBER then
     events[#events + 1] = capabilities.battery.battery(battery_percent_from_voltage(voltage_mv))
     events[#events + 1] = capabilities.voltageMeasurement.voltage({ value = voltage_mv / 1000, unit = "V" })
   end
-  if type(temperature) == "number" then
+  if type(temperature) == TYPE_NUMBER then
     local celsius = temperature / 100
     if celsius > -65 and celsius < 65 then
       events[#events + 1] = capabilities.temperatureMeasurement.temperature({ value = celsius, unit = "C" })
     end
   end
-  if type(humidity) == "number" then
+  if type(humidity) == TYPE_NUMBER then
     local percent = humidity / 100
     if percent >= 0 and percent <= 100 then
       events[#events + 1] = capabilities.relativeHumidityMeasurement.humidity(percent)
     end
   end
-  if type(pressure) == "number" then
+  if type(pressure) == TYPE_NUMBER then
     events[#events + 1] = capabilities.atmosphericPressureMeasurement.atmosphericPressure({ value = pressure / 1000, unit = "kPa" })
   end
 
@@ -103,7 +109,7 @@ local temp_humidity_lumi_basic = {
   reporting_capability_exclusions = { ["*"] = "Z2M WSDCGQ01LM uses Lumi Basic reports/check-in; standard reporting control support is unconfirmed." },
   zcl_clusters = {
     zcl.cluster_attribute(LUMI_BASIC_CLUSTER, LUMI_BASIC_ATTR, {
-      name = "lumi_basic",
+      name = REUSED_LITERAL_20,
       emit = lumi_basic_events,
       read_only = true,
     }),
@@ -118,7 +124,7 @@ local temp_humidity_pressure = {
   reporting_capability_exclusions = { ["*"] = "Z2M WSDCGQ11LM uses Lumi Basic/measurement reports; standard reporting control support is unconfirmed." },
   zcl_clusters = {
     zcl.cluster_attribute(LUMI_BASIC_CLUSTER, LUMI_BASIC_ATTR, {
-      name = "lumi_basic",
+      name = REUSED_LITERAL_20,
       emit = lumi_basic_events,
       read_only = true,
     }),
@@ -155,16 +161,16 @@ local illuminance = {
 }
 
 local function lumi_number(value)
-  return type(value) == "table" and value.value or value
+  return type(value) == TYPE_TABLE and value.value or value
 end
 
 local function lumi_motion_timer(device, timeout)
-  local previous = device:get_field("__lumi_motion_timer")
+  local previous = device:get_field(CONST_1)
   if previous then device.thread:cancel_timer(previous) end
-  device:set_field("__lumi_motion_timer", nil)
+  device:set_field(CONST_1, nil)
   if timeout > 0 then
-    device:set_field("__lumi_motion_timer", device.thread:call_with_delay(timeout, function()
-      device:set_field("__lumi_motion_timer", nil)
+    device:set_field(CONST_1, device.thread:call_with_delay(timeout, function()
+      device:set_field(CONST_1, nil)
       device:emit_event(capabilities.motionSensor.motion.inactive())
     end, "Aqara motion reset"))
   end
@@ -173,7 +179,7 @@ end
 local function lumi_motion_lux(default_interval, legacy)
   return function(device, raw)
     raw = lumi_number(raw)
-    local interval = device:get_field("__lumi_detection_interval") or default_interval
+    local interval = device:get_field(CONST_2) or default_interval
     local configured = tonumber(device.preferences.occupancyTimeout)
     local timeout = legacy and (configured or 90) or ((configured and configured >= interval) and configured or interval + 2)
     lumi_motion_timer(device, timeout)
@@ -185,20 +191,20 @@ end
 local function lumi_motion_diagnostics(temp_emit, interval_emit, p1, restart_emit)
   return function(device, value)
     local fields = lumi_tlv(lumi_number(value))
-    if type(fields) ~= "table" then return end
+    if type(fields) ~= TYPE_TABLE then return end
     local events = {}
     local voltage = lumi_number(fields[1] or fields["1"])
-    if type(voltage) == "number" then
+    if type(voltage) == TYPE_NUMBER then
       events[#events + 1] = capabilities.battery.battery(battery_percent_from_voltage(voltage))
       events[#events + 1] = capabilities.voltageMeasurement.voltage({value = voltage / 1000, unit = "V"})
     end
     local temperature = lumi_number(fields[3] or fields["3"])
-    if temp_emit and type(temperature) == "number" then events[#events + 1] = temp_emit(device, temperature) end
+    if temp_emit and type(temperature) == TYPE_NUMBER then events[#events + 1] = temp_emit(device, temperature) end
     local restarts = lumi_number(fields[5] or fields["5"])
-    if restart_emit and type(restarts) == "number" then events[#events + 1] = restart_emit(device, restarts - 1) end
+    if restart_emit and type(restarts) == TYPE_NUMBER then events[#events + 1] = restart_emit(device, restarts - 1) end
     local interval = lumi_number(fields[105] or fields["105"])
-    if p1 and type(interval) == "number" then
-      device:set_field("__lumi_detection_interval", interval)
+    if p1 and type(interval) == TYPE_NUMBER then
+      device:set_field(CONST_2, interval)
       events[#events + 1] = interval_emit(device, interval)
     end
     if p1 then
@@ -213,18 +219,18 @@ end
 
 local function t1_ht_heartbeat(device, value)
   local fields = lumi_tlv(lumi_number(value))
-  if type(fields) ~= "table" then return end
+  if type(fields) ~= TYPE_TABLE then return end
   local events = lumi_basic_events(device, {
     [1] = lumi_number(lumi_table_value(fields, 1)),
     [100] = lumi_number(lumi_table_value(fields, 100)),
     [101] = lumi_number(lumi_table_value(fields, 101)),
   }) or {}
   local temperature = lumi_number(lumi_table_value(fields, 3))
-  if type(temperature) == "number" then
+  if type(temperature) == TYPE_NUMBER then
     events[#events + 1] = emit.t1HtDeviceTemperature("C")(device, temperature)
   end
   local outages = lumi_number(lumi_table_value(fields, 5))
-  if type(outages) == "number" then
+  if type(outages) == TYPE_NUMBER then
     events[#events + 1] = emit.t1HtPowerOutageCount()(device, outages - 1)
   end
   return #events > 0 and events or nil
@@ -276,12 +282,12 @@ local function lumi_struct_mapping(restart_emit)
     emit = function(device, value)
       local elements, events = value.elements, {}
       local voltage = elements and elements[2] and lumi_number(elements[2].data)
-      if type(voltage) == "number" then
+      if type(voltage) == TYPE_NUMBER then
         events[#events + 1] = capabilities.battery.battery(battery_percent_from_voltage(voltage))
         events[#events + 1] = capabilities.voltageMeasurement.voltage({value = voltage / 1000, unit = "V"})
       end
       local restarts = elements and elements[5] and lumi_number(elements[5].data)
-      if restart_emit and type(restarts) == "number" then events[#events + 1] = restart_emit(device, restarts - 1) end
+      if restart_emit and type(restarts) == TYPE_NUMBER then events[#events + 1] = restart_emit(device, restarts - 1) end
       return #events > 0 and events or nil
     end,
   })
@@ -295,7 +301,7 @@ local motion = {
       emit = lumi_occupancy,
     }),
     zcl.cluster_attribute(LUMI_BASIC_CLUSTER, LUMI_BASIC_ATTR, {
-      name = "lumi_basic", read_only = true, read_on_configure = false,
+      name = REUSED_LITERAL_20, read_only = true, read_on_configure = false,
       emit = lumi_motion_diagnostics(nil, nil, nil, emit.miMotionRestarts()),
     }),
     lumi_struct_mapping(emit.miMotionRestarts()),
@@ -327,7 +333,7 @@ local function lumi_motion_definition(profile, temp_emit, interval_emit, interva
     definition.zcl_clusters[#definition.zcl_clusters + 1] = zcl.cluster_attribute(0xFCC0, 0x0102, {
       name = interval_name, mfg_code = 0x115F, read_only = true, read_on_configure = true,
       emit = interval_emit, from_device = lumi_number,
-      handler = function(device, value) device:set_field("__lumi_detection_interval", value) end,
+      handler = function(device, value) device:set_field(CONST_2, value) end,
     })
     definition.zcl_clusters[#definition.zcl_clusters + 1] = zcl.cluster_attribute(0x0001, 0x0020, {
       name = "lumi_battery_voltage", read_only = true, read_on_configure = true,
@@ -371,7 +377,7 @@ local old_lumi_contact = {
   zcl_clusters = {
     lumi_on_off_contact(),
     zcl.cluster_attribute(LUMI_BASIC_CLUSTER, LUMI_BASIC_ATTR, {
-      name = "lumi_basic",
+      name = REUSED_LITERAL_20,
       emit = lumi_basic_events,
       read_only = true,
     }),
@@ -384,7 +390,7 @@ local lumi_ac01_contact = {
     lumi_on_off_contact(),
     zcl.tamper(),
     zcl.cluster_attribute(LUMI_BASIC_CLUSTER, LUMI_BASIC_ATTR, {
-      name = "lumi_basic",
+      name = REUSED_LITERAL_20,
       emit = lumi_basic_events,
       read_only = true,
     }),
@@ -405,7 +411,7 @@ do
   local distance_values = {["10mm"] = 1, ["20mm"] = 2, ["30mm"] = 3}
 
   local function finite(value)
-    return type(value) == "number" and value == value and value > -math.huge and value < math.huge
+    return type(value) == TYPE_NUMBER and value == value and value > -math.huge and value < math.huge
   end
 
   local function valid_set_interval(value)
@@ -414,22 +420,22 @@ do
 
   local function fields(value)
     local decoded = lumi_tlv(lumi_number(value))
-    return type(decoded) == "table" and decoded or {}
+    return type(decoded) == TYPE_TABLE and decoded or {}
   end
 
   local function accept_interval(device, value, context)
     local typed = context and context.typed_value
-    if type(typed) == "table" and (typed.ID == 0x39 or typed.ID == 0x3A) then
+    if type(typed) == TYPE_TABLE and (typed.ID == 0x39 or typed.ID == 0x3A) then
       -- API16 FloatABC.value treats Inf/NaN and subnormals as ordinary finite
       -- exponents. Decode its unchanged carrier bytes as IEEE754 for parity.
       value = string.unpack(typed.ID == 0x39 and "<f" or "<d", typed:_serialize())
     end
-    if type(value) == "table" then value = value.value end
+    if type(value) == TYPE_TABLE then value = value.value end
     if type(value) == "boolean" then value = value and 1 or 0 end
     -- ZHC tags105/258 return decoded values without expose-range filtering.
     -- Finite numeric RX has no inferred minimum, maximum or integer filter.
     if not finite(value) then return end
-    device:set_field("__lumi_detection_interval", value, persistent)
+    device:set_field(CONST_2, value, persistent)
     return interval_event(device, value)
   end
 
@@ -522,10 +528,10 @@ do
   end
 
   motion_p1.zcl_clusters[1].emit = function(device, raw)
-    local previous = device:get_field("__lumi_motion_timer")
+    local previous = device:get_field(CONST_1)
     if previous then
       device.thread:cancel_timer(previous)
-      device:set_field("__lumi_motion_timer", nil, transient)
+      device:set_field(CONST_1, nil, transient)
     end
     local timers = device:get_field(prefix .. "since_timers") or {}
     for _, timer in ipairs(timers) do device.thread:cancel_timer(timer) end
@@ -538,13 +544,13 @@ do
         device:emit_event(event)
       end, "Aqara P1 no occupancy since")
     end
-    local interval = device:get_field("__lumi_detection_interval")
+    local interval = device:get_field(CONST_2)
     if interval == nil then interval = 30 end
     local configured = tonumber(device.preferences.occupancyTimeout)
     local timeout = configured ~= nil and configured >= interval and configured or interval + 2
     if timeout ~= 0 then
-      device:set_field("__lumi_motion_timer", device.thread:call_with_delay(node_delay(timeout), function()
-        device:set_field("__lumi_motion_timer", nil, transient)
+      device:set_field(CONST_1, device.thread:call_with_delay(node_delay(timeout), function()
+        device:set_field(CONST_1, nil, transient)
         device:emit_event(capabilities.motionSensor.motion.inactive())
       end, "Aqara P1 motion reset"), transient)
     end
@@ -662,7 +668,7 @@ local water_battery_low_battery_voltage = {
     zcl.water(),
     zcl.battery_low(),
     zcl.cluster_attribute(LUMI_BASIC_CLUSTER, LUMI_BASIC_ATTR, {
-      name = "lumi_basic",
+      name = REUSED_LITERAL_20,
       emit = lumi_basic_events,
       read_only = true,
     }),
@@ -678,7 +684,7 @@ local water_tamper_battery_low_battery_voltage = {
     zcl.tamper(),
     zcl.battery_low(),
     zcl.cluster_attribute(LUMI_BASIC_CLUSTER, LUMI_BASIC_ATTR, {
-      name = "lumi_basic",
+      name = REUSED_LITERAL_20,
       emit = lumi_basic_events,
       read_only = true,
     }),
@@ -690,64 +696,64 @@ local water_tamper_battery_low_battery_voltage = {
 
 
 register(temp_humidity_lumi_basic, {
-  fp("LUMI", "lumi.sens"),
-  fp("LUMI", "lumi.sensor_ht"),
+  fp(SHARED_VALUE_0, "lumi.sens"),
+  fp(SHARED_VALUE_0, "lumi.sensor_ht"),
 })
 
 register(temp_humidity_pressure, {
-  fp("LUMI", "lumi.weather"),
+  fp(SHARED_VALUE_0, "lumi.weather"),
 })
 
 register(aqara_t1_ht, {
-  fp("LUMI", "lumi.sensor_ht.agl02"),
+  fp(SHARED_VALUE_0, "lumi.sensor_ht.agl02"),
 })
 
 register(illuminance, {
-  fp("LUMI", "lumi.sen_ill.agl01"),
-  fp("LUMI", "lumi.sen_ill.mgl01"),
+  fp(SHARED_VALUE_0, "lumi.sen_ill.agl01"),
+  fp(SHARED_VALUE_0, "lumi.sen_ill.mgl01"),
 })
 
 register(motion, {
-  fp("LUMI", "lumi.sensor_motion"),
+  fp(SHARED_VALUE_0, "lumi.sensor_motion"),
 })
 
 register(motion_p1, {
-  fp("LUMI", "lumi.motion.ac02"),
+  fp(SHARED_VALUE_0, "lumi.motion.ac02"),
 })
 register(motion_e1, {
-  fp("LUMI", "lumi.motion.acn001"),
+  fp(SHARED_VALUE_0, "lumi.motion.acn001"),
 })
 register(motion_t1, {
-  fp("LUMI", "lumi.motion.agl02"),
+  fp(SHARED_VALUE_0, "lumi.motion.agl02"),
 })
 register(motion_aq2, {
-  fp("LUMI", "lumi.sensor_motion.aq2"),
+  fp(SHARED_VALUE_0, "lumi.sensor_motion.aq2"),
 })
 
 register(lumi_ac01_contact, {
-  fp("LUMI", "lumi.magnet.ac01"),
+  fp(SHARED_VALUE_0, "lumi.magnet.ac01"),
 })
 
 register(lumi_acn001_contact, {
-  fp("LUMI", "lumi.magnet.acn001"),
+  fp(SHARED_VALUE_0, "lumi.magnet.acn001"),
 })
 
 register(lumi_agl02_contact, {
-  fp("LUMI", "lumi.magnet.agl02"),
+  fp(SHARED_VALUE_0, "lumi.magnet.agl02"),
 })
 
 register(old_lumi_contact, {
-  fp("LUMI", "lumi.sensor_magnet"),
-  fp("LUMI", "lumi.sensor_magnet.aq2"),
+  fp(SHARED_VALUE_0, "lumi.sensor_magnet"),
+  fp(SHARED_VALUE_0, "lumi.sensor_magnet.aq2"),
 })
 
 register(water_battery_low_battery_voltage, {
-  fp("LUMI", "lumi.flood.acn001"),
-  fp("LUMI", "lumi.sensor_wleak.aq1"),
+  fp(SHARED_VALUE_0, "lumi.flood.acn001"),
+  fp(SHARED_VALUE_0, "lumi.sensor_wleak.aq1"),
 })
 
 register(water_tamper_battery_low_battery_voltage, {
-  fp("LUMI", "lumi.flood.agl02"),
+  fp(SHARED_VALUE_0, "lumi.flood.agl02"),
 })
 
 -- ZCL REPORTING CAPABILITIES BEGIN

@@ -556,7 +556,7 @@ local function read_dynamic_branch(device, cover_enabled, extras)
       ATTR_CURRENT_POSITION, ATTR_WINDOW_COVERING_MODE,
     })
     read_many(device, 3, CLUSTER_WINDOW_COVERING, {
-      ATTR_CALIBRATION_TIME, ATTR_BUTTONS_MODE, ATTR_MOTOR_TIMEOUT,
+      ATTR_CALIBRATION_TIME, ATTR_MOTOR_TIMEOUT,
     }, SBER_MFG_CODE)
     read_many(device, 3, CLUSTER_SBER, {
       ATTR_LED_OFF_ENABLE, ATTR_LED_OFF_HUE, ATTR_LED_OFF_SATURATION, ATTR_LED_OFF_BRIGHTNESS,
@@ -752,21 +752,6 @@ local function dynamic_definition(model, profile, extras)
       mfg_code = SBER_MFG_CODE,
       sender = window_attribute_sender,
       numeric_range = { minimum = 0, maximum = 3600, step = 1, unit = "s" },
-    }
-  ))
-  append(mappings, custom_mapping(
-    CLUSTER_WINDOW_COVERING,
-    ATTR_BUTTONS_MODE,
-    mapping_prefix .. "_buttons_mode",
-    capability_prefix .. "ButtonsMode",
-    data_types.Enum8,
-    {
-      endpoint = 3,
-      component = "cover",
-      mfg_code = SBER_MFG_CODE,
-      sender = window_attribute_sender,
-      from_device = function(value) return value == 1 and "inverted" or "normal" end,
-      to_device = function(value) return value == "inverted" and 1 or 0 end,
     }
   ))
   add_identify(mappings, commands, mapping_prefix .. "_cover", capability_prefix .. "Cover", 3, "cover", 30)
@@ -1009,7 +994,7 @@ local function socket_definition()
     { ATTR_UPPER_VOLTAGE_THRESHOLD, "UpperVoltageThreshold", "upper_voltage_threshold", data_types.Uint32, 230000, 260000, 1000, "mV" },
     { ATTR_LOWER_VOLTAGE_THRESHOLD, "LowerVoltageThreshold", "lower_voltage_threshold", data_types.Uint32, 100000, 230000, 1000, "mV" },
     { ATTR_UPPER_CURRENT_THRESHOLD, "UpperCurrentThreshold", "upper_current_threshold", data_types.Uint32, 100, 16000, 100, "mA" },
-    { ATTR_UPPER_TEMPERATURE_THRESHOLD, "TemperatureThreshold", "temperature_threshold", data_types.Int16, -200, 200, 1, "°C" },
+    { ATTR_UPPER_TEMPERATURE_THRESHOLD, "TemperatureThreshold", "temperature_threshold", data_types.Int16, 10, 100, 1, "°C" },
   }
   for _, field in ipairs(thresholds) do
     append(mappings, sber_mapping(

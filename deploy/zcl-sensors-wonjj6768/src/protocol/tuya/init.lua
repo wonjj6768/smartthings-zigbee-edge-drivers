@@ -64,7 +64,7 @@ if b.force_time_updates==true and b.time_start~="off"and
 local w=os.time()if w>(a:get_field"__tuya_hybrid_time_due"or 0)then
 local z,B=b.time_start=="2000"and 946684800 or 0,os.date("!*t",w)
 B.isdst=false
-local D=os.difftime(w,os.time(B))a:set_field("__tuya_hybrid_time_due",w+3600)t(a,36,string.pack(">I2I4I4",8,w-z,w+D-z))end
+local D=os.difftime(w,os.time(B))a:set_field("__tuya_hybrid_time_due",w+3600)t(a,36,string.pack("<I2",8)..string.pack(">I4I4",w-z,w+D-z))end
 end
 return v.apply_read_only_datapoints(a,i,self.datapoints)
 end

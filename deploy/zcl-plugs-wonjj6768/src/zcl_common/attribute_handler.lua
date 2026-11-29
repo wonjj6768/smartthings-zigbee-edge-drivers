@@ -1,201 +1,203 @@
-local function t(l)
-local s,aa=require"runtime.battery_refresh",require"zcl_common.on_off_ack"
-function l.is_duplicate_attribute_event(b,k,a)
-if type(k)~="table"or k.state_change==true or type(b.get_latest_state)~="function"then
+local g,o,m="table","function","number"
+local function y(n)
+local x,af,v=require"runtime.battery_refresh",require"zcl_common.on_off_ack",require"runtime.standard_invalid"
+function n.is_duplicate_attribute_event(b,k,a)
+if type(k)~=g or k.state_change==true or type(b.get_latest_state)~=o then
 return false
 end
-local C,v=type(k.capability)=="table"and k.capability.ID or nil,type(k.attribute)=="table"and k.attribute.NAME or nil
+local G,A=type(k.capability)==g and k.capability.ID or nil,type(k.attribute)==g and k.attribute.NAME or nil
 
-if C==nil or v==nil then
+if G==nil or A==nil then
 return false
 end
-local R=k.value
-if type(R)~="table"then
+local V=k.value
+if type(V)~=g then
 return false
 end
-local d=R.value
-for ad in pairs(R)do
-if ad~="value"and ad~="unit"then
+local f=V.value
+for aj in pairs(V)do
+if aj~="value"and aj~="unit"then
 return false
 end
 end
-local A=type(d)if A~="number"and A~="string"and A~="boolean"then
+local E=type(f)if E~=m and E~="string"and E~="boolean"then
 return false
 end
-local U=a.component and a.component.id or"main"return b:get_latest_state(U,C,v)==d
+local Y=a.component and a.component.id or"main"return b:get_latest_state(Y,G,A)==f
 end
-local function X(d,N)
-if d==nil or N==nil or N==1 then
-return d
+local function ac(f,R)
+if f==nil or R==nil or R==1 then
+return f
 end
-if type(d)=="number"and type(N)=="number"and N~=0 then
-return d/N
+if type(f)==m and type(R)==m and R~=0 then
+return f/R
 end
-return d
+return f
 end
-local function I(d,Q,i,b,a,h)
-if i.from_device~=nil then
-return i.from_device(d,b,a,h)end
-return Q
+local function M(f,U,j,b,a,i)
+if j.from_device~=nil then
+return j.from_device(f,b,a,i)end
+return U
 end
-local function P(i)
-local B=i and i.attribute_def or nil
-local S=B and B.base_type or nil
-return type(S)=="table"and S.NAME or nil
+local function T(j)
+local F=j and j.attribute_def or nil
+local W=F and F.base_type or nil
+return type(W)==g and W.NAME or nil
 end
-local function D(n)
-if type(n)~="string"then
+local function H(q)
+if type(q)~="string"then
 return false
 end
-return n=="Boolean"or
-n=="SemiPrecisionFloat"or
-n=="SinglePrecisionFloat"or
-n=="DoublePrecisionFloat"or
-n=="TimeOfDay"or
-n=="Date"or
-n=="UtcTime"or
-n=="IeeeAddress"or
-n=="SecurityKey"or
-n:match"^Uint%d+$"~=nil or
-n:match"^Int%d+$"~=nil or
-n:match"^Enum%d+$"~=nil or
-n:match"String$"~=nil
+return q=="Boolean"or
+q=="SemiPrecisionFloat"or
+q=="SinglePrecisionFloat"or
+q=="DoublePrecisionFloat"or
+q=="TimeOfDay"or
+q=="Date"or
+q=="UtcTime"or
+q=="IeeeAddress"or
+q=="SecurityKey"or
+q:match"^Uint%d+$"~=nil or
+q:match"^Int%d+$"~=nil or
+q:match"^Enum%d+$"~=nil or
+q:match"String$"~=nil
 end
-local function o(c,i,a)
-local u=a.typed_value
-if u==nil or u==c or type(u)~="table"then
+local function r(c,j,a)
+local z=a.typed_value
+if z==nil or z==c or type(z)~=g then
 return false
 end
-if i.prefer_typed_value then
+if j.prefer_typed_value then
 return true
 end
-if not i.custom_from_device then
+if not j.custom_from_device then
 return false
 end
-local T=P(i)if T~=nil then
-return not D(T)end
-return type(c)~="number"and type(c)~="boolean"and type(c)~="string"
+local X=T(j)if X~=nil then
+return not H(X)end
+return type(c)~=m and type(c)~="boolean"and type(c)~="string"
 end
-local function O(c,i,b,a,h)
-local q=l.scale_mapping_value and
-l.scale_mapping_value(b,h,c,i,a)or
-X(c,i.scale)a.scaled_value=q
-local J=o(c,i,a)and
+local function S(c,j,b,a,i)
+local u=n.scale_mapping_value and
+n.scale_mapping_value(b,i,c,j,a)or
+ac(c,j.scale)a.scaled_value=u
+local N=r(c,j,a)and
 a.typed_value or
-q
-return I(J,q,i,b,a,h)
+u
+return M(N,u,j,b,a,i)
 end
-local function K(b,k,a)
+local function O(b,k,a)
 if k==nil then
 return
 end
-s.maybe_schedule_after_event(b,k)if l.is_duplicate_attribute_event(b,k,a)then
+x.maybe_schedule_after_event(b,k)if n.is_duplicate_attribute_event(b,k,a)then
 return
 end
-if a.component~=nil and type(b.emit_component_event)=="function"then
+if a.component~=nil and type(b.emit_component_event)==o then
 b:emit_component_event(a.component,k)return
 end
-if a.endpoint~=nil and type(b.emit_event_for_endpoint)=="function"then
+if a.endpoint~=nil and type(b.emit_event_for_endpoint)==o then
 b:emit_event_for_endpoint(a.endpoint,k)return
 end
 b:emit_event(k)
 end
-local function Y(b,E,a)
-if E==nil then
+local function ad(b,I,a)
+if I==nil then
 return
 end
-if type(E)=="table"and E[1]~=nil then
-for _,k in ipairs(E)do
-K(b,k,a)end
+if type(I)==g and I[1]~=nil then
+for _,k in ipairs(I)do
+O(b,k,a)end
 return
 end
-K(b,E,a)
+O(b,I,a)
 end
-local function r(m)
-if type(m)~="table"then
+local function w(p)
+if type(p)~=g then
 return nil
 end
-local ac=m.address_header and
-m.address_header.src_endpoint and
-m.address_header.src_endpoint.value or nil
-return l.normalize_endpoint(ac)
+local ah=p.address_header and
+p.address_header.src_endpoint and
+p.address_header.src_endpoint.value or nil
+return n.normalize_endpoint(ah)
 end
-local function H(m)
-if type(m)~="table"then
+local function L(p)
+if type(p)~=g then
 return nil
 end
-local p=m.body and m.body.zcl_header or nil
-local y=p and p.frame_ctrl or nil
-if y==nil or type(y.is_mfg_specific_set)~="function"or not y:is_mfg_specific_set()then
+local s=p.body and p.body.zcl_header or nil
+local D=s and s.frame_ctrl or nil
+if D==nil or type(D.is_mfg_specific_set)~=o or not D:is_mfg_specific_set()then
 return nil
 end
-local z=p.mfg_code and p.mfg_code.value or nil
-return type(z)=="number"and z or nil
+local t=s.mfg_code and s.mfg_code.value or nil
+return type(t)==m and t or nil
 end
-local function g(d)
-if type(d)=="table"and d.value~=nil then
-return d.value
+local function l(f)
+if type(f)==g and f.value~=nil then
+return f.value
 end
-return d
+return f
 end
-local function x(b,h,c,f)
-if h==nil then
+local function C(b,i,c,d)
+if i==nil then
 return nil
 end
-local i=l.mapping_meta(h)if i==nil or i.write_only then
+local j=n.mapping_meta(i)if j==nil or j.write_only then
 return nil
 end
-local a=l.build_mapping_context(b,h,f,c)a.raw_value=c
-a.typed_value=f and f.typed_value or c
-local d
+local a=n.build_mapping_context(b,i,d,c)a.raw_value=c
+a.typed_value=d and d.typed_value or c
+local f
 if a.command_result then
-d=c
+f=c
 else
-d=O(c,i,b,a,h)end
-if d==nil then
+f=S(c,j,b,a,i)end
+if f==nil then
 return nil
 end
-a.value=d
-if l.handle_metering_value~=nil then
-l.handle_metering_value(b,h,d,i,a)end
-if l.handle_switch_state~=nil and i.cluster_id==l.CLUSTER_ON_OFF and i.attribute_id==l.ATTR_ON_OFF then
-l.handle_switch_state(b,a.zcl_clusters or nil,d)end
-if i.handler~=nil then
-i.handler(b,d,a,h)end
-if i.emit~=nil then
-Y(b,i.emit(b,d,a,h),a)end
-return d
+a.value=f
+if n.handle_metering_value~=nil then
+n.handle_metering_value(b,i,f,j,a)end
+if n.handle_switch_state~=nil and j.cluster_id==n.CLUSTER_ON_OFF and j.attribute_id==n.ATTR_ON_OFF then
+n.handle_switch_state(b,a.zcl_clusters or nil,f)end
+if j.handler~=nil then
+j.handler(b,f,a,i)end
+if j.emit~=nil then
+ad(b,j.emit(b,f,a,i),a)end
+return f
 end
-function l.apply_attribute(b,W,j,e,c,f)
-if j==1026 and e==0 and g(c)==-32768 then
+function n.apply_attribute(b,ab,h,e,c,d)
+local ai=d and d.typed_value
+if not(d and d.mfg_code)then
+local Z=type(ai)==g and ai.ID
+if v.value(h,e,Z,l(c))then return false end
+if not Z and((h==1026 and e==0 and c==-32768)or(h==1 and(e==32 or e==33)and c==255))then return false end
+end
+local B=d or{}local aa=n.find_mappings(ab,h,e,b,B)if aa[1]==nil then
 return false
 end
-if j==1 and(e==32 or e==33)and g(c)==255 then
-return false
-end
-local w=f or{}local V=l.find_mappings(W,j,e,b,w)if V[1]==nil then
-return false
-end
-local G=false
-for _,h in ipairs(V)do
-if x(b,h,c,w)~=nil then
-G=true
+local K=false
+for _,i in ipairs(aa)do
+if C(b,i,c,B)~=nil then
+K=true
 end
 end
-if G and w.zb_rx~=nil and j==l.CLUSTER_ON_OFF and e==l.ATTR_ON_OFF then
-aa.clear(b,w.endpoint or w.src_endpoint)end
-if G and j==1 and(e==32 or e==33)then
-s.note_report(b)end
-return G
+if K and B.zb_rx~=nil and h==n.CLUSTER_ON_OFF and e==n.ATTR_ON_OFF then
+af.clear(b,B.endpoint or B.src_endpoint)end
+if K and h==1 and(e==32 or e==33)then
+x.note_report(b)end
+return K
 end
-function l.build_zigbee_attr_handlers(Z)
-local function L(j,e)
-return function(_,b,d,ab)
-local M=Z(b)if M and M.zcl_clusters then
-local F,z,c=r(ab),H(ab),g(d)local f={cluster_id=j,attribute_id=e,zb_rx=ab,src_endpoint=F,endpoint=F,mfg_code=z,typed_value=d,zcl_clusters=M.zcl_clusters}l.handle_internal_attribute(b,j,e,d,f)l.apply_attribute(b,M.zcl_clusters,j,e,c,f)end
-end
-end
-return l.build_attribute_handlers(L)
+function n.build_zigbee_attr_handlers(ae)
+local function P(h,e)
+return function(_,b,f,ag)
+local Q=ae(b)if Q and Q.zcl_clusters then
+local J,t,c=w(ag),L(ag),l(f)if not t and v.value(h,e,type(f)==g and f.ID,c)then return end
+local d={cluster_id=h,attribute_id=e,zb_rx=ag,src_endpoint=J,endpoint=J,mfg_code=t,typed_value=f,zcl_clusters=Q.zcl_clusters}n.handle_internal_attribute(b,h,e,f,d)n.apply_attribute(b,Q.zcl_clusters,h,e,c,d)end
 end
 end
-return t
+return n.build_attribute_handlers(P)
+end
+end
+return y

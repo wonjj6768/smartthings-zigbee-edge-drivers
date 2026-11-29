@@ -259,7 +259,7 @@ local function load_fans() local tuya = require "protocol.tuya"
       converter = ceiling_countdown_hours,
     }),
     tuya.dp_fan_mode(3, { component = "main", emit = emit.fan_mode(), converter = zero_based_five_speed }),
-    tuya.dp_power_on_behavior(11, { emit = emit.fanCeilingZ5jzPowerOnBehavior() }),
+    tuya.dp_power_on_behavior(11, { emit = emit.fanCeilingZ5jzPowerOnBehavior(), converter = converter.power_outage_memory() }),
     tuya.dp_enum(12, {
       name = "light_mode",
       emit = emit.fanCeilingZ5jzLightMode(),

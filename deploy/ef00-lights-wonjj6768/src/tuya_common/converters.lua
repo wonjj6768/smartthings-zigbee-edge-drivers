@@ -163,6 +163,9 @@ end
 function a.power_on_behavior()
 return a.lookup_from_to{off=0,on=1,previous=2}
 end
+function a.power_outage_memory()
+return a.lookup_from_to{off=0,on=1,restore=2}
+end
 function a.switch_type()
 return a.lookup_from_to{momentary=0,toggle=1,state=2}
 end

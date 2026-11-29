@@ -88,7 +88,7 @@ local aN=tonumber(e)if aN==nil then return nil end
 local ag=math.floor(aN*3600+0.5)if ag>43200 then return 43200 end
 return ag
 end
-)local ap={profile="fans-switch-fan-mode-ceiling-z5jz7wpo",c.dp_on_off(1,{name="switch",component="main",emit=d.switch()}),c.dp_countdown(2,{name="countdown_hours",emit=d.fanCeilingZ5jzCountdownHours(),converter=ac}),c.dp_fan_mode(3,{component="main",emit=d.fan_mode(),converter=ah}),c.dp_power_on_behavior(11,{emit=d.fanCeilingZ5jzPowerOnBehavior()}),c.dp_enum(12,{name="light_mode",emit=d.fanCeilingZ5jzLightMode(),converter=f.lookup_from_to{none=0,relay=1,pos=2}})}b(ap,a.create_fingerprints("TS0601",{"_TZE284_z5jz7wpo"}))
+)local ap={profile="fans-switch-fan-mode-ceiling-z5jz7wpo",c.dp_on_off(1,{name="switch",component="main",emit=d.switch()}),c.dp_countdown(2,{name="countdown_hours",emit=d.fanCeilingZ5jzCountdownHours(),converter=ac}),c.dp_fan_mode(3,{component="main",emit=d.fan_mode(),converter=ah}),c.dp_power_on_behavior(11,{emit=d.fanCeilingZ5jzPowerOnBehavior(),converter=f.power_outage_memory()}),c.dp_enum(12,{name="light_mode",emit=d.fanCeilingZ5jzLightMode(),converter=f.lookup_from_to{none=0,relay=1,pos=2}})}b(ap,a.create_fingerprints("TS0601",{"_TZE284_z5jz7wpo"}))
 return C end
 local function aD()
 local an,c,d,a,au=require"st.capabilities",require"protocol.tuya",require"capabilities.events.all",require"contracts.helpers.family",require"st.zigbee.device_management"local C,b=a.definition_registry()local f,B,r,q,t=c.converter,"oa1odmga_color_hue","oa1odmga_color_saturation","oa1odmga_color_brightness",{minimum=2000,maximum=6536}

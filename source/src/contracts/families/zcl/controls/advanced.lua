@@ -1,4 +1,5 @@
 local zcl = require "protocol.zcl"
+local ewelink_climate = require "contracts.helpers.ewelink_climate"
 local device_helpers = require "contracts.helpers.family"
 local zcl_device_helpers = require "contracts.helpers.zcl"
 local shelly_gen4 = require "contracts.helpers.shelly_gen4"
@@ -935,6 +936,12 @@ ewelink_button.standard_action_button_events = {
   long = "held",
 }
 ewelink_button.configure = bind_on_off_endpoints(1)
+ewelink_button.device_variants = {{
+  manufacturer = "eWeLink", model = "WB01", endpoint = 1,
+  server_clusters = {0x0402, 0x0405, 0x0001}, absent_server_clusters = {0x0500},
+  definition = ewelink_climate.create(),
+}}
+ewelink_button.auxiliary_profiles = {"rpt-sxh"}
 namron_4512772.zcl_clusters = {
   zcl.cluster_attribute(zcl.CLUSTER_POWER_CONFIGURATION, zcl.ATTR_BATTERY_PERCENTAGE_REMAINING, {
     name = "battery",

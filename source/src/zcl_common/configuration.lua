@@ -1,3 +1,5 @@
+local TYPE_TABLE = "table"
+local TYPE_FUNCTION = "function"
 
 local function load_configuration(zcl)
 
@@ -57,17 +59,17 @@ local function load_configuration(zcl)
   local is_callable_type = require("runtime.capability_support").is_callable
 
   local function normalize_reportable_change(data_type, reportable_change)
-    if reportable_change == nil or (type(data_type) == "table" and data_type.is_discrete) then
+    if reportable_change == nil or (type(data_type) == TYPE_TABLE and data_type.is_discrete) then
       return nil
     end
 
-    if type(reportable_change) == "function" then
+    if type(reportable_change) == TYPE_FUNCTION then
       return reportable_change
     end
 
     -- SDK floats are constructed from sign/exponent/mantissa, so retain
     -- an already typed threshold instead of calling their constructor again.
-    if type(data_type) == "table" and type(reportable_change) == "table" and
+    if type(data_type) == TYPE_TABLE and type(reportable_change) == TYPE_TABLE and
       reportable_change.ID == data_type.ID then
       return reportable_change
     end
@@ -115,7 +117,7 @@ local function load_configuration(zcl)
   end
 
   function zcl.build_configured_attributes(zcl_clusters)
-    if type(zcl_clusters) ~= "table" then
+    if type(zcl_clusters) ~= TYPE_TABLE then
       return {}
     end
 
@@ -123,7 +125,7 @@ local function load_configuration(zcl)
     local seen = {}
 
     for _, mapping in ipairs(zcl_clusters) do
-      if type(mapping) == "table" then
+      if type(mapping) == TYPE_TABLE then
         local meta = zcl.mapping_meta(mapping)
         local item = meta and build_configured_attribute(meta) or nil
         if item ~= nil then
@@ -143,7 +145,7 @@ local function load_configuration(zcl)
   end
 
   function zcl.read_configured_attributes(device, zcl_clusters)
-    if type(zcl_clusters) ~= "table" then
+    if type(zcl_clusters) ~= TYPE_TABLE then
       return false
     end
 
@@ -151,7 +153,7 @@ local function load_configuration(zcl)
     local seen = {}
 
     for _, mapping in ipairs(zcl_clusters) do
-      if type(mapping) == "table" then
+      if type(mapping) == TYPE_TABLE then
         local meta = zcl.mapping_meta(mapping)
         if meta ~= nil and meta.read_on_configure and not meta.write_only and meta.name ~= "tuya_magic_packet" then
           local mapping_context = zcl.build_mapping_context(device, mapping, nil)
@@ -175,7 +177,7 @@ local function load_configuration(zcl)
   end
 
   local function read_tuya_magic_packet(device, zcl_clusters)
-    if type(zcl_clusters) ~= "table" then
+    if type(zcl_clusters) ~= TYPE_TABLE then
       return false
     end
 
@@ -183,7 +185,7 @@ local function load_configuration(zcl)
     local seen = {}
 
     for _, mapping in ipairs(zcl_clusters) do
-      local meta = type(mapping) == "table" and zcl.mapping_meta(mapping) or nil
+      local meta = type(mapping) == TYPE_TABLE and zcl.mapping_meta(mapping) or nil
       if meta ~= nil and meta.name == "tuya_magic_packet" then
         local mapping_context = zcl.build_mapping_context(device, mapping, nil)
         local endpoint = mapping_context and mapping_context.endpoint or nil
@@ -207,13 +209,13 @@ local function load_configuration(zcl)
   end
 
   function zcl.start_configuration(device, zcl_clusters)
-    if type(zcl_clusters) ~= "table" then
+    if type(zcl_clusters) ~= TYPE_TABLE then
       return false
     end
 
     local ias_configure_method = nil
     for _, mapping in ipairs(zcl_clusters) do
-      if type(mapping) == "table" then
+      if type(mapping) == TYPE_TABLE then
         local meta = zcl.mapping_meta(mapping)
         if meta ~= nil and meta.cluster_id == zcl.CLUSTER_IAS_ZONE then
           ias_configure_method = meta.ias_configure_method or zigbee_constants.IAS_ZONE_CONFIGURE_TYPE.AUTO_ENROLL_RESPONSE
@@ -222,13 +224,13 @@ local function load_configuration(zcl)
       end
     end
 
-    if ias_configure_method ~= nil and type(device.set_ias_zone_config_method) == "function" then
+    if ias_configure_method ~= nil and type(device.set_ias_zone_config_method) == TYPE_FUNCTION then
       device:set_ias_zone_config_method(ias_configure_method)
     end
 
     local manual_groups = reporting.groups(zcl, device, zcl_clusters)
     local configured = zcl.build_configured_attributes(zcl_clusters)
-    if #configured > 0 and type(device.add_configured_attribute) == "function" then
+    if #configured > 0 and type(device.add_configured_attribute) == TYPE_FUNCTION then
       for _, item in ipairs(configured) do
         if manual_groups[string.format("%04x:%04x", item.cluster, item.attribute)] then
           device:remove_configured_attribute(item.cluster, item.attribute)
@@ -243,7 +245,7 @@ local function load_configuration(zcl)
 
     local should_configure = #configured > 0 or ias_configure_method ~= nil
     local configured_any = false
-    if should_configure and type(device.configure) == "function" then
+    if should_configure and type(device.configure) == TYPE_FUNCTION then
       device:configure()
       configured_any = true
     end

@@ -1,339 +1,340 @@
-local function L(s)
-local I,ak,P,aa,aq,O,aP,aN,aG,ao,aO,W,E,aX,aA=require"st.capabilities",require"runtime.capability_metadata",require"runtime.capability_binding",require"runtime.battery_refresh",require"protocol.zcl.runtime.handlers.command_dispatch",require"st.zigbee.generated.zcl_clusters",require"st.zigbee.generated.types.ZclStatus",require"st.zigbee.data_types",require"st.zigbee.messages",require"st.zigbee.zcl",require"st.zigbee.zcl.frame_ctrl",require"st.zigbee.zcl.global_commands.default_response",require"st.zigbee.constants",require"log",require"zcl_common.on_off_ack"local ac=ak.by_emit_name.remote_action
-s.schedule_battery_refresh_after_button=aa.schedule_after_button
-local A,ad,v,z="__zcl_last_remote_action",5,{},{}
-local p
-local function r(b)
-if type(b)~="table"then
+local ae,F,o,h="number","string","function","table"
+local function O(u)
+local L,ao,S,ad,au,R,aT,aR,aK,as,aS,Z,H,bb,aE=require"st.capabilities",require"runtime.capability_metadata",require"runtime.capability_binding",require"runtime.battery_refresh",require"protocol.zcl.runtime.handlers.command_dispatch",require"st.zigbee.generated.zcl_clusters",require"st.zigbee.generated.types.ZclStatus",require"st.zigbee.data_types",require"st.zigbee.messages",require"st.zigbee.zcl",require"st.zigbee.zcl.frame_ctrl",require"st.zigbee.zcl.global_commands.default_response",require"st.zigbee.constants",require"log",require"zcl_common.on_off_ack"local ag=ao.by_emit_name.remote_action
+u.schedule_battery_refresh_after_button=ad.schedule_after_button
+local C,ah,x,B="__zcl_last_remote_action",5,{},{}
+local r
+local function t(b)
+if type(b)~=h then
 return nil
 end
-local K=b.address_header and
+local N=b.address_header and
 b.address_header.src_endpoint and
 b.address_header.src_endpoint.value or nil
-return s.normalize_endpoint(K)
+return u.normalize_endpoint(N)
 end
-local function N(b)
-if type(b)~="table"then
+local function Q(b)
+if type(b)~=h then
 return nil
 end
-local D=b.address_header and b.address_header.dest_addr or nil
-return D and D.value or nil
+local G=b.address_header and b.address_header.dest_addr or nil
+return G and G.value or nil
 end
-local function as(b)
-if type(b)~="table"then
+local function aw(b)
+if type(b)~=h then
 return nil
 end
-local n=b.body and b.body.zcl_header or nil
-local l=n and n.frame_ctrl or nil
-if l==nil or type(l.is_mfg_specific_set)~="function"or not l:is_mfg_specific_set()then
+local p=b.body and b.body.zcl_header or nil
+local m=p and p.frame_ctrl or nil
+if m==nil or type(m.is_mfg_specific_set)~=o or not m:is_mfg_specific_set()then
 return nil
 end
-local Y=n.mfg_code and n.mfg_code.value or nil
-return type(Y)=="number"and Y or nil
+local ab=p.mfg_code and p.mfg_code.value or nil
+return type(ab)==ae and ab or nil
 end
-local function Z(d)
-local aT=type(d)=="table"and type(d.get_model)=="function"and d:get_model()or nil
-return aT=="TS0041"or aT=="TS0041A"
+local function ac(d)
+local aX=type(d)==h and type(d.get_model)==o and d:get_model()or nil
+return aX=="TS0041"or aX=="TS0041A"
 end
-local function aj(b)
+local function an(b)
 return b and b.body and b.body.zcl_header and b.body.zcl_header.seqno and b.body.zcl_header.seqno.value or nil
 end
-local function B(b)
+local function D(b)
 return b and b.body and b.body.zcl_header and b.body.zcl_header.cmd and b.body.zcl_header.cmd.value or nil
 end
-local function T(d,g,e,aB)
-if type(e)~="string"or e==""then
+local function W(d,g,e,aF)
+if type(e)~=F or e==""then
 return false
 end
-local ay,aQ=table.concat({tostring(g or"main"),tostring(e),tostring(aB or"nil")},"|"),type(d)=="table"and d:get_field(A)or nil
-if aQ==ay then
+local aC,aU=table.concat({tostring(g or"main"),tostring(e),tostring(aF or"nil")},"|"),type(d)==h and d:get_field(C)or nil
+if aU==aC then
 return false
 end
-d:set_field(A,ay,{persist=false})return true
+d:set_field(C,aC,{persist=false})return true
 end
-local function M(d,h,g,e,aB)
-if not T(d,g,e,aB)then
+local function P(d,i,g,e,aF)
+if not W(d,g,e,aF)then
 return false,false
 end
-local aR=ac
-return P.emit_state(d,g,aR,e,{state_change=true}),true
+local aV=ag
+return S.emit_state(d,g,aV,e,{state_change=true}),true
 end
-local function af(aD)
-if type(aD)=="table"and aD.value~=nil then
-return aD.value
+local function aj(aH)
+if type(aH)==h and aH.value~=nil then
+return aH.value
 end
-return aD
+return aH
 end
-local function m(b,...)
-local u=b and b.body and b.body.zcl_body or nil
-if type(u)~="table"then
+local function n(b,...)
+local w=b and b.body and b.body.zcl_body or nil
+if type(w)~=h then
 return nil
 end
-for _,aW in ipairs{...}do
-local an=u[aW]local aL=af(an)if aL~=nil then
-return aL
+for _,ba in ipairs{...}do
+local ar=w[ba]local aP=aj(ar)if aP~=nil then
+return aP
 end
 end
 return nil
 end
-local function J(d,h,b,e,g)
-if type(h)~="table"or h.advanced_remote~=true or type(e)~="string"then
+local function M(d,i,b,e,g)
+if type(i)~=h or i.advanced_remote~=true or type(e)~=F then
 return false
 end
-local aw=g or"main"M(d,h,aw,e,aj(b))p(d,b,B(b)or 0)return true
+local aA=g or"main"P(d,i,aA,e,an(b))r(d,b,D(b)or 0)return true
 end
-local function f(d,h,b)
-if type(h)~="table"or h.advanced_remote~=true then
+local function f(d,i,b)
+if type(i)~=h or i.advanced_remote~=true then
 return false
 end
-local c,a=b and b.address_header and b.address_header.cluster and b.address_header.cluster.value or nil,B(b)
-if type(c)~="number"or type(a)~="number"then
+local c,a=b and b.address_header and b.address_header.cluster and b.address_header.cluster.value or nil,D(b)
+if type(c)~=ae or type(a)~=ae then
 return false
 end
 local e
-if c==s.CLUSTER_ON_OFF then
-e=({[0]="off",[1]="on",[2]="toggle"})[a]elseif c==s.CLUSTER_LEVEL_CONTROL then
+if c==u.CLUSTER_ON_OFF then
+e=({[0]="off",[1]="on",[2]="toggle"})[a]elseif c==u.CLUSTER_LEVEL_CONTROL then
 if a==0 or a==4 then
 e="brightness_move_to_level"elseif a==1 or a==5 then
-local j=m(b,"move_mode","movemode","mode")if j==0 or j=="up"then
-e="brightness_move_up"elseif j==1 or j=="down"then
+local k=n(b,"move_mode","movemode","mode")if k==0 or k=="up"then
+e="brightness_move_up"elseif k==1 or k=="down"then
 e="brightness_move_down"end
 elseif a==2 or a==6 then
-local t=m(b,"step_mode","stepmode","mode")if t==0 or t=="up"then
-e="brightness_step_up"elseif t==1 or t=="down"then
+local v=n(b,"step_mode","stepmode","mode")if v==0 or v=="up"then
+e="brightness_step_up"elseif v==1 or v=="down"then
 e="brightness_step_down"end
 elseif a==3 or a==7 then
 e="brightness_stop"end
-elseif c==s.CLUSTER_COLOR_CONTROL then
+elseif c==u.CLUSTER_COLOR_CONTROL then
 if a==6 then
 e="move_to_hue_and_saturation"elseif a==7 then
 e="color_move"elseif a==1 then
-local j=m(b,"move_mode","movemode","mode")if j==0 or j=="stop"then
-e="hue_stop"elseif j==1 or j=="up"then
-e="hue_move"elseif j==3 or j=="down"then
+local k=n(b,"move_mode","movemode","mode")if k==0 or k=="stop"then
+e="hue_stop"elseif k==1 or k=="up"then
+e="hue_move"elseif k==3 or k=="down"then
 e="hue_down"end
 elseif a==71 then
 e="hue_stop"elseif a==10 then
 e="color_temperature_move"elseif a==75 then
-local j=m(b,"move_mode","movemode","mode")if j==0 or j=="stop"then
-e="color_temperature_stop"elseif j==3 or j=="down"then
-e="color_temperature_move_down"elseif j==1 or j=="up"then
+local k=n(b,"move_mode","movemode","mode")if k==0 or k=="stop"then
+e="color_temperature_stop"elseif k==3 or k=="down"then
+e="color_temperature_move_down"elseif k==1 or k=="up"then
 e="color_temperature_move_up"end
 elseif a==76 then
-local t=m(b,"step_mode","stepmode","mode")if t==3 or t=="down"then
-e="color_temperature_step_down"elseif t==1 or t=="up"then
+local v=n(b,"step_mode","stepmode","mode")if v==3 or v=="down"then
+e="color_temperature_step_down"elseif v==1 or v=="up"then
 e="color_temperature_step_up"end
 end
-elseif c==ad then
-local C=m(b,"sceneid","scene_id")if a==0 then
-e=C~=nil and("add_"..tostring(C))or"add"elseif a==2 then
-e=C~=nil and("remove_"..tostring(C))or"remove"elseif a==3 then
+elseif c==ah then
+local E=n(b,"sceneid","scene_id")if a==0 then
+e=E~=nil and("add_"..tostring(E))or"add"elseif a==2 then
+e=E~=nil and("remove_"..tostring(E))or"remove"elseif a==3 then
 e="remove_all"elseif a==4 then
-e=C~=nil and("store_"..tostring(C))or"store"elseif a==5 then
-e=C~=nil and("recall_"..tostring(C))or"recall"end
+e=E~=nil and("store_"..tostring(E))or"store"elseif a==5 then
+e=E~=nil and("recall_"..tostring(E))or"recall"end
 end
-if type(e)~="string"then
+if type(e)~=F then
 return false
 end
-local g="main"return J(d,h,b,e,g)
+local g="main"return M(d,i,b,e,g)
 end
-local function V(ag,c,a)
+local function Y(ak,c,a)
 if c==nil or a==nil then
 return false
 end
-ag[c]=ag[c]or{}if ag[c][a]then
+ak[c]=ak[c]or{}if ak[c][a]then
 return false
 end
-ag[c][a]=true
+ak[c][a]=true
 return true
 end
-function p(d,b,a)
-if type(d)~="table"or type(b)~="table"then
+function r(d,b,a)
+if type(d)~=h or type(b)~=h then
 return false
 end
-local n=b.body and b.body.zcl_header or nil
-local l=n and n.frame_ctrl or nil
-if l~=nil and type(l.is_disable_default_response_set)=="function"and l:is_disable_default_response_set()then
+local p=b.body and b.body.zcl_header or nil
+local m=p and p.frame_ctrl or nil
+if m~=nil and type(m.is_disable_default_response_set)==o and m:is_disable_default_response_set()then
 return false
 end
-local D=N(b)if D~=nil and D>=65528 then
+local G=Q(b)if G~=nil and G>=65528 then
 return false
 end
-local c,aH,i,aF=b.address_header and b.address_header.cluster and b.address_header.cluster.value or nil,b.address_header and b.address_header.src_addr and b.address_header.src_addr.value or nil,b.address_header and b.address_header.src_endpoint and b.address_header.src_endpoint.value or nil,b.address_header and b.address_header.dest_endpoint and b.address_header.dest_endpoint.value or E.HUB.ENDPOINT
+local c,aL,j,aJ=b.address_header and b.address_header.cluster and b.address_header.cluster.value or nil,b.address_header and b.address_header.src_addr and b.address_header.src_addr.value or nil,b.address_header and b.address_header.src_endpoint and b.address_header.src_endpoint.value or nil,b.address_header and b.address_header.dest_endpoint and b.address_header.dest_endpoint.value or H.HUB.ENDPOINT
 
 
 
-if c==nil or aH==nil or i==nil then
+if c==nil or aL==nil or j==nil then
 return false
 end
-local x=aO(16)if l~=nil and type(l.get_direction)=="function"and l:get_direction()==0 then
-x:set_direction()end
-if l~=nil and type(l.is_mfg_specific_set)=="function"and l:is_mfg_specific_set()then
-x:set_mfg_specific()end
-local az={cmd=aN.ZCLCommandId(W.DEFAULT_RESPONSE_ID),frame_ctrl=x,seqno=n and n.seqno or nil}if n and n.mfg_code~=nil then
-az.mfg_code=n.mfg_code
+local z=aS(16)if m~=nil and type(m.get_direction)==o and m:get_direction()==0 then
+z:set_direction()end
+if m~=nil and type(m.is_mfg_specific_set)==o and m:is_mfg_specific_set()then
+z:set_mfg_specific()end
+local aD={cmd=aR.ZCLCommandId(Z.DEFAULT_RESPONSE_ID),frame_ctrl=z,seqno=p and p.seqno or nil}if p and p.mfg_code~=nil then
+aD.mfg_code=p.mfg_code
 end
-local aV=W.DefaultResponse(a,aP.SUCCESS)d:send(aG.ZigbeeMessageTx{address_header=aG.AddressHeader(E.HUB.ADDR,aF,aH,i,E.HA_PROFILE_ID,c),body=ao.ZclMessageBody{zcl_header=ao.ZclHeader(az),zcl_body=aV}})return true
+local aZ=Z.DefaultResponse(a,aT.SUCCESS)d:send(aK.ZigbeeMessageTx{address_header=aK.AddressHeader(H.HUB.ADDR,aJ,aL,j,H.HA_PROFILE_ID,c),body=as.ZclMessageBody{zcl_header=as.ZclHeader(aD),zcl_body=aZ}})return true
 end
-s.send_default_response=p
-local function S(k)
-if type(k)=="table"and(k.raw_value~=nil or
-k.typed_value~=nil or
-k.attribute_id~=nil)then
-return k
+u.send_default_response=r
+local function V(l)
+if type(l)==h and(l.raw_value~=nil or
+l.typed_value~=nil or
+l.attribute_id~=nil)then
+return l
 end
-local H=type(k)=="table"and k.value or k
-return{raw_value=H,typed_value=k}
+local K=type(l)==h and l.value or l
+return{raw_value=K,typed_value=l}
 end
-local function F(d,q,c,a,b)
-local i,Y,G,ap,aS=r(b),as(b),{},false,s.build_mapping_index(q)
-if aS==nil then
-return ap
+local function I(d,s,c,a,b)
+local j,ab,J,at,aW=t(b),aw(b),{},false,u.build_mapping_index(s)
+if aW==nil then
+return at
 end
-local ai=aS.by_cluster_attribute[c]if ai==nil then
-return ap
+local am=aW.by_cluster_attribute[c]if am==nil then
+return at
 end
-local aM={}for _,an in pairs(ai)do
-for _,w in ipairs(s.collect_matching_entries(an,d,{zb_rx=b,endpoint=i,src_endpoint=i,command_id=a,mfg_code=Y}))do
-if not aM[w]then
-aM[w]=true
-local X=s.mapping_meta(w)if X~=nil and X.command_id==a and X.command_extractor~=nil then
-local k=S(X.command_extractor(b,d,w))local y=k.attribute_id or w.attribute_id
-if y~=nil and G[y]==nil then
-G[y]=k
-end
-end
+local aQ={}for _,ar in pairs(am)do
+for _,y in ipairs(u.collect_matching_entries(ar,d,{zb_rx=b,endpoint=j,src_endpoint=j,command_id=a,mfg_code=ab}))do
+if not aQ[y]then
+aQ[y]=true
+local aa=u.mapping_meta(y)if aa~=nil and aa.command_id==a and aa.command_extractor~=nil then
+local l=V(aa.command_extractor(b,d,y))local A=l.attribute_id or y.attribute_id
+if A~=nil and J[A]==nil then
+J[A]=l
 end
 end
 end
-for aE,k in pairs(G)do
-if s.apply_attribute(d,q,c,aE,k.raw_value,{zb_rx=b,endpoint=i,src_endpoint=i,command_id=a,mfg_code=Y,typed_value=k.typed_value})then
-ap=true
 end
 end
-return ap
-end
-function s.register_cluster_command_handler(c,a,U)
-if c==nil or a==nil or type(U)~="function"then
-aX.warn(string.format("skip invalid zcl cluster command handler registration cluster=%s command=%s handler=%s",tostring(c),tostring(a),type(U)))return nil
-end
-v[c]=v[c]or{}v[c][a]=U
-return U
-end
-function s.register_cluster_commands_from_mappings(q)
-if type(q)~="table"then
-return q
-end
-for _,w in ipairs(q)do
-if type(w)=="table"then
-local X=s.mapping_meta(w)if X~=nil and X.cluster_id~=nil and X.command_id~=nil and X.command_extractor~=nil then
-V(z,X.cluster_id,X.command_id)end
+for aI,l in pairs(J)do
+if u.apply_attribute(d,s,c,aI,l.raw_value,{zb_rx=b,endpoint=j,src_endpoint=j,command_id=a,mfg_code=ab,typed_value=l.typed_value})then
+at=true
 end
 end
-return q
+return at
 end
-function s.build_zigbee_cluster_handlers(Q)
-local o={}for c,aI in pairs(z)do
-o[c]=o[c]or{}for a,_ in pairs(aI)do
-o[c][a]=function(_,d,b)
-local h=Q(d)if h==nil or h.zcl_clusters==nil then
+function u.register_cluster_command_handler(c,a,X)
+if c==nil or a==nil or type(X)~=o then
+bb.warn(string.format("skip invalid zcl cluster command handler registration cluster=%s command=%s handler=%s",tostring(c),tostring(a),type(X)))return nil
+end
+x[c]=x[c]or{}x[c][a]=X
+return X
+end
+function u.register_cluster_commands_from_mappings(s)
+if type(s)~=h then
+return s
+end
+for _,y in ipairs(s)do
+if type(y)==h then
+local aa=u.mapping_meta(y)if aa~=nil and aa.cluster_id~=nil and aa.command_id~=nil and aa.command_extractor~=nil then
+Y(B,aa.cluster_id,aa.command_id)end
+end
+end
+return s
+end
+function u.build_zigbee_cluster_handlers(T)
+local q={}for c,aM in pairs(B)do
+q[c]=q[c]or{}for a,_ in pairs(aM)do
+q[c][a]=function(_,d,b)
+local i=T(d)if i==nil or i.zcl_clusters==nil then
 return
 end
-return F(d,h.zcl_clusters,c,a,b)
+return I(d,i.zcl_clusters,c,a,b)
 end
 end
 end
-for c,ar in pairs(v)do
-o[c]=o[c]or{}for a,U in pairs(ar)do
-o[c][a]=function(_,d,b)
-local h=Q(d)if h==nil or h.zcl_clusters==nil then
+for c,av in pairs(x)do
+q[c]=q[c]or{}for a,X in pairs(av)do
+q[c][a]=function(_,d,b)
+local i=T(d)if i==nil or i.zcl_clusters==nil then
 return
 end
-local ae
-if z[c]~=nil and z[c][a]then
-ae=function()
-return F(d,h.zcl_clusters,c,a,b)
+local ai
+if B[c]~=nil and B[c][a]then
+ai=function()
+return I(d,i.zcl_clusters,c,a,b)
 end
 end
-return aq.dispatch(function()
-return U(d,h,b)
-end,ae)
+return au.dispatch(function()
+return X(d,i,b)
+end,ai)
 end
 end
 end
-return o
+return q
 end
-function s.build_zigbee_global_handlers(Q)
-return require"zcl_common.reporting".global_handlers(s,{[s.CLUSTER_ON_OFF]={
+function u.build_zigbee_global_handlers(T)
+return require"zcl_common.reporting".global_handlers(u,{[u.CLUSTER_ON_OFF]={
 [11]=function(_,d,b)
-local az=b.body.zcl_header
-local aC=az.frame_ctrl
-if aC:is_cluster_specific_set()or aC:is_mfg_specific_set()or aC:get_direction()~=1 then return end
-local K=r(b)local G,av=aA.get(d,K),b.body.zcl_body
-if G==nil or G.command~=av.cmd.value
-or G.profile~=b.address_header.profile.value then return end
-local h=Q(d)local at=h and h.zcl_clusters
-local aJ,aK={zb_rx=b,endpoint=K,src_endpoint=K,zcl_clusters=at,command_result=true},false
-for _,w in ipairs(s.find_mappings(at,s.CLUSTER_ON_OFF,s.ATTR_ON_OFF,d,aJ))do
-if w==G.mapping then aK=true;break end
+local aD=b.body.zcl_header
+local aG=aD.frame_ctrl
+if aG:is_cluster_specific_set()or aG:is_mfg_specific_set()or aG:get_direction()~=1 then return end
+local N=t(b)local J,az=aE.get(d,N),b.body.zcl_body
+if J==nil or J.command~=az.cmd.value
+or J.profile~=b.address_header.profile.value then return end
+local i=T(d)local ax=i and i.zcl_clusters
+local aN,aO={zb_rx=b,endpoint=N,src_endpoint=N,zcl_clusters=ax,command_result=true},false
+for _,y in ipairs(u.find_mappings(ax,u.CLUSTER_ON_OFF,u.ATTR_ON_OFF,d,aN))do
+if y==J.mapping then aO=true;break end
 end
-aA.clear(d,K)if not aK or av.status.value~=aP.SUCCESS then return end
-s.apply_attribute(d,at,s.CLUSTER_ON_OFF,s.ATTR_ON_OFF,av.cmd.value==1,aJ)
+aE.clear(d,N)if not aO or az.status.value~=aT.SUCCESS then return end
+u.apply_attribute(d,ax,u.CLUSTER_ON_OFF,u.ATTR_ON_OFF,az.cmd.value==1,aN)
 end
 }})
 end
-s.register_cluster_command_handler(s.CLUSTER_IAS_ZONE,1,function(d,h,b)
-local q=h and h.zcl_clusters or nil
-if not s.has_cluster(q,s.CLUSTER_IAS_ZONE)then
+u.register_cluster_command_handler(u.CLUSTER_IAS_ZONE,1,function(d,i,b)
+local s=i and i.zcl_clusters or nil
+if not u.has_cluster(s,u.CLUSTER_IAS_ZONE)then
 return false
 end
-local i=r(b)if i==nil then
+local j=t(b)if j==nil then
 return false
 end
-if type(h.ias_zone_enroll_response)=="function"then
-return h.ias_zone_enroll_response(d,b)~=false
+if type(i.ias_zone_enroll_response)==o then
+return i.ias_zone_enroll_response(d,b)~=false
 end
-local ah=O.IASZone.server.commands.ZoneEnrollResponse(d,O.IASZone.types.EnrollResponseCode(0),0)d:send(ah:to_endpoint(i))return true
+local al=R.IASZone.server.commands.ZoneEnrollResponse(d,R.IASZone.types.EnrollResponseCode(0),0)d:send(al:to_endpoint(j))return true
 end)
-local function R(d,h,b)
-local u=b and b.body and b.body.zcl_body or nil
-local H
-local i,aB,a=r(b),aj(b),B(b)or 253
-if type(u)=="table"then
-if u.value~=nil then
-H=u.value.value or u.value
-elseif type(u.body_bytes)=="string"and #u.body_bytes>=1 then
-H=string.byte(u.body_bytes,1)end
+local function U(d,i,b)
+local w=b and b.body and b.body.zcl_body or nil
+local K
+local j,aF,a=t(b),an(b),D(b)or 253
+if type(w)==h then
+if w.value~=nil then
+K=w.value.value or w.value
+elseif type(w.body_bytes)==F and #w.body_bytes>=1 then
+K=string.byte(w.body_bytes,1)end
 end
-if type(h)=="table"and h.advanced_remote==true then
-local ax=a==252 and{[0]="rotate_right",[1]="rotate_left"}or{[0]="single",[1]="double",[2]="hold"}local base_action=ax[H]if base_action~=nil then
-local g,am,e="main",i,base_action
+if type(i)==h and i.advanced_remote==true then
+local aB=a==252 and{[0]="rotate_right",[1]="rotate_left"}or{[0]="single",[1]="double",[2]="hold"}local base_action=aB[K]if base_action~=nil then
+local g,aq,e="main",j,base_action
 
-e=am~=nil and(tostring(am).."_"..base_action)or base_action
-M(d,h,g,e,aB)end
-p(d,b,a)return true
+e=aq~=nil and(tostring(aq).."_"..base_action)or base_action
+P(d,i,g,e,aF)end
+r(d,b,a)return true
 end
-local al=({[0]=I.button.button.pushed{state_change=true},[1]=I.button.button.double{state_change=true},[2]=I.button.button.held{state_change=true}})[H]if al==nil then
+local ap=({[0]=L.button.button.pushed{state_change=true},[1]=L.button.button.double{state_change=true},[2]=L.button.button.held{state_change=true}})[K]if ap==nil then
 return false
 end
-local g="main"if not Z(d)and i~=nil and type(d.get_component_id_for_endpoint)=="function"then
-local au=d:get_component_id_for_endpoint(i)if type(au)=="string"and au~=""then
-g=au
+local g="main"if not ac(d)and j~=nil and type(d.get_component_id_for_endpoint)==o then
+local ay=d:get_component_id_for_endpoint(j)if type(ay)==F and ay~=""then
+g=ay
 end
 end
-if type(d.supports_capability_by_id)=="function"and not d:supports_capability_by_id(I.button.ID,g)then
+if type(d.supports_capability_by_id)==o and not d:supports_capability_by_id(L.button.ID,g)then
 g="main"end
-d:emit_component_event({id=g},al)aa.schedule_after_button(d)p(d,b,a)return true
+d:emit_component_event({id=g},ap)ad.schedule_after_button(d)r(d,b,a)return true
 end
 for _,a in ipairs{253,252}do
-s.register_cluster_command_handler(s.CLUSTER_ON_OFF,a,R)end
+u.register_cluster_command_handler(u.CLUSTER_ON_OFF,a,U)end
 for _,a in ipairs{0,1,2,3,64}do
-s.register_cluster_command_handler(s.CLUSTER_ON_OFF,a,f)end
+u.register_cluster_command_handler(u.CLUSTER_ON_OFF,a,f)end
 for _,a in ipairs{0,1,2,3,4,5,6,7}do
-s.register_cluster_command_handler(s.CLUSTER_LEVEL_CONTROL,a,f)end
+u.register_cluster_command_handler(u.CLUSTER_LEVEL_CONTROL,a,f)end
 for _,a in ipairs{0,1,2,3,5,6,7,10,67,68,71,75,76}do
-s.register_cluster_command_handler(s.CLUSTER_COLOR_CONTROL,a,f)end
+u.register_cluster_command_handler(u.CLUSTER_COLOR_CONTROL,a,f)end
 for _,a in ipairs{0,2,3,4,5}do
-s.register_cluster_command_handler(ad,a,f)end
+u.register_cluster_command_handler(ah,a,f)end
 end
-return L
+return O

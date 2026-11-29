@@ -14133,8 +14133,8 @@
     "sber202TemperatureThreshold",
     true,
     "sber_202_temperature_threshold",
-    -200,
-    200,
+    10,
+    100,
     1,
     "°C"
   ],
@@ -15906,8 +15906,8 @@
     "sberThermTemperatureThreshold",
     true,
     "sber_therm_temperature_threshold",
-    -200,
-    200,
+    10,
+    85,
     1,
     "C"
   ],

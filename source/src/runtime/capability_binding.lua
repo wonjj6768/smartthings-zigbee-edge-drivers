@@ -1,3 +1,5 @@
+local TYPE_TABLE = "table"
+local TYPE_STRING = "string"
 local capabilities = require "st.capabilities"
 local custom_capabilities = require "runtime.capability_metadata"
 local capability_support = require "runtime.capability_support"
@@ -10,7 +12,7 @@ local MAIN_COMPONENT = "main"
 local REFRESHED_DEFINITIONS = {}
 
 local function device_name(device)
-  if type(device) ~= "table" then
+  if type(device) ~= TYPE_TABLE then
     return "device"
   end
 
@@ -33,11 +35,11 @@ local function emit_event(device, component_id, event)
 end
 
 local function resolve_metadata(reference)
-  if type(reference) == "table" then
+  if type(reference) == TYPE_TABLE then
     return reference
   end
 
-  if type(reference) ~= "string" or reference == "" then
+  if type(reference) ~= TYPE_STRING or reference == "" then
     return nil
   end
 
@@ -45,7 +47,7 @@ local function resolve_metadata(reference)
 end
 
 local function ensure_definition_loaded(capability_id)
-  if type(capability_id) ~= "string" or capability_id == "" then
+  if type(capability_id) ~= TYPE_STRING or capability_id == "" then
     return false
   end
 
@@ -64,7 +66,7 @@ local function ensure_definition_loaded(capability_id)
 end
 
 local function resolve_attribute(metadata, attribute_name)
-  if type(metadata) ~= "table" then
+  if type(metadata) ~= TYPE_TABLE then
     return nil, nil
   end
 
@@ -72,7 +74,7 @@ local function resolve_attribute(metadata, attribute_name)
 
   local capability = capabilities[metadata.capability_id]
   local attribute = capability and capability[attribute_name] or nil
-  if not is_callable(attribute) and capability and type(capability.attributes) == "table" then
+  if not is_callable(attribute) and capability and type(capability.attributes) == TYPE_TABLE then
     attribute = capability.attributes[attribute_name]
   end
 
@@ -80,7 +82,7 @@ local function resolve_attribute(metadata, attribute_name)
 end
 
 local function log_missing_binding(device, metadata, reason)
-  if type(device) ~= "table" or type(metadata) ~= "table" then
+  if type(device) ~= TYPE_TABLE or type(metadata) ~= TYPE_TABLE then
     return
   end
 
@@ -108,10 +110,10 @@ local function build_payload(metadata, value, options)
   if metadata.kind == "numeric" then
     local payload = { value = value }
     local unit = options.unit
-    if type(unit) ~= "string" or unit == "" then
+    if type(unit) ~= TYPE_STRING or unit == "" then
       unit = metadata.event_unit or (metadata.default_range and metadata.default_range.unit or nil)
     end
-    if type(unit) == "string" and unit ~= "" then
+    if type(unit) == TYPE_STRING and unit ~= "" then
       payload.unit = unit
     end
     return payload
@@ -136,7 +138,7 @@ function binding.emit_state(device, component_id, reference, value, options)
     return false
   end
 
-  if metadata.kind == "enum" and (type(value) ~= "string" or value == "") then
+  if metadata.kind == "enum" and (type(value) ~= TYPE_STRING or value == "") then
     return false
   end
 

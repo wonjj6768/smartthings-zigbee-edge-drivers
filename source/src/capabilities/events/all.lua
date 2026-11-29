@@ -1,3 +1,6 @@
+local TYPE_STRING = "string"
+local TYPE_NUMBER = "number"
+local TYPE_TABLE = "table"
 
 local capabilities = require "st.capabilities"
 local custom_capabilities = require "runtime.capability_metadata"
@@ -17,7 +20,7 @@ local function resolve_capability_attribute(capability_id, attribute_name)
   local capability = capabilities[capability_id]
   local attribute = capability and capability[attribute_name] or nil
 
-  if not is_callable(attribute) and capability and type(capability.attributes) == "table" then
+  if not is_callable(attribute) and capability and type(capability.attributes) == TYPE_TABLE then
     attribute = capability.attributes[attribute_name]
   end
 
@@ -25,18 +28,18 @@ local function resolve_capability_attribute(capability_id, attribute_name)
 end
 
 local function resolve_numeric_value_limit(attribute, key)
-  if type(attribute) ~= "table" or type(attribute.schema) ~= "table" then
+  if type(attribute) ~= TYPE_TABLE or type(attribute.schema) ~= TYPE_TABLE then
     return nil
   end
 
   local schema = attribute.schema
-  if type(schema.properties) ~= "table" or type(schema.properties.value) ~= "table" then
+  if type(schema.properties) ~= TYPE_TABLE or type(schema.properties.value) ~= TYPE_TABLE then
     return nil
   end
 
   local value_schema = schema.properties.value
   local limit_key = key or "maximum"
-  if type(value_schema[limit_key]) == "number" then
+  if type(value_schema[limit_key]) == TYPE_NUMBER then
     return value_schema[limit_key]
   end
 
@@ -44,19 +47,19 @@ local function resolve_numeric_value_limit(attribute, key)
 end
 
 local function supports_capability(device, capability_id)
-  if type(device) ~= "table" or type(capability_id) ~= "string" then
+  if type(device) ~= TYPE_TABLE or type(capability_id) ~= TYPE_STRING then
     return false
   end
 
   local components = device.profile and device.profile.components or nil
-  local main = type(components) == "table" and components.main or nil
-  local capability_list = type(main) == "table" and main.capabilities or nil
-  if type(capability_list) ~= "table" then
+  local main = type(components) == TYPE_TABLE and components.main or nil
+  local capability_list = type(main) == TYPE_TABLE and main.capabilities or nil
+  if type(capability_list) ~= TYPE_TABLE then
     return false
   end
 
   for _, capability in ipairs(capability_list) do
-    if type(capability) == "table" and capability.id == capability_id then
+    if type(capability) == TYPE_TABLE and capability.id == capability_id then
       return true
     end
   end
@@ -65,7 +68,7 @@ local function supports_capability(device, capability_id)
 end
 
 local function format_power_response_time(epoch)
-  if type(epoch) ~= "number" or epoch <= 0 then
+  if type(epoch) ~= TYPE_NUMBER or epoch <= 0 then
     return LAST_POWER_RESPONSE_WAITING_TEXT
   end
 
@@ -74,7 +77,7 @@ end
 
 local function last_power_response_event(device)
   local definition = last_power_response_time_definition
-  if type(definition) ~= "table" or not supports_capability(device, definition.capability_id) then
+  if type(definition) ~= TYPE_TABLE or not supports_capability(device, definition.capability_id) then
     return nil
   end
 
@@ -84,7 +87,7 @@ local function last_power_response_event(device)
   end
 
   local epoch = os.time()
-  if type(epoch) == "number" then
+  if type(epoch) == TYPE_NUMBER then
     device:set_field(LAST_POWER_RESPONSE_AT_FIELD, epoch, { persist = false })
   end
 
@@ -94,7 +97,7 @@ local function last_power_response_event(device)
 end
 
 local function log_missing_custom_binding(device, definition, reason)
-  if type(device) ~= "table" or type(definition) ~= "table" then
+  if type(device) ~= TYPE_TABLE or type(definition) ~= TYPE_TABLE then
     return
   end
 
@@ -124,7 +127,7 @@ function emit.all(...)
     for _, emitter in ipairs(emitters) do
       if type(emitter) == "function" then
         local event = emitter(device, value, dp_info, mapping_context)
-        if type(event) == "table" and event[1] ~= nil then
+        if type(event) == TYPE_TABLE and event[1] ~= nil then
           for _, item in ipairs(event) do
             events[#events + 1] = item
           end
@@ -296,7 +299,7 @@ end
 
 function emit.humidity()
   return function(_, value)
-    if type(value) == "number" and value >= 0 and value <= 100 then
+    if type(value) == TYPE_NUMBER and value >= 0 and value <= 100 then
       return capabilities.relativeHumidityMeasurement.humidity({ value = value })
     end
   end
@@ -372,16 +375,16 @@ function emit.pm25()
 end
 
 local function explicit_component_id(context)
-  if type(context) ~= "table" then
+  if type(context) ~= TYPE_TABLE then
     return nil
   end
 
-  if type(context.component_id) == "string" and context.component_id ~= "" then
+  if type(context.component_id) == TYPE_STRING and context.component_id ~= "" then
     return context.component_id
   end
 
-  if type(context.component) == "table"
-    and type(context.component.id) == "string"
+  if type(context.component) == TYPE_TABLE
+    and type(context.component.id) == TYPE_STRING
     and context.component.id ~= "" then
     return context.component.id
   end
@@ -390,7 +393,7 @@ local function explicit_component_id(context)
 end
 
 local function mapped_component_id(context)
-  if type(context) == "table" and type(context.component) == "string" and context.component ~= "" then
+  if type(context) == TYPE_TABLE and type(context.component) == TYPE_STRING and context.component ~= "" then
     return context.component
   end
 
@@ -550,26 +553,26 @@ local function emit_numeric_custom(definition)
     local _, attribute_fn = resolve_capability_attribute(definition.capability_id, definition.attribute_name)
     local schema_minimum = resolve_numeric_value_limit(attribute_fn, "minimum")
     local schema_maximum = resolve_numeric_value_limit(attribute_fn)
-    if type(schema_minimum) == "number" then
-      if type(minimum) ~= "number" or schema_minimum > minimum then
+    if type(schema_minimum) == TYPE_NUMBER then
+      if type(minimum) ~= TYPE_NUMBER or schema_minimum > minimum then
         minimum = schema_minimum
       end
     end
-    if type(schema_maximum) == "number" then
-      if type(maximum) ~= "number" or schema_maximum < maximum then
+    if type(schema_maximum) == TYPE_NUMBER then
+      if type(maximum) ~= TYPE_NUMBER or schema_maximum < maximum then
         maximum = schema_maximum
       end
     end
 
-    if type(minimum) == "number" and clamped < minimum then
+    if type(minimum) == TYPE_NUMBER and clamped < minimum then
       clamped = minimum
     end
-    if type(maximum) == "number" and clamped > maximum then
+    if type(maximum) == TYPE_NUMBER and clamped > maximum then
       clamped = maximum
     end
 
     local capability = capabilities[definition.capability_id]
-    if not is_callable(attribute_fn) and capability and type(capability.attributes) == "table" then
+    if not is_callable(attribute_fn) and capability and type(capability.attributes) == TYPE_TABLE then
       attribute_fn = capability.attributes[definition.attribute_name]
     end
     if not is_callable(attribute_fn) then
@@ -592,7 +595,7 @@ end
 
 local function emit_enum_custom(definition)
   return function(device, value)
-    if type(value) == "boolean" and type(definition.supported_values) == "table" then
+    if type(value) == "boolean" and type(definition.supported_values) == TYPE_TABLE then
       local has_on = false
       local has_off = false
       local has_normal = false
@@ -617,7 +620,7 @@ local function emit_enum_custom(definition)
       end
     end
 
-    if type(value) ~= "string" or value == "" then
+    if type(value) ~= TYPE_STRING or value == "" then
       return
     end
 
@@ -637,7 +640,7 @@ end
 
 local function emit_text_custom(definition, options)
   return function(device, value)
-    if type(value) ~= "string" or (value == "" and not (options and options.allow_empty)) then
+    if type(value) ~= TYPE_STRING or (value == "" and not (options and options.allow_empty)) then
       return
     end
 
@@ -680,7 +683,7 @@ end
 
 function emit.driver_message()
   return function(device, value)
-    if type(value) == "string" and value ~= "" then
+    if type(value) == TYPE_STRING and value ~= "" then
       local definition = custom_capabilities.driver_message
       local capability, attribute_fn = resolve_capability_attribute(definition.capability_id, definition.attribute_name)
       if not is_callable(attribute_fn) then

@@ -1,82 +1,83 @@
-local function m(G)
-local H,F,t,E=require"capabilities.events.all",require"st.zigbee.data_types",require"st.zigbee.constants",require"st.utils.safe_xy_to_hsv"
-local function l(f,A)
-if type(f)~="table"then
+local i,g,B="table","function","number"
+local function o(J)
+local K,I,v,H=require"capabilities.events.all",require"st.zigbee.data_types",require"st.zigbee.constants",require"st.utils.safe_xy_to_hsv"
+local function n(f,D)
+if type(f)~=i then
 f={}end
-if type(A)~="table"then
+if type(D)~=i then
 return f
 end
-for D,b in pairs(A)do
-f[D]=b
-end
-return f
-end
-local function k(f,a)
-if type(f)~="table"or type(a)~="table"then
-return f
-end
-for D,b in pairs(a)do
-if f[D]==nil then
-f[D]=b
-end
+for G,b in pairs(D)do
+f[G]=b
 end
 return f
 end
-local function x(C,...)
-local o=H[C]if type(o)=="function"then
-return o(...)end
+local function m(f,a)
+if type(f)~=i or type(a)~=i then
+return f
+end
+for G,b in pairs(a)do
+if f[G]==nil then
+f[G]=b
+end
+end
+return f
+end
+local function z(F,...)
+local q=K[F]if type(q)==g then
+return q(...)end
 return nil
 end
-local function j(c,i)
+local function l(c,k)
 local d={}if type(c)=="string"then
 d.name=c
 else
-l(d,c)end
-l(d,i)return d
+n(d,c)end
+n(d,k)return d
 end
-local function u(B)
+local function w(E)
 return{
 from=function(b)
-if type(b)=="table"then
-if B==1 then
-if type(b.is_alarm1_set)=="function"and b:is_alarm1_set()then
+if type(b)==i then
+if E==1 then
+if type(b.is_alarm1_set)==g and b:is_alarm1_set()then
 return true
 end
-if type(b.is_alarm2_set)=="function"and b:is_alarm2_set()then
+if type(b.is_alarm2_set)==g and b:is_alarm2_set()then
 return true
 end
-elseif B==4 and type(b.is_tamper_set)=="function"then
+elseif E==4 and type(b.is_tamper_set)==g then
 return b:is_tamper_set()elseif b.value~=nil then
 b=b.value
 else
 return b
 end
 end
-if type(b)~="number"then
+if type(b)~=B then
 return b
 end
-return(b&B)~=0
+return(b&E)~=0
 end
 }
 end
-local function g(y)
-local h=y and y.body and y.body.zcl_body and y.body.zcl_body.zone_status or nil
-if h==nil then
+local function h(A)
+local j=A and A.body and A.body.zcl_body and A.body.zcl_body.zone_status or nil
+if j==nil then
 return nil
 end
-return{raw_value=h.value or h,typed_value=h}
+return{raw_value=j.value or j,typed_value=j}
 end
-local function n(s,r,p)
-return{minimum_interval=s,maximum_interval=r,reportable_change=p,read_on_configure=true}
+local function p(u,t,r)
+return{minimum_interval=u,maximum_interval=t,reportable_change=r,read_on_configure=true}
 end
-local function v(...)
-local z={}for _,a in ipairs{...}do
-k(z,a)end
-return z
+local function x(...)
+local C={}for _,a in ipairs{...}do
+m(C,a)end
+return C
 end
-local function w(C,o,q)
-G[C]=function(c,i)
-local d=j(c,i)local e,a=d.configure_reporting,q(d)
+local function y(F,q,s)
+J[F]=function(c,k)
+local d=l(c,k)local e,a=d.configure_reporting,s(d)
 d.configure_reporting=nil
 if e==false then
 a.minimum_interval=nil
@@ -85,16 +86,16 @@ a.reportable_change=nil
 a.physical_reportable_change=nil
 a.reporting_defaults=nil
 end
-k(d,a)return o(d)
+m(d,a)return q(d)
 end
 end
-w("battery_low",G.ias_zone,function(i)
-local e=i.configure_reporting
-i.configure_reporting=nil
-local a={name="battery_low",emit=x"battery_low",converter=u(8),ias_configure_method=t.IAS_ZONE_CONFIGURE_TYPE.AUTO_ENROLL_RESPONSE,command_id=0,command_extractor=g,read_on_configure=true}if e==false then
+y("battery_low",J.ias_zone,function(k)
+local e=k.configure_reporting
+k.configure_reporting=nil
+local a={name="battery_low",emit=z"battery_low",converter=w(8),ias_configure_method=v.IAS_ZONE_CONFIGURE_TYPE.AUTO_ENROLL_RESPONSE,command_id=0,command_extractor=h,read_on_configure=true}if e==false then
 return a
 end
-return v(a,n(0,300,nil))
+return x(a,p(0,300,nil))
 end)
 end
-return m
+return o

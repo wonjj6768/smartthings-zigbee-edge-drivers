@@ -1,18 +1,22 @@
+local TYPE_TABLE = "table"
+local TYPE_FUNCTION = "function"
+local TYPE_NUMBER = "number"
 
 local function load_attribute_handler(zcl)
 
   local battery_refresh = require "runtime.battery_refresh"
   local on_off_ack = require "zcl_common.on_off_ack"
+  local standard_invalid = require "runtime.standard_invalid"
 
   --- Only plain scalar values are compared; anything structured is always sent
   --- so richer payloads never get dropped by a shallow comparison.
   function zcl.is_duplicate_attribute_event(device, event, mapping_context)
-    if type(event) ~= "table" or event.state_change == true or type(device.get_latest_state) ~= "function" then
+    if type(event) ~= TYPE_TABLE or event.state_change == true or type(device.get_latest_state) ~= TYPE_FUNCTION then
       return false
     end
 
-    local capability_id = type(event.capability) == "table" and event.capability.ID or nil
-    local attribute_name = type(event.attribute) == "table" and event.attribute.NAME or nil
+    local capability_id = type(event.capability) == TYPE_TABLE and event.capability.ID or nil
+    local attribute_name = type(event.attribute) == TYPE_TABLE and event.attribute.NAME or nil
     if capability_id == nil or attribute_name == nil then
       return false
     end
@@ -20,7 +24,7 @@ local function load_attribute_handler(zcl)
     -- Only a bare `{ value = ... }` payload is safe to compare. Events carrying
     -- units or other metadata alongside the value are always emitted.
     local payload = event.value
-    if type(payload) ~= "table" then
+    if type(payload) ~= TYPE_TABLE then
       return false
     end
 
@@ -32,7 +36,7 @@ local function load_attribute_handler(zcl)
     end
 
     local value_type = type(value)
-    if value_type ~= "number" and value_type ~= "string" and value_type ~= "boolean" then
+    if value_type ~= TYPE_NUMBER and value_type ~= "string" and value_type ~= "boolean" then
       return false
     end
 
@@ -46,7 +50,7 @@ local function load_attribute_handler(zcl)
       return value
     end
 
-    if type(value) == "number" and type(scale) == "number" and scale ~= 0 then
+    if type(value) == TYPE_NUMBER and type(scale) == TYPE_NUMBER and scale ~= 0 then
       return value / scale
     end
 
@@ -64,7 +68,7 @@ local function load_attribute_handler(zcl)
   local function base_type_name(meta)
     local attribute_def = meta and meta.attribute_def or nil
     local base_type = attribute_def and attribute_def.base_type or nil
-    return type(base_type) == "table" and base_type.NAME or nil
+    return type(base_type) == TYPE_TABLE and base_type.NAME or nil
   end
 
   local function is_scalar_base_type(name)
@@ -89,7 +93,7 @@ local function load_attribute_handler(zcl)
 
   local function should_prefer_typed_value(raw_value, meta, mapping_context)
     local typed_value = mapping_context.typed_value
-    if typed_value == nil or typed_value == raw_value or type(typed_value) ~= "table" then
+    if typed_value == nil or typed_value == raw_value or type(typed_value) ~= TYPE_TABLE then
       return false
     end
 
@@ -106,7 +110,7 @@ local function load_attribute_handler(zcl)
       return not is_scalar_base_type(type_name)
     end
 
-    return type(raw_value) ~= "number" and type(raw_value) ~= "boolean" and type(raw_value) ~= "string"
+    return type(raw_value) ~= TYPE_NUMBER and type(raw_value) ~= "boolean" and type(raw_value) ~= "string"
   end
 
   local function transform_value(raw_value, meta, device, mapping_context, mapping)
@@ -138,12 +142,12 @@ local function load_attribute_handler(zcl)
       return
     end
 
-    if mapping_context.component ~= nil and type(device.emit_component_event) == "function" then
+    if mapping_context.component ~= nil and type(device.emit_component_event) == TYPE_FUNCTION then
       device:emit_component_event(mapping_context.component, event)
       return
     end
 
-    if mapping_context.endpoint ~= nil and type(device.emit_event_for_endpoint) == "function" then
+    if mapping_context.endpoint ~= nil and type(device.emit_event_for_endpoint) == TYPE_FUNCTION then
       device:emit_event_for_endpoint(mapping_context.endpoint, event)
       return
     end
@@ -156,7 +160,7 @@ local function load_attribute_handler(zcl)
       return
     end
 
-    if type(events) == "table" and events[1] ~= nil then
+    if type(events) == TYPE_TABLE and events[1] ~= nil then
       for _, event in ipairs(events) do
         emit_event(device, event, mapping_context)
       end
@@ -167,7 +171,7 @@ local function load_attribute_handler(zcl)
   end
 
   local function extract_source_endpoint(message)
-    if type(message) ~= "table" then
+    if type(message) ~= TYPE_TABLE then
       return nil
     end
 
@@ -179,22 +183,22 @@ local function load_attribute_handler(zcl)
   end
 
   local function extract_mfg_code(message)
-    if type(message) ~= "table" then
+    if type(message) ~= TYPE_TABLE then
       return nil
     end
 
     local zcl_header = message.body and message.body.zcl_header or nil
     local frame_ctrl = zcl_header and zcl_header.frame_ctrl or nil
-    if frame_ctrl == nil or type(frame_ctrl.is_mfg_specific_set) ~= "function" or not frame_ctrl:is_mfg_specific_set() then
+    if frame_ctrl == nil or type(frame_ctrl.is_mfg_specific_set) ~= TYPE_FUNCTION or not frame_ctrl:is_mfg_specific_set() then
       return nil
     end
 
     local mfg_code = zcl_header.mfg_code and zcl_header.mfg_code.value or nil
-    return type(mfg_code) == "number" and mfg_code or nil
+    return type(mfg_code) == TYPE_NUMBER and mfg_code or nil
   end
 
   local function extract_raw_attribute_value(value)
-    if type(value) == "table" and value.value ~= nil then
+    if type(value) == TYPE_TABLE and value.value ~= nil then
       return value.value
     end
 
@@ -256,11 +260,12 @@ local function load_attribute_handler(zcl)
   ---@param attribute_info table 추가 정보 (endpoint 등)
   ---@return boolean 매핑이 적용되었으면 true
   function zcl.apply_attribute(device, zcl_clusters, cluster_id, attribute_id, raw_value, attribute_info)
-    if cluster_id == 0x0402 and attribute_id == 0x0000 and extract_raw_attribute_value(raw_value) == -32768 then
-      return false
-    end
-    if cluster_id == 0x0001 and (attribute_id == 0x0020 or attribute_id == 0x0021) and extract_raw_attribute_value(raw_value) == 0xFF then
-      return false
+    local typed = attribute_info and attribute_info.typed_value
+    if not (attribute_info and attribute_info.mfg_code) then
+      local datatype = type(typed) == TYPE_TABLE and typed.ID
+      if standard_invalid.value(cluster_id, attribute_id, datatype, extract_raw_attribute_value(raw_value)) then return false end
+      if not datatype and ((cluster_id == 0x0402 and attribute_id == 0 and raw_value == -32768)
+          or (cluster_id == 1 and (attribute_id == 0x20 or attribute_id == 0x21) and raw_value == 255)) then return false end
     end
 
     local context = attribute_info or {}
@@ -296,6 +301,7 @@ local function load_attribute_handler(zcl)
           local src_endpoint = extract_source_endpoint(zb_rx)
           local mfg_code = extract_mfg_code(zb_rx)
           local raw_value = extract_raw_attribute_value(value)
+          if not mfg_code and standard_invalid.value(cluster_id, attribute_id, type(value) == TYPE_TABLE and value.ID, raw_value) then return end
           local attribute_info = {
             cluster_id = cluster_id,
             attribute_id = attribute_id,

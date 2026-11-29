@@ -1,3 +1,7 @@
+local TYPE_STRING = "string"
+local TYPE_FUNCTION = "function"
+local TYPE_NUMBER = "number"
+local TYPE_TABLE = "table"
 
 local function load_runtime(zcl)
 
@@ -9,7 +13,7 @@ local function load_runtime(zcl)
   local is_callable_type = require("runtime.capability_support").is_callable
 
   local function normalize_endpoint(endpoint)
-    if type(endpoint) ~= "number" or endpoint % 1 ~= 0 then
+    if type(endpoint) ~= TYPE_NUMBER or endpoint % 1 ~= 0 then
       return nil
     end
 
@@ -17,19 +21,19 @@ local function load_runtime(zcl)
   end
 
   local function resolve_context_component_id(device, context)
-    if type(context) ~= "table" then
+    if type(context) ~= TYPE_TABLE then
       return nil
     end
 
     local component_id = context.component_id or context.component
-    if type(component_id) == "string" and component_id ~= "" then
+    if type(component_id) == TYPE_STRING and component_id ~= "" then
       return component_id
     end
 
     local endpoint = normalize_endpoint(context.endpoint or context.src_endpoint)
-    if endpoint ~= nil and type(device.get_component_id_for_endpoint) == "function" then
+    if endpoint ~= nil and type(device.get_component_id_for_endpoint) == TYPE_FUNCTION then
       local resolved = device:get_component_id_for_endpoint(endpoint)
-      if type(resolved) == "string" and resolved ~= "" then
+      if type(resolved) == TYPE_STRING and resolved ~= "" then
         return resolved
       end
     end
@@ -38,7 +42,7 @@ local function load_runtime(zcl)
   end
 
   local function resolve_context_endpoint(device, context)
-    if type(context) ~= "table" then
+    if type(context) ~= TYPE_TABLE then
       return nil
     end
 
@@ -48,9 +52,9 @@ local function load_runtime(zcl)
     end
 
     local component_id = context.component_id or context.component
-    if type(component_id) == "string" and component_id ~= "" and type(device.get_endpoint_for_component_id) == "function" then
+    if type(component_id) == TYPE_STRING and component_id ~= "" and type(device.get_endpoint_for_component_id) == TYPE_FUNCTION then
       local resolved = device:get_endpoint_for_component_id(component_id)
-      if type(resolved) == "table" then
+      if type(resolved) == TYPE_TABLE then
         resolved = resolved[1]
       end
 
@@ -66,9 +70,9 @@ local function load_runtime(zcl)
       return cached
     end
 
-    local converter = type(mapping.converter) == "table" and mapping.converter or nil
-    local custom_from_device = type(mapping.from_device) == "function" and mapping.from_device or nil
-    local converter_from_device = converter and type(converter.from) == "function" and converter.from or nil
+    local converter = type(mapping.converter) == TYPE_TABLE and mapping.converter or nil
+    local custom_from_device = type(mapping.from_device) == TYPE_FUNCTION and mapping.from_device or nil
+    local converter_from_device = converter and type(converter.from) == TYPE_FUNCTION and converter.from or nil
     local prefer_typed_value = mapping.prefer_typed_value == true or
       (converter and converter.prefer_typed_value == true) or
       false
@@ -99,33 +103,33 @@ local function load_runtime(zcl)
       converter_from_device = converter_from_device ~= nil,
       prefer_typed_value = prefer_typed_value,
       prefer_plain_attribute_write = mapping.prefer_plain_attribute_write == true,
-      to_device = type(mapping.to_device) == "function" and mapping.to_device or
-        (converter and type(converter.to) == "function" and converter.to or nil),
-      emit = type(mapping.emit) == "function" and mapping.emit or nil,
-      handler = type(mapping.handler) == "function" and mapping.handler or nil,
-      sender = type(mapping.sender) == "function" and mapping.sender or nil,
-      command_id = type(mapping.command_id) == "number" and mapping.command_id or nil,
-      command_extractor = type(mapping.command_extractor) == "function" and mapping.command_extractor or nil,
-      tx_command_id = type(mapping.tx_command_id) == "number" and mapping.tx_command_id or nil,
+      to_device = type(mapping.to_device) == TYPE_FUNCTION and mapping.to_device or
+        (converter and type(converter.to) == TYPE_FUNCTION and converter.to or nil),
+      emit = type(mapping.emit) == TYPE_FUNCTION and mapping.emit or nil,
+      handler = type(mapping.handler) == TYPE_FUNCTION and mapping.handler or nil,
+      sender = type(mapping.sender) == TYPE_FUNCTION and mapping.sender or nil,
+      command_id = type(mapping.command_id) == TYPE_NUMBER and mapping.command_id or nil,
+      command_extractor = type(mapping.command_extractor) == TYPE_FUNCTION and mapping.command_extractor or nil,
+      tx_command_id = type(mapping.tx_command_id) == TYPE_NUMBER and mapping.tx_command_id or nil,
       tx_command_direction = mapping.tx_command_direction == "client" and "client" or "server",
-      endpoint = (type(mapping.endpoint) == "number" or type(mapping.endpoint) == "function") and mapping.endpoint or nil,
-      component = (type(mapping.component) == "string" or type(mapping.component) == "function") and mapping.component or nil,
+      endpoint = (type(mapping.endpoint) == TYPE_NUMBER or type(mapping.endpoint) == TYPE_FUNCTION) and mapping.endpoint or nil,
+      component = (type(mapping.component) == TYPE_STRING or type(mapping.component) == TYPE_FUNCTION) and mapping.component or nil,
       read_only = mapping.read_only == true,
       write_only = mapping.write_only == true,
       minimum_interval = mapping.minimum_interval,
       maximum_interval = mapping.maximum_interval,
       reportable_change = mapping.reportable_change,
       reporting_defaults = mapping.reporting_defaults,
-      physical_reportable_change = type(mapping.physical_reportable_change) == "number" and
+      physical_reportable_change = type(mapping.physical_reportable_change) == TYPE_NUMBER and
         mapping.physical_reportable_change or nil,
       read_on_configure = mapping.read_on_configure == true,
       read_on_refresh = mapping.read_on_refresh,
-      poll_interval = type(mapping.poll_interval) == "number" and mapping.poll_interval or nil,
+      poll_interval = type(mapping.poll_interval) == TYPE_NUMBER and mapping.poll_interval or nil,
       ias_configure_method = mapping.ias_configure_method,
-      mfg_code = type(mapping.mfg_code) == "number" and mapping.mfg_code or nil,
-      profile_id = type(mapping.profile_id) == "number" and mapping.profile_id or nil,
-      metering_kind = type(mapping.metering_kind) == "string" and mapping.metering_kind or nil,
-      scale = type(mapping.scale) == "number" and mapping.scale or nil,
+      mfg_code = type(mapping.mfg_code) == TYPE_NUMBER and mapping.mfg_code or nil,
+      profile_id = type(mapping.profile_id) == TYPE_NUMBER and mapping.profile_id or nil,
+      metering_kind = type(mapping.metering_kind) == TYPE_STRING and mapping.metering_kind or nil,
+      scale = type(mapping.scale) == TYPE_NUMBER and mapping.scale or nil,
       ignore_reported_scaler = mapping.ignore_reported_scaler == true,
       use_reported_unity_scaler = mapping.use_reported_unity_scaler == true,
       attribute_def = attribute_def,
@@ -145,7 +149,7 @@ local function load_runtime(zcl)
   local function resolve_mapping_endpoint(device, mapping, context)
     local meta = build_mapping_meta(mapping)
     local endpoint = meta.endpoint
-    if type(endpoint) == "function" then
+    if type(endpoint) == TYPE_FUNCTION then
       endpoint = endpoint(device, mapping, context)
     end
 
@@ -155,11 +159,11 @@ local function load_runtime(zcl)
   local function resolve_mapping_component_id(device, mapping, context)
     local meta = build_mapping_meta(mapping)
     local component_id = meta.component
-    if type(component_id) == "function" then
+    if type(component_id) == TYPE_FUNCTION then
       component_id = component_id(device, mapping, context)
     end
 
-    if type(component_id) == "string" and component_id ~= "" then
+    if type(component_id) == TYPE_STRING and component_id ~= "" then
       return component_id
     end
 
@@ -172,17 +176,17 @@ local function load_runtime(zcl)
       value = value,
     }
 
-    if type(context) == "table" then
+    if type(context) == TYPE_TABLE then
       for key, item in pairs(context) do
         mapping_context[key] = item
       end
     end
 
-    if mapping_context.cluster_id == nil and type(mapping) == "table" then
+    if mapping_context.cluster_id == nil and type(mapping) == TYPE_TABLE then
       mapping_context.cluster_id = mapping.cluster_id
     end
 
-    if mapping_context.attribute_id == nil and type(mapping) == "table" then
+    if mapping_context.attribute_id == nil and type(mapping) == TYPE_TABLE then
       mapping_context.attribute_id = mapping.attribute_id
     end
 
@@ -194,7 +198,7 @@ local function load_runtime(zcl)
     local component_id = resolve_mapping_component_id(device, mapping, mapping_context)
     local components = device.profile and device.profile.components
     if component_id == nil or (components and components[component_id] == nil) then
-      if endpoint ~= nil and type(device.get_component_id_for_endpoint) == "function" then
+      if endpoint ~= nil and type(device.get_component_id_for_endpoint) == TYPE_FUNCTION then
         component_id = device:get_component_id_for_endpoint(endpoint)
       else
         component_id = resolve_context_component_id(device, mapping_context)
@@ -209,7 +213,7 @@ local function load_runtime(zcl)
   end
 
   local function mapping_match_score(mapping, device, context)
-    if type(mapping) ~= "table" or device == nil then
+    if type(mapping) ~= TYPE_TABLE or device == nil then
       return 0
     end
 
@@ -218,22 +222,22 @@ local function load_runtime(zcl)
     local expected_mfg_code = build_mapping_meta(mapping).mfg_code
     local actual_endpoint = resolve_context_endpoint(device, context)
     local actual_component_id = resolve_context_component_id(device, context)
-    local actual_mfg_code = type(context) == "table" and context.mfg_code or nil
+    local actual_mfg_code = type(context) == TYPE_TABLE and context.mfg_code or nil
 
     if actual_endpoint == nil and actual_component_id ~= nil then
       actual_endpoint = resolve_context_endpoint(device, { component_id = actual_component_id })
     end
 
-    if actual_component_id == nil and actual_endpoint ~= nil and type(device.get_component_id_for_endpoint) == "function" then
+    if actual_component_id == nil and actual_endpoint ~= nil and type(device.get_component_id_for_endpoint) == TYPE_FUNCTION then
       actual_component_id = device:get_component_id_for_endpoint(actual_endpoint)
     end
 
-    local explicit_endpoint = type(context) == "table" and
+    local explicit_endpoint = type(context) == TYPE_TABLE and
       normalize_endpoint(context.endpoint or context.src_endpoint) or nil
     if expected_endpoint ~= nil and actual_endpoint ~= expected_endpoint then
       if explicit_endpoint ~= nil then return -1 end
       local target_component = expected_component_id
-      if target_component == nil and type(device.get_component_id_for_endpoint) == "function" then
+      if target_component == nil and type(device.get_component_id_for_endpoint) == TYPE_FUNCTION then
         target_component = device:get_component_id_for_endpoint(expected_endpoint)
       end
       if actual_component_id == nil or target_component ~= actual_component_id then return -1 end
@@ -242,12 +246,12 @@ local function load_runtime(zcl)
     -- An inbound endpoint can host several measurements exposed in separate
     -- components. Its wire endpoint already matched; the mapping chooses the
     -- destination component. Commands still require the requested component.
-    local received_on_explicit_endpoint = expected_endpoint ~= nil and type(context) == "table" and context.zb_rx ~= nil
+    local received_on_explicit_endpoint = expected_endpoint ~= nil and type(context) == TYPE_TABLE and context.zb_rx ~= nil
     if expected_component_id ~= nil and actual_component_id ~= expected_component_id and not received_on_explicit_endpoint then
       return -1
     end
 
-    local strict_mfg_match = type(context) == "table" and (
+    local strict_mfg_match = type(context) == TYPE_TABLE and (
       context.mfg_code ~= nil or
       context.zb_rx ~= nil or
       context.command_id ~= nil
@@ -275,7 +279,7 @@ local function load_runtime(zcl)
   end
 
   local function is_mapping_bucket(candidate)
-    return type(candidate) == "table" and candidate[MAPPING_BUCKET_TAG] == true
+    return type(candidate) == TYPE_TABLE and candidate[MAPPING_BUCKET_TAG] == true
   end
 
   local function add_index_entry(index, key, mapping)
@@ -373,7 +377,7 @@ local function load_runtime(zcl)
     local seen_clusters = {}
 
     for _, mapping in ipairs(zcl_clusters) do
-      if type(mapping) == "table" then
+      if type(mapping) == TYPE_TABLE then
         local cluster_id = mapping.cluster_id
         local attribute_id = mapping.attribute_id
 
@@ -406,7 +410,7 @@ local function load_runtime(zcl)
   zcl.normalize_endpoint = normalize_endpoint
 
   function zcl.mapping_meta(mapping, cache)
-    if type(mapping) ~= "table" then
+    if type(mapping) ~= TYPE_TABLE then
       return nil
     end
 
@@ -430,7 +434,7 @@ local function load_runtime(zcl)
   zcl.build_mapping_index = build_mapping_index
 
   function zcl.prepare_mappings(zcl_clusters)
-    if type(zcl_clusters) ~= "table" then
+    if type(zcl_clusters) ~= TYPE_TABLE then
       return zcl_clusters
     end
 

@@ -1,3 +1,4 @@
+local TYPE_FUNCTION = "function"
 local capabilities = require "st.capabilities"
 
 local battery_refresh = {}
@@ -16,7 +17,7 @@ end
 
 local function cancel_timer(device)
   local timer = device:get_field(BATTERY_REFRESH_TIMER_FIELD)
-  if timer ~= nil and type(timer.cancel) == "function" then
+  if timer ~= nil and type(timer.cancel) == TYPE_FUNCTION then
     pcall(function()
       device.thread:cancel_timer(timer)
     end)
@@ -30,10 +31,10 @@ function battery_refresh.set_requester(callback, supports)
 end
 
 local function can_request(device)
-  if type(requester) ~= "function" then
+  if type(requester) ~= TYPE_FUNCTION then
     return false
   end
-  if type(requester_supports) == "function" then
+  if type(requester_supports) == TYPE_FUNCTION then
     return requester_supports(device) == true
   end
   return true
@@ -44,7 +45,7 @@ function battery_refresh.has_battery(device)
     return false
   end
 
-  if type(device.supports_capability_by_id) == "function" and device:supports_capability_by_id(capabilities.battery.ID, "main") then
+  if type(device.supports_capability_by_id) == TYPE_FUNCTION and device:supports_capability_by_id(capabilities.battery.ID, "main") then
     return true
   end
 
@@ -55,7 +56,7 @@ function battery_refresh.has_battery(device)
 
   for component_id, _ in pairs(components) do
     if type(component_id) == "string"
-      and type(device.supports_capability_by_id) == "function"
+      and type(device.supports_capability_by_id) == TYPE_FUNCTION
       and device:supports_capability_by_id(capabilities.battery.ID, component_id) then
       return true
     end
@@ -65,7 +66,7 @@ function battery_refresh.has_battery(device)
 end
 
 function battery_refresh.note_report(device)
-  if type(device) == "table" and type(device.set_field) == "function" then
+  if type(device) == "table" and type(device.set_field) == TYPE_FUNCTION then
     device:set_field(LAST_BATTERY_REPORT_FIELD, now(), { persist = true })
   end
 end
@@ -99,7 +100,7 @@ function battery_refresh.request_if_due(device)
 end
 
 function battery_refresh.schedule_after_button(device)
-  if type(device) ~= "table" or device.thread == nil or type(device.thread.call_with_delay) ~= "function" then
+  if type(device) ~= "table" or device.thread == nil or type(device.thread.call_with_delay) ~= TYPE_FUNCTION then
     return false
   end
 
@@ -126,7 +127,7 @@ function battery_refresh.maybe_schedule_after_event(device, event)
 end
 
 function battery_refresh.start_daily(device)
-  if type(device) ~= "table" or device.thread == nil or type(device.thread.call_on_schedule) ~= "function" then
+  if type(device) ~= "table" or device.thread == nil or type(device.thread.call_on_schedule) ~= TYPE_FUNCTION then
     return false
   end
 

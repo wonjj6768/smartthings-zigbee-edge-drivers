@@ -79,7 +79,8 @@ local function capture_frame(device, rx)
   local state = {values = values, used = {}, duplicate = duplicate(device, header.seqno.value)}
   rx.__emizb132 = state
   if cluster == 0x0702 then
-    state.reject_energy = values[0] == 0 or values[0] == 0xFFFFFFFFFFFF or values[0] ~= values[0]
+    state.reject_energy = rx.__standard_invalid and rx.__standard_invalid[0]
+      or values[0] == 0 or values[0] == 0xFFFFFFFFFFFF or values[0] ~= values[0]
   else
     -- Like the endpoint cache read by fz.electrical_measurement, scalar updates
     -- precede conversion, including when they follow a reading on the wire.

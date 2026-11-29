@@ -1,3 +1,6 @@
+local TYPE_TABLE = "table"
+local TYPE_FUNCTION = "function"
+local TYPE_NUMBER = "number"
 
 local function load_mapping_preset(zcl)
 
@@ -7,11 +10,11 @@ local function load_mapping_preset(zcl)
   local safe_xy_to_hsv = require "st.utils.safe_xy_to_hsv"
 
   local function merge_options(target, source)
-    if type(target) ~= "table" then
+    if type(target) ~= TYPE_TABLE then
       target = {}
     end
 
-    if type(source) ~= "table" then
+    if type(source) ~= TYPE_TABLE then
       return target
     end
 
@@ -23,7 +26,7 @@ local function load_mapping_preset(zcl)
   end
 
   local function apply_defaults(target, defaults)
-    if type(target) ~= "table" or type(defaults) ~= "table" then
+    if type(target) ~= TYPE_TABLE or type(defaults) ~= TYPE_TABLE then
       return target
     end
 
@@ -38,7 +41,7 @@ local function load_mapping_preset(zcl)
 
   local function optional_emit(name, ...)
     local factory = emit[name]
-    if type(factory) == "function" then
+    if type(factory) == TYPE_FUNCTION then
       return factory(...)
     end
     return nil
@@ -63,7 +66,7 @@ local function load_mapping_preset(zcl)
       reverse[value] = key
     end
 
-    if type(aliases) == "table" then
+    if type(aliases) == TYPE_TABLE then
       for alias, target in pairs(aliases) do
         if reverse[target] ~= nil then
           reverse[alias] = reverse[target]
@@ -114,14 +117,14 @@ local function load_mapping_preset(zcl)
   local function level_percent_pair()
     return {
       from = function(value)
-        if type(value) ~= "number" then
+        if type(value) ~= TYPE_NUMBER then
           return value
         end
 
         return math.floor(clamp(value, 0, 254) * 100 / 254 + 0.5)
       end,
       to = function(value)
-        if type(value) ~= "number" then
+        if type(value) ~= TYPE_NUMBER then
           return value
         end
 
@@ -133,14 +136,14 @@ local function load_mapping_preset(zcl)
   local function percent_254_pair()
     return {
       from = function(value)
-        if type(value) ~= "number" then
+        if type(value) ~= TYPE_NUMBER then
           return value
         end
 
         return math.floor(clamp(value, 0, 254) * 100 / 254 + 0.5)
       end,
       to = function(value)
-        if type(value) ~= "number" then
+        if type(value) ~= TYPE_NUMBER then
           return value
         end
 
@@ -152,7 +155,7 @@ local function load_mapping_preset(zcl)
   local function illuminance_measurement_pair()
     return {
       from = function(value)
-        if type(value) ~= "number" then
+        if type(value) ~= TYPE_NUMBER then
           return value
         end
 
@@ -165,7 +168,7 @@ local function load_mapping_preset(zcl)
       return math.floor(lux + 0.5)
       end,
       to = function(value)
-        if type(value) ~= "number" then
+        if type(value) ~= TYPE_NUMBER then
           return value
         end
 
@@ -308,14 +311,14 @@ local function load_mapping_preset(zcl)
   local function ts110e_brightness_limit_pair()
     return {
       from = function(value)
-        if type(value) ~= "number" then
+        if type(value) ~= TYPE_NUMBER then
           return value
         end
 
         return math.floor(clamp(value, 0, 1000) * 254 / 1000 + 1 + 0.5)
       end,
       to = function(value)
-        if type(value) ~= "number" then
+        if type(value) ~= TYPE_NUMBER then
           return value
         end
 
@@ -348,7 +351,7 @@ local function load_mapping_preset(zcl)
   end
 
   local function read_latest_state(device, capability_id, attribute_name, default)
-    if type(device) == "table" and type(device.get_latest_state) == "function" then
+    if type(device) == TYPE_TABLE and type(device.get_latest_state) == TYPE_FUNCTION then
       local latest = device:get_latest_state("main", capability_id, attribute_name)
       if latest ~= nil then
         return latest
@@ -390,8 +393,8 @@ local function load_mapping_preset(zcl)
       end
 
       local entries = parse_threshold_entries(zb_rx)
-      local entry = type(entries) == "table" and entries[key] or nil
-      if type(entry) ~= "table" then
+      local entry = type(entries) == TYPE_TABLE and entries[key] or nil
+      if type(entry) ~= TYPE_TABLE then
         return nil
       end
 
@@ -425,7 +428,7 @@ local function load_mapping_preset(zcl)
 
   local function build_threshold_payload(key, state_value, threshold_value)
     local numeric = tonumber(threshold_value)
-    if type(numeric) ~= "number" then
+    if type(numeric) ~= TYPE_NUMBER then
       return nil
     end
 
@@ -463,24 +466,24 @@ local function load_mapping_preset(zcl)
     return {
       from = function(value)
         local numeric = value
-        if type(value) == "table" then
-          if type(value.is_heat_on_set) == "function" and (value:is_heat_on_set() or (type(value.is_heat_second_stage_on_set) == "function" and value:is_heat_second_stage_on_set())) then
+        if type(value) == TYPE_TABLE then
+          if type(value.is_heat_on_set) == TYPE_FUNCTION and (value:is_heat_on_set() or (type(value.is_heat_second_stage_on_set) == TYPE_FUNCTION and value:is_heat_second_stage_on_set())) then
             return "heating"
           end
-          if type(value.is_cool_on_set) == "function" and (value:is_cool_on_set() or (type(value.is_cool_second_stage_on_set) == "function" and value:is_cool_second_stage_on_set())) then
+          if type(value.is_cool_on_set) == TYPE_FUNCTION and (value:is_cool_on_set() or (type(value.is_cool_second_stage_on_set) == TYPE_FUNCTION and value:is_cool_second_stage_on_set())) then
             return "cooling"
           end
-          if type(value.is_fan_on_set) == "function" and (
+          if type(value.is_fan_on_set) == TYPE_FUNCTION and (
             value:is_fan_on_set() or
-            (type(value.is_fan_second_stage_on_set) == "function" and value:is_fan_second_stage_on_set()) or
-            (type(value.is_fan_third_stage_on_set) == "function" and value:is_fan_third_stage_on_set())
+            (type(value.is_fan_second_stage_on_set) == TYPE_FUNCTION and value:is_fan_second_stage_on_set()) or
+            (type(value.is_fan_third_stage_on_set) == TYPE_FUNCTION and value:is_fan_third_stage_on_set())
           ) then
             return "fan only"
           end
           numeric = value.value
         end
 
-        if type(numeric) ~= "number" then
+        if type(numeric) ~= TYPE_NUMBER then
           return numeric
         end
 
@@ -503,14 +506,14 @@ local function load_mapping_preset(zcl)
     local conversion_constant = 1000000
     return {
       from = function(value)
-        if type(value) ~= "number" or value <= 0 then
+        if type(value) ~= TYPE_NUMBER or value <= 0 then
           return value
         end
 
         return math.floor(conversion_constant / value + 0.5)
       end,
       to = function(value)
-        if type(value) ~= "number" or value <= 0 then
+        if type(value) ~= TYPE_NUMBER or value <= 0 then
           return value
         end
 
@@ -522,7 +525,7 @@ local function load_mapping_preset(zcl)
   local function window_shade_state_from_position()
     return {
       from = function(value)
-        if type(value) ~= "number" then
+        if type(value) ~= TYPE_NUMBER then
           return value
         end
 
@@ -542,15 +545,15 @@ local function load_mapping_preset(zcl)
   local function zone_status_pair(mask)
     return {
       from = function(value)
-        if type(value) == "table" then
+        if type(value) == TYPE_TABLE then
           if mask == 0x0001 then
-            if type(value.is_alarm1_set) == "function" and value:is_alarm1_set() then
+            if type(value.is_alarm1_set) == TYPE_FUNCTION and value:is_alarm1_set() then
               return true
             end
-            if type(value.is_alarm2_set) == "function" and value:is_alarm2_set() then
+            if type(value.is_alarm2_set) == TYPE_FUNCTION and value:is_alarm2_set() then
               return true
             end
-          elseif mask == 0x0004 and type(value.is_tamper_set) == "function" then
+          elseif mask == 0x0004 and type(value.is_tamper_set) == TYPE_FUNCTION then
             return value:is_tamper_set()
           elseif value.value ~= nil then
             value = value.value
@@ -559,7 +562,7 @@ local function load_mapping_preset(zcl)
           end
         end
 
-        if type(value) ~= "number" then
+        if type(value) ~= TYPE_NUMBER then
           return value
         end
 
@@ -573,12 +576,12 @@ local function load_mapping_preset(zcl)
       from = function(value)
         local alarm1
         local alarm2
-        if type(value) == "table" then
-          if type(value.is_alarm1_set) == "function" then alarm1 = value:is_alarm1_set() end
-          if type(value.is_alarm2_set) == "function" then alarm2 = value:is_alarm2_set() end
+        if type(value) == TYPE_TABLE then
+          if type(value.is_alarm1_set) == TYPE_FUNCTION then alarm1 = value:is_alarm1_set() end
+          if type(value.is_alarm2_set) == TYPE_FUNCTION then alarm2 = value:is_alarm2_set() end
           if alarm1 == nil and value.value ~= nil then value = value.value end
         end
-        if type(value) == "number" then
+        if type(value) == TYPE_NUMBER then
           alarm1 = (value & 0x0001) ~= 0
           alarm2 = (value & 0x0002) ~= 0
         end
@@ -1025,15 +1028,14 @@ local function load_mapping_preset(zcl)
       write_type = data_types.Uint16,
       attribute_name = "tuyaCurrentLevel",
       from_device = function(value)
-        if type(value) ~= "number" then
+        if type(value) ~= TYPE_NUMBER then
           return value
         end
 
-        local clamped = clamp(value, 10, 1000)
-        return math.floor((clamped - 10) * 100 / 990 + 0.5)
+        return math.floor(clamp(value, 0, 1000) / 10 + 0.5)
       end,
       to_device = function(value)
-        if type(value) ~= "number" then
+        if type(value) ~= TYPE_NUMBER then
           return value
         end
 
@@ -1101,7 +1103,7 @@ local function load_mapping_preset(zcl)
     if configure_reporting == false then
       apply_defaults(resolved, {
         emit = emit.occupancy(),
-        converter = { from = function(value) return value == true or (type(value) == "number" and (value & 1) ~= 0) end },
+        converter = { from = function(value) return value == true or (type(value) == TYPE_NUMBER and (value & 1) ~= 0) end },
         read_on_configure = true,
       })
       return zcl.occupancy_sensing(resolved)
@@ -1110,7 +1112,7 @@ local function load_mapping_preset(zcl)
     apply_defaults(resolved, merge_defaults(
       {
         emit = emit.occupancy(),
-        converter = { from = function(value) return value == true or (type(value) == "number" and (value & 1) ~= 0) end },
+        converter = { from = function(value) return value == true or (type(value) == TYPE_NUMBER and (value & 1) ~= 0) end },
       },
       reporting_defaults(0, 300, nil)
     ))
@@ -1430,13 +1432,13 @@ local function load_mapping_preset(zcl)
       write_only = true,
       tx_command_id = 0x06,
       to_device = function(value)
-        if type(value) ~= "table" then
+        if type(value) ~= TYPE_TABLE then
           return value
         end
 
         local hue = percent_254_pair().to(value.hue)
         local saturation = percent_254_pair().to(value.saturation)
-        if type(hue) ~= "number" or type(saturation) ~= "number" then
+        if type(hue) ~= TYPE_NUMBER or type(saturation) ~= TYPE_NUMBER then
           return nil
         end
 
@@ -1448,7 +1450,7 @@ local function load_mapping_preset(zcl)
 
   function zcl.color_xy(options)
     local function receive(value, device, context, mapping)
-      value = type(value) == "table" and value.value or value
+      value = type(value) == TYPE_TABLE and value.value or value
       local prefix = "_zcl_color_xy_" .. tostring(context.endpoint or 1) .. "_"
       device:set_field(prefix .. mapping.name, value)
       local x, y = device:get_field(prefix .. "color_x"), device:get_field(prefix .. "color_y")

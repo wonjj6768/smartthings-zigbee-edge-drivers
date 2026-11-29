@@ -103,7 +103,7 @@ function tuya.build_base_preset(options)
         utc.isdst = false
         local zone = os.difftime(now, os.time(utc))
         device:set_field("__tuya_hybrid_time_due", now + 3600)
-        send(device, 0x24, string.pack(">I2I4I4", 8, now-offset, now+zone-offset))
+        send(device, 0x24, string.pack("<I2", 8) .. string.pack(">I4I4", now-offset, now+zone-offset))
       end
     end
     return tuya.apply_read_only_datapoints(device, message, self.datapoints)

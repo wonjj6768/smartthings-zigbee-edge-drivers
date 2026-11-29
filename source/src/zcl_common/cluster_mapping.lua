@@ -1,3 +1,12 @@
+local SHARED_VALUE_0 = "Thermostat"
+local SHARED_VALUE_1 = "THERMOSTAT"
+local SHARED_VALUE_2 = "ElectricalMeasurement"
+local SHARED_VALUE_3 = "ELECTRICAL_MEASUREMENT"
+local SHARED_VALUE_4 = "MeasuredValue"
+local SHARED_VALUE_5 = "ColorControl"
+local SHARED_VALUE_6 = "PowerConfiguration"
+local SHARED_VALUE_7 = "WindowCovering"
+local SHARED_VALUE_8 = "COLOR_CONTROL"
 
 local function load_cluster_mapping(zcl)
 
@@ -6,50 +15,50 @@ local function load_cluster_mapping(zcl)
   local cluster_specs = {
     ON_OFF = "OnOff",
     LEVEL_CONTROL = "Level",
-    POWER_CONFIGURATION = "PowerConfiguration",
+    POWER_CONFIGURATION = SHARED_VALUE_6,
     TEMPERATURE = "TemperatureMeasurement",
     RELATIVE_HUMIDITY = "RelativeHumidity",
     ILLUMINANCE = "IlluminanceMeasurement",
     PRESSURE = "PressureMeasurement",
     IAS_ZONE = "IASZone",
-    ELECTRICAL_MEASUREMENT = "ElectricalMeasurement",
+    ELECTRICAL_MEASUREMENT = SHARED_VALUE_2,
     SIMPLE_METERING = "SimpleMetering",
     OCCUPANCY_SENSING = "OccupancySensing",
-    THERMOSTAT = "Thermostat",
+    THERMOSTAT = SHARED_VALUE_0,
     FAN_CONTROL = "FanControl",
-    WINDOW_COVERING = "WindowCovering",
-    COLOR_CONTROL = "ColorControl",
+    WINDOW_COVERING = SHARED_VALUE_7,
+    COLOR_CONTROL = SHARED_VALUE_5,
   }
 
   -- Cluster name, attribute name.
   local attribute_specs = {
     ON_OFF = { "OnOff", "OnOff" },
     LEVEL_CURRENT_LEVEL = { "Level", "CurrentLevel" },
-    BATTERY_PERCENTAGE_REMAINING = { "PowerConfiguration", "BatteryPercentageRemaining" },
-    BATTERY_VOLTAGE = { "PowerConfiguration", "BatteryVoltage" },
-    TEMPERATURE_MEASURED_VALUE = { "TemperatureMeasurement", "MeasuredValue" },
-    HUMIDITY_MEASURED_VALUE = { "RelativeHumidity", "MeasuredValue" },
-    ILLUMINANCE_MEASURED_VALUE = { "IlluminanceMeasurement", "MeasuredValue" },
-    PRESSURE_MEASURED_VALUE = { "PressureMeasurement", "MeasuredValue" },
+    BATTERY_PERCENTAGE_REMAINING = { SHARED_VALUE_6, "BatteryPercentageRemaining" },
+    BATTERY_VOLTAGE = { SHARED_VALUE_6, "BatteryVoltage" },
+    TEMPERATURE_MEASURED_VALUE = { "TemperatureMeasurement", SHARED_VALUE_4 },
+    HUMIDITY_MEASURED_VALUE = { "RelativeHumidity", SHARED_VALUE_4 },
+    ILLUMINANCE_MEASURED_VALUE = { "IlluminanceMeasurement", SHARED_VALUE_4 },
+    PRESSURE_MEASURED_VALUE = { "PressureMeasurement", SHARED_VALUE_4 },
     ZONE_STATUS = { "IASZone", "ZoneStatus" },
-    ACTIVE_POWER = { "ElectricalMeasurement", "ActivePower" },
-    RMS_VOLTAGE = { "ElectricalMeasurement", "RMSVoltage" },
-    RMS_CURRENT = { "ElectricalMeasurement", "RMSCurrent" },
+    ACTIVE_POWER = { SHARED_VALUE_2, "ActivePower" },
+    RMS_VOLTAGE = { SHARED_VALUE_2, "RMSVoltage" },
+    RMS_CURRENT = { SHARED_VALUE_2, "RMSCurrent" },
     CURRENT_SUMMATION_DELIVERED = { "SimpleMetering", "CurrentSummationDelivered" },
     OCCUPANCY = { "OccupancySensing", "Occupancy" },
-    LOCAL_TEMPERATURE = { "Thermostat", "LocalTemperature" },
-    OCCUPIED_HEATING_SETPOINT = { "Thermostat", "OccupiedHeatingSetpoint" },
-    OCCUPIED_COOLING_SETPOINT = { "Thermostat", "OccupiedCoolingSetpoint" },
-    SYSTEM_MODE = { "Thermostat", "SystemMode" },
-    THERMOSTAT_RUNNING_STATE = { "Thermostat", "ThermostatRunningState" },
-    THERMOSTAT_LOCAL_TEMPERATURE_CALIBRATION = { "Thermostat", "LocalTemperatureCalibration" },
-    THERMOSTAT_PI_HEATING_DEMAND = { "Thermostat", "PIHeatingDemand" },
+    LOCAL_TEMPERATURE = { SHARED_VALUE_0, "LocalTemperature" },
+    OCCUPIED_HEATING_SETPOINT = { SHARED_VALUE_0, "OccupiedHeatingSetpoint" },
+    OCCUPIED_COOLING_SETPOINT = { SHARED_VALUE_0, "OccupiedCoolingSetpoint" },
+    SYSTEM_MODE = { SHARED_VALUE_0, "SystemMode" },
+    THERMOSTAT_RUNNING_STATE = { SHARED_VALUE_0, "ThermostatRunningState" },
+    THERMOSTAT_LOCAL_TEMPERATURE_CALIBRATION = { SHARED_VALUE_0, "LocalTemperatureCalibration" },
+    THERMOSTAT_PI_HEATING_DEMAND = { SHARED_VALUE_0, "PIHeatingDemand" },
     FAN_MODE = { "FanControl", "FanMode" },
-    CURRENT_POSITION_LIFT_PERCENTAGE = { "WindowCovering", "CurrentPositionLiftPercentage" },
-    CURRENT_POSITION_TILT_PERCENTAGE = { "WindowCovering", "CurrentPositionTiltPercentage" },
-    COLOR_TEMPERATURE_MIREDS = { "ColorControl", "ColorTemperatureMireds" },
-    CURRENT_HUE = { "ColorControl", "CurrentHue" },
-    CURRENT_SATURATION = { "ColorControl", "CurrentSaturation" },
+    CURRENT_POSITION_LIFT_PERCENTAGE = { SHARED_VALUE_7, "CurrentPositionLiftPercentage" },
+    CURRENT_POSITION_TILT_PERCENTAGE = { SHARED_VALUE_7, "CurrentPositionTiltPercentage" },
+    COLOR_TEMPERATURE_MIREDS = { SHARED_VALUE_5, "ColorTemperatureMireds" },
+    CURRENT_HUE = { SHARED_VALUE_5, "CurrentHue" },
+    CURRENT_SATURATION = { SHARED_VALUE_5, "CurrentSaturation" },
   }
 
   local mapping_option_keys = {
@@ -104,24 +113,24 @@ local function load_cluster_mapping(zcl)
     { "power_configuration_battery", "battery", "POWER_CONFIGURATION", "BATTERY_PERCENTAGE_REMAINING" },
     { "power_configuration_battery_voltage", "battery_voltage", "POWER_CONFIGURATION", "BATTERY_VOLTAGE" },
     { "ias_zone", "zone_status", "IAS_ZONE", "ZONE_STATUS" },
-    { "electrical_measurement_power", "power", "ELECTRICAL_MEASUREMENT", "ACTIVE_POWER" },
-    { "electrical_measurement_voltage", "voltage", "ELECTRICAL_MEASUREMENT", "RMS_VOLTAGE" },
-    { "electrical_measurement_current", "current", "ELECTRICAL_MEASUREMENT", "RMS_CURRENT" },
+    { "electrical_measurement_power", "power", SHARED_VALUE_3, "ACTIVE_POWER" },
+    { "electrical_measurement_voltage", "voltage", SHARED_VALUE_3, "RMS_VOLTAGE" },
+    { "electrical_measurement_current", "current", SHARED_VALUE_3, "RMS_CURRENT" },
     { "simple_metering", "energy", "SIMPLE_METERING", "CURRENT_SUMMATION_DELIVERED" },
     { "occupancy_sensing", "occupancy", "OCCUPANCY_SENSING", "OCCUPANCY" },
-    { "thermostat_local_temperature", "local_temperature", "THERMOSTAT", "LOCAL_TEMPERATURE" },
-    { "thermostat_heating_setpoint", "current_heating_setpoint", "THERMOSTAT", "OCCUPIED_HEATING_SETPOINT" },
-    { "thermostat_cooling_setpoint", "current_cooling_setpoint", "THERMOSTAT", "OCCUPIED_COOLING_SETPOINT" },
-    { "thermostat_system_mode", "system_mode", "THERMOSTAT", "SYSTEM_MODE" },
-    { "thermostat_running_state", "thermostat_operating_state", "THERMOSTAT", "THERMOSTAT_RUNNING_STATE" },
-    { "thermostat_local_temperature_calibration", "local_temperature_calibration", "THERMOSTAT", "THERMOSTAT_LOCAL_TEMPERATURE_CALIBRATION" },
-    { "thermostat_pi_heating_demand", "pi_heating_demand", "THERMOSTAT", "THERMOSTAT_PI_HEATING_DEMAND" },
+    { "thermostat_local_temperature", "local_temperature", SHARED_VALUE_1, "LOCAL_TEMPERATURE" },
+    { "thermostat_heating_setpoint", "current_heating_setpoint", SHARED_VALUE_1, "OCCUPIED_HEATING_SETPOINT" },
+    { "thermostat_cooling_setpoint", "current_cooling_setpoint", SHARED_VALUE_1, "OCCUPIED_COOLING_SETPOINT" },
+    { "thermostat_system_mode", "system_mode", SHARED_VALUE_1, "SYSTEM_MODE" },
+    { "thermostat_running_state", "thermostat_operating_state", SHARED_VALUE_1, "THERMOSTAT_RUNNING_STATE" },
+    { "thermostat_local_temperature_calibration", "local_temperature_calibration", SHARED_VALUE_1, "THERMOSTAT_LOCAL_TEMPERATURE_CALIBRATION" },
+    { "thermostat_pi_heating_demand", "pi_heating_demand", SHARED_VALUE_1, "THERMOSTAT_PI_HEATING_DEMAND" },
     { "fan_control_mode", "fan_mode", "FAN_CONTROL", "FAN_MODE" },
     { "window_covering_position", "cover_position", "WINDOW_COVERING", "CURRENT_POSITION_LIFT_PERCENTAGE" },
     { "window_covering_tilt", "cover_tilt", "WINDOW_COVERING", "CURRENT_POSITION_TILT_PERCENTAGE" },
-    { "color_control_temperature", "color_temperature", "COLOR_CONTROL", "COLOR_TEMPERATURE_MIREDS" },
-    { "color_control_hue", "color_hue", "COLOR_CONTROL", "CURRENT_HUE" },
-    { "color_control_saturation", "color_saturation", "COLOR_CONTROL", "CURRENT_SATURATION" },
+    { "color_control_temperature", "color_temperature", SHARED_VALUE_8, "COLOR_TEMPERATURE_MIREDS" },
+    { "color_control_hue", "color_hue", SHARED_VALUE_8, "CURRENT_HUE" },
+    { "color_control_saturation", "color_saturation", SHARED_VALUE_8, "CURRENT_SATURATION" },
   }
 
   local cluster_constants = {}

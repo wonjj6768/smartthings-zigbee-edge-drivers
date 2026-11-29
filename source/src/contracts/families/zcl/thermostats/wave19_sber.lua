@@ -389,7 +389,7 @@ append(mappings, sber_mapping(0x3013, "sber_therm_upper_current_threshold", "sbe
   numeric_range = { minimum = 100, maximum = 16000, step = 100, unit = "mA" }, read_on_configure = false,
 }))
 append(mappings, sber_mapping(0x3014, "sber_therm_temperature_threshold", "sberThermTemperatureThreshold", data_types.Int16, {
-  numeric_range = { minimum = -200, maximum = 200, step = 1, unit = "C" }, read_on_configure = false,
+  numeric_range = { minimum = 10, maximum = 85, step = 1, unit = "C" }, read_on_configure = false,
 }))
 
 append(mappings, manufacturer_mapping(CLUSTER_UI, 0x2001, "sber_therm_brightness_operations", "sberThermBrightnessOperations", data_types.Uint16, {

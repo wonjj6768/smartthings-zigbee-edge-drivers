@@ -1,488 +1,489 @@
-local function bg(s)
-local au,ai,X,R=require"st.capabilities",require"runtime.capability_metadata",require"runtime.capability_support",require"st.zigbee.constants"local f,p,U,H,W=ai.by_emit_name.power_poll_interval,ai.by_emit_name.last_power_response_time,"_zcl_power_poll_interval_seconds","_zcl_last_power_response_at","_zcl_switch_state"
+local s,j,g="function","number","table"
+local function bj(v)
+local ax,al,aa,U=require"st.capabilities",require"runtime.capability_metadata",require"runtime.capability_support",require"st.zigbee.constants"local f,r,X,K,Z=al.by_emit_name.power_poll_interval,al.by_emit_name.last_power_response_time,"_zcl_power_poll_interval_seconds","_zcl_last_power_response_at","_zcl_switch_state"
 
-local i=f and f.default_range or{}local o,n,C,V=i.minimum or 5,i.maximum or 3600,i.step or 5,i.unit or"s"
+local k=f and f.default_range or{}local q,p,F,Y=k.minimum or 5,k.maximum or 3600,k.step or 5,k.unit or"s"
 
 
-local ac="--"local ay,aj,ah,j,O,T,E=3600,{1,3,10,30},{1,3},{},{demand="energy",summation="energy"},setmetatable({},{__mode="k"}),setmetatable({},{__mode="k"})
+local af="--"local aB,am,ak,l,R,W,H=3600,{1,3,10,30},{1,3},{},{demand="energy",summation="energy"},setmetatable({},{__mode="k"}),setmetatable({},{__mode="k"})
 
-local function aP(e)
-if type(e)=="table"then
+local function aS(e)
+if type(e)==g then
 e=e.value
 end
-if type(e)~="number"then
+if type(e)~=j then
 return nil
 end
 return e
 end
-local function q(c)
-return s.normalize_endpoint(c)or 1
+local function t(c)
+return v.normalize_endpoint(c)or 1
 end
-local function aO(e)
-if type(e)=="table"then
+local function aR(e)
+if type(e)==g then
 e=e.value
 end
 if type(e)=="string"and e~=""then
-local bt=tonumber(e)if bt~=nil then
-e=bt
+local bw=tonumber(e)if bw~=nil then
+e=bw
 end
 end
-if type(e)~="number"or e~=e or e==math.huge or e==-math.huge then
+if type(e)~=j or e~=e or e==math.huge or e==-math.huge then
 return nil
 end
 return math.floor(e+0.5)
 end
-local function A(e)
-e=aO(e)if e==nil then
+local function D(e)
+e=aR(e)if e==nil then
 return nil
 end
-if e<o then
-e=o
-elseif e>n then
-e=n
+if e<q then
+e=q
+elseif e>p then
+e=p
 end
-e=math.floor((e/C)+0.5)*C
-if e<o then
-e=o
-elseif e>n then
-e=n
+e=math.floor((e/F)+0.5)*F
+if e<q then
+e=q
+elseif e>p then
+e=p
 end
 return e
 end
-local function D(a,m)
-if m==nil then
+local function G(a,o)
+if o==nil then
 return false
 end
-return X.supports(a,m.ID,"main")
+return aa.supports(a,o.ID,"main")
 end
-local function ap(a,bf)
-return X.supports(a,bf,"main")
+local function as(a,bi)
+return aa.supports(a,bi,"main")
 end
-local function af(a,bn)
-if bn==nil then
+local function ai(a,bq)
+if bq==nil then
 return false
 end
-if type(a.emit_component_event)=="function"then
-a:emit_component_event({id="main"},bn)return true
+if type(a.emit_component_event)==s then
+a:emit_component_event({id="main"},bq)return true
 end
-if type(a.emit_event)=="function"then
-a:emit_event(bn)return true
+if type(a.emit_event)==s then
+a:emit_event(bq)return true
 end
 return false
 end
-local aR=X.is_callable
-local function w(a,aV,Z)
-if type(aV)~="table"or type(Z)~="string"or Z==""then
+local aU=aa.is_callable
+local function z(a,aY,ac)
+if type(aY)~=g or type(ac)~="string"or ac==""then
 return nil,nil
 end
-if not ap(a,aV.capability_id)then
+if not as(a,aY.capability_id)then
 return nil,nil
 end
-local m=au[aV.capability_id]local z=m and m[Z]or nil
-if not aR(z)and m and type(m.attributes)=="table"then
-z=m.attributes[Z]end
-if not aR(z)then
-z=nil
+local o=ax[aY.capability_id]local C=o and o[ac]or nil
+if not aU(C)and o and type(o.attributes)==g then
+C=o.attributes[ac]end
+if not aU(C)then
+C=nil
 end
-return m,z
+return o,C
 end
-local function aq(aM)
-if type(aM)~="number"or aM<=0 then
-return ac
+local function at(aP)
+if type(aP)~=j or aP<=0 then
+return af
 end
-return os.date("!%Y-%m-%d %H:%M:%S UTC",aM)
-end
-local function N(a,b)
-if type(b)~="table"then
-return nil
-end
-local aC
-for _,h in ipairs(b)do
-if type(h)=="table"then
-local d=s.mapping_meta(h)if d~=nil and d.metering_kind=="power"and not d.write_only then
-local aL=s.build_mapping_context(a,h,nil)local bc={mapping=h,meta=d,context=aL}if aL.component_id=="main"then
-return bc
-end
-if aC==nil then
-aC=bc
-end
-end
-end
-end
-return aC
+return os.date("!%Y-%m-%d %H:%M:%S UTC",aP)
 end
 local function Q(a,b)
-local bv=N(a,b)if bv==nil then
+if type(b)~=g then
 return nil
 end
-return A(bv.meta.poll_interval)
+local aF
+for _,i in ipairs(b)do
+if type(i)==g then
+local d=v.mapping_meta(i)if d~=nil and d.metering_kind=="power"and not d.write_only then
+local aO=v.build_mapping_context(a,i,nil)local bf={mapping=i,meta=d,context=aO}if aO.component_id=="main"then
+return bf
 end
-local function L(a,b)
-local bi=A(a:get_field(U))if bi~=nil then
-return bi
+if aF==nil then
+aF=bf
 end
-return Q(a,b)
 end
-local function G(e)
+end
+end
+return aF
+end
+local function T(a,b)
+local by=Q(a,b)if by==nil then
+return nil
+end
+return D(by.meta.poll_interval)
+end
+local function O(a,b)
+local bl=D(a:get_field(X))if bl~=nil then
+return bl
+end
+return T(a,b)
+end
+local function J(e)
 if e==true or e=="on"then
 return"on"end
 if e==false or e=="off"then
 return"off"end
 return nil
 end
-local function Y(a)
-local bw=G(a:get_field(W))if bw~=nil then
-return bw
+local function ab(a)
+local bz=J(a:get_field(Z))if bz~=nil then
+return bz
 end
-local bs=G(type(a.get_latest_state)=="function"and
-a:get_latest_state("main",au.switch.ID,"switch")or nil)if bs~=nil then
-return bs
+local bv=J(type(a.get_latest_state)==s and
+a:get_latest_state("main",ax.switch.ID,"switch")or nil)if bv~=nil then
+return bv
 end
 return nil
 end
-local function x(a)
-return D(a,au.switch)
+local function A(a)
+return G(a,ax.switch)
 end
-local function an(a,b)
-if type(b)~="table"then
+local function aq(a,b)
+if type(b)~=g then
 return false
 end
-local aI,ak=0,{}
-for _,h in ipairs(b)do
-if type(h)=="table"then
-local d=s.mapping_meta(h)if d~=nil and d.metering_kind~=nil and not d.write_only then
-local k=s.build_mapping_context(a,h,nil)local aY=string.format("%04X:%04X:%s:%s",d.cluster_id or 0,d.attribute_id or 0,tostring(k.endpoint),tostring(d.mfg_code))if not ak[aY]then
-ak[aY]=true
-s.read_mapping(a,h,k)aI=aI+1
+local aL,an=0,{}
+for _,i in ipairs(b)do
+if type(i)==g then
+local d=v.mapping_meta(i)if d~=nil and d.metering_kind~=nil and not d.write_only then
+local m=v.build_mapping_context(a,i,nil)local bb=string.format("%04X:%04X:%s:%s",d.cluster_id or 0,d.attribute_id or 0,tostring(m.endpoint),tostring(d.mfg_code))if not an[bb]then
+an[bb]=true
+v.read_mapping(a,i,m)aL=aL+1
 end
 end
 end
 end
-return aI>0
+return aL>0
 end
-local function M(a,b,bb,bq,bp)
-if type(b)~="table"or a.thread==nil or type(a.thread.call_with_delay)~="function"then
+local function P(a,b,be,bt,bs)
+if type(b)~=g or a.thread==nil or type(a.thread.call_with_delay)~=s then
 return false
 end
-if type(bq)~="table"then
+if type(bt)~=g then
 return false
 end
-local be,P=false,T[a]
-if type(P)~="table"then
-P={}T[a]=P
+local bh,S=false,W[a]
+if type(S)~=g then
+S={}W[a]=S
 end
-for _,bm in ipairs(bq)do
-if type(bm)=="number"and bm>0 then
-local aB=a.thread:call_with_delay(bm,function()
-if Y(a)==bb then
-an(a,b)end
-end,bp)
-if aB~=nil then
-P[#P+1]=aB
-be=true
+for _,bp in ipairs(bt)do
+if type(bp)==j and bp>0 then
+local aE=a.thread:call_with_delay(bp,function()
+if ab(a)==be then
+aq(a,b)end
+end,bs)
+if aE~=nil then
+S[#S+1]=aE
+bh=true
 end
 end
 end
-return be
+return bh
 end
-local function az(a,b,d)
+local function aC(a,b,d)
 if d==nil then
 return nil
 end
-local l=d.poll_interval
+local n=d.poll_interval
 if d.metering_kind=="power"then
-l=L(a,b)end
-if type(l)~="number"or l<=0 then
-return l
+n=O(a,b)end
+if type(n)~=j or n<=0 then
+return n
 end
-if not x(a)or d.metering_kind==nil then
-return l
+if not A(a)or d.metering_kind==nil then
+return n
 end
-if Y(a)=="off"and d.metering_kind~="voltage"then
-return ay
+if ab(a)=="off"and d.metering_kind~="voltage"then
+return aB
 end
-return l
+return n
 end
-local function ag(a,b)
-local aw=L(a,b)local m,z=w(a,f,f and f.attribute_name or nil)if aw==nil or z==nil or not D(a,m)then
+local function aj(a,b)
+local az=O(a,b)local o,C=z(a,f,f and f.attribute_name or nil)if az==nil or C==nil or not G(a,o)then
 return false
 end
-local _,aA=w(a,f,f and f.range_attribute_name or nil)if aA~=nil then
-af(a,aA{value={minimum=o,maximum=n,step=C},unit=V})end
-af(a,z{value=aw,unit=V})return true
+local _,aD=z(a,f,f and f.range_attribute_name or nil)if aD~=nil then
+ai(a,aD{value={minimum=q,maximum=p,step=F},unit=Y})end
+ai(a,C{value=az,unit=Y})return true
 end
-local function F(a)
-local m,z=w(a,p,p and p.attribute_name or nil)if z==nil or not D(a,m)then
+local function I(a)
+local o,C=z(a,r,r and r.attribute_name or nil)if C==nil or not G(a,o)then
 return false
 end
-af(a,z{value=aq(a:get_field(H))})return true
+ai(a,C{value=at(a:get_field(K))})return true
 end
-local function bd(bu,y,c)
-return string.format("_zcl_metering:%s:%s:%d",tostring(bu),tostring(y),q(c))
+local function bg(bx,B,c)
+return string.format("_zcl_metering:%s:%s:%d",tostring(bx),tostring(B),t(c))
 end
-local function ae(bu,av,aZ,bh,aH,aN)
-local as,B,J=s.get_generated_cluster_id(av),s.get_generated_attribute_by_name(av,aZ),s.get_generated_attribute_by_name(av,bh)if as==nil or B==nil or J==nil then
+local function ah(bx,ay,bc,bk,aK,aQ)
+local av,E,M=v.get_generated_cluster_id(ay),v.get_generated_attribute_by_name(ay,bc),v.get_generated_attribute_by_name(ay,bk)if av==nil or E==nil or M==nil then
 return nil
 end
-return{kind=bu,cluster_id=as,multiplier_attribute_id=B.ID,divisor_attribute_id=J.ID,multiplier_store_key=aH,divisor_store_key=aN}
+return{kind=bx,cluster_id=av,multiplier_attribute_id=E.ID,divisor_attribute_id=M.ID,multiplier_store_key=aK,divisor_store_key=aQ}
 end
-local function ba(a,g,y,e,c)
-local S=aP(e)if S==nil then
+local function bd(a,h,B,e,c)
+local V=aS(e)if V==nil then
 return false
 end
-a:set_field(bd(g.kind,y,c),S,{persist=true})if q(c)==1 then
-if y=="multiplier"and g.multiplier_store_key~=nil then
-a:set_field(g.multiplier_store_key,S,{persist=true})elseif y=="divisor"and g.divisor_store_key~=nil then
-a:set_field(g.divisor_store_key,S,{persist=true})end
+a:set_field(bg(h.kind,B,c),V,{persist=true})if t(c)==1 then
+if B=="multiplier"and h.multiplier_store_key~=nil then
+a:set_field(h.multiplier_store_key,V,{persist=true})elseif B=="divisor"and h.divisor_store_key~=nil then
+a:set_field(h.divisor_store_key,V,{persist=true})end
 end
 return true
 end
-local function at(a,g,y,c)
-c=q(c)local S=a:get_field(bd(g.kind,y,c))if type(S)=="number"then
-return S
+local function aw(a,h,B,c)
+c=t(c)local V=a:get_field(bg(h.kind,B,c))if type(V)==j then
+return V
 end
 if c==1 then
-local ar=y=="multiplier"and g.multiplier_store_key or g.divisor_store_key
-if ar~=nil then
-S=a:get_field(ar)if type(S)=="number"then
-return S
+local au=B=="multiplier"and h.multiplier_store_key or h.divisor_store_key
+if au~=nil then
+V=a:get_field(au)if type(V)==j then
+return V
 end
 end
 end
 return nil
 end
-local function am(a,h,d,g,c)
-local aW=d.physical_reportable_change
-if type(aW)~="number"or aW<=0 then
+local function ap(a,i,d,h,c)
+local aZ=d.physical_reportable_change
+if type(aZ)~=j or aZ<=0 then
 return nil
 end
-local B,J=at(a,g,"multiplier",c),at(a,g,"divisor",c)if type(B)~="number"or B<=0 or type(J)~="number"or J<=0 then
+local E,M=aw(a,h,"multiplier",c),aw(a,h,"divisor",c)if type(E)~=j or E<=0 or type(M)~=j or M<=0 then
 return nil
 end
-local bl=aW*J/B
-if bl~=bl or bl==math.huge or bl==-math.huge then
+local bo=aZ*M/E
+if bo~=bo or bo==math.huge or bo==-math.huge then
 return nil
 end
-local aF=math.floor(bl+0.5)if aF<=0 or math.abs(bl-aF)>0.000000001 then
+local aI=math.floor(bo+0.5)if aI<=0 or math.abs(bo-aI)>0.000000001 then
 return nil
 end
-if type(d.data_type)=="function"then
-return d.data_type(aF)end
-if type(d.data_type)=="table"then
-local mt=getmetatable(d.data_type)if type(mt)=="table"and type(mt.__call)=="function"then
-return d.data_type(aF)end
+if type(d.data_type)==s then
+return d.data_type(aI)end
+if type(d.data_type)==g then
+local mt=getmetatable(d.data_type)if type(mt)==g and type(mt.__call)==s then
+return d.data_type(aI)end
 end
-return aF
+return aI
 end
-local function ao(a,g,c,b)
-if type(b)~="table"or type(a.send)~="function"then
+local function ar(a,h,c,b)
+if type(b)~=g or type(a.send)~=s then
 return false
 end
-local aK,ak=false,{}
-for _,h in ipairs(b)do
-local d=type(h)=="table"and s.mapping_meta(h)or nil
-if d~=nil and d.metering_kind==g.kind and d.physical_reportable_change~=nil then
-local aL=s.build_mapping_context(a,h,nil)local aU=q(aL.endpoint)if aU==c and d.cluster_id~=nil and d.attribute_id~=nil then
-local aY=string.format("%04X:%04X:%d",d.cluster_id,d.attribute_id,c)if not ak[aY]then
-ak[aY]=true
-local ab=am(a,h,d,g,c)if ab~=nil then
-local aJ=require"zcl_common.reporting"local bx,aX=aJ.configuration(s,a,h,ab)or{cluster=d.cluster_id,attribute=d.attribute_id,minimum_interval=d.minimum_interval or 0,maximum_interval=d.maximum_interval or 300,data_type=d.data_type,reportable_change=ab,mfg_code=d.mfg_code},aJ.describe(s,h,a)aJ.send_config(a,aX and aX.key,bx,c)aK=true
+local aN,an=false,{}
+for _,i in ipairs(b)do
+local d=type(i)==g and v.mapping_meta(i)or nil
+if d~=nil and d.metering_kind==h.kind and d.physical_reportable_change~=nil then
+local aO=v.build_mapping_context(a,i,nil)local aX=t(aO.endpoint)if aX==c and d.cluster_id~=nil and d.attribute_id~=nil then
+local bb=string.format("%04X:%04X:%d",d.cluster_id,d.attribute_id,c)if not an[bb]then
+an[bb]=true
+local ae=ap(a,i,d,h,c)if ae~=nil then
+local aM=require"zcl_common.reporting"local bA,ba=aM.configuration(v,a,i,ae)or{cluster=d.cluster_id,attribute=d.attribute_id,minimum_interval=d.minimum_interval or 0,maximum_interval=d.maximum_interval or 300,data_type=d.data_type,reportable_change=ae,mfg_code=d.mfg_code},aM.describe(v,i,a)aM.send_config(a,ba and ba.key,bA,c)aN=true
 end
 end
 end
 end
 end
-return aK
+return aN
 end
-local function aa(a,g,y,c,b)
-local u=E[a]if u==nil then
-u={}E[a]=u
+local function ad(a,h,B,c,b)
+local x=H[a]if x==nil then
+x={}H[a]=x
 end
-u[g.kind]=u[g.kind]or{}local bo=u[g.kind][c]or{}u[g.kind][c]=bo
-bo[y]=true
-if bo.multiplier~=true or bo.divisor~=true then
+x[h.kind]=x[h.kind]or{}local br=x[h.kind][c]or{}x[h.kind][c]=br
+br[B]=true
+if br.multiplier~=true or br.divisor~=true then
 return false
 end
-u[g.kind][c]={}return ao(a,g,c,b)
+x[h.kind][c]={}return ar(a,h,c,b)
 end
-local function ax(a,g,c)
-local u=E[a]if u==nil then
-u={}E[a]=u
+local function aA(a,h,c)
+local x=H[a]if x==nil then
+x={}H[a]=x
 end
-u[g.kind]=u[g.kind]or{}u[g.kind][c]={}
+x[h.kind]=x[h.kind]or{}x[h.kind][c]={}
 end
-local function aS(a,g,ad,c)
-if s.read_attribute==nil then
+local function aV(a,h,ag,c)
+if v.read_attribute==nil then
 return false
 end
-return s.read_attribute(a,g.cluster_id,ad,c)
+return v.read_attribute(a,h.cluster_id,ag,c)
 end
-local function al(a)
-local P=T[a]if type(P)~="table"or a.thread==nil or type(a.thread.cancel_timer)~="function"then
-T[a]=nil
+local function ao(a)
+local S=W[a]if type(S)~=g or a.thread==nil or type(a.thread.cancel_timer)~=s then
+W[a]=nil
 return
 end
-for _,aB in ipairs(P)do
-if aB~=nil then
-a.thread:cancel_timer(aB)end
+for _,aE in ipairs(S)do
+if aE~=nil then
+a.thread:cancel_timer(aE)end
 end
-T[a]=nil
+W[a]=nil
 end
-local function K()
-if next(j)~=nil then
+local function N()
+if next(l)~=nil then
 return
 end
-j.energy=ae("energy","SimpleMetering","Multiplier","Divisor",R.SIMPLE_METERING_MULTIPLIER_KEY,R.SIMPLE_METERING_DIVISOR_KEY)j.power=ae("power","ElectricalMeasurement","ACPowerMultiplier","ACPowerDivisor",R.ELECTRICAL_MEASUREMENT_MULTIPLIER_KEY,R.ELECTRICAL_MEASUREMENT_DIVISOR_KEY)j.voltage=ae("voltage","ElectricalMeasurement","ACVoltageMultiplier","ACVoltageDivisor")j.current=ae("current","ElectricalMeasurement","ACCurrentMultiplier","ACCurrentDivisor")j.frequency=ae("frequency","ElectricalMeasurement","ACFrequencyMultiplier","ACFrequencyDivisor")for _,g in pairs(j)do
-if g~=nil then
-s.register_attribute(g.cluster_id,g.multiplier_attribute_id)s.register_attribute(g.cluster_id,g.divisor_attribute_id)end
+l.energy=ah("energy","SimpleMetering","Multiplier","Divisor",U.SIMPLE_METERING_MULTIPLIER_KEY,U.SIMPLE_METERING_DIVISOR_KEY)l.power=ah("power","ElectricalMeasurement","ACPowerMultiplier","ACPowerDivisor",U.ELECTRICAL_MEASUREMENT_MULTIPLIER_KEY,U.ELECTRICAL_MEASUREMENT_DIVISOR_KEY)l.voltage=ah("voltage","ElectricalMeasurement","ACVoltageMultiplier","ACVoltageDivisor")l.current=ah("current","ElectricalMeasurement","ACCurrentMultiplier","ACCurrentDivisor")l.frequency=ah("frequency","ElectricalMeasurement","ACFrequencyMultiplier","ACFrequencyDivisor")for _,h in pairs(l)do
+if h~=nil then
+v.register_attribute(h.cluster_id,h.multiplier_attribute_id)v.register_attribute(h.cluster_id,h.divisor_attribute_id)end
 end
 end
-function s.handle_internal_attribute(a,as,ad,r,I)
-K()local c=q(type(I)=="table"and
-(I.endpoint or I.src_endpoint)or nil)local b=type(I)=="table"and I.zcl_clusters or nil
-for _,g in pairs(j)do
-if g~=nil and as==g.cluster_id then
-if ad==g.multiplier_attribute_id then
-local aD=ba(a,g,"multiplier",r,c)if aD then
-aa(a,g,"multiplier",c,b)end
-return aD
+function v.handle_internal_attribute(a,av,ag,u,L)
+N()local c=t(type(L)==g and
+(L.endpoint or L.src_endpoint)or nil)local b=type(L)==g and L.zcl_clusters or nil
+for _,h in pairs(l)do
+if h~=nil and av==h.cluster_id then
+if ag==h.multiplier_attribute_id then
+local aG=bd(a,h,"multiplier",u,c)if aG then
+ad(a,h,"multiplier",c,b)end
+return aG
 end
-if ad==g.divisor_attribute_id then
-local aD=ba(a,g,"divisor",r,c)if aD then
-aa(a,g,"divisor",c,b)end
-return aD
+if ag==h.divisor_attribute_id then
+local aG=bd(a,h,"divisor",u,c)if aG then
+ad(a,h,"divisor",c,b)end
+return aG
 end
 end
 end
 return false
 end
-function s.scale_mapping_value(a,h,r,d,k)
-if r==nil or d==nil then
-return r
+function v.scale_mapping_value(a,i,u,d,m)
+if u==nil or d==nil then
+return u
 end
-local g=d.metering_kind and j[O[d.metering_kind]or d.metering_kind]or nil
-if g~=nil and type(r)=="number"and not d.ignore_reported_scaler then
-local c=k and k.endpoint or nil
-local t,v=at(a,g,"multiplier",c),at(a,g,"divisor",c)if O[d.metering_kind]then
-local br=t and t~=0 and
-v and v~=0 and t/v
-return r*(br and br*(d.metering_kind=="demand"and 1000 or 1)or 1)end
-local B,J=t or 1,v or 1
+local h=d.metering_kind and l[R[d.metering_kind]or d.metering_kind]or nil
+if h~=nil and type(u)==j and not d.ignore_reported_scaler then
+local c=m and m.endpoint or nil
+local w,y=aw(a,h,"multiplier",c),aw(a,h,"divisor",c)if R[d.metering_kind]then
+local bu=w and w~=0 and
+y and y~=0 and w/y
+return u*(bu and bu*(d.metering_kind=="demand"and 1000 or 1)or 1)end
+local E,M=w or 1,y or 1
 
-if J==0 then
-J=1
+if M==0 then
+M=1
 end
-if B~=J or(d.use_reported_unity_scaler and
-t~=nil and v~=nil and v~=0)then
-return r*B/J
+if E~=M or(d.use_reported_unity_scaler and
+w~=nil and y~=nil and y~=0)then
+return u*E/M
 end
 end
 if d.scale==nil or d.scale==1 then
-return r
+return u
 end
-if type(r)=="number"and type(d.scale)=="number"and d.scale~=0 then
-return r/d.scale
+if type(u)==j and type(d.scale)==j and d.scale~=0 then
+return u/d.scale
 end
-return r
+return u
 end
-function s.read_metering_scalers(a,b)
-K()if type(b)~="table"then
+function v.read_metering_scalers(a,b)
+N()if type(b)~=g then
 return false
 end
-local aK,ak,aT=false,{},{}
-for _,h in ipairs(b)do
-if type(h)=="table"then
-local d=s.mapping_meta(h)local g=d and d.metering_kind and j[O[d.metering_kind]or d.metering_kind]or nil
-if g~=nil and not d.ignore_reported_scaler then
-local k=s.build_mapping_context(a,h,nil)local c=q(k.endpoint)local bj=string.format("%s:%d",g.kind,c)if not aT[bj]then
-aT[bj]=true
-ax(a,g,c)end
-local aG=string.format("%04X:%04X:%d",g.cluster_id,g.multiplier_attribute_id,c)if not ak[aG]then
-ak[aG]=true
-aK=aS(a,g,g.multiplier_attribute_id,c)or aK
+local aN,an,aW=false,{},{}
+for _,i in ipairs(b)do
+if type(i)==g then
+local d=v.mapping_meta(i)local h=d and d.metering_kind and l[R[d.metering_kind]or d.metering_kind]or nil
+if h~=nil and not d.ignore_reported_scaler then
+local m=v.build_mapping_context(a,i,nil)local c=t(m.endpoint)local bm=string.format("%s:%d",h.kind,c)if not aW[bm]then
+aW[bm]=true
+aA(a,h,c)end
+local aJ=string.format("%04X:%04X:%d",h.cluster_id,h.multiplier_attribute_id,c)if not an[aJ]then
+an[aJ]=true
+aN=aV(a,h,h.multiplier_attribute_id,c)or aN
 end
-local aQ=string.format("%04X:%04X:%d",g.cluster_id,g.divisor_attribute_id,c)if not ak[aQ]then
-ak[aQ]=true
-aK=aS(a,g,g.divisor_attribute_id,c)or aK
-end
-end
+local aT=string.format("%04X:%04X:%d",h.cluster_id,h.divisor_attribute_id,c)if not an[aT]then
+an[aT]=true
+aN=aV(a,h,h.divisor_attribute_id,c)or aN
 end
 end
-return aK
 end
-function s.emit_power_polling_state(a,b)
-if N(a,b)==nil then
-return false
 end
-local aE=false
-aE=ag(a,b)or aE
-aE=F(a)or aE
-return aE
+return aN
 end
-function s.set_power_poll_interval(a,b,e)
+function v.emit_power_polling_state(a,b)
 if Q(a,b)==nil then
 return false
 end
-local aw=A(e)if aw==nil then
+local aH=false
+aH=aj(a,b)or aH
+aH=I(a)or aH
+return aH
+end
+function v.set_power_poll_interval(a,b,e)
+if T(a,b)==nil then
 return false
 end
-a:set_field(U,aw,{persist=true})s.start_runtime(a,b)s.emit_power_polling_state(a,b)return true
-end
-function s.handle_metering_value(a,_,e,d)
-if d==nil or d.metering_kind~="power"or type(e)~="number"then
+local az=D(e)if az==nil then
 return false
 end
-local aM=os.time()if type(aM)~="number"then
+a:set_field(X,az,{persist=true})v.start_runtime(a,b)v.emit_power_polling_state(a,b)return true
+end
+function v.handle_metering_value(a,_,e,d)
+if d==nil or d.metering_kind~="power"or type(e)~=j then
 return false
 end
-a:set_field(H,aM,{persist=false})F(a)return true
-end
-function s.begin_power_poll_burst(a,b)
-if not x(a)then
+local aP=os.time()if type(aP)~=j then
 return false
 end
-a:set_field(W,"on",{persist=false})if type(b)=="table"then
-s.start_runtime(a,b)M(a,b,"on",aj,"zcl on-state confirm poll")end
+a:set_field(K,aP,{persist=false})I(a)return true
+end
+function v.begin_power_poll_burst(a,b)
+if not A(a)then
+return false
+end
+a:set_field(Z,"on",{persist=false})if type(b)==g then
+v.start_runtime(a,b)P(a,b,"on",am,"zcl on-state confirm poll")end
 return true
 end
-function s.handle_switch_state(a,b,e)
-e=G(e)if not x(a)or e==nil then
+function v.handle_switch_state(a,b,e)
+e=J(e)if not A(a)or e==nil then
 return false
 end
-local bk=Y(a)a:set_field(W,e,{persist=false})if e=="on"and bk~="on"then
-return s.begin_power_poll_burst(a,b)end
-if e=="off"and bk~="off"then
-if type(b)=="table"then
-s.start_runtime(a,b)M(a,b,"off",ah,"zcl off-state confirm poll")end
+local bn=ab(a)a:set_field(Z,e,{persist=false})if e=="on"and bn~="on"then
+return v.begin_power_poll_burst(a,b)end
+if e=="off"and bn~="off"then
+if type(b)==g then
+v.start_runtime(a,b)P(a,b,"off",ak,"zcl off-state confirm poll")end
 return true
 end
 return false
 end
-function s.start_runtime(a,b)
-al(a)if type(b)~="table"or a.thread==nil or type(a.thread.call_on_schedule)~="function"then
+function v.start_runtime(a,b)
+ao(a)if type(b)~=g or a.thread==nil or type(a.thread.call_on_schedule)~=s then
 return false
 end
-local P,ak={},{}for _,h in ipairs(b)do
-if type(h)=="table"then
-local d=s.mapping_meta(h)local l=az(a,b,d)if d~=nil and type(l)=="number"and l>0 and not d.write_only then
-local k=s.build_mapping_context(a,h,nil)local aY=string.format("%04X:%04X:%s:%s",d.cluster_id or 0,d.attribute_id or 0,tostring(k.endpoint),tostring(d.mfg_code))if not ak[aY]then
-ak[aY]=true
-local aB=a.thread:call_on_schedule(l,function()
-s.read_mapping(a,h,s.build_mapping_context(a,h,nil))
-end,string.format("zcl metering poll %s",tostring(d.name or aY)))
-if aB~=nil then
-P[#P+1]=aB
+local S,an={},{}for _,i in ipairs(b)do
+if type(i)==g then
+local d=v.mapping_meta(i)local n=aC(a,b,d)if d~=nil and type(n)==j and n>0 and not d.write_only then
+local m=v.build_mapping_context(a,i,nil)local bb=string.format("%04X:%04X:%s:%s",d.cluster_id or 0,d.attribute_id or 0,tostring(m.endpoint),tostring(d.mfg_code))if not an[bb]then
+an[bb]=true
+local aE=a.thread:call_on_schedule(n,function()
+v.read_mapping(a,i,v.build_mapping_context(a,i,nil))
+end,string.format("zcl metering poll %s",tostring(d.name or bb)))
+if aE~=nil then
+S[#S+1]=aE
 end
 end
 end
 end
 end
-T[a]=P
-return #P>0
+W[a]=S
+return #S>0
 end
-function s.stop_runtime(a)
-al(a)
+function v.stop_runtime(a)
+ao(a)
 end
-K()
+N()
 end
-return bg
+return bj

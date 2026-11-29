@@ -8,6 +8,36 @@ local converter = tuya.converter
 local device_definitions, register_device_definition = device_helpers.definition_registry()
 local alecto_on_off = converter.lookup_from_to({ off = false, on = true })
 
+local CLASSIC_WINDOW_RAW = "classic_trv_window_detection_raw"
+local CLASSIC_WINDOW_PENDING = "classic_trv_window_detection_pending"
+local function classic_window_from(value, device)
+  if type(value) ~= "string" or #value < 1 then return nil end
+  if #value >= 3 then
+    device:set_field(CLASSIC_WINDOW_RAW, value, { persist = true })
+    local pending = device:get_field(CLASSIC_WINDOW_PENDING)
+    if pending ~= nil then
+      local payload = string.char(pending) .. value:sub(2)
+      if tuya.send_datapoint(device, 104, tuya.DP_TYPE_RAW, payload) ~= nil then
+        device:set_field(CLASSIC_WINDOW_PENDING, nil)
+      end
+    end
+  end
+  return string.byte(value, 1) ~= 0 and "on" or "off"
+end
+
+local function classic_window_write(device, value)
+  local flag = ({ on = 1, off = 0 })[value]
+  if flag == nil then return false end
+  local previous = device:get_field(CLASSIC_WINDOW_RAW)
+  if type(previous) ~= "string" or #previous < 3 then
+    device:set_field(CLASSIC_WINDOW_PENDING, flag)
+    return tuya.send_state_request(device)
+  end
+  device:set_field(CLASSIC_WINDOW_PENDING, nil)
+  return tuya.send_datapoint(device, 104, tuya.DP_TYPE_RAW,
+    string.char(flag) .. previous:sub(2)) ~= nil
+end
+
 local function error_or_battery_low_dp(error_emitter, battery_emitter)
   return tuya.dp_bitmap(35, {
     name = "error_or_battery_low",
@@ -172,18 +202,14 @@ local classic_trv = {
   }),
   tuya.dp_numeric(102, { name = "min_temperature", emit = emit.classicTrvMinTemperature() }),
   tuya.dp_numeric(103, { name = "max_temperature", emit = emit.classicTrvMaxTemperature() }),
-  -- DP104 packs an on/off flag plus a temperature and a minute count in one
-  -- frame, so only the flag is safe to expose.
+  -- Preserve the reported temperature/minutes (and firmware extension bytes)
+  -- when changing the flag. Query first if no complete report is cached.
   tuya.dp_raw(104, {
     name = "window_detection",
     emit = emit.classicTrvWindowDetection(),
-    converter = converter.from_only(function(value)
-      local buffer = tostring(value)
-      if #buffer < 1 then
-        return nil
-      end
-      return string.byte(buffer, 1) ~= 0 and "on" or "off"
-    end),
+    read_only = true,
+    suppress_optimistic_state = true,
+    converter = converter.from_only(classic_window_from),
   }),
   tuya.dp_numeric(105, { name = "boost_time", emit = emit.classicTrvBoostTime() }),
   tuya.dp_enum(106, {
@@ -230,6 +256,7 @@ local classic_trv = {
     converter = converter.lookup_from_to({ manual = false, auto = true }),
   }),
   tuya.dp_numeric(117, { name = "away_days", emit = emit.classicTrvAwayDays() }),
+  protocol_writers = { window_detection = classic_window_write },
 }
 register_device_definition(classic_trv, ef00_helpers.ts0601_fingerprints( {
   "_TZE200_ckud7u2l",

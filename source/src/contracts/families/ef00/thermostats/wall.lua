@@ -628,12 +628,16 @@ local thermostat_tervix = {
 register_device_definition(thermostat_tervix, ef00_helpers.ts0601_fingerprints( {
   "_TZE284_6kijc7nd",
 }))
+local tervix_enum_run_mode = converter.lookup_from_to({ heat_mode = 0, cool_mode = 1 })
 local tervix_enum_sensor = {}
 for key, value in pairs(thermostat_tervix) do
-  if type(value) == "table" and value.dp == 43 then
+  if type(value) == "table" and (value.dp == 43 or value.dp == 58) then
     local mapping = { datatype = tuya.DP_TYPE_ENUM }
     for field, item in pairs(value) do
       if field ~= "datatype" then mapping[field] = item end
+    end
+    if value.dp == 58 then
+      mapping.converter = tervix_enum_run_mode
     end
     tervix_enum_sensor[key] = mapping
   else

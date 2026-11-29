@@ -4541,6 +4541,7 @@ local function numeric(row)
   local metadata = base_metadata(row, "numeric")
   metadata.default_range = { minimum = row[4], maximum = row[5], step = row[6], unit = row[7] }
   metadata.event_unit = row[7]
+  metadata.event_minimum, metadata.event_maximum = row[8], row[9]
   return metadata
 end
 local function enum(row)
@@ -6594,7 +6595,7 @@ local numeric_rows = {
   {"namEdgeOccupiedHeatingSetpointF",false,"nam_edge_occupied_heating_setpoint_f",nil,nil,nil,"F"},
   {"namEdgeOccupiedCoolingSetpointF",false,"nam_edge_occupied_cooling_setpoint_f",nil,nil,nil,"F"},
   {"namEdgeLocalTemperatureF",false,"nam_edge_local_temperature_f",nil,nil,nil,"F"},
-  {"fhChargeSetpointChargingCurrent",true,"fh_charge_setpoint_charging_current",0,32,nil,"A"},
+  {"fhChargeSetpointChargingCurrent",true,"fh_charge_setpoint_charging_current",6,32,nil,"A",0,32},
   {"fhChargeChargingCurrentLimit",true,"fh_charge_charging_current_limit",6,32,nil,"A"},
   {"fhChargeSessionEnergy",false,"fh_charge_session_energy",nil,nil,nil,"kWh"},
   {"fhChargeEnergyMeterStart",false,"fh_charge_energy_meter_start",nil,nil,nil,"kWh"},
@@ -6852,8 +6853,8 @@ local numeric_rows = {
   {"ysiaOneGroup",false,"ysia_one_group",1,65527,1,nil},
   {"ysiaFiveGroup",false,"ysia_five_group",1,65527,1,nil},
   {"situoFourGroup",false,"situo_four_group",1,65527,1,nil},
-  {"nodonIrbLocalCalibration",true,"nodon_irb_local_calibration",-12.8,12.7,nil,"C"},
-  {"nodonIrbHolderCalibration",true,"nodon_irb_holder_calibration",-3276.8,3276.7,nil,"C"},
+  {"nodonIrbLocalCalibration",true,"nodon_irb_local_calibration",-2.5,2.5,0.1,"C",-12.8,12.7},
+  {"nodonIrbHolderCalibration",true,"nodon_irb_holder_calibration",-10,10,0.1,"C",-3276.8,3276.7},
   {"thirdWsBuzzerMinutes",true,"third_ws_buzzer_minutes",0,255,1,"min"},
   {"iris3460Group",false,"iris3460_group",1,65527,1,nil},
   {"ikeaE1766ActionGroup",false,"ikea_e1766_action_group",1,65527,1,nil},

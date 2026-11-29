@@ -18309,10 +18309,12 @@
     "fhChargeSetpointChargingCurrent",
     true,
     "fh_charge_setpoint_charging_current",
-    0,
+    6,
     32,
     null,
-    "A"
+    "A",
+    0,
+    32
   ],
   [
     "fhChargeChargingCurrentLimit",
@@ -20631,19 +20633,23 @@
     "nodonIrbLocalCalibration",
     true,
     "nodon_irb_local_calibration",
+    -2.5,
+    2.5,
+    0.1,
+    "C",
     -12.8,
-    12.7,
-    null,
-    "C"
+    12.7
   ],
   [
     "nodonIrbHolderCalibration",
     true,
     "nodon_irb_holder_calibration",
+    -10,
+    10,
+    0.1,
+    "C",
     -3276.8,
-    3276.7,
-    null,
-    "C"
+    3276.7
   ],
   [
     "thirdWsBuzzerMinutes",

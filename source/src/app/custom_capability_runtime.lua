@@ -102,9 +102,10 @@ local function round_to_step(value, minimum, step)
   end
 
   local base = type(minimum) == "number" and minimum or 0
-  local rounded = math.floor(((value - base) / step) + 0.5)
-  local adjusted = base + (rounded * step)
   local decimals = tostring(step):match("%.(%d+)")
+  local precision = decimals ~= nil and 10 ^ #decimals or 1
+  local rounded = math.floor(((value * precision - base * precision) / (step * precision)) + 0.5)
+  local adjusted = base + (rounded * step)
 
   if decimals ~= nil then
     adjusted = tonumber(string.format("%." .. tostring(#decimals) .. "f", adjusted))
@@ -148,6 +149,12 @@ local function normalize_custom_numeric_value(raw_value, minimum, maximum, step,
 
   value = round_to_step(value, minimum, step)
   value = snap_to_allowed_values(value, allowed_values)
+  if type(minimum) == "number" and value < minimum then
+    value = minimum
+  end
+  if type(maximum) == "number" and value > maximum then
+    value = maximum
+  end
   return value, value ~= raw_value
 end
 

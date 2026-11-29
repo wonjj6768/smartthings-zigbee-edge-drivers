@@ -232,6 +232,12 @@ local cover_core_position_reversed = {
   tuya.dp_enum(1, {
     name = "cover_state",
     converter = cover_state_standard,
+    to_device = function(value, device)
+      if device:get_manufacturer() == "_TZE200_wmcdj3aq" then
+        return ({ open = 2, stop = 1, close = 0 })[value]
+      end
+      return cover_state_standard.to(value)
+    end,
     write_only = true,
   }),
   tuya.dp_cover_position_inverted(2, { emit = emit.shade_level() }),

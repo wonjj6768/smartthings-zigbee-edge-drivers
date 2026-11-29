@@ -85,6 +85,7 @@ local definition = {
   }),
   tuya.dp_battery(15, {
     read_only = true,
+    from_device = function(value) return value == 0 and 100 or value end,
     emit = emit.battery(),
   }),
 }

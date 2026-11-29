@@ -960,6 +960,7 @@ local thermostat_ar331pro = {
   tuya.dp_temperature(114, {
     name = "override_temperature",
     scale = 10,
+    from_device = function(value) return (value > 32767 and value - 65536 or value) / 10 end,
     emit = emit.ar331proOverrideTemperature(),
   }),
   tuya.dp_binary(115, {

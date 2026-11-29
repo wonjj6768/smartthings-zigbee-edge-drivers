@@ -99,7 +99,8 @@ if c==nil then
 return nil
 end
 if type(c)=="number"and type(d.scale)=="number"and d.scale~=0 and d.scale~=1 then
-c=math.floor(c*d.scale)end
+c=c*d.scale
+end
 return c
 end
 local function T(b,c,e,a,d)

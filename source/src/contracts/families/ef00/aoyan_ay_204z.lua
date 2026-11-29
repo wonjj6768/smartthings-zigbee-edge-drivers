@@ -1,4 +1,5 @@
 local tuya = require "protocol.tuya"
+local zcl = require "protocol.zcl"
 
 local motion_events = require "capabilities.events.motion"
 
@@ -21,6 +22,10 @@ local ay204z_converters = {
 
 local definition = {
   profile = "safety-motion-ay204z-battery",
+  zcl_clusters = {
+    zcl.motion({ endpoint = 1, read_only = true, configure_reporting = false, read_on_configure = false }),
+    zcl.battery({ endpoint = 1, read_only = true, read_on_configure = true, configure_reporting = false }),
+  },
   datapoints = {
     tuya.dp_occupancy(1, {
       emit = events.motion,

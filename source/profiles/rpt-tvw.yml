@@ -1,0 +1,155 @@
+name: rpt-tvw
+components:
+- id: main
+  capabilities:
+  - id: thermostatMode
+    version: 1
+  - id: thermostatHeatingSetpoint
+    version: 1
+  - id: thermostatOperatingState
+    version: 1
+  - id: temperatureMeasurement
+    version: 1
+  - id: refresh
+    version: 1
+  - id: concertmirror08464.zclLocalTempReportMin
+    version: 1
+  - id: concertmirror08464.zclLocalTempReportMax
+    version: 1
+  - id: concertmirror08464.zclLocalTempReportChange29
+    version: 1
+  - id: concertmirror08464.zclHeatSetReportMin
+    version: 1
+  - id: concertmirror08464.zclHeatSetReportMax
+    version: 1
+  - id: concertmirror08464.zclHeatSetReportChange29
+    version: 1
+  - id: concertmirror08464.zclDemandReportMin
+    version: 1
+  - id: concertmirror08464.zclDemandReportMax
+    version: 1
+  - id: concertmirror08464.zclDemandReportChange20
+    version: 1
+  - id: concertmirror08464.zclModeReportMin
+    version: 1
+  - id: concertmirror08464.zclModeReportMax
+    version: 1
+  categories:
+  - name: Thermostat
+deviceConfig:
+  dashboard:
+    states:
+    - component: main
+      capability: temperatureMeasurement
+      version: 1
+      group: main
+      values:
+      - label: '{{temperature.value}}{{temperature.unit}}'
+    - component: main
+      capability: thermostatOperatingState
+      version: 1
+    actions: []
+    basicPlus: []
+  detailView:
+  - component: main
+    capability: temperatureMeasurement
+    version: 1
+  - component: main
+    capability: thermostatMode
+    version: 1
+  - component: main
+    capability: thermostatHeatingSetpoint
+    version: 1
+  - component: main
+    capability: thermostatOperatingState
+    version: 1
+  - component: main
+    capability: refresh
+    version: 1
+  - component: main
+    capability: concertmirror08464.zclLocalTempReportMin
+  - component: main
+    capability: concertmirror08464.zclLocalTempReportMax
+  - component: main
+    capability: concertmirror08464.zclLocalTempReportChange29
+  - component: main
+    capability: concertmirror08464.zclHeatSetReportMin
+  - component: main
+    capability: concertmirror08464.zclHeatSetReportMax
+  - component: main
+    capability: concertmirror08464.zclHeatSetReportChange29
+  - component: main
+    capability: concertmirror08464.zclDemandReportMin
+  - component: main
+    capability: concertmirror08464.zclDemandReportMax
+  - component: main
+    capability: concertmirror08464.zclDemandReportChange20
+  - component: main
+    capability: concertmirror08464.zclModeReportMin
+  - component: main
+    capability: concertmirror08464.zclModeReportMax
+  automation:
+    conditions:
+    - component: main
+      capability: temperatureMeasurement
+      version: 1
+    - component: main
+      capability: thermostatMode
+      version: 1
+    - component: main
+      capability: thermostatHeatingSetpoint
+      version: 1
+    - component: main
+      capability: thermostatOperatingState
+      version: 1
+    - component: main
+      capability: concertmirror08464.zclLocalTempReportMin
+    - component: main
+      capability: concertmirror08464.zclLocalTempReportMax
+    - component: main
+      capability: concertmirror08464.zclLocalTempReportChange29
+    - component: main
+      capability: concertmirror08464.zclHeatSetReportMin
+    - component: main
+      capability: concertmirror08464.zclHeatSetReportMax
+    - component: main
+      capability: concertmirror08464.zclHeatSetReportChange29
+    - component: main
+      capability: concertmirror08464.zclDemandReportMin
+    - component: main
+      capability: concertmirror08464.zclDemandReportMax
+    - component: main
+      capability: concertmirror08464.zclDemandReportChange20
+    - component: main
+      capability: concertmirror08464.zclModeReportMin
+    - component: main
+      capability: concertmirror08464.zclModeReportMax
+    actions:
+    - component: main
+      capability: thermostatMode
+      version: 1
+    - component: main
+      capability: thermostatHeatingSetpoint
+      version: 1
+    - component: main
+      capability: concertmirror08464.zclLocalTempReportMin
+    - component: main
+      capability: concertmirror08464.zclLocalTempReportMax
+    - component: main
+      capability: concertmirror08464.zclLocalTempReportChange29
+    - component: main
+      capability: concertmirror08464.zclHeatSetReportMin
+    - component: main
+      capability: concertmirror08464.zclHeatSetReportMax
+    - component: main
+      capability: concertmirror08464.zclHeatSetReportChange29
+    - component: main
+      capability: concertmirror08464.zclDemandReportMin
+    - component: main
+      capability: concertmirror08464.zclDemandReportMax
+    - component: main
+      capability: concertmirror08464.zclDemandReportChange20
+    - component: main
+      capability: concertmirror08464.zclModeReportMin
+    - component: main
+      capability: concertmirror08464.zclModeReportMax

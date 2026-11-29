@@ -462,8 +462,31 @@ register_device_definition(avatto_zdms16_1, device_helpers.create_fingerprints("
 
   register_device_definition(moes_sfd02_core, device_helpers.create_fingerprints("TS0601", {
     "_TZE284_t88bjhfu",
-    "_TZE284_z98viqa6",
   }))
+
+  local sfd02_two = {
+    profile = "lights-dimmer-moes-sfd02-two",
+    magic_packet = true, mcu_version_request_on_configure = true,
+    query_on_configure = false, query_on_announce = false, refresh_state_query = false, time_start = "off",
+    tuya.dp_on_off(1, { name = "switch", emit = emit.switch(), skip = tuya.skip.state_on_and_brightness_present() }),
+    tuya.dp_numeric(2, { name = "brightness", emit = emit.level(), converter = sfd02_brightness }),
+    tuya.dp_numeric(3, { name = "sfd02_two_min_brightness", emit = emit.sfd02TwoMinBrightness(), converter = tuya_brightness_limit }),
+    tuya.dp_numeric(5, { name = "sfd02_two_max_brightness", emit = emit.sfd02TwoMaxBrightness(), converter = tuya_brightness_limit }),
+    tuya.dp_numeric(4, { name = "sfd02_two_light_type", emit = emit.sfd02TwoLightType(), receive_datatypes = {2, 4},
+      converter = converter.lookup_from_to({ led = 0, incandescent = 1, halogen = 2 }) }),
+    tuya.dp_countdown(6, { name = "sfd02_two_countdown", emit = emit.sfd02TwoCountdown() }),
+    tuya.dp_numeric(14, { name = "sfd02_two_power_behavior", emit = emit.sfd02TwoPowerBehavior(), receive_datatypes = {2, 4},
+      converter = converter.lookup_from_to({ off = 0, on = 1, previous = 2 }) }),
+    tuya.dp_enum(21, { name = "sfd02_two_indicator_status", emit = emit.sfd02TwoIndicatorStatus(),
+      converter = converter.lookup_from_to({ none = 0, relay = 1, pos = 2 }) }),
+    tuya.dp_binary(26, { name = "sfd02_two_backlight_switch", emit = emit.sfd02TwoBacklightSwitch(),
+      converter = converter.lookup_from_to({ ON = true, OFF = false }) }),
+    tuya.dp_enum(101, { name = "sfd02_two_indicator_brightness", emit = emit.sfd02TwoIndicatorBrightness(),
+      converter = converter.lookup_from_to({ ["0"] = 0, ["1"] = 1, ["2"] = 2 }) }),
+    tuya.dp_enum(102, { name = "sfd02_two_vibration_gear", emit = emit.sfd02TwoVibrationGear(),
+      converter = converter.lookup_from_to({ ["0"] = 0, ["1"] = 1, ["2"] = 2, ["3"] = 3 }) }),
+  }
+  register_device_definition(sfd02_two, device_helpers.create_fingerprints("TS0601", { "_TZE284_z98viqa6" }))
 
   -- Mercator Ikuü SISWD11-ZB. Z2M v26.99.0 mercator.ts:191-204 uses
   -- BOOL DP1 and VALUE DP2 raw 0..1000. Z2M represents the latter as 0..254;

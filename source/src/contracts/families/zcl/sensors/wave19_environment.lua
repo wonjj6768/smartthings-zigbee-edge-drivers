@@ -4,6 +4,7 @@
 --   src/devices/plaid.ts:9-45
 
 local zcl = require "protocol.zcl"
+local versioned_battery = require "contracts.helpers.versioned_battery"
 local emit = require "capabilities.events.all"
 local device_helpers = require "contracts.helpers.family"
 local fp = device_helpers.create_fingerprint
@@ -77,7 +78,7 @@ local function configure_heiman(driver, device)
   local unix_time = os.time()
   local zigbee_time = math.max(0, unix_time - 946684800)
   send_time_write(device, 0x0001, data_types.Bitmap8(3))
-  send_time_write(device, 0x0000, data_types.Uint32(zigbee_time))
+  send_time_write(device, 0x0000, data_types.UtcTime(zigbee_time))
   send_time_write(device, 0x0002, data_types.Int32(local_timezone_offset(unix_time)))
 end
 
@@ -1397,6 +1398,7 @@ local thirdreality_3rms_core = {
     passive_voltage(1),
   },
 }
+versioned_battery.apply(thirdreality_3rms_core, "thirdreality_3rms")
 register(thirdreality_3rms_core, {
   fp("THIRDREALITY","3RMS16BZ"),
 })

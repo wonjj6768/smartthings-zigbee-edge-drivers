@@ -1154,6 +1154,7 @@ local function load_lights()
     tuya.dp_light_type(4, {
       name = "light_type",
       component = "main",
+      datatype = tuya.DP_TYPE_VALUE,
       emit = emit.dimmer3gLightTypeCh1(),
     }),
     tuya.dp_max_brightness(5, {
@@ -1178,6 +1179,7 @@ local function load_lights()
     tuya.dp_light_type(10, {
       name = "light_type",
       component = "switch2",
+      datatype = tuya.DP_TYPE_VALUE,
       emit = emit.dimmer3gLightTypeCh2(),
     }),
     tuya.dp_max_brightness(11, {
@@ -1203,6 +1205,7 @@ local function load_lights()
     tuya.dp_light_type(18, {
       name = "light_type",
       component = "switch3",
+      datatype = tuya.DP_TYPE_VALUE,
       emit = emit.dimmer3gLightTypeCh3(),
     }),
     tuya.dp_max_brightness(19, {

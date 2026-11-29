@@ -105,7 +105,6 @@ register_sensor_definition(liquid_level_872wz, {
   device_helpers.create_fingerprint("_TZE204_7yyuo8sr", "TS0601"),
 })
 
-local ME201_CANDIDATE_FIELD = "__me201wz_candidate"
 local ME201_PENDING_FIELD = "__me201wz_pending_state"
 local ME201_VALUE_TYPE = 0x02
 local ME201_TRANSIENT = { persist = false }
@@ -140,27 +139,12 @@ end
 
 local function me201_filter(device, result, state)
   local depth, percent = result.liquid_depth, result.liquid_level_percent
-  local last_depth, height, depth_max = state.liquid_depth, state.installation_height, state.liquid_depth_max
+  local height = state.installation_height
   local glitch = false
   if depth ~= nil then
     if depth < 0 or (height ~= nil and depth > height) then
       glitch = true
-    elseif last_depth ~= nil and math.abs(depth - last_depth) > 0.05 then
-      local candidate = device:get_field(ME201_CANDIDATE_FIELD)
-      local now = math.floor(require("cosock.socket").gettime() * 1000)
-      if candidate ~= nil and math.abs(depth - candidate.depth) <= 0.03 then
-        glitch = now - candidate.since < 43200000
-      else
-        device:set_field(ME201_CANDIDATE_FIELD, { depth = depth, since = now }, ME201_TRANSIENT)
-        glitch = true
-      end
     end
-    if not glitch then
-      device:set_field(ME201_CANDIDATE_FIELD, nil, ME201_TRANSIENT)
-    end
-  elseif percent ~= nil and last_depth ~= nil and depth_max ~= nil and depth_max ~= 0 then
-    -- JavaScript's truthy depthMax excludes zero; Lua's truthiness does not.
-    glitch = math.abs(percent - math.min(100, last_depth / depth_max * 100)) > 5 / depth_max
   end
   if glitch then
     result.liquid_depth, result.liquid_level_percent, result.liquid_state = nil, nil, nil
@@ -196,7 +180,7 @@ local function me201_level_from(_, device, _, context)
   if cache.result == nil then
     local values = {}
     for _, dp_info in ipairs(context.frame.datapoints) do
-      if dp_info.dp == 1 or dp_info.dp == 2 or dp_info.dp == 22 then
+      if dp_info.dp == 1 or dp_info.dp == 2 or dp_info.dp == 21 or dp_info.dp == 22 then
         values[dp_info.dp] = me201_dp_value(dp_info)
       end
     end
@@ -204,6 +188,12 @@ local function me201_level_from(_, device, _, context)
     if values[1] ~= nil then result.liquid_state = ME201_STATES[values[1]] end
     if values[2] ~= nil then result.liquid_depth = values[2] / 100 end
     if values[22] ~= nil then result.liquid_level_percent = values[22] end
+    if device:get_manufacturer() == "_TZE284_mxujdmxo" and result.liquid_depth ~= nil then
+      local depth_max = values[21] ~= nil and values[21] / 100 or cache.state.liquid_depth_max
+      if type(depth_max) == "number" and depth_max > 0 then
+        result.liquid_level_percent = math.max(0, math.min(100, math.floor(result.liquid_depth / depth_max * 100 + 0.5)))
+      end
+    end
     cache.result = me201_filter(device, result, cache.state)
   end
   return cache.result

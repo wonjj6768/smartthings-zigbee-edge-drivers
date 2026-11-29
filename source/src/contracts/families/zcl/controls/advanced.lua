@@ -1,6 +1,7 @@
 local zcl = require "protocol.zcl"
 local device_helpers = require "contracts.helpers.family"
 local zcl_device_helpers = require "contracts.helpers.zcl"
+local shelly_gen4 = require "contracts.helpers.shelly_gen4"
 local emit = require "capabilities.events.all"
 local capabilities = require "st.capabilities"
 local is_callable = require("runtime.capability_support").is_callable
@@ -825,6 +826,12 @@ local shelly_one_input = {
       data_type = data_types.Enum8,
       write_type = data_types.Enum8,
       read_on_configure = true,
+      sender = function(device, _, value)
+        local input_type = ({ toggle = "switch", momentary = "button" })[value]
+        if input_type == nil then return false end
+        return shelly_gen4.send_rpc_message(device,
+          '{"id":1,"method":"Input.SetConfig","params":{"id":0,"config":{"type":"' .. input_type .. '"}}}')
+      end,
     }),
   },
 }

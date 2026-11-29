@@ -226,7 +226,7 @@ local function load_command_sender(zcl)
     end
 
     if type(encoded) == "number" and type(meta.scale) == "number" and meta.scale ~= 0 and meta.scale ~= 1 then
-      encoded = math.floor(encoded * meta.scale)
+      encoded = encoded * meta.scale
     end
 
     return encoded
@@ -553,6 +553,8 @@ local function load_command_sender(zcl)
     return send_cluster_command(device, zcl.CLUSTER_LEVEL_CONTROL, 0x04, payload, endpoint)
   end
 
+-- BUILD_FEATURE window_shade_commands BEGIN
+-- CONTRACT_SECTION cover_senders
   local function send_cover_position(device, percentage, endpoint)
     local command_def = zcl.get_generated_server_command and
       zcl.get_generated_server_command(zcl.CLUSTER_WINDOW_COVERING, 0x05) or nil
@@ -615,6 +617,7 @@ local function load_command_sender(zcl)
     return send_cluster_command(device, zcl.CLUSTER_WINDOW_COVERING, command_id, "", endpoint)
   end
 
+-- BUILD_FEATURE window_shade_commands END
   function zcl.send_raw_cluster_command(
     device, cluster_id, command_id, payload, endpoint, direction, mfg_code, disable_default_response
   )
@@ -710,6 +713,8 @@ local function load_command_sender(zcl)
     return send_level(device, encoded, mapping_context.transition_time, mapping_context.endpoint)
   end)
 
+-- BUILD_FEATURE window_shade_commands BEGIN
+-- CONTRACT_SECTION cover_sender_registration
   zcl.register_sender(zcl.CLUSTER_WINDOW_COVERING, nil, function(device, mapping, value, mapping_context)
     if type(value) == "string" then
       return send_cover_command(device, value, mapping_context.endpoint)
@@ -732,6 +737,7 @@ local function load_command_sender(zcl)
     return false
   end)
 
+-- BUILD_FEATURE window_shade_commands END
   zcl.register_sender(zcl.CLUSTER_THERMOSTAT, zcl.ATTR_OCCUPIED_HEATING_SETPOINT, function(device, mapping, value, mapping_context)
     local encoded = encode_command_value(device, mapping, value, mapping_context)
     if type(encoded) ~= "number" then

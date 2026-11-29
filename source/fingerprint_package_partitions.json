@@ -1588,8 +1588,8 @@
       "owner": "ef00-lights-2-wonjj6768",
       "catalogId": "ef00.lights.z2m_absorption",
       "catalogModule": "contracts.families.ef00.lights.z2m_absorption",
-      "profile": "lights-dimmer-moes-sfd02-core",
-      "auditEvidence": "analysis/latest_z2m_backward_20261002.md#wave314--moes-sfd02-z-full-contract-and-exact-alias"
+      "profile": "lights-dimmer-moes-sfd02-two",
+      "auditEvidence": "analysis/audit24_20261128.md#sfd02-two-contract"
     },
     {
       "manufacturer": "_TZ300A_57kqwetw",

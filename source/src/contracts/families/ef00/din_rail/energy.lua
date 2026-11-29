@@ -514,10 +514,10 @@ local din_rail_model_to_q_sys_jzt = {
   tuya.dp_numeric(13, { name = "test1" }),
   tuya.dp_numeric(15, { name = "leakage_current", emit = emit.leakageCurrentToqJzt() }),
   tuya.dp_on_off(16, { name = "switch", emit = emit.switch() }),
-  -- Z2M uses valueConverter.raw here, so this datapoint is already in Hz.
+  -- Firmware reports either whole Hz or hundredths of Hz.
   tuya.dp_ac_frequency(32, {
     name = "ac_frequency",
-    converter = converter.signed_number_pair(1),
+    converter = converter.from_only(function(value) return value > 100 and value / 100 or value end),
     read_only = true,
     emit = emit.toqjztAcFrequencyV2(),
   }),

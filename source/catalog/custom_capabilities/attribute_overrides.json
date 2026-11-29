@@ -17966,5 +17966,41 @@
   [
     "poBocoWindowDetection",
     "windowDetection"
+  ],
+  [
+    "sfd02TwoMinBrightness",
+    "minBrightness"
+  ],
+  [
+    "sfd02TwoMaxBrightness",
+    "maxBrightness"
+  ],
+  [
+    "sfd02TwoLightType",
+    "lightType"
+  ],
+  [
+    "sfd02TwoCountdown",
+    "countdown"
+  ],
+  [
+    "sfd02TwoPowerBehavior",
+    "powerBehavior"
+  ],
+  [
+    "sfd02TwoIndicatorStatus",
+    "indicatorStatus"
+  ],
+  [
+    "sfd02TwoBacklightSwitch",
+    "backlightSwitch"
+  ],
+  [
+    "sfd02TwoIndicatorBrightness",
+    "indicatorBrightness"
+  ],
+  [
+    "sfd02TwoVibrationGear",
+    "vibrationGear"
   ]
 ]

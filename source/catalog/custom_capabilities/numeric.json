@@ -20887,5 +20887,32 @@
     5.5,
     0.5,
     "C"
+  ],
+  [
+    "sfd02TwoMinBrightness",
+    true,
+    "sfd02_two_min_brightness",
+    1,
+    255,
+    1,
+    null
+  ],
+  [
+    "sfd02TwoMaxBrightness",
+    true,
+    "sfd02_two_max_brightness",
+    1,
+    255,
+    1,
+    null
+  ],
+  [
+    "sfd02TwoCountdown",
+    true,
+    "sfd02_two_countdown",
+    0,
+    43200,
+    1,
+    "s"
   ]
 ]

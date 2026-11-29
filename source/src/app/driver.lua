@@ -16,25 +16,37 @@ local switch_default_on = require "st.zigbee.defaults.switch_defaults.on"
 local switch_default_off = require "st.zigbee.defaults.switch_defaults.off"
 
 local power_poll_interval_metadata = custom_capabilities.by_emit_name.power_poll_interval
+-- BUILD_FEATURE ir_commands BEGIN
+-- CONTRACT_SECTION ir_metadata
 local learn_ir_code_metadata = custom_capabilities.by_emit_name.learn_ir_code
 local ir_code_to_send_metadata = custom_capabilities.by_emit_name.ir_code_to_send
 
+-- BUILD_FEATURE ir_commands END
+-- BUILD_FEATURE window_shade_commands BEGIN
+-- CONTRACT_SECTION shade_constants
 local WINDOW_SHADE_PRESET_LEVEL_KEY = "_presetLevel"
 local DEFAULT_WINDOW_SHADE_PRESET_LEVEL = 50
+-- BUILD_FEATURE window_shade_commands END
+-- BUILD_FEATURE ef00_power_polling BEGIN
+-- CONTRACT_SECTION poll_constants
 local EF00_POWER_POLL_INTERVAL_FIELD = "_tuya_power_poll_interval_seconds"
 local EF00_DEFAULT_POWER_POLL_INTERVAL = 300
 local EF00_POWER_POLL_INTERVAL_MIN = 5
 local EF00_POWER_POLL_INTERVAL_MAX = 3600
 local EF00_POWER_POLL_INTERVAL_STEP = 5
 local EF00_POWER_POLL_INTERVAL_UNIT = "s"
+-- BUILD_FEATURE ef00_power_polling END
 local IAS_WARNING_DEVICE_CLUSTER = 0x0502
 local IAS_WARNING_MODE_STOP = 0x00
 local IAS_WARNING_MODE_EMERGENCY = 0x03
 local IAS_WARNING_LEVEL_LOW = 0x00
 local IAS_WARNING_LEVEL_VERY_HIGH = 0x03
 local DEFAULT_IAS_WARNING_DURATION = 300
+-- BUILD_FEATURE stateless_level_steps BEGIN
+-- CONTRACT_SECTION step_constants
 local STATELESS_SWITCH_LEVEL_STEP_ID = "statelessSwitchLevelStep"
 local STATELESS_SWITCH_LEVEL_STEP_COMMAND = "stepLevel"
+-- BUILD_FEATURE stateless_level_steps END
 -- Zigbee Device_annce ZDO cluster. The SDK parses unknown ZDO bodies as a
 -- GenericBody, but still dispatches them by cluster ID, so the payload is not
 -- needed for this opt-in Tuya state query.
@@ -118,6 +130,8 @@ end, function(device)
     zcl.has_cluster(preset.zcl_clusters, zcl.CLUSTER_POWER_CONFIGURATION)
 end)
 
+-- BUILD_FEATURE ef00_power_polling BEGIN
+-- CONTRACT_SECTION poll_helpers
 local is_callable = require("runtime.capability_support").is_callable
 
 local function profile_supports_main_capability(device, capability_id)
@@ -226,6 +240,9 @@ local function start_ef00_power_polling(device, preset)
   return true
 end
 
+-- BUILD_FEATURE ef00_power_polling END
+-- BUILD_FEATURE window_shade_commands BEGIN
+-- CONTRACT_SECTION shade_helpers
 local function shade_preset_field_key(component_id)
   return string.format("%s:%s", WINDOW_SHADE_PRESET_LEVEL_KEY, tostring(component_id or "main"))
 end
@@ -265,6 +282,7 @@ local function emit_window_shade_preset_state(device)
   end
 end
 
+-- BUILD_FEATURE window_shade_commands END
 local function emit_button_metadata(device, definition)
   if type(definition) ~= "table" or type(definition.button_actions) ~= "table" then
     return
@@ -319,16 +337,22 @@ local command_definitions = {
   { capabilities.switch.ID,                    "on",                 "switch",                   true },
   { capabilities.switch.ID,                    "off",                "switch",                   false },
   { capabilities.audioVolume.ID,               "setVolume",          "volume",                   "volume" },
+-- BUILD_FEATURE door_valve_commands BEGIN
+-- CONTRACT_SECTION door_valve_command_rows
   { capabilities.doorControl.ID,               "open",               "door_control",             true },
   { capabilities.doorControl.ID,               "close",              "door_control",             false },
   { capabilities.valve.ID,                     "open",               "valve",                    "open" },
   { capabilities.valve.ID,                     "close",              "valve",                    "closed" },
+-- BUILD_FEATURE door_valve_commands END
   { capabilities.switchLevel.ID,               "setLevel",           "brightness",               "level" },
+-- BUILD_FEATURE window_shade_commands BEGIN
+-- CONTRACT_SECTION shade_command_rows
   { capabilities.windowShade.ID,               "open",               "cover_state",              "open" },
   { capabilities.windowShade.ID,               "close",              "cover_state",              "close" },
   { capabilities.windowShade.ID,               "pause",              "cover_state",              "stop" },
   { capabilities.windowShadeLevel.ID,          "setShadeLevel",      "cover_position",           "shadeLevel" },
   { capabilities.windowShadeTiltLevel.ID,      "setShadeTiltLevel",  "cover_tilt",               "level" },
+-- BUILD_FEATURE window_shade_commands END
   { capabilities.thermostatHeatingSetpoint.ID,  "setHeatingSetpoint", "current_heating_setpoint", "setpoint" },
   { capabilities.thermostatCoolingSetpoint.ID,  "setCoolingSetpoint", "current_cooling_setpoint", "setpoint" },
   { capabilities.thermostatMode.ID,            "setThermostatMode",  "system_mode",              "mode" },
@@ -338,18 +362,23 @@ local command_definitions = {
   { capabilities.thermostatMode.ID,            "heat",               "system_mode",              "heat" },
   { capabilities.thermostatMode.ID,            "off",                "system_mode",              "off" },
   { capabilities.fanMode.ID,                   "setFanMode",         "fan_mode",                 "fanMode" },
+-- BUILD_FEATURE color_commands BEGIN
+-- CONTRACT_SECTION color_command_rows
   { capabilities.colorTemperature.ID,          "setColorTemperature", "color_temperature",        "temperature", true },
   { capabilities.colorControl.ID,              "setHue",             "color_hue",                "hue", true },
   { capabilities.colorControl.ID,              "setSaturation",      "color_saturation",         "saturation", true },
   { capabilities.colorControl.ID,              "setColor",           "color",                    function(command)
     return command.args and command.args.color or nil
   end, true },
+-- BUILD_FEATURE color_commands END
 }
 
 local delayed_read_definitions = {
   [capabilities.audioVolume.ID .. ":" .. capabilities.audioVolume.commands.setVolume.NAME] = {
     "volume",
   },
+-- BUILD_FEATURE color_commands BEGIN
+-- CONTRACT_SECTION color_follow_up_rows
   [capabilities.colorTemperature.ID .. ":" .. capabilities.colorTemperature.commands.setColorTemperature.NAME] = {
     "color_temperature",
   },
@@ -363,6 +392,7 @@ local delayed_read_definitions = {
     "color_hue",
     "color_saturation",
   },
+-- BUILD_FEATURE color_commands END
 }
 
 local function is_child_device(device)
@@ -601,19 +631,28 @@ local function start_preset_runtime(device, preset)
   if preset and preset.zcl_clusters then
     zcl.start_runtime(device, preset.zcl_clusters)
     zcl.emit_power_polling_state(device, preset.zcl_clusters)
+-- BUILD_FEATURE ir_commands BEGIN
+-- CONTRACT_SECTION ir_initial_state
     if zcl.emit_ir_state ~= nil then
       zcl.emit_ir_state(device, preset)
     end
+-- BUILD_FEATURE ir_commands END
     if device.thread ~= nil and type(device.thread.call_with_delay) == "function" then
       device.thread:call_with_delay(2, function()
         zcl.emit_power_polling_state(device, preset.zcl_clusters)
+-- BUILD_FEATURE ir_commands BEGIN
+-- CONTRACT_SECTION ir_delayed_state
         if zcl.emit_ir_state ~= nil then
           zcl.emit_ir_state(device, preset)
         end
+-- BUILD_FEATURE ir_commands END
       end, "zcl initial power polling state")
     end
+-- BUILD_FEATURE ef00_power_polling BEGIN
+-- CONTRACT_SECTION poll_start
   else
     start_ef00_power_polling(device, preset)
+-- BUILD_FEATURE ef00_power_polling END
   end
 
   if preset ~= nil and preset.configure_options ~= nil and
@@ -656,6 +695,8 @@ local function schedule_follow_up_reads(device, component_id, mapping_names, del
   end, string.format("zcl delayed read %s", tostring(component_id or "main")))
 end
 
+-- BUILD_FEATURE ef00_switch_feedback BEGIN
+-- CONTRACT_SECTION feedback_helpers
 local function emit_ef00_switch_state(device, component_id, value)
   local target_component = component_id or "main"
   if type(device) ~= "table" or not device:supports_capability_by_id(capabilities.switch.ID, target_component) then
@@ -699,6 +740,11 @@ local function after_ef00_switch_command(device, command, value)
   end
 end
 
+-- BUILD_FEATURE ef00_switch_feedback FALLBACK
+--| local function after_ef00_switch_command() end
+-- BUILD_FEATURE ef00_switch_feedback END
+-- BUILD_FEATURE stateless_level_steps BEGIN
+-- CONTRACT_SECTION step_helpers
 local function clamp_switch_level(value)
   local numeric = tonumber(value)
   if numeric == nil then
@@ -803,6 +849,7 @@ local function handle_stateless_switch_level_step(device, command)
   end
 end
 
+-- BUILD_FEATURE stateless_level_steps END
 local function build_capability_handlers()
   local handlers = {}
 
@@ -912,12 +959,15 @@ local function build_capability_handlers()
     })
   end
 
+-- BUILD_FEATURE stateless_level_steps BEGIN
+-- CONTRACT_SECTION step_handler
   handlers[STATELESS_SWITCH_LEVEL_STEP_ID] = {
     [STATELESS_SWITCH_LEVEL_STEP_COMMAND] = function(_, device, command)
       handle_stateless_switch_level_step(device, command)
     end,
   }
 
+-- BUILD_FEATURE stateless_level_steps END
   handlers[capabilities.alarm.ID] = {
     [capabilities.alarm.commands.off.NAME] = function(_, device, command)
       local handled = send_ias_warning_command(
@@ -944,7 +994,7 @@ local function build_capability_handlers()
     end,
     [capabilities.alarm.commands.strobe.NAME] = function(_, device, command)
       local handled = send_ias_warning_command(
-        device, command.component, IAS_WARNING_MODE_EMERGENCY, true,
+        device, command.component, IAS_WARNING_MODE_STOP, true,
         IAS_WARNING_LEVEL_LOW, DEFAULT_IAS_WARNING_DURATION
       )
       if not handled then
@@ -968,6 +1018,8 @@ local function build_capability_handlers()
     end,
   }
 
+-- BUILD_FEATURE window_shade_commands BEGIN
+-- CONTRACT_SECTION shade_handlers
   handlers[capabilities.windowShadePreset.ID] = {
     [capabilities.windowShadePreset.commands.setPresetPosition.NAME] = function(_, device, command)
       local level = command.args and command.args.position or nil
@@ -984,6 +1036,7 @@ local function build_capability_handlers()
     end,
   }
 
+-- BUILD_FEATURE window_shade_commands END
   handlers[capabilities.energyMeter.ID] = handlers[capabilities.energyMeter.ID] or {}
   handlers[capabilities.energyMeter.ID][capabilities.energyMeter.commands.resetEnergyMeter.NAME] =
     energy_reset.handle_reset
@@ -1034,6 +1087,8 @@ local function build_capability_handlers()
         return
       end
 
+-- BUILD_FEATURE ef00_power_polling BEGIN
+-- CONTRACT_SECTION poll_command
       if not supports_ef00_power_polling(device, preset) then
         return
       end
@@ -1045,9 +1100,12 @@ local function build_capability_handlers()
 
       device:set_field(EF00_POWER_POLL_INTERVAL_FIELD, interval, { persist = true })
       start_ef00_power_polling(device, preset)
+-- BUILD_FEATURE ef00_power_polling END
     end
   end
 
+-- BUILD_FEATURE ir_commands BEGIN
+-- CONTRACT_SECTION ir_handlers
   if learn_ir_code_metadata ~= nil then
     handlers[learn_ir_code_metadata.capability_id] = handlers[learn_ir_code_metadata.capability_id] or {}
     handlers[learn_ir_code_metadata.capability_id][learn_ir_code_metadata.command_name] = function(_, device, command)
@@ -1086,6 +1144,7 @@ local function build_capability_handlers()
     end
   end
 
+-- BUILD_FEATURE ir_commands END
   return handlers
 end
 
@@ -1131,7 +1190,10 @@ local driver_template = {
       local preset = get_preset(device)
       start_preset_runtime(device, preset)
       battery_refresh.start_daily(device)
+-- BUILD_FEATURE window_shade_commands BEGIN
+-- CONTRACT_SECTION shade_init
       emit_window_shade_preset_state(device)
+-- BUILD_FEATURE window_shade_commands END
       custom_capability_runtime.maybe_request_initial_custom_state(device, preset)
       -- BUILD_FEATURE dynamic_endpoint_children BEGIN
       schedule_dynamic_child_creation(driver, device, definition)
@@ -1185,13 +1247,19 @@ local driver_template = {
         preset:apply_preferences_changed(device, args.old_st_store.preferences)
         if preset.zcl_clusters then
           zcl.emit_power_polling_state(device, preset.zcl_clusters)
+-- BUILD_FEATURE ef00_power_polling BEGIN
+-- CONTRACT_SECTION poll_info_changed
         else
           emit_ef00_power_polling_state(device, preset)
+-- BUILD_FEATURE ef00_power_polling END
         end
       end
 
       battery_refresh.start_daily(device)
+-- BUILD_FEATURE window_shade_commands BEGIN
+-- CONTRACT_SECTION shade_info_changed
       emit_window_shade_preset_state(device)
+-- BUILD_FEATURE window_shade_commands END
       refresh_runtime_metadata(device, definition, profile_changed)
     end,
   },

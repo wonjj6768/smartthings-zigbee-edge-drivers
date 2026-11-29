@@ -21733,5 +21733,65 @@
       "off",
       "on"
     ]
+  ],
+  [
+    "sfd02TwoLightType",
+    true,
+    "sfd02_two_light_type",
+    [
+      "led",
+      "incandescent",
+      "halogen"
+    ]
+  ],
+  [
+    "sfd02TwoPowerBehavior",
+    true,
+    "sfd02_two_power_behavior",
+    [
+      "off",
+      "on",
+      "previous"
+    ]
+  ],
+  [
+    "sfd02TwoIndicatorStatus",
+    true,
+    "sfd02_two_indicator_status",
+    [
+      "none",
+      "relay",
+      "pos"
+    ]
+  ],
+  [
+    "sfd02TwoBacklightSwitch",
+    true,
+    "sfd02_two_backlight_switch",
+    [
+      "ON",
+      "OFF"
+    ]
+  ],
+  [
+    "sfd02TwoIndicatorBrightness",
+    true,
+    "sfd02_two_indicator_brightness",
+    [
+      "0",
+      "1",
+      "2"
+    ]
+  ],
+  [
+    "sfd02TwoVibrationGear",
+    true,
+    "sfd02_two_vibration_gear",
+    [
+      "0",
+      "1",
+      "2",
+      "3"
+    ]
   ]
 ]

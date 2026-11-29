@@ -1,4 +1,4 @@
-local c,j,W,ab,Q,ak,k=require"st.capabilities",require"runtime.capability_metadata",require"runtime.battery_refresh",require"runtime.energy_reset",require"runtime.utf8_text",require"log",{}local u,q,w,p=j.by_emit_name.last_power_response_time,"_tuya_last_power_response_at","waiting",require"runtime.capability_support".is_callable
+local c,j,W,ab,Q,ak,l=require"st.capabilities",require"runtime.capability_metadata",require"runtime.battery_refresh",require"runtime.energy_reset",require"runtime.utf8_text",require"log",{}local u,q,w,p=j.by_emit_name.last_power_response_time,"_tuya_last_power_response_at","waiting",require"runtime.capability_support".is_callable
 
 local function h(v,L)
 local f=c[v]local m=f and f[L]or nil
@@ -65,27 +65,21 @@ if e.set_field~=nil then
 e:set_field(ah,true,{persist=false})end
 ak.error(string.format("[%s] Custom capability emit binding missing (%s): %s.%s",e.label or e.id or"device",ag or"unknown",a.capability_id or"unknown",a.attribute_name or"unknown"))
 end
-function k.switch()
+function l.switch()
 return function(_,b)
 if b then
 return c.switch.switch.on()else
 return c.switch.switch.off()end
 end
 end
-function k.valve()
-return function(_,b)
-if b~=nil then
-return c.valve.valve(b)end
-end
-end
-function k.occupancy()
+function l.occupancy()
 return function(_,b)
 if b then
 return c.occupancySensor.occupancy.occupied()else
 return c.occupancySensor.occupancy.unoccupied()end
 end
 end
-function k.alarm()
+function l.alarm()
 return function(_,b)
 if b=="strobe"then
 return c.alarm.alarm.strobe()elseif b=="both"then
@@ -95,32 +89,32 @@ return c.alarm.alarm.siren()else
 return c.alarm.alarm.off()end
 end
 end
-function k.temperature(N)
+function l.temperature(N)
 N=N or"C"
 return function(_,b)
 if b~=nil then
 return c.temperatureMeasurement.temperature{value=b,unit=N}end
 end
 end
-function k.humidity()
+function l.humidity()
 return function(_,b)
 if type(b)=="number"and b>=0 and b<=100 then
 return c.relativeHumidityMeasurement.humidity{value=b}end
 end
 end
-function k.battery()
+function l.battery()
 return function(e,b)
 if b~=nil then
 W.note_report(e)local i=b<0 and 0 or(b>100 and 100 or b)local ai=math.floor(i+0.5)return c.battery.battery(ai)end
 end
 end
-function k.illuminance()
+function l.illuminance()
 return function(_,b)
 if b~=nil then
 return c.illuminanceMeasurement.illuminance{value=b}end
 end
 end
-local function l(n)
+local function k(n)
 if type(n)~="table"then
 return nil
 end
@@ -138,11 +132,11 @@ return n.component
 end
 return nil
 end
-function k.power()
+function l.power()
 return function(e,b,t,r)
 if b~=nil then
 local K,A=c.powerMeter.power{value=b,unit="W"},E(e)if A~=nil then
-local x=l(r)or l(t)or o(r)or o(t)if x~=nil and x~="main"then
+local x=k(r)or k(t)or o(r)or o(t)if x~=nil and x~="main"then
 e:emit_event(A)return K
 end
 return{K,A}end
@@ -150,31 +144,31 @@ return K
 end
 end
 end
-function k.energy()
+function l.energy()
 return function(e,b,t,r)
 if b~=nil then
-local x=l(r)or l(t)or o(r)or o(t)return c.energyMeter.energy{value=ab.apply_report(e,b,x),unit="kWh"}end
+local x=k(r)or k(t)or o(r)or o(t)return c.energyMeter.energy{value=ab.apply_report(e,b,x),unit="kWh"}end
 end
 end
-function k.voltage()
+function l.voltage()
 return function(_,b)
 if b~=nil then
 return c.voltageMeasurement.voltage{value=b,unit="V"}end
 end
 end
-function k.current()
+function l.current()
 return function(_,b)
 if b~=nil then
 return c.currentMeasurement.current{value=b,unit="A"}end
 end
 end
-function k.level()
+function l.level()
 return function(_,b)
 if b~=nil then
 local i=b<0 and 0 or(b>100 and 100 or b)return c.switchLevel.level(math.floor(i+0.5))end
 end
 end
-function k.shade_level()
+function l.shade_level()
 return function(_,b)
 if b~=nil then
 return c.windowShadeLevel.shadeLevel(b)end
@@ -269,21 +263,21 @@ return g{value=M}
 end
 end
 for _,a in ipairs(j.numeric)do
-k[a.emit_name]=function()
+l[a.emit_name]=function()
 return O(a)
 end
 end
 for _,a in ipairs(j.enum)do
-k[a.emit_name]=function()
+l[a.emit_name]=function()
 return U(a)
 end
 end
 for _,a in ipairs(j.text)do
-k[a.emit_name]=function(T)
+l[a.emit_name]=function(T)
 return V(a,T)
 end
 end
-function k.driver_message()
+function l.driver_message()
 return function(e,b)
 if type(b)=="string"and b~=""then
 local a=j.driver_message
@@ -300,43 +294,43 @@ end
 return g{value=M}end
 end
 end
-function k.thermostat_operating_state()
+function l.thermostat_operating_state()
 return function(_,b)
 if b~=nil then
 return c.thermostatOperatingState.thermostatOperatingState(b)end
 end
 end
-function k.fan_mode()
+function l.fan_mode()
 return function(_,b)
 if b~=nil then
 return c.fanMode.fanMode(b)end
 end
 end
-function k.color_temperature()
+function l.color_temperature()
 return function(_,b)
 if b~=nil then
 local i=b<1 and 1 or(b>30000 and 30000 or b)return c.colorTemperature.colorTemperature(i)end
 end
 end
-function k.color_hue()
+function l.color_hue()
 return function(_,b)
 if b~=nil then
 local i=b<0 and 0 or(b>100 and 100 or b)return c.colorControl.hue(i)end
 end
 end
-function k.color_saturation()
+function l.color_saturation()
 return function(_,b)
 if b~=nil then
 local i=b<0 and 0 or(b>100 and 100 or b)return c.colorControl.saturation(i)end
 end
 end
-function k.shade_state()
+function l.shade_state()
 return function(_,b)
 if b~=nil then
 return c.windowShade.windowShade(b)end
 end
 end
-function k.value(H,N)
+function l.value(H,N)
 return function(_,b)
 if b~=nil then
 if N then
@@ -345,4 +339,4 @@ return H(b)end
 end
 end
 end
-return k
+return l

@@ -3,6 +3,7 @@
 local tuya = require "protocol.tuya"
 local emit = require "capabilities.events.all"
 local device_helpers = require "contracts.helpers.family"
+local cover_arrival = require "contracts.helpers.cover_arrival"
 local zcl = require "protocol.zcl"
 local zcl_clusters = require "st.zigbee.zcl.clusters"
 local device_management = require "st.zigbee.device_management"
@@ -272,7 +273,8 @@ local cover_core_reversed_position_alt = {
     converter = cover_state_standard,
     write_only = true,
   }),
-  tuya.dp_cover_position_inverted(8, { emit = emit.shade_level() }),
+  tuya.dp_cover_position_inverted(9, { write_only = true }),
+  tuya.dp_cover_position_inverted(8, { emit = emit.shade_level(), read_only = true }),
   tuya.dp_numeric(8, {
     name = "window_shade_state",
     emit = emit.shade_state(),
@@ -636,7 +638,7 @@ local moes_zcls02 = {
 }
 register_device_definition(moes_zcls02, device_helpers.create_fingerprints("TS0601", {"_TZE284_koxaopnk"}))
 
--- TS0601 cover10 reports position separately on DP3, unlike cowvfni3.
+-- TS0601 cover10 also reports action state on DP1; cowvfni3 keeps its own contract.
 local cover_ten = {
   magic_packet = true, mcu_version_request_on_configure = true, time_start = "off",
   tuya.dp_enum(1, {name = "cover_state", converter = cover_state_reversed, write_only = true}),
@@ -1017,12 +1019,22 @@ local cover_one = {
     read_only = true,
   }),
   tuya.dp_cover_position(3, { name = "position_report", emit = emit.shade_level(),
-    converter=cover_one_position_converter }),
+    read_only = true, converter=cover_one_position_converter,
+    from_device = function(value, device)
+      if device:get_manufacturer() == "_TZE284_b7kbnl6q" or
+          device:get_manufacturer() == "HOBEIAN" and device:get_model() == "ZG-301Z-MOTO" then return nil end
+      return cover_one_position_converter.from(value, device)
+    end }),
   tuya.dp_numeric(3, {
     name = "window_shade_state_report",
     emit = emit.shade_state(),
     converter = cover_one_shade_state,
     read_only = true,
+    from_device = function(value, device)
+      if device:get_manufacturer() == "_TZE284_b7kbnl6q" or
+          device:get_manufacturer() == "HOBEIAN" and device:get_model() == "ZG-301Z-MOTO" then return nil end
+      return cover_one_shade_state.from(value, device)
+    end,
   }),
   tuya.dp_enum(5, {
     name = "reverse_direction",
@@ -1685,7 +1697,6 @@ register_device_definition(cover_core, device_helpers.create_fingerprints("TS060
   "_TZE200_p6vz3wzt",
   "_TZE204_p6vz3wzt",
   "_TZE284_uqfph8ah",
-  "_TZE284_waa352qv",
 }))
 
 register_device_definition(cover_core, {
@@ -1732,7 +1743,7 @@ register_device_definition( cover_core , device_helpers.create_fingerprints("TS0
   "_TZE200_xu4a5rhj",
    }))
 
-register_device_definition(cover_core_position_reversed, device_helpers.create_fingerprints("TS0601", { "_TZE204_q9xty0ad" ,
+register_device_definition(cover_core_alt_position_8, device_helpers.create_fingerprints("TS0601", { "_TZE204_q9xty0ad" ,
 }))
 
 register_device_definition(cover_core_position_reversed, device_helpers.create_fingerprints("TS0601", {
@@ -1813,6 +1824,7 @@ register_device_definition(cover_core_reversed, device_helpers.create_fingerprin
 }))
 
 register_device_definition(cover_core_alt_controls, device_helpers.create_fingerprints("TS0601", {
+  "_TZE284_waa352qv",
   "_TZE200_rddyvrci",
 }))
 
@@ -1913,6 +1925,8 @@ register_device_definition(cover15, device_helpers.create_fingerprints("TS0601",
   "_TZE204_bjzrowv2",
   "_TZE284_bjzrowv2",
 }))
+
+cover_arrival.apply(device_definitions)
 
 -- ZCL REPORTING CAPABILITIES BEGIN
 zcl.attach_reporting_capabilities(device_definitions, {

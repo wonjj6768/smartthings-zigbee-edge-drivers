@@ -1,16 +1,16 @@
-local c,j,W,aa,Q,ak,l=require"st.capabilities",require"runtime.capability_metadata",require"runtime.battery_refresh",require"runtime.energy_reset",require"runtime.utf8_text",require"log",{}local u,q,w,p=j.by_emit_name.last_power_response_time,"_tuya_last_power_response_at","waiting",require"runtime.capability_support".is_callable
+local c,j,W,aa,Q,ak,n=require"st.capabilities",require"runtime.capability_metadata",require"runtime.battery_refresh",require"runtime.energy_reset",require"runtime.utf8_text",require"log",{}local u,q,w,p=j.by_emit_name.last_power_response_time,"_tuya_last_power_response_at","waiting",require"runtime.capability_support".is_callable
 
 local function h(v,L)
-local f=c[v]local m=f and f[L]or nil
-if not p(m)and f and type(f.attributes)=="table"then
-m=f.attributes[L]end
-return f,m
+local f=c[v]local l=f and f[L]or nil
+if not p(l)and f and type(f.attributes)=="table"then
+l=f.attributes[L]end
+return f,l
 end
-local function s(m,ah)
-if type(m)~="table"or type(m.schema)~="table"then
+local function s(l,ah)
+if type(l)~="table"or type(l.schema)~="table"then
 return nil
 end
-local ab=m.schema
+local ab=l.schema
 if type(ab.properties)~="table"or type(ab.properties.value)~="table"then
 return nil
 end
@@ -47,12 +47,12 @@ local a=u
 if type(a)~="table"or not P(e,a.capability_id)then
 return nil
 end
-local _,m=h(a.capability_id,a.attribute_name)if not p(m)then
+local _,l=h(a.capability_id,a.attribute_name)if not p(l)then
 return nil
 end
 local S=os.time()if type(S)=="number"then
 e:set_field(q,S,{persist=false})end
-return m{value=D(e:get_field(q))}
+return l{value=D(e:get_field(q))}
 end
 local function d(e,a,ag)
 if type(e)~="table"or type(a)~="table"then
@@ -65,27 +65,21 @@ if e.set_field~=nil then
 e:set_field(ah,true,{persist=false})end
 ak.error(string.format("[%s] Custom capability emit binding missing (%s): %s.%s",e.label or e.id or"device",ag or"unknown",a.capability_id or"unknown",a.attribute_name or"unknown"))
 end
-function l.switch()
+function n.switch()
 return function(_,b)
 if b then
 return c.switch.switch.on()else
 return c.switch.switch.off()end
 end
 end
-function l.valve()
-return function(_,b)
-if b~=nil then
-return c.valve.valve(b)end
-end
-end
-function l.occupancy()
+function n.occupancy()
 return function(_,b)
 if b then
 return c.occupancySensor.occupancy.occupied()else
 return c.occupancySensor.occupancy.unoccupied()end
 end
 end
-function l.alarm()
+function n.alarm()
 return function(_,b)
 if b=="strobe"then
 return c.alarm.alarm.strobe()elseif b=="both"then
@@ -95,50 +89,50 @@ return c.alarm.alarm.siren()else
 return c.alarm.alarm.off()end
 end
 end
-function l.temperature(N)
+function n.temperature(N)
 N=N or"C"
 return function(_,b)
 if b~=nil then
 return c.temperatureMeasurement.temperature{value=b,unit=N}end
 end
 end
-function l.humidity()
+function n.humidity()
 return function(_,b)
 if type(b)=="number"and b>=0 and b<=100 then
 return c.relativeHumidityMeasurement.humidity{value=b}end
 end
 end
-function l.battery()
+function n.battery()
 return function(e,b)
 if b~=nil then
 W.note_report(e)local i=b<0 and 0 or(b>100 and 100 or b)local ai=math.floor(i+0.5)return c.battery.battery(ai)end
 end
 end
-function l.illuminance()
+function n.illuminance()
 return function(_,b)
 if b~=nil then
 return c.illuminanceMeasurement.illuminance{value=b}end
 end
 end
-local function k(n)
-if type(n)~="table"then
+local function k(m)
+if type(m)~="table"then
 return nil
 end
-if type(n.component_id)=="string"and n.component_id~=""then
-return n.component_id
+if type(m.component_id)=="string"and m.component_id~=""then
+return m.component_id
 end
-if type(n.component)=="table"and type(n.component.id)=="string"and n.component.id~=""then
-return n.component.id
-end
-return nil
-end
-local function o(n)
-if type(n)=="table"and type(n.component)=="string"and n.component~=""then
-return n.component
+if type(m.component)=="table"and type(m.component.id)=="string"and m.component.id~=""then
+return m.component.id
 end
 return nil
 end
-function l.power()
+local function o(m)
+if type(m)=="table"and type(m.component)=="string"and m.component~=""then
+return m.component
+end
+return nil
+end
+function n.power()
 return function(e,b,t,r)
 if b~=nil then
 local K,A=c.powerMeter.power{value=b,unit="W"},E(e)if A~=nil then
@@ -150,25 +144,25 @@ return K
 end
 end
 end
-function l.energy()
+function n.energy()
 return function(e,b,t,r)
 if b~=nil then
 local x=k(r)or k(t)or o(r)or o(t)return c.energyMeter.energy{value=aa.apply_report(e,b,x),unit="kWh"}end
 end
 end
-function l.voltage()
+function n.voltage()
 return function(_,b)
 if b~=nil then
 return c.voltageMeasurement.voltage{value=b,unit="V"}end
 end
 end
-function l.current()
+function n.current()
 return function(_,b)
 if b~=nil then
 return c.currentMeasurement.current{value=b,unit="A"}end
 end
 end
-function l.level()
+function n.level()
 return function(_,b)
 if b~=nil then
 local i=b<0 and 0 or(b>100 and 100 or b)return c.switchLevel.level(math.floor(i+0.5))end
@@ -263,21 +257,21 @@ return g{value=M}
 end
 end
 for _,a in ipairs(j.numeric)do
-l[a.emit_name]=function()
+n[a.emit_name]=function()
 return O(a)
 end
 end
 for _,a in ipairs(j.enum)do
-l[a.emit_name]=function()
+n[a.emit_name]=function()
 return U(a)
 end
 end
 for _,a in ipairs(j.text)do
-l[a.emit_name]=function(T)
+n[a.emit_name]=function(T)
 return V(a,T)
 end
 end
-function l.driver_message()
+function n.driver_message()
 return function(e,b)
 if type(b)=="string"and b~=""then
 local a=j.driver_message
@@ -294,37 +288,37 @@ end
 return g{value=M}end
 end
 end
-function l.thermostat_operating_state()
+function n.thermostat_operating_state()
 return function(_,b)
 if b~=nil then
 return c.thermostatOperatingState.thermostatOperatingState(b)end
 end
 end
-function l.fan_mode()
+function n.fan_mode()
 return function(_,b)
 if b~=nil then
 return c.fanMode.fanMode(b)end
 end
 end
-function l.color_temperature()
+function n.color_temperature()
 return function(_,b)
 if b~=nil then
 local i=b<1 and 1 or(b>30000 and 30000 or b)return c.colorTemperature.colorTemperature(i)end
 end
 end
-function l.color_hue()
+function n.color_hue()
 return function(_,b)
 if b~=nil then
 local i=b<0 and 0 or(b>100 and 100 or b)return c.colorControl.hue(i)end
 end
 end
-function l.color_saturation()
+function n.color_saturation()
 return function(_,b)
 if b~=nil then
 local i=b<0 and 0 or(b>100 and 100 or b)return c.colorControl.saturation(i)end
 end
 end
-function l.value(H,N)
+function n.value(H,N)
 return function(_,b)
 if b~=nil then
 if N then
@@ -333,4 +327,4 @@ return H(b)end
 end
 end
 end
-return l
+return n

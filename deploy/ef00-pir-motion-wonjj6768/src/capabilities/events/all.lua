@@ -36,11 +36,11 @@ end
 end
 return false
 end
-local function E(S)
-if type(S)~="number"or S<=0 then
+local function E(T)
+if type(T)~="number"or T<=0 then
 return x
 end
-return os.date("!%Y-%m-%d %H:%M:%S UTC",S)
+return os.date("!%Y-%m-%d %H:%M:%S UTC",T)
 end
 local function F(e)
 local c=v
@@ -50,8 +50,8 @@ end
 local _,m=h(c.capability_id,c.attribute_name)if not p(m)then
 return nil
 end
-local S=os.time()if type(S)=="number"then
-e:set_field(q,S,{persist=false})end
+local T=os.time()if type(T)=="number"then
+e:set_field(q,T,{persist=false})end
 return m{value=E(e:get_field(q))}
 end
 local function d(e,c,ag)
@@ -326,9 +326,9 @@ end
 return g{value=a}
 end
 end
-local function W(c,T)
+local function W(c,U)
 return function(e,a)
-if type(a)~="string"or(a==""and not(T and T.allow_empty))then
+if type(a)~="string"or(a==""and not(U and U.allow_empty))then
 return
 end
 local f,g=h(c.capability_id,c.attribute_name)if not p(g)then
@@ -354,8 +354,8 @@ return V(c)
 end
 end
 for _,c in ipairs(k.text)do
-i[c.emit_name]=function(T)
-return W(c,T)
+i[c.emit_name]=function(U)
+return W(c,U)
 end
 end
 function i.driver_message()
@@ -373,6 +373,12 @@ local N=Q.truncate(a,A)if N==nil then
 return
 end
 return g{value=N}end
+end
+end
+function i.thermostat_operating_state()
+return function(_,a)
+if a~=nil then
+return b.thermostatOperatingState.thermostatOperatingState(a)end
 end
 end
 function i.fan_mode()

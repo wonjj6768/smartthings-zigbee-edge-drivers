@@ -129,8 +129,7 @@ end
 
 local function get_field(device, key)
   if type(device) == "table" and type(device.get_field) == "function" then
-    local value = device:get_field(key)
-    if value ~= nil then return value end
+    return device:get_field(key)
   end
   local fields = field_table(device)
   return fields ~= nil and fields[key] or nil
@@ -159,6 +158,7 @@ local LIDL_TIME_LEFT_FIELD = "__wave19_lidl_time_left"
 local LIDL_SCHEDULE_MODE_FIELD = "__wave19_lidl_schedule_mode"
 local LIDL_SCHEDULE_PERIODIC_FIELD = "__wave19_lidl_schedule_periodic"
 local LIDL_SCHEDULE_TIMER_FIELD = "__wave19_lidl_schedule_timer"
+local LIDL_ACTIVE_SLOT_FIELD = "__wave19_lidl_active_slot"
 local LIDL_RESET_SCHEDULED_FIELD = "__wave19_lidl_initial_frost_reset_scheduled"
 
 local function weekday_field(day)
@@ -175,7 +175,7 @@ local slot_words = { "One", "Two", "Three", "Four", "Five", "Six" }
 
 local function cancel_lidl_timer(device)
   local timer = get_field(device, LIDL_SCHEDULE_TIMER_FIELD)
-  if timer ~= nil and type(timer.cancel) == "function" then  device.thread:cancel_timer( timer) end
+  if timer ~= nil then device.thread:cancel_timer(timer) end
   set_field(device, LIDL_SCHEDULE_TIMER_FIELD, nil, false)
 end
 
@@ -207,12 +207,27 @@ local function start_lidl_minute_timer(device, minutes)
 end
 
 local function scheduled_slot_now(device)
-  if get_field(device, LIDL_SCHEDULE_MODE_FIELD) == "OFF" then return nil end
+  if get_field(device, LIDL_SCHEDULE_MODE_FIELD) == "OFF" then
+    set_field(device, LIDL_ACTIVE_SLOT_FIELD, nil, false)
+    return nil
+  end
+  local active = get_field(device, LIDL_ACTIVE_SLOT_FIELD)
+  if active ~= nil then
+    if os.time() < active.ends_at and get_field(device, slot_field(active.slot, "enabled")) == "ON" then
+      return active.slot
+    end
+    set_field(device, LIDL_ACTIVE_SLOT_FIELD, nil, false)
+  end
   local now = os.date("*t")
   for slot = 1, 6 do
     if get_field(device, slot_field(slot, "enabled")) == "ON"
       and get_field(device, slot_field(slot, "start_hour")) == now.hour
       and get_field(device, slot_field(slot, "start_minute")) == now.min then
+      local timer = get_field(device, slot_field(slot, "timer")) or 1
+      local pause = get_field(device, slot_field(slot, "pause")) or 0
+      local iterations = get_field(device, slot_field(slot, "iterations")) or 1
+      set_field(device, LIDL_ACTIVE_SLOT_FIELD,
+        { slot = slot, ends_at = os.time() + (timer * iterations + pause * (iterations - 1)) * 60 }, false)
       return slot
     end
   end
@@ -261,6 +276,12 @@ add(lidl, tuya.dp_binary(1, {
   emit = emit_watering_state,
   suppress_optimistic_state = true,
   transaction = 1,
+  to_device = function(value, device)
+    if value == "off" or value == false then
+      set_field(device, LIDL_ACTIVE_SLOT_FIELD, nil, false)
+    end
+    return value == "on" or value == true
+  end,
 }))
 add(lidl, numeric(5, "lidl_psbzs_timer", "lidlPsbzsTimer", false))
 add(lidl, tuya.dp_numeric(6, {

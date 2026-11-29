@@ -1,4 +1,4 @@
-name: rpt-sxb
+name: rpt-zyl
 components:
 - id: main
   capabilities:
@@ -25,10 +25,6 @@ components:
   - id: concertmirror08464.zclHeatSetReportMax
     version: 1
   - id: concertmirror08464.zclHeatSetReportChange29
-    version: 1
-  - id: concertmirror08464.zclStateReportMin
-    version: 1
-  - id: concertmirror08464.zclStateReportMax
     version: 1
   - id: concertmirror08464.zclModeReportMin
     version: 1
@@ -88,10 +84,6 @@ deviceConfig:
   - component: main
     capability: concertmirror08464.zclHeatSetReportChange29
   - component: main
-    capability: concertmirror08464.zclStateReportMin
-  - component: main
-    capability: concertmirror08464.zclStateReportMax
-  - component: main
     capability: concertmirror08464.zclModeReportMin
   - component: main
     capability: concertmirror08464.zclModeReportMax
@@ -131,10 +123,6 @@ deviceConfig:
     - component: main
       capability: concertmirror08464.zclHeatSetReportChange29
     - component: main
-      capability: concertmirror08464.zclStateReportMin
-    - component: main
-      capability: concertmirror08464.zclStateReportMax
-    - component: main
       capability: concertmirror08464.zclModeReportMin
     - component: main
       capability: concertmirror08464.zclModeReportMax
@@ -163,10 +151,6 @@ deviceConfig:
       capability: concertmirror08464.zclHeatSetReportMax
     - component: main
       capability: concertmirror08464.zclHeatSetReportChange29
-    - component: main
-      capability: concertmirror08464.zclStateReportMin
-    - component: main
-      capability: concertmirror08464.zclStateReportMax
     - component: main
       capability: concertmirror08464.zclModeReportMin
     - component: main

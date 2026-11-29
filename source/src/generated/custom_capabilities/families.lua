@@ -4508,6 +4508,15 @@ local ATTRIBUTE_OVERRIDES = {
   poBocoChildLock = "childLock",
   poBocoTempCalibration = "temperatureCalibration",
   poBocoWindowDetection = "windowDetection",
+  sfd02TwoMinBrightness = "minBrightness",
+  sfd02TwoMaxBrightness = "maxBrightness",
+  sfd02TwoLightType = "lightType",
+  sfd02TwoCountdown = "countdown",
+  sfd02TwoPowerBehavior = "powerBehavior",
+  sfd02TwoIndicatorStatus = "indicatorStatus",
+  sfd02TwoBacklightSwitch = "backlightSwitch",
+  sfd02TwoIndicatorBrightness = "indicatorBrightness",
+  sfd02TwoVibrationGear = "vibrationGear",
 }
 
 local function attribute_name(capability_id)
@@ -6872,6 +6881,9 @@ local numeric_rows = {
   {"floorSixDeadzoneTemperature",true,"deadzone_temperature",0.5,5,0.5,"C"},
   {"floorSixDeviceTemperature",false,"device_temperature",-50,120,0.1,"C"},
   {"poBocoTempCalibration",true,"local_temperature_calibration",-5.5,5.5,0.5,"C"},
+  {"sfd02TwoMinBrightness",true,"sfd02_two_min_brightness",1,255,1,nil},
+  {"sfd02TwoMaxBrightness",true,"sfd02_two_max_brightness",1,255,1,nil},
+  {"sfd02TwoCountdown",true,"sfd02_two_countdown",0,43200,1,"s"},
 }
 local enum_rows = {
   {"zmsFourBacklightSetting",true,"zms206_backlight_mode",{"OFF","ON"}},
@@ -9002,6 +9014,12 @@ local enum_rows = {
   {"poBocoPreset",true,"preset",{"auto","manual","holiday"}},
   {"poBocoChildLock",true,"child_lock",{"unlock","lock"}},
   {"poBocoWindowDetection",true,"window_detection",{"off","on"}},
+  {"sfd02TwoLightType",true,"sfd02_two_light_type",{"led","incandescent","halogen"}},
+  {"sfd02TwoPowerBehavior",true,"sfd02_two_power_behavior",{"off","on","previous"}},
+  {"sfd02TwoIndicatorStatus",true,"sfd02_two_indicator_status",{"none","relay","pos"}},
+  {"sfd02TwoBacklightSwitch",true,"sfd02_two_backlight_switch",{"ON","OFF"}},
+  {"sfd02TwoIndicatorBrightness",true,"sfd02_two_indicator_brightness",{"0","1","2"}},
+  {"sfd02TwoVibrationGear",true,"sfd02_two_vibration_gear",{"0","1","2","3"}},
 }
 local text_rows = {
   {"zmsFourSwitchName",true,"zms206_switch_name",12},

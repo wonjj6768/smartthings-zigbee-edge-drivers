@@ -2,6 +2,7 @@ local zcl = require "protocol.zcl"
 local device_helpers = require "contracts.helpers.family"
 local fp = device_helpers.create_fingerprint
 local capabilities = require "st.capabilities"
+local data_types = require "st.zigbee.data_types"
 
 local device_definitions, register = device_helpers.definition_registry()
 
@@ -16,7 +17,7 @@ local function build_thermostat(profile, options)
   local clusters = {
     options.temperature_measurement == true and zcl.temperature(mapping_options()) or zcl.local_temperature(mapping_options()),
     zcl.heating_setpoint(mapping_options()),
-    zcl.thermostat_operating_state(mapping_options()),
+    options.operating_state or zcl.thermostat_operating_state(mapping_options()),
   }
 
   if options.system_mode ~= false then
@@ -66,7 +67,31 @@ local function build_thermostat(profile, options)
 end
 
 local thermostat = build_thermostat("thermostats-thermostat")
-local thermostat_battery = build_thermostat("thermostats-thermostat-battery", { battery = true })
+local function demand_operating_state()
+  return zcl.cluster_attribute(0x0201, 0x0008, {
+    name = "thermostat_operating_state", data_type = data_types.Uint8, read_only = true,
+    read_on_configure = true, minimum_interval = 1, maximum_interval = 300, reportable_change = 1,
+    from_device = function(value) return value >= 10 and "heating" or "idle" end,
+    emit = function(_, value) return capabilities.thermostatOperatingState.thermostatOperatingState(value) end,
+  })
+end
+local thermostat_battery = build_thermostat("thermostats-thermostat-battery", {
+  battery = true, operating_state = demand_operating_state(),
+})
+local function danfoss_endpoint(device) return device:get_endpoint(0x0201) end
+local danfoss_icon = build_thermostat("thermostats-thermostat-battery", {
+  battery = true, endpoint = danfoss_endpoint, component = "main",
+  operating_state = zcl.cluster_attribute(0x0201, 0x4110, {
+    name = "thermostat_operating_state", endpoint = danfoss_endpoint, component = "main",
+    mfg_code = 0x1246, data_type = data_types.Enum8, read_only = true,
+    read_on_configure = true, minimum_interval = 1, maximum_interval = 300,
+    from_device = function(value) return value == 1 and "heating" or "idle" end,
+    emit = function(_, value) return capabilities.thermostatOperatingState.thermostatOperatingState(value) end,
+  }),
+})
+danfoss_icon.component_to_endpoint = function(device, component)
+  if component == "main" then return danfoss_endpoint(device) end
+end
 local centralite_thermostat = build_thermostat("thermostats-centralite-thermostat", {
   battery = true,
   cooling = true,
@@ -158,7 +183,7 @@ register(thermostat_battery, {
   fp("Eurotronic", "SPZB0001"),
 })
 
-register(thermostat_battery, {
+register(danfoss_icon, {
   fp("Danfoss", "0x0042"),
   fp("Danfoss", "0x0200"),
   fp("Danfoss", "0x0210"),
@@ -181,7 +206,6 @@ register(centralite_thermostat, {
 register(thermostat, {
   fp("Danfoss", "devi_f"),
   fp( "devi", "devi_f"),
-  fp( "Sinopé", "TH1320ZB-04"),
   fp("computime", "PUMM01102"),
 })
 
@@ -213,10 +237,14 @@ register(salus_fcu_thermostat, {
   fp("Salus Controls", "FC600NH"),
 })
 
+register(build_thermostat("thermostats-thermostat", { operating_state = demand_operating_state() }), {
+  fp("Sinopé", "TH1320ZB-04"),
+})
+
 -- ZCL REPORTING CAPABILITIES BEGIN
 zcl.attach_reporting_capabilities(device_definitions, {
-  {1, "rpt-sxb"},
-  {2, "rpt-sxb"},
+  {1, "rpt-sxbj"},
+  {2, "rpt-zyl"},
   {3, "rpt-zjoj"},
   {4, "rpt-dsh"},
   {5, "rpt-tza"},
@@ -225,6 +253,7 @@ zcl.attach_reporting_capabilities(device_definitions, {
   {8, "rpt-zdh"},
   {9, "rpt-suw", {zr020100005 = "LocalTemp", zr020100006 = "LocalTempTwo", zr020100125 = "HeatSet", zr020100126 = "HeatSetTwo", zr0201001c5 = "Mode", zr0201001c6 = "ModeTwo", zr020100295 = "State", zr020100296 = "StateTwo"}},
   {10, "rpt-fsr"},
+  {11, "rpt-tvw"},
 })
 -- ZCL REPORTING CAPABILITIES END
 

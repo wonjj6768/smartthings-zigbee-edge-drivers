@@ -627,8 +627,20 @@ local thermostat_tervix = {
 }
 register_device_definition(thermostat_tervix, ef00_helpers.ts0601_fingerprints( {
   "_TZE284_6kijc7nd",
-  "_TZE204_6kijc7nd",
 }))
+local tervix_enum_sensor = {}
+for key, value in pairs(thermostat_tervix) do
+  if type(value) == "table" and value.dp == 43 then
+    local mapping = { datatype = tuya.DP_TYPE_ENUM }
+    for field, item in pairs(value) do
+      if field ~= "datatype" then mapping[field] = item end
+    end
+    tervix_enum_sensor[key] = mapping
+  else
+    tervix_enum_sensor[key] = value
+  end
+end
+register_device_definition(tervix_enum_sensor, ef00_helpers.ts0601_fingerprints({ "_TZE204_6kijc7nd" }))
 local thermostat_x5h = {
   profile = "thermostats-thermostat-x5h",
   time_start = "2000",

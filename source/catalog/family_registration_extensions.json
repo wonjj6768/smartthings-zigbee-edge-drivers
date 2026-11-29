@@ -98,7 +98,7 @@
           "device_helpers"
         ]
       },
-      "dynamicEventMemberSha256": "a5b04275f49ba3edd6e4d04d627eb250d7025ff0661532c16794de668ca50442"
+      "dynamicEventMemberSha256": "21c167eabc05a77f038665b7c028b8329cf4d2d08762cfd27ad6e93265758e40"
     },
     "contracts.families.ef00.presence.z2m_absorption": {
       "id": "ef00.presence.z2m_absorption",
@@ -497,7 +497,7 @@
           "cluster_base"
         ]
       },
-      "dynamicEventMemberSha256": "0b19e73a2708b0dfdc80cf3554856a08703d7a8431099cc794018f5a70586348"
+      "dynamicEventMemberSha256": "9ebad0b2c030fe2c24261230f4b562d93997c1ab2339e02058baade4bfa2c8c6"
     },
     "contracts.families.ef00.bridges_wave19": {
       "id": "ef00.bridges.wave19",
@@ -809,7 +809,7 @@
           "zcl_clusters"
         ]
       },
-      "dynamicEventMemberSha256": "f0d3059467bae6e3d2d16be09f5ccc469e71fcaed864ae47762e6c4e05e0df0c"
+      "dynamicEventMemberSha256": "6df1234d4cbff7f54f9ffa83d69247b1e9dd15213a0a6cebf6b92916fb1ce628"
     },
     "contracts.families.zcl.bridges_wave19": {
       "id": "zcl.bridges.wave19",
@@ -939,6 +939,7 @@
       "id": "zcl.sensors.wave19_environment",
       "requiredModules": [
         "protocol.zcl",
+        "contracts.helpers.versioned_battery",
         "capabilities.events.all",
         "contracts.helpers.family",
         "st.zigbee.data_types",
@@ -960,7 +961,8 @@
       "converterDeclarations": 0,
       "sourceRelativeToSrc": "contracts/families/zcl/sensors/wave19_environment.lua",
       "contractHelpers": [
-        "contracts/helpers/family.lua"
+        "contracts/helpers/family.lua",
+        "contracts/helpers/versioned_battery.lua"
       ],
       "aliasBindings": {
         "protocol.zcl": [
@@ -989,9 +991,12 @@
         ],
         "st.zigbee.zcl.clusters": [
           "clusters"
+        ],
+        "contracts.helpers.versioned_battery": [
+          "versioned_battery"
         ]
       },
-      "dynamicEventMemberSha256": "ce81a4320aaea4538896239eeed2c4b54775873fa940fecd250b159c65c5551e"
+      "dynamicEventMemberSha256": "580d13d8ba71f85431400775c6adb77795b4ec086551ff202e7c6ff96da1f060"
     },
     "contracts.families.zcl.sensors.wave19_hvac": {
       "id": "zcl.sensors.wave19_hvac",

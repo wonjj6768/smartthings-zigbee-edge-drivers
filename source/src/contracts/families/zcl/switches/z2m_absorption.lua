@@ -101,7 +101,8 @@ end
 -- Buffer.from(string), then Base64. Code units >= 0x80 therefore expand to
 -- two UTF-8 bytes before Base64 encoding; this is intentionally not raw-byte
 -- Base64 even though that upstream behavior is surprising.
-local function encode_inching_block(state, seconds_high, seconds_low)
+local function encode_inching_block(state, seconds_high, seconds_low, raw_bytes)
+  if raw_bytes then return encode_base64_bytes({ state, seconds_high, seconds_low }) end
   local utf8_bytes = {}
   for _, code_unit in ipairs({ state, seconds_high, seconds_low }) do
     if code_unit < 0x80 then
@@ -178,7 +179,7 @@ local function decode_utf8_code_units(bytes)
   return code_units
 end
 
-local function decode_inching_blocks(value)
+local function decode_inching_blocks(value, raw_bytes)
   if type(value) ~= "string" or (#value % 4) ~= 0 then
     return nil
   end
@@ -187,7 +188,8 @@ local function decode_inching_blocks(value)
   for offset = 1, #value, 4 do
     local bytes = decode_base64_chunk(value:sub(offset, offset + 3))
     if bytes == nil then return nil end
-    local code_units = decode_utf8_code_units(bytes)
+    local code_units = raw_bytes and bytes or decode_utf8_code_units(bytes)
+    if raw_bytes and #code_units ~= 3 then return nil end
     local state = code_units[1]
     if state == nil then return nil end
     local channel = 1
@@ -206,7 +208,7 @@ local function decode_inching_blocks(value)
 end
 
 local function nfzb_inching_from_device(value, _device, _mapping_context, mapping)
-  local decoded = decode_inching_blocks(value)
+  local decoded = decode_inching_blocks(value, mapping.inching_raw_bytes)
   local channel = decoded and decoded[mapping.inching_channel] or nil
   if channel == nil then return nil end
   if mapping.inching_kind == "enabled" and mapping.inching_enabled_values ~= nil then
@@ -234,7 +236,7 @@ local function nfzb_inching_sender(device, mapping, value)
     device,
     0xE000,
     0xFB,
-    encode_inching_block(state, seconds_high, seconds_low),
+    encode_inching_block(state, seconds_high, seconds_low, mapping.inching_raw_bytes),
     1
   )
 end
@@ -257,6 +259,7 @@ local function nfzb_inching_mapping(channel, kind, emitter, options)
   mapping.inching_kind = kind
   mapping.inching_contract = options.contracts and options.contracts[channel] or nil
   mapping.inching_enabled_values = options.enabled_values
+  mapping.inching_raw_bytes = options.raw_bytes
   return mapping
 end
 
@@ -364,11 +367,13 @@ for endpoint = 1, 2 do
     nfzb_inching_mapping(endpoint, "enabled", emitters.enabled, {
       name_prefix = "nfzb2",
       contracts = NFZB_TWO_INCHING,
+      raw_bytes = true,
       enabled_values = { enabled = "ENABLE", disabled = "DISABLE" },
     }),
     nfzb_inching_mapping(endpoint, "time", emitters.time, {
       name_prefix = "nfzb2",
       contracts = NFZB_TWO_INCHING,
+      raw_bytes = true,
       enabled_values = { enabled = "ENABLE", disabled = "DISABLE" },
     })
   )

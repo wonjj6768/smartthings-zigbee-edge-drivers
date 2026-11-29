@@ -1,4 +1,5 @@
 local zcl = require "protocol.zcl"
+local versioned_battery = require "contracts.helpers.versioned_battery"
 local device_helpers = require "contracts.helpers.family"
 local emit = require "capabilities.events.all"
 local capabilities = require "st.capabilities"
@@ -60,6 +61,7 @@ local third_reality_3rms_motion_sensor = {
     zcl.battery_voltage(),
   },
 }
+versioned_battery.apply(third_reality_3rms_motion_sensor, "thirdreality_3rms")
 local third_reality_3rsmr_motion_sensor = {
   profile = "safety-motion-battery-low-battery-voltage-3rsmr-pending",
   zcl_clusters = {

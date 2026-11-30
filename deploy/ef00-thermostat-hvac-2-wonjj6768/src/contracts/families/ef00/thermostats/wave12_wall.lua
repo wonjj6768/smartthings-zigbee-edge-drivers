@@ -8,7 +8,7 @@ j:set_field(G,af,{persist=false})if not af then return"off"end
 return j:get_field(O)or"heat"
 end
 local function J(g,j)
-local au=({[0]="heat",[1]="cool"})[tonumber(g)]or"heat"j:set_field(O,au,{persist=false})if j:get_field(G)==false then return"off"end
+local au=({[0]="heat",[1]="cool"})[tonumber(g)]or"heat"j:set_field(O,au,{persist=true})if j:get_field(G)==false then return"off"end
 return au
 end
 local function aw(_,g)
@@ -33,7 +33,7 @@ if type(g)~="string"or #g<32 then return nil end
 local Z={}for s=ao,ao+L-1 do
 local P=s*4+1
 local C,y,aB,aC=string.byte(g,P,P+3)Z[#Z+1]=string.format("%02d:%02d/%.1f°C",C,y,(aB*256+aC)/10)end
-local av=table.concat(Z," ")j:set_field(w,av,{persist=false})return av
+local av=table.concat(Z," ")j:set_field(w,av,{persist=true})return av
 end
 local function u(ah,holiday)
 if type(ah)~="string"or type(holiday)~="string"then return nil end
@@ -53,7 +53,7 @@ return string.char(table.unpack(l))
 end
 local function v(w,ad,aj)
 return function(j,g)
-j:set_field(w,g,{persist=false})local ap=j:get_field(ad)local l=aj and u(g,ap)or u(ap,g)if l==nil then return nil end
+j:set_field(w,g,{persist=true})local ap=j:get_field(ad)local l=aj and u(g,ap)or u(ap,g)if l==nil then return nil end
 return{{dp=67,datatype=e.DP_TYPE_RAW,value=l}}
 end
 end

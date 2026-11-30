@@ -266,7 +266,7 @@ register_device_definition(thermostat_zwt198_swapped_workday, ef00_helpers.ts060
 local thermostat_zwt100 = {
   profile = "thermostats-thermostat-zwt100",
   force_time_updates = true,
-  tuya.dp_on_off(1, { name = "state", emit = emit.switch() }),
+  tuya.dp_on_off(1, { name = "switch", emit = emit.switch() }),
   tuya.dp_current_heating_setpoint(2, {  emit = emit.heating_setpoint("C"), scale = 10 }),
   tuya.dp_local_temperature(3, {  emit = emit.temperature("C"), scale = 10 }),
   tuya.dp_enum(4, {

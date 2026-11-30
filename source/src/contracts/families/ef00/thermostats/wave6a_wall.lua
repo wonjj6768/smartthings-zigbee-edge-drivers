@@ -169,7 +169,7 @@ end
 
 local function e40_mode_from_device(value, device)
   local mode = ({ [0] = "heat", [1] = "cool" })[tonumber(value)] or "heat"
-  device:set_field(E40_MODE_FIELD, mode, { persist = false })
+  device:set_field(E40_MODE_FIELD, mode, { persist = true })
   if device:get_field(E40_POWER_FIELD) == false then
     return "off"
   end

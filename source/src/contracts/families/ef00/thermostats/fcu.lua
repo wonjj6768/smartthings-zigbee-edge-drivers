@@ -149,7 +149,7 @@ local ac_system_mode = converter.lookup_from_to({
 })
 local thermostat_aetz01_ac = {
   profile = "thermostats-fcu-thermostat-aetz01-ac",
-  tuya.dp_on_off(1, { name = "state", emit = emit.switch() }),
+  tuya.dp_on_off(1, { name = "switch", emit = emit.switch() }),
   tuya.dp_current_heating_setpoint(2, {  emit = emit.heating_setpoint("C"), scale = 1 }),
   tuya.dp_local_temperature(3, {  emit = emit.temperature("C"), scale = 1 }),
   tuya.dp_system_mode(4, {  emit = emit.thermostat_mode(), converter = ac_system_mode }),

@@ -26,7 +26,7 @@ return function(b,h)
 local p=j[tonumber(b)]if p==nil then
 return nil
 end
-h:set_field(l,p,{persist=false})if h:get_field(k)==false then
+h:set_field(l,p,{persist=true})if h:get_field(k)==false then
 return"off"end
 return p
 end

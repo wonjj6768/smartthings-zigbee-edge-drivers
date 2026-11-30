@@ -707,7 +707,27 @@ local function load_retail_plug_registrations()
     }),
   }
 
-  register(retail_metered_plug, {
+  local sonoff_metered_plug = {
+    profile = "plugs-switch-power-energy-voltage",
+    zcl_clusters = retail_zcl_device_helpers.metering_clusters({ include_switch = true }),
+  }
+  for _, mapping in ipairs(sonoff_metered_plug.zcl_clusters) do
+    if mapping.name == "power" or mapping.name == "voltage" then
+      mapping.cluster_id = 0xFC11
+      mapping.attribute_id = mapping.name == "power" and 0x7006 or 0x7005
+      mapping.endpoint = 1
+      mapping.data_type = data_types.Uint32
+      mapping.scale = 1000
+      mapping.read_only = true
+      mapping.ignore_reported_scaler = true
+      if mapping.name == "power" then
+        mapping.from_device = function(value, device)
+          return device:get_latest_state("main", "switch", "switch") == "on" and value or 0
+        end
+      end
+    end
+  end
+  register(sonoff_metered_plug, {
     retail_device_helpers.create_fingerprint("SONOFF", "S60ZBTPG"),
   })
 
@@ -944,7 +964,7 @@ zcl.attach_reporting_capabilities(device_definitions, {
   {26, "rpt-zvs"},
   {27, "rpt-txa", {zr000600001 = "Switch", zr000600002 = "SwitchTwo", zr000600003 = "SwitchThree"}},
   {28, "rpt-ttq", {zr000600001 = "Switch", zr000600002 = "SwitchTwo", zr000600003 = "SwitchThree"}},
-  {29, "rpt-lsu"},
+  {29, "rpt-lsuxk"},
   {30, "rpt-lsu"},
   {31, "rpt-tpp"},
   {32, "rpt-tzo"},

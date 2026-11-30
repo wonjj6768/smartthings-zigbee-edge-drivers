@@ -151,7 +151,7 @@ v.zcl_clusters[#v.zcl_clusters+1]=T(A)v.zcl_clusters[#v.zcl_clusters+1]=i.cluste
 local aH=i.battery{read_on_configure=false,read_only=true}aH.minimum_interval,aH.maximum_interval,aH.reportable_change=nil,nil,nil
 v.zcl_clusters[#v.zcl_clusters+1]=aH
 v.zcl_clusters[#v.zcl_clusters+1]=i.cluster_attribute(64704,258,{name=aY,mfg_code=4447,read_only=true,read_on_configure=true,emit=H,from_device=d,
-handler=function(a,b)a:set_field(am,b)end
+handler=function(a,b)a:set_field(am,b,{persist=true})end
 })v.zcl_clusters[#v.zcl_clusters+1]=i.cluster_attribute(1,32,{name="lumi_battery_voltage",read_only=true,read_on_configure=true,
 emit=function(_,b)
 local au=d(b)if au==255 then return end

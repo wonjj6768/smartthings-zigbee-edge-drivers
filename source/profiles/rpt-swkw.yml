@@ -1,9 +1,7 @@
-name: rpt-swk
+name: rpt-swkw
 components:
 - id: main
   capabilities:
-  - id: switch
-    version: 1
   - id: alarm
     version: 1
   - id: tamperAlert
@@ -15,10 +13,6 @@ components:
   - id: firmwareUpdate
     version: 1
   - id: refresh
-    version: 1
-  - id: concertmirror08464.zclSwitchReportMin
-    version: 1
-  - id: concertmirror08464.zclSwitchReportMax
     version: 1
   - id: concertmirror08464.zclIasReportMin
     version: 1

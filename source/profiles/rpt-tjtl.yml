@@ -1,4 +1,4 @@
-name: rpt-tjt
+name: rpt-tjtl
 components:
 - id: main
   capabilities:
@@ -27,18 +27,6 @@ components:
   - id: concertmirror08464.zclLightReportMax
     version: 1
   - id: concertmirror08464.zclLightReportChange21
-    version: 1
-  - id: concertmirror08464.zclTempReportMin
-    version: 1
-  - id: concertmirror08464.zclTempReportMax
-    version: 1
-  - id: concertmirror08464.zclTempReportChange29
-    version: 1
-  - id: concertmirror08464.zclHumidityReportMin
-    version: 1
-  - id: concertmirror08464.zclHumidityReportMax
-    version: 1
-  - id: concertmirror08464.zclHumidityReportChange21
     version: 1
   - id: concertmirror08464.zclBatteryReportMin
     version: 1
@@ -89,18 +77,6 @@ deviceConfig:
   - component: main
     capability: concertmirror08464.zclLightReportChange21
   - component: main
-    capability: concertmirror08464.zclTempReportMin
-  - component: main
-    capability: concertmirror08464.zclTempReportMax
-  - component: main
-    capability: concertmirror08464.zclTempReportChange29
-  - component: main
-    capability: concertmirror08464.zclHumidityReportMin
-  - component: main
-    capability: concertmirror08464.zclHumidityReportMax
-  - component: main
-    capability: concertmirror08464.zclHumidityReportChange21
-  - component: main
     capability: concertmirror08464.zclBatteryReportMin
   - component: main
     capability: concertmirror08464.zclBatteryReportMax
@@ -133,18 +109,6 @@ deviceConfig:
     - component: main
       capability: concertmirror08464.zclLightReportChange21
     - component: main
-      capability: concertmirror08464.zclTempReportMin
-    - component: main
-      capability: concertmirror08464.zclTempReportMax
-    - component: main
-      capability: concertmirror08464.zclTempReportChange29
-    - component: main
-      capability: concertmirror08464.zclHumidityReportMin
-    - component: main
-      capability: concertmirror08464.zclHumidityReportMax
-    - component: main
-      capability: concertmirror08464.zclHumidityReportChange21
-    - component: main
       capability: concertmirror08464.zclBatteryReportMin
     - component: main
       capability: concertmirror08464.zclBatteryReportMax
@@ -161,18 +125,6 @@ deviceConfig:
       capability: concertmirror08464.zclLightReportMax
     - component: main
       capability: concertmirror08464.zclLightReportChange21
-    - component: main
-      capability: concertmirror08464.zclTempReportMin
-    - component: main
-      capability: concertmirror08464.zclTempReportMax
-    - component: main
-      capability: concertmirror08464.zclTempReportChange29
-    - component: main
-      capability: concertmirror08464.zclHumidityReportMin
-    - component: main
-      capability: concertmirror08464.zclHumidityReportMax
-    - component: main
-      capability: concertmirror08464.zclHumidityReportChange21
     - component: main
       capability: concertmirror08464.zclBatteryReportMin
     - component: main

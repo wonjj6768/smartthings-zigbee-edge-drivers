@@ -21,7 +21,7 @@ local function mode_state_machine(field_prefix)
 
   local function mode_from_device(value, device)
     local mode = ({ [0] = "heat", [1] = "cool" })[tonumber(value)] or "heat"
-    device:set_field(mode_field, mode, { persist = false })
+    device:set_field(mode_field, mode, { persist = true })
     if device:get_field(power_field) == false then return "off" end
     return mode
   end
@@ -214,7 +214,7 @@ local function sthree_schedule_part(value, first, count, device, field)
     result[#result + 1] = string.format("%02d:%02d/%.1f°C", hour, minute, (high * 256 + low) / 10)
   end
   local text = table.concat(result, " ")
-  device:set_field(field, text, { persist = false })
+  device:set_field(field, text, { persist = true })
   return text
 end
 
@@ -241,7 +241,7 @@ end
 
 local function sthree_schedule_writer(field, other_field, is_weekday)
   return function(device, value)
-    device:set_field(field, value, { persist = false })
+    device:set_field(field, value, { persist = true })
     local other = device:get_field(other_field)
     local payload = is_weekday and sthree_schedule_payload(value, other) or sthree_schedule_payload(other, value)
     if payload == nil then return nil end

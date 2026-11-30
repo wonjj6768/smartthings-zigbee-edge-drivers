@@ -94,7 +94,7 @@ local function giex_water_valve_definition(options)
       converter = giex_mode_converter,
     }),
     tuya.dp_on_off(2, {
-      name = prefix .. "state",
+      name = "valve",
       emit = emit.valve(),
       converter = valve_open_closed_converter,
     }),

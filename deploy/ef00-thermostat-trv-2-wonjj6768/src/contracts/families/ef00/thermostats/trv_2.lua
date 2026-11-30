@@ -50,7 +50,7 @@ local function A(e,h)
 local z={[0]="auto",[1]="heat",[2]="heat",[3]="heat"}local F=z[tonumber(e)]if F==nil then
 return nil
 end
-h:set_field(t,F,{persist=false})if h:get_field(p)==true then
+h:set_field(t,F,{persist=true})if h:get_field(p)==true then
 return"off"end
 return F
 end

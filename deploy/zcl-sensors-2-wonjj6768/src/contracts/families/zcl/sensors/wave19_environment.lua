@@ -496,7 +496,7 @@ end
 }),i.cluster_attribute(64704,258,{name="aqara_high_precision_interval",endpoint=1,mfg_code=4447,read_only=true,read_on_configure=true,
 handler=function(e,a)
 if type(a)=="table"then a=a.value end
-e:set_field("__aqara_high_precision_interval",a)
+e:set_field("__aqara_high_precision_interval",a,{persist=true})
 end
 }),i.cluster_attribute(1,32,{name="aqara_high_precision_voltage",endpoint=1,data_type=d.Uint8,read_only=true,read_on_configure=true,
 emit=function(e,a)

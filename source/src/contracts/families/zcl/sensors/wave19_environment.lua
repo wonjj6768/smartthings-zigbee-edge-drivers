@@ -2253,7 +2253,7 @@ local aqara_high_precision_core = {
       read_only=true,read_on_configure=true,
       handler=function(device,value)
         if type(value)=="table" then value=value.value end
-        device:set_field("__aqara_high_precision_interval",value)
+        device:set_field("__aqara_high_precision_interval",value,{persist=true})
       end,
     }),
     zcl.cluster_attribute(0x0001,0x0020,{

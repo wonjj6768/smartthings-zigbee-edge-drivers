@@ -120,8 +120,8 @@ local ias_siren_basic = {
 
 local frient_sirzb112 = {
   profile = "safety-siren-frient-sirzb112",
+  component_to_endpoint_map = { main = 43 },
   zcl_clusters = {
-    zcl.switch({ endpoint = 43, component = "main" }),
     zcl.alarm_1_or_2({ endpoint = 43 }),
     zcl.tamper({ endpoint = 43 }),
     zcl.battery_low({ endpoint = 43 }),
@@ -135,7 +135,7 @@ local frient_sirzb112 = {
     }),
   },
   configure = function(driver, device)
-    for _, cluster_id in ipairs({ zcl.CLUSTER_ON_OFF, zcl.CLUSTER_POWER_CONFIGURATION }) do
+    for _, cluster_id in ipairs({ zcl.CLUSTER_POWER_CONFIGURATION }) do
       device:send(device_management.build_bind_request(
         device,
         cluster_id,
@@ -185,7 +185,7 @@ zcl.attach_reporting_capabilities(device_definitions, {
   {2, "rpt-tkjy"},
   {3, "rpt-tiuv"},
   {4, "rpt-tiuv"},
-  {5, "rpt-swk"},
+  {5, "rpt-swkw"},
   {6, "rpt-tiuv"},
 })
 -- ZCL REPORTING CAPABILITIES END

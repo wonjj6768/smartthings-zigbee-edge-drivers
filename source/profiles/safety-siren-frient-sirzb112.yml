@@ -2,8 +2,6 @@ name: safety-siren-frient-sirzb112
 components:
   - id: main
     capabilities:
-      - id: switch
-        version: 1
       - id: alarm
         version: 1
       - id: tamperAlert

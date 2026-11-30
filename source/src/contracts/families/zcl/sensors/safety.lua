@@ -325,11 +325,16 @@ local tuya_motion_illuminance_sensor = {
 
 local motion_illuminance_temp_humidity_tamper_sensor = {
   profile = "safety-motion-illuminance-temp-humidity-tamper-battery",
+  initial_custom_state_query = false,
+  refresh_state_query = false,
+  datapoints = {
+    { dp = 107, datatype = 0x02, name = "temperature", read_only = true,
+      from_device = function(value) return value / 10 end, emit = emit.temperature("C") },
+    { dp = 108, datatype = 0x02, name = "humidity", read_only = true, emit = emit.humidity() },
+  },
   zcl_clusters = {
     zcl.motion(),
     zcl.illuminance(),
-    zcl.temperature(),
-    zcl.humidity(),
     zcl.tamper(),
     zcl.battery(),
   },
@@ -971,7 +976,7 @@ zcl.attach_reporting_capabilities(device_definitions, {
   {18, "rpt-tvcf"},
   {19, "rpt-rsp"},
   {20, "rpt-txo"},
-  {21, "rpt-tjt"},
+  {21, "rpt-tjtl"},
   {22, "rpt-hpl"},
   {23, "rpt-zlg"},
   {24, "rpt-rab"},

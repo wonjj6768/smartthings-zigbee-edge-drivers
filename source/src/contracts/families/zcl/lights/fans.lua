@@ -51,6 +51,9 @@ local function send_fan_power(device, _, value)
 end
 
 local function send_fan_mode_command(device, _, value)
+  if value == "off" then
+    return send_fan_power(device, nil, false)
+  end
   return send_fan_mode(device, value)
 end
 

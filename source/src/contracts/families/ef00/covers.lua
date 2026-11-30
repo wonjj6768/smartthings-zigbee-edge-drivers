@@ -839,8 +839,8 @@ local cover_rm28_le = {
     name = "work_state",
     emit = emit.coverWorkRmOpeningClosing(),
     converter = converter.from_only(converter.lookup_value({
-      [0] = "closing",
-      [1] = "opening",
+      [0] = "opening",
+      [1] = "closing",
     })),
   }),
   tuya.dp_enum(8, {

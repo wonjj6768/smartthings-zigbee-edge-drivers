@@ -292,7 +292,7 @@ local thermostat_hy607w = {
   -- payload may arrive as a one-byte array.
   tuya.dp_local_temperature(16, { scale = 10, emit = emit.temperature("C") }),
   tuya.dp_current_heating_setpoint(50, {
-    name = "occupied_heating_setpoint",
+    name = "current_heating_setpoint",
     scale = 10,
     emit = emit.heating_setpoint("C"),
   }),

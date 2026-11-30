@@ -1,4 +1,4 @@
-name: rpt-cfc
+name: rpt-cfcx
 components:
 - id: main
   capabilities:
@@ -40,7 +40,7 @@ components:
     version: 1
   - id: concertmirror08464.zclPowerReportMax
     version: 1
-  - id: concertmirror08464.zclPowerReportChange29
+  - id: concertmirror08464.zclPowerReportChange2a
     version: 1
   categories:
   - name: Thermostat

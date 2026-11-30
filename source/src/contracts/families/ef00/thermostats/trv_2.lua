@@ -408,7 +408,7 @@ local function tv02_preset_mode_from_device(value, device)
   if mode == nil then
     return nil
   end
-  device:set_field(TV02_PRESET_MODE_FIELD, mode, { persist = false })
+  device:set_field(TV02_PRESET_MODE_FIELD, mode, { persist = true })
   if device:get_field(TV02_HEATING_STOP_FIELD) == true then
     return "off"
   end

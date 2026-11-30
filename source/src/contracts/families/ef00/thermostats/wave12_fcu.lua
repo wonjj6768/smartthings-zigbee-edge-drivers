@@ -20,7 +20,7 @@ end
 
 local function bac_mode_from_device(value, device)
   local mode = ({ [0] = "cool", [1] = "heat", [2] = "fanonly" })[tonumber(value)] or "cool"
-  device:set_field(BAC_MODE_FIELD, mode, { persist = false })
+  device:set_field(BAC_MODE_FIELD, mode, { persist = true })
   if device:get_field(BAC_POWER_FIELD) == false then return "off" end
   return mode
 end
@@ -87,7 +87,7 @@ end
 local function gluon_mode_from_device(value, device)
   local mode = ({ [0] = "cool", [1] = "heat", [2] = "fanonly" })[tonumber(value)]
   if mode == nil then return nil end
-  device:set_field(GLUON_MODE_FIELD, mode, { persist = false })
+  device:set_field(GLUON_MODE_FIELD, mode, { persist = true })
   if device:get_field(GLUON_POWER_FIELD) == false then return "off" end
   return mode
 end

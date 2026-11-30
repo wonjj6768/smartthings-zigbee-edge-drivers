@@ -125,9 +125,9 @@ emit=K}))q(F,p.dp_numeric(11,{name="battery",read_only=true,transaction=1,emit=a
 local function I(b,a)
 local aH,z=w(b,1),w(b,2)if aH==nil or z==nil then return nil end
 local Q=aH==0
-local ad=z==0 and"OFF"or(Q and"WEEKDAY"or"PERIODIC")c(a,m,ad,false)c(a,v,Q and 0 or z,false)for X,day in ipairs(W)do
+local ad=z==0 and"OFF"or(Q and"WEEKDAY"or"PERIODIC")c(a,m,ad,true)c(a,v,Q and 0 or z,true)for X,day in ipairs(W)do
 local y=Q and((z)&(2 ^(X-1)))~=0
-c(a,E(day),y and"ON"or"OFF",false)end
+c(a,E(day),y and"ON"or"OFF",true)end
 return{mode=ad,periodic=Q and 0 or z}
 end
 q(F,p.dp_raw(107,{name="lidl_psbzs_schedule_mode",read_only=true,
@@ -149,7 +149,7 @@ emit=H(capability_id)}))end
 local ap={{field="enabled",capability="Enabled",kind="enum"},{field="start_hour",capability="StartHour",kind="numeric"},{field="start_minute",capability="StartMinute",kind="numeric"},{field="timer",capability="Timer",kind="numeric"},{field="pause",capability="Pause",kind="numeric"},{field="iterations",capability="Iterations",kind="numeric"}}
 local function aA(b,a,k)
 if w(b,10)==nil then return nil end
-local x={enabled=w(b,1)==1 and"ON"or"OFF",start_hour=an(w(b,2),0,23),start_minute=an(w(b,3),0,59),timer=an((w(b,4)or 0)*60+(w(b,5)or 0),1,599),pause=an((w(b,7)or 0)*60+(w(b,8)or 0),0,599),iterations=an(w(b,10),1,9)}for aG,al in pairs(x)do c(a,e(k,aG),al,false)end
+local x={enabled=w(b,1)==1 and"ON"or"OFF",start_hour=an(w(b,2),0,23),start_minute=an(w(b,3),0,59),timer=an((w(b,4)or 0)*60+(w(b,5)or 0),1,599),pause=an((w(b,7)or 0)*60+(w(b,8)or 0),0,599),iterations=an(w(b,10),1,9)}for aG,al in pairs(x)do c(a,e(k,aG),al,true)end
 return x
 end
 for k=1,6 do
@@ -166,16 +166,16 @@ end
 local function U(a,b)
 local g=tonumber(b)if g==nil or g<0 or g>7 then return nil end
 g=math.floor(g)local aH=g>0 and 1 or 0
-c(a,v,g,false)c(a,m,g>0 and"PERIODIC"or"OFF",false)return{{dp=107,datatype=p.DP_TYPE_RAW,value=string.char(aH,g)}}
+c(a,v,g,true)c(a,m,g>0 and"PERIODIC"or"OFF",true)return{{dp=107,datatype=p.DP_TYPE_RAW,value=string.char(aH,g)}}
 end
 local function at(day)
 return function(a,b)
 if b~="ON"and b~="OFF"then return nil end
-c(a,E(day),b,false)local mask=0
+c(a,E(day),b,true)local mask=0
 for X,ab in ipairs(W)do
 if f(a,E(ab))=="ON"then mask=mask+2 ^(X-1)end
 end
-c(a,m,mask==0 and"OFF"or"WEEKDAY",false)return{{dp=107,datatype=p.DP_TYPE_RAW,value=string.char(0,mask)}}
+c(a,m,mask==0 and"OFF"or"WEEKDAY",true)return{{dp=107,datatype=p.DP_TYPE_RAW,value=string.char(0,mask)}}
 end
 end
 local function aB(k,t)
@@ -193,7 +193,7 @@ or s==nil or s<1 or s>599
 or D==nil or D<0 or D>599
 or iterations==nil or iterations<1 or iterations>9
 or(iterations>1 and D==0)then return nil end
-u,start_minute=math.floor(u),math.floor(start_minute)s,D,iterations=math.floor(s),math.floor(D),math.floor(iterations)c(a,e(k,"enabled"),y,false)c(a,e(k,"start_hour"),u,false)c(a,e(k,"start_minute"),start_minute,false)c(a,e(k,"timer"),s,false)c(a,e(k,"pause"),D,false)c(a,e(k,"iterations"),iterations,false)return{{dp=100+k,datatype=p.DP_TYPE_RAW,value=string.char(y=="ON"and 1 or 0,u,start_minute,math.floor(s/60),s%60,0,math.floor(D/60),D%60,0,iterations)}}
+u,start_minute=math.floor(u),math.floor(start_minute)s,D,iterations=math.floor(s),math.floor(D),math.floor(iterations)c(a,e(k,"enabled"),y,true)c(a,e(k,"start_hour"),u,true)c(a,e(k,"start_minute"),start_minute,true)c(a,e(k,"timer"),s,true)c(a,e(k,"pause"),D,true)c(a,e(k,"iterations"),iterations,true)return{{dp=100+k,datatype=p.DP_TYPE_RAW,value=string.char(y=="ON"and 1 or 0,u,start_minute,math.floor(s/60),s%60,0,math.floor(D/60),D%60,0,iterations)}}
 end
 end
 local J=p.build_named_map(F.datapoints,"name")J.lidl_psbzs_schedule_periodic=U

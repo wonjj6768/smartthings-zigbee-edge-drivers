@@ -14338,7 +14338,7 @@
             }
           ],
           "origin": {
-            "line": 913,
+            "line": 933,
             "source": "contracts/families/zcl/plugs.lua"
           },
           "owner": {
@@ -14918,6 +14918,106 @@
       "baseProfile": "plugs-switch-power-energy-voltage",
       "capabilities": [
         "concertmirror08464.zclSwitchReportMin",
+        "concertmirror08464.zclSwitchReportMax"
+      ],
+      "contracts": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "nil",
+          "control": "zr00060000auto",
+          "default_maximum": 300,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": "nil",
+          "index": 1,
+          "item": "Switch",
+          "maximum": 300,
+          "minimum": 0,
+          "name": "switch",
+          "type": 16
+        },
+        {
+          "attribute": 28678,
+          "byte_length": 4,
+          "change": 1,
+          "cluster": 64529,
+          "component": "nil",
+          "discrete": false,
+          "endpoint": 1,
+          "index": 2,
+          "kind": "power",
+          "maximum": 300,
+          "minimum": 5,
+          "name": "power",
+          "scale": 1000,
+          "type": 35
+        },
+        {
+          "attribute": 28677,
+          "byte_length": 4,
+          "change": 1,
+          "cluster": 64529,
+          "component": "nil",
+          "discrete": false,
+          "endpoint": 1,
+          "index": 3,
+          "kind": "voltage",
+          "maximum": 300,
+          "minimum": 5,
+          "name": "voltage",
+          "scale": 1000,
+          "type": 35
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "nil",
+          "control": "zr00060000auto",
+          "default_maximum": 300,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": "nil",
+          "index": 1,
+          "item": "Switch",
+          "maximum": 300,
+          "minimum": 0,
+          "name": "switch",
+          "type": 16
+        }
+      ],
+      "identity": "contracts.families.zcl.plugs:29",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "s60zbSajb",
+      "profile": "rpt-lsuxk",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "SONOFF",
+              "model": "S60ZBTPG"
+            }
+          ],
+          "origin": {
+            "line": 730,
+            "source": "contracts/families/zcl/plugs.lua"
+          },
+          "owner": {
+            "index": 29,
+            "module": "contracts.families.zcl.plugs"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "plugs-switch-power-energy-voltage",
+      "capabilities": [
+        "concertmirror08464.zclSwitchReportMin",
         "concertmirror08464.zclSwitchReportMax",
         "concertmirror08464.zclPowerReportMin",
         "concertmirror08464.zclPowerReportMax",
@@ -15048,28 +15148,12 @@
           "type": 33
         }
       ],
-      "identity": "contracts.families.zcl.plugs:29",
+      "identity": "contracts.families.zcl.plugs:30",
       "logicalItems": {},
       "pending": [],
-      "prefix": "s60zbSajb",
+      "prefix": "sp242Swyn",
       "profile": "rpt-lsu",
       "registrations": [
-        {
-          "fingerprints": [
-            {
-              "manufacturer": "SONOFF",
-              "model": "S60ZBTPG"
-            }
-          ],
-          "origin": {
-            "line": 710,
-            "source": "contracts/families/zcl/plugs.lua"
-          },
-          "owner": {
-            "index": 29,
-            "module": "contracts.families.zcl.plugs"
-          }
-        },
         {
           "fingerprints": [
             {
@@ -15082,7 +15166,7 @@
             }
           ],
           "origin": {
-            "line": 714,
+            "line": 734,
             "source": "contracts/families/zcl/plugs.lua"
           },
           "owner": {
@@ -15150,7 +15234,7 @@
             }
           ],
           "origin": {
-            "line": 734,
+            "line": 754,
             "source": "contracts/families/zcl/plugs.lua"
           },
           "owner": {
@@ -15318,7 +15402,7 @@
             }
           ],
           "origin": {
-            "line": 746,
+            "line": 766,
             "source": "contracts/families/zcl/plugs.lua"
           },
           "owner": {
@@ -15386,7 +15470,7 @@
             }
           ],
           "origin": {
-            "line": 853,
+            "line": 873,
             "source": "contracts/families/zcl/plugs.lua"
           },
           "owner": {
@@ -15602,7 +15686,7 @@
             }
           ],
           "origin": {
-            "line": 857,
+            "line": 877,
             "source": "contracts/families/zcl/plugs.lua"
           },
           "owner": {
@@ -15783,7 +15867,7 @@
             }
           ],
           "origin": {
-            "line": 911,
+            "line": 931,
             "source": "contracts/families/zcl/plugs.lua"
           },
           "owner": {
@@ -20941,7 +21025,7 @@
             }
           ],
           "origin": {
-            "line": 126,
+            "line": 129,
             "source": "contracts/families/zcl/lights/fans.lua"
           },
           "owner": {
@@ -21009,7 +21093,7 @@
             }
           ],
           "origin": {
-            "line": 181,
+            "line": 184,
             "source": "contracts/families/zcl/lights/fans.lua"
           },
           "owner": {
@@ -30031,7 +30115,7 @@
             }
           ],
           "origin": {
-            "line": 605,
+            "line": 610,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -30075,7 +30159,7 @@
             }
           ],
           "origin": {
-            "line": 610,
+            "line": 615,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -30261,7 +30345,7 @@
             }
           ],
           "origin": {
-            "line": 621,
+            "line": 626,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -30471,7 +30555,7 @@
             }
           ],
           "origin": {
-            "line": 627,
+            "line": 632,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -30631,7 +30715,7 @@
             }
           ],
           "origin": {
-            "line": 639,
+            "line": 644,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -30782,7 +30866,7 @@
             }
           ],
           "origin": {
-            "line": 643,
+            "line": 648,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -30798,7 +30882,7 @@
             }
           ],
           "origin": {
-            "line": 773,
+            "line": 778,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -30814,7 +30898,7 @@
             }
           ],
           "origin": {
-            "line": 777,
+            "line": 782,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -30992,7 +31076,7 @@
             }
           ],
           "origin": {
-            "line": 651,
+            "line": 656,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -31170,7 +31254,7 @@
             }
           ],
           "origin": {
-            "line": 655,
+            "line": 660,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -31364,7 +31448,7 @@
             }
           ],
           "origin": {
-            "line": 659,
+            "line": 664,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -31558,7 +31642,7 @@
             }
           ],
           "origin": {
-            "line": 663,
+            "line": 668,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -31574,7 +31658,7 @@
             }
           ],
           "origin": {
-            "line": 682,
+            "line": 687,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -31598,7 +31682,7 @@
             }
           ],
           "origin": {
-            "line": 746,
+            "line": 751,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -31822,7 +31906,7 @@
             }
           ],
           "origin": {
-            "line": 671,
+            "line": 676,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -31838,7 +31922,7 @@
             }
           ],
           "origin": {
-            "line": 702,
+            "line": 707,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -31972,7 +32056,7 @@
             }
           ],
           "origin": {
-            "line": 691,
+            "line": 696,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -32094,7 +32178,7 @@
             }
           ],
           "origin": {
-            "line": 698,
+            "line": 703,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -32182,7 +32266,7 @@
             }
           ],
           "origin": {
-            "line": 706,
+            "line": 711,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -32297,7 +32381,7 @@
             }
           ],
           "origin": {
-            "line": 710,
+            "line": 715,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -32419,7 +32503,7 @@
             }
           ],
           "origin": {
-            "line": 714,
+            "line": 719,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -32437,12 +32521,6 @@
         "concertmirror08464.zclLightReportMin",
         "concertmirror08464.zclLightReportMax",
         "concertmirror08464.zclLightReportChange21",
-        "concertmirror08464.zclTempReportMin",
-        "concertmirror08464.zclTempReportMax",
-        "concertmirror08464.zclTempReportChange29",
-        "concertmirror08464.zclHumidityReportMin",
-        "concertmirror08464.zclHumidityReportMax",
-        "concertmirror08464.zclHumidityReportChange21",
         "concertmirror08464.zclBatteryReportMin",
         "concertmirror08464.zclBatteryReportMax",
         "concertmirror08464.zclBatteryReportChange20"
@@ -32487,48 +32565,6 @@
           "type": 33
         },
         {
-          "attribute": 0,
-          "attribute_name": "MeasuredValue",
-          "byte_length": 2,
-          "change": 50,
-          "cluster": 1026,
-          "component": "nil",
-          "control": "zr04020000auto",
-          "default_change": 50,
-          "default_maximum": 300,
-          "default_minimum": 30,
-          "discrete": false,
-          "endpoint": "nil",
-          "index": 3,
-          "item": "Temp",
-          "maximum": 300,
-          "minimum": 30,
-          "name": "temperature",
-          "scale": 100,
-          "type": 41
-        },
-        {
-          "attribute": 0,
-          "attribute_name": "MeasuredValue",
-          "byte_length": 2,
-          "change": 100,
-          "cluster": 1029,
-          "component": "nil",
-          "control": "zr04050000auto",
-          "default_change": 100,
-          "default_maximum": 300,
-          "default_minimum": 30,
-          "discrete": false,
-          "endpoint": "nil",
-          "index": 4,
-          "item": "Humidity",
-          "maximum": 300,
-          "minimum": 30,
-          "name": "humidity",
-          "scale": 100,
-          "type": 33
-        },
-        {
           "attribute": 2,
           "attribute_name": "ZoneStatus",
           "byte_length": 2,
@@ -32539,7 +32575,7 @@
           "default_minimum": 0,
           "discrete": true,
           "endpoint": "nil",
-          "index": 5,
+          "index": 3,
           "item": "Ias",
           "maximum": 300,
           "minimum": 0,
@@ -32559,7 +32595,7 @@
           "default_minimum": 300,
           "discrete": false,
           "endpoint": "nil",
-          "index": 6,
+          "index": 4,
           "item": "Battery",
           "maximum": 21600,
           "minimum": 300,
@@ -32608,48 +32644,6 @@
           "type": 33
         },
         {
-          "attribute": 0,
-          "attribute_name": "MeasuredValue",
-          "byte_length": 2,
-          "change": 50,
-          "cluster": 1026,
-          "component": "nil",
-          "control": "zr04020000auto",
-          "default_change": 50,
-          "default_maximum": 300,
-          "default_minimum": 30,
-          "discrete": false,
-          "endpoint": "nil",
-          "index": 3,
-          "item": "Temp",
-          "maximum": 300,
-          "minimum": 30,
-          "name": "temperature",
-          "scale": 100,
-          "type": 41
-        },
-        {
-          "attribute": 0,
-          "attribute_name": "MeasuredValue",
-          "byte_length": 2,
-          "change": 100,
-          "cluster": 1029,
-          "component": "nil",
-          "control": "zr04050000auto",
-          "default_change": 100,
-          "default_maximum": 300,
-          "default_minimum": 30,
-          "discrete": false,
-          "endpoint": "nil",
-          "index": 4,
-          "item": "Humidity",
-          "maximum": 300,
-          "minimum": 30,
-          "name": "humidity",
-          "scale": 100,
-          "type": 33
-        },
-        {
           "attribute": 33,
           "attribute_name": "BatteryPercentageRemaining",
           "byte_length": 1,
@@ -32662,7 +32656,7 @@
           "default_minimum": 300,
           "discrete": false,
           "endpoint": "nil",
-          "index": 6,
+          "index": 4,
           "item": "Battery",
           "maximum": 21600,
           "minimum": 300,
@@ -32675,7 +32669,7 @@
       "logicalItems": {},
       "pending": [],
       "prefix": "ts020Jtls",
-      "profile": "rpt-tjt",
+      "profile": "rpt-tjtl",
       "registrations": [
         {
           "fingerprints": [
@@ -32713,7 +32707,7 @@
             }
           ],
           "origin": {
-            "line": 718,
+            "line": 723,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -32961,7 +32955,7 @@
             }
           ],
           "origin": {
-            "line": 729,
+            "line": 734,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -33074,7 +33068,7 @@
             }
           ],
           "origin": {
-            "line": 733,
+            "line": 738,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -33225,7 +33219,7 @@
             }
           ],
           "origin": {
-            "line": 737,
+            "line": 742,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -33257,7 +33251,7 @@
             }
           ],
           "origin": {
-            "line": 923,
+            "line": 928,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -33394,7 +33388,7 @@
             }
           ],
           "origin": {
-            "line": 741,
+            "line": 746,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -33513,7 +33507,7 @@
             }
           ],
           "origin": {
-            "line": 752,
+            "line": 757,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -33651,7 +33645,7 @@
             }
           ],
           "origin": {
-            "line": 756,
+            "line": 761,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -33849,7 +33843,7 @@
             }
           ],
           "origin": {
-            "line": 768,
+            "line": 773,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -34036,7 +34030,7 @@
             }
           ],
           "origin": {
-            "line": 781,
+            "line": 786,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -34056,7 +34050,7 @@
             }
           ],
           "origin": {
-            "line": 802,
+            "line": 807,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -34092,7 +34086,7 @@
             }
           ],
           "origin": {
-            "line": 807,
+            "line": 812,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -34241,7 +34235,7 @@
             }
           ],
           "origin": {
-            "line": 794,
+            "line": 799,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -34419,7 +34413,7 @@
             }
           ],
           "origin": {
-            "line": 816,
+            "line": 821,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -34570,7 +34564,7 @@
             }
           ],
           "origin": {
-            "line": 820,
+            "line": 825,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -34766,7 +34760,7 @@
             }
           ],
           "origin": {
-            "line": 824,
+            "line": 829,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -34885,7 +34879,7 @@
             }
           ],
           "origin": {
-            "line": 828,
+            "line": 833,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -35053,7 +35047,7 @@
             }
           ],
           "origin": {
-            "line": 833,
+            "line": 838,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -35212,7 +35206,7 @@
             }
           ],
           "origin": {
-            "line": 839,
+            "line": 844,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -35327,7 +35321,7 @@
             }
           ],
           "origin": {
-            "line": 845,
+            "line": 850,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -35464,7 +35458,7 @@
             }
           ],
           "origin": {
-            "line": 849,
+            "line": 854,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -35685,7 +35679,7 @@
             }
           ],
           "origin": {
-            "line": 854,
+            "line": 859,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -35867,7 +35861,7 @@
             }
           ],
           "origin": {
-            "line": 880,
+            "line": 885,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -36018,7 +36012,7 @@
             }
           ],
           "origin": {
-            "line": 885,
+            "line": 890,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -36124,7 +36118,7 @@
             }
           ],
           "origin": {
-            "line": 889,
+            "line": 894,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -36212,7 +36206,7 @@
             }
           ],
           "origin": {
-            "line": 893,
+            "line": 898,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -36318,7 +36312,7 @@
             }
           ],
           "origin": {
-            "line": 897,
+            "line": 902,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -36334,7 +36328,7 @@
             }
           ],
           "origin": {
-            "line": 919,
+            "line": 924,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -36456,7 +36450,7 @@
             }
           ],
           "origin": {
-            "line": 901,
+            "line": 906,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -36586,7 +36580,7 @@
             }
           ],
           "origin": {
-            "line": 909,
+            "line": 914,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -36719,7 +36713,7 @@
             }
           ],
           "origin": {
-            "line": 931,
+            "line": 936,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -36829,7 +36823,7 @@
             }
           ],
           "origin": {
-            "line": 935,
+            "line": 940,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -36986,7 +36980,7 @@
             }
           ],
           "origin": {
-            "line": 940,
+            "line": 945,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -37137,7 +37131,7 @@
             }
           ],
           "origin": {
-            "line": 950,
+            "line": 955,
             "source": "contracts/families/zcl/sensors/safety.lua"
           },
           "owner": {
@@ -37482,8 +37476,6 @@
     {
       "baseProfile": "safety-siren-frient-sirzb112",
       "capabilities": [
-        "concertmirror08464.zclSwitchReportMin",
-        "concertmirror08464.zclSwitchReportMax",
         "concertmirror08464.zclIasReportMin",
         "concertmirror08464.zclIasReportMax",
         "concertmirror08464.zclBatteryReportMin",
@@ -37491,23 +37483,6 @@
         "concertmirror08464.zclBatteryReportChange20"
       ],
       "contracts": [
-        {
-          "attribute": 0,
-          "attribute_name": "OnOff",
-          "cluster": 6,
-          "component": "main",
-          "control": "zr0006000043",
-          "default_maximum": 300,
-          "default_minimum": 0,
-          "discrete": true,
-          "endpoint": 43,
-          "index": 1,
-          "item": "Switch",
-          "maximum": 300,
-          "minimum": 0,
-          "name": "switch",
-          "type": 16
-        },
         {
           "attribute": 2,
           "attribute_name": "ZoneStatus",
@@ -37519,7 +37494,7 @@
           "default_minimum": 0,
           "discrete": true,
           "endpoint": 43,
-          "index": 2,
+          "index": 1,
           "item": "Ias",
           "maximum": 300,
           "minimum": 0,
@@ -37537,7 +37512,7 @@
           "default_minimum": 0,
           "discrete": true,
           "endpoint": 43,
-          "index": 3,
+          "index": 2,
           "item": "Ias",
           "maximum": 300,
           "minimum": 0,
@@ -37555,7 +37530,7 @@
           "default_minimum": 0,
           "discrete": true,
           "endpoint": 43,
-          "index": 4,
+          "index": 3,
           "item": "Ias",
           "maximum": 300,
           "minimum": 0,
@@ -37575,7 +37550,7 @@
           "default_minimum": 300,
           "discrete": false,
           "endpoint": 43,
-          "index": 5,
+          "index": 4,
           "item": "Battery",
           "maximum": 21600,
           "minimum": 300,
@@ -37585,23 +37560,6 @@
         }
       ],
       "controls": [
-        {
-          "attribute": 0,
-          "attribute_name": "OnOff",
-          "cluster": 6,
-          "component": "main",
-          "control": "zr0006000043",
-          "default_maximum": 300,
-          "default_minimum": 0,
-          "discrete": true,
-          "endpoint": 43,
-          "index": 1,
-          "item": "Switch",
-          "maximum": 300,
-          "minimum": 0,
-          "name": "switch",
-          "type": 16
-        },
         {
           "attribute": 2,
           "attribute_name": "ZoneStatus",
@@ -37613,7 +37571,7 @@
           "default_minimum": 0,
           "discrete": true,
           "endpoint": 43,
-          "index": 2,
+          "index": 1,
           "item": "Ias",
           "maximum": 300,
           "minimum": 0,
@@ -37633,7 +37591,7 @@
           "default_minimum": 300,
           "discrete": false,
           "endpoint": 43,
-          "index": 5,
+          "index": 4,
           "item": "Battery",
           "maximum": 21600,
           "minimum": 300,
@@ -37646,7 +37604,7 @@
       "logicalItems": {},
       "pending": [],
       "prefix": "sirzbWkwr",
-      "profile": "rpt-swk",
+      "profile": "rpt-swkw",
       "registrations": [
         {
           "fingerprints": [
@@ -37981,7 +37939,7 @@
             }
           ],
           "origin": {
-            "line": 223,
+            "line": 233,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -38245,7 +38203,7 @@
             }
           ],
           "origin": {
-            "line": 227,
+            "line": 237,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -38575,7 +38533,7 @@
             }
           ],
           "origin": {
-            "line": 242,
+            "line": 252,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -38781,7 +38739,7 @@
             }
           ],
           "origin": {
-            "line": 247,
+            "line": 257,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -39076,7 +39034,7 @@
             }
           ],
           "origin": {
-            "line": 253,
+            "line": 263,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -39407,7 +39365,7 @@
             }
           ],
           "origin": {
-            "line": 257,
+            "line": 267,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -39432,7 +39390,7 @@
         "concertmirror08464.zclModeReportMax",
         "concertmirror08464.zclPowerReportMin",
         "concertmirror08464.zclPowerReportMax",
-        "concertmirror08464.zclPowerReportChange29"
+        "concertmirror08464.zclPowerReportChange2a"
       ],
       "contracts": [
         {
@@ -39514,13 +39472,13 @@
           "type": 48
         },
         {
-          "attribute": 1291,
-          "attribute_name": "ActivePower",
-          "byte_length": 2,
+          "attribute": 1024,
+          "attribute_name": "InstantaneousDemand",
+          "byte_length": 3,
           "change": 1,
-          "cluster": 2820,
+          "cluster": 1794,
           "component": "nil",
-          "control": "zr0b04050b2",
+          "control": "zr070204002",
           "default_change": 1,
           "default_maximum": 300,
           "default_minimum": 5,
@@ -39532,7 +39490,7 @@
           "maximum": 300,
           "minimum": 5,
           "name": "power",
-          "type": 41
+          "type": 42
         }
       ],
       "controls": [
@@ -39615,13 +39573,13 @@
           "type": 48
         },
         {
-          "attribute": 1291,
-          "attribute_name": "ActivePower",
-          "byte_length": 2,
+          "attribute": 1024,
+          "attribute_name": "InstantaneousDemand",
+          "byte_length": 3,
           "change": 1,
-          "cluster": 2820,
+          "cluster": 1794,
           "component": "nil",
-          "control": "zr0b04050b2",
+          "control": "zr070204002",
           "default_change": 1,
           "default_maximum": 300,
           "default_minimum": 5,
@@ -39633,14 +39591,14 @@
           "maximum": 300,
           "minimum": 5,
           "name": "power",
-          "type": 41
+          "type": 42
         }
       ],
       "identity": "contracts.families.zcl.sensors.thermostats:7",
       "logicalItems": {},
       "pending": [],
       "prefix": "cctfrFcxq",
-      "profile": "rpt-cfc",
+      "profile": "rpt-cfcx",
       "registrations": [
         {
           "fingerprints": [
@@ -39654,7 +39612,7 @@
             }
           ],
           "origin": {
-            "line": 261,
+            "line": 271,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -40001,7 +39959,7 @@
             }
           ],
           "origin": {
-            "line": 266,
+            "line": 276,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -40374,7 +40332,7 @@
             }
           ],
           "origin": {
-            "line": 273,
+            "line": 283,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -40610,7 +40568,7 @@
             }
           ],
           "origin": {
-            "line": 277,
+            "line": 287,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -40813,7 +40771,7 @@
             }
           ],
           "origin": {
-            "line": 281,
+            "line": 291,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -108298,7 +108256,7 @@
         "model": "S60ZBTPG"
       },
       "oldProfile": "plugs-switch-power-energy-voltage",
-      "profile": "rpt-lsu"
+      "profile": "rpt-lsuxk"
     },
     {
       "fingerprint": {
@@ -108618,7 +108576,7 @@
         "model": "CCTFR6700"
       },
       "oldProfile": "thermostats-schneider-heating-power-energy-pending",
-      "profile": "rpt-cfc"
+      "profile": "rpt-cfcx"
     },
     {
       "fingerprint": {
@@ -108626,7 +108584,7 @@
         "model": "CCTFR6710"
       },
       "oldProfile": "thermostats-schneider-heating-power-energy-pending",
-      "profile": "rpt-cfc"
+      "profile": "rpt-cfcx"
     },
     {
       "fingerprint": {
@@ -116586,7 +116544,7 @@
         "model": "TS0202"
       },
       "oldProfile": "safety-motion-illuminance-temp-humidity-tamper-battery",
-      "profile": "rpt-tjt"
+      "profile": "rpt-tjtl"
     },
     {
       "fingerprint": {
@@ -117194,7 +117152,7 @@
         "model": "TS0202"
       },
       "oldProfile": "safety-motion-illuminance-temp-humidity-tamper-battery",
-      "profile": "rpt-tjt"
+      "profile": "rpt-tjtl"
     },
     {
       "fingerprint": {
@@ -117290,7 +117248,7 @@
         "model": "TS0202"
       },
       "oldProfile": "safety-motion-illuminance-temp-humidity-tamper-battery",
-      "profile": "rpt-tjt"
+      "profile": "rpt-tjtl"
     },
     {
       "fingerprint": {
@@ -117378,7 +117336,7 @@
         "model": "TS0202"
       },
       "oldProfile": "safety-motion-illuminance-temp-humidity-tamper-battery",
-      "profile": "rpt-tjt"
+      "profile": "rpt-tjtl"
     },
     {
       "fingerprint": {
@@ -117386,7 +117344,7 @@
         "model": "TS0202"
       },
       "oldProfile": "safety-motion-illuminance-temp-humidity-tamper-battery",
-      "profile": "rpt-tjt"
+      "profile": "rpt-tjtl"
     },
     {
       "fingerprint": {
@@ -117562,7 +117520,7 @@
         "model": "TS0202"
       },
       "oldProfile": "safety-motion-illuminance-temp-humidity-tamper-battery",
-      "profile": "rpt-tjt"
+      "profile": "rpt-tjtl"
     },
     {
       "fingerprint": {
@@ -117762,7 +117720,7 @@
         "model": "TS0202"
       },
       "oldProfile": "safety-motion-illuminance-temp-humidity-tamper-battery",
-      "profile": "rpt-tjt"
+      "profile": "rpt-tjtl"
     },
     {
       "fingerprint": {
@@ -117858,7 +117816,7 @@
         "model": "TS0202"
       },
       "oldProfile": "safety-motion-illuminance-temp-humidity-tamper-battery",
-      "profile": "rpt-tjt"
+      "profile": "rpt-tjtl"
     },
     {
       "fingerprint": {
@@ -118682,7 +118640,7 @@
         "model": "SIRZB-112"
       },
       "oldProfile": "safety-siren-frient-sirzb112",
-      "profile": "rpt-swk"
+      "profile": "rpt-swkw"
     },
     {
       "fingerprint": {

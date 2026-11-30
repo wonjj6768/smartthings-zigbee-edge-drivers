@@ -333,7 +333,7 @@ local function lumi_motion_definition(profile, temp_emit, interval_emit, interva
     definition.zcl_clusters[#definition.zcl_clusters + 1] = zcl.cluster_attribute(0xFCC0, 0x0102, {
       name = interval_name, mfg_code = 0x115F, read_only = true, read_on_configure = true,
       emit = interval_emit, from_device = lumi_number,
-      handler = function(device, value) device:set_field(CONST_2, value) end,
+      handler = function(device, value) device:set_field(CONST_2, value, { persist = true }) end,
     })
     definition.zcl_clusters[#definition.zcl_clusters + 1] = zcl.cluster_attribute(0x0001, 0x0020, {
       name = "lumi_battery_voltage", read_only = true, read_on_configure = true,

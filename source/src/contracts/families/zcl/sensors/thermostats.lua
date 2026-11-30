@@ -165,6 +165,16 @@ local schneider_heating_thermostat = {
     zcl.energy({ endpoint = 2 }),
   },
 }
+do
+  local power = schneider_heating_thermostat.zcl_clusters[5]
+  power.cluster_id = 0x0702
+  power.attribute_id = 0x0400
+  power.data_type = data_types.Int24
+  power.ignore_reported_scaler = true
+  power.from_device = function(value, device, context)
+    return zcl.scale_mapping_value(device, nil, value, { metering_kind = "demand" }, context)
+  end
+end
 local salus_fcu_thermostat = build_thermostat("thermostats-fcu-thermostat", { endpoint = 9, component = "main", fan = true })
 local hive_dual_thermostat = {
   profile = "thermostats-hive-dual-thermostat-pending",
@@ -290,7 +300,7 @@ zcl.attach_reporting_capabilities(device_definitions, {
   {4, "rpt-dsh"},
   {5, "rpt-tza"},
   {6, "rpt-tpd"},
-  {7, "rpt-cfc"},
+  {7, "rpt-cfcx"},
   {8, "rpt-zdh"},
   {9, "rpt-suw", {zr020100005 = "LocalTemp", zr020100006 = "LocalTempTwo", zr020100125 = "HeatSet", zr020100126 = "HeatSetTwo", zr0201001c5 = "Mode", zr0201001c6 = "ModeTwo", zr020100295 = "State", zr020100296 = "StateTwo"}},
   {10, "rpt-fsr"},

@@ -49,7 +49,7 @@ function thermostat_common.enum_mode_from_device(power_field, mode_field, lookup
     if mode == nil then
       return nil
     end
-    device:set_field(mode_field, mode, { persist = false })
+    device:set_field(mode_field, mode, { persist = true })
     if device:get_field(power_field) == false then
       return "off"
     end

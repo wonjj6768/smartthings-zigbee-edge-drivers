@@ -55,7 +55,7 @@ return"off"end
 return o:get_field(u)or"heat"
 end
 local function x(g,o)
-local T=({[0]="heat",[1]="cool"})[tonumber(g)]or"heat"o:set_field(u,T,{persist=false})if o:get_field(s)==false then
+local T=({[0]="heat",[1]="cool"})[tonumber(g)]or"heat"o:set_field(u,T,{persist=true})if o:get_field(s)==false then
 return"off"end
 return T
 end

@@ -6,7 +6,7 @@ c:set_field(j,o,{persist=false})if not o then return"off"end
 return c:get_field(m)or"cool"
 end
 local function p(a,c)
-local z=({[0]="cool",[1]="heat",[2]="fanonly"})[tonumber(a)]or"cool"c:set_field(m,z,{persist=false})if c:get_field(j)==false then return"off"end
+local z=({[0]="cool",[1]="heat",[2]="fanonly"})[tonumber(a)]or"cool"c:set_field(m,z,{persist=true})if c:get_field(j)==false then return"off"end
 return z
 end
 local function v(_,a)
@@ -32,7 +32,7 @@ return c:get_field(h)or"cool"
 end
 local function l(a,c)
 local z=({[0]="cool",[1]="heat",[2]="fanonly"})[tonumber(a)]if z==nil then return nil end
-c:set_field(h,z,{persist=false})if c:get_field(g)==false then return"off"end
+c:set_field(h,z,{persist=true})if c:get_field(g)==false then return"off"end
 return z
 end
 local function t(_,a)

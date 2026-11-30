@@ -318,7 +318,7 @@
           "device_helpers"
         ]
       },
-      "dynamicEventMemberSha256": "7fc55fa864871da54f6bf87e8720c24bd5d1abd0745df5373f96b9d3327a74df"
+      "dynamicEventMemberSha256": "83bc8203eca6ca910048baf269aad768da88d812832cdf6b62490c024748f946"
     },
     "contracts.families.zcl.controls.z2m_absorption": {
       "id": "zcl.controls.z2m_absorption",
@@ -814,7 +814,7 @@
           "zcl_clusters"
         ]
       },
-      "dynamicEventMemberSha256": "6df1234d4cbff7f54f9ffa83d69247b1e9dd15213a0a6cebf6b92916fb1ce628"
+      "dynamicEventMemberSha256": "099bd9b6fb5dd2340529fccf41077a36521a7b1b358be2c979184cf9df5b9081"
     },
     "contracts.families.zcl.bridges_wave19": {
       "id": "zcl.bridges.wave19",
@@ -1001,7 +1001,7 @@
           "versioned_battery"
         ]
       },
-      "dynamicEventMemberSha256": "580d13d8ba71f85431400775c6adb77795b4ec086551ff202e7c6ff96da1f060"
+      "dynamicEventMemberSha256": "ad5d36ce1a325dfab1e97edc7064565f223fa3d8c93aed2fe59e2940ffe64e10"
     },
     "contracts.families.zcl.sensors.wave19_hvac": {
       "id": "zcl.sensors.wave19_hvac",

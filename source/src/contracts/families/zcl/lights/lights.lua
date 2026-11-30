@@ -15,6 +15,27 @@ local dimmer_light = {
   },
 }
 
+local nordtronic_remote = {
+  profile = "controllers-nordtronic-98426061", magic_packet = false,
+  advanced_remote = true, unprefixed_remote_actions = true,
+  remote_action_emit_name = "nordtronic98426061Action",
+  zcl_clusters = {
+    zcl.cluster_attribute(1, 0x21, {
+      name = "battery", endpoint = 1, data_type = data_types.Uint8,
+      read_only = true, read_on_configure = true, scale = 2,
+      minimum_interval = 3600, maximum_interval = 65000, reportable_change = 10,
+      from_device = function(value) if value >= 0 and value <= 100 then return value end end,
+      emit = function(_, value) return capabilities.battery.battery(math.floor(value + 0.5)) end,
+    }),
+  },
+  configure = function(driver, device)
+    local management = require "st.zigbee.device_management"
+    for _, cluster in ipairs({6, 8, 0x0300}) do
+      device:send(management.build_bind_request(device, cluster, driver.environment_info.hub_zigbee_eui, 1))
+    end
+  end,
+}
+
 local cct_light = {
   profile = "lights-color-temperature",
   zcl_clusters = {
@@ -519,12 +540,12 @@ register_device_definition(dimmer_light, {
   device_helpers.create_fingerprint("Sunricher", "DIM Lighting"),
 })
 
-register_device_definition(dimmer_light, {
+register_device_definition(nordtronic_remote, {
   device_helpers.create_fingerprint("Nordtronic", "98426061"),
   device_helpers.create_fingerprint("Nordtronic A/S", "98426061"),
 })
 
-register_device_definition(dimmer_light, {
+register_device_definition(nordtronic_remote, {
   device_helpers.create_fingerprint("Nordtronic", "WSZ 98426061"),
   device_helpers.create_fingerprint("Nordtronic A/S", "WSZ 98426061"),
 })
@@ -628,8 +649,8 @@ zcl.attach_reporting_capabilities(device_definitions, {
   {25, "rpt-tmf"},
   {26, "rpt-tmf"},
   {27, "rpt-tmf"},
-  {28, "rpt-tmf"},
-  {29, "rpt-tmf"},
+  {28, "rpt-zwl"},
+  {29, "rpt-zwl"},
   {30, "rpt-tmf"},
   {31, "rpt-txx"},
   {32, "rpt-txx"},
@@ -641,6 +662,18 @@ zcl.attach_reporting_capabilities(device_definitions, {
   {38, "rpt-tkj"},
 })
 -- ZCL REPORTING CAPABILITIES END
+
+-- ZCL REPORTING POSTLUDE
+-- Copy the final reporting/profile contract into the exact WZ5 variant.
+for _, entry in ipairs(device_definitions) do
+  for _, fingerprint in ipairs(entry.fingerprints) do
+    if fingerprint.manufacturer == "_TZB210_3zfp8mki" and fingerprint.model == "TS0505B" then
+      entry.device_variants = {{manufacturer = fingerprint.manufacturer, model = fingerprint.model,
+        endpoint = 1, server_clusters = {0x0300}, absent_server_clusters = {},
+        definition = require("contracts.helpers.wz5_led").create(entry)}}
+    end
+  end
+end
 
 return {
   id = "zcl.lights.lights",

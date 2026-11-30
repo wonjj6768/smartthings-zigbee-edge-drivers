@@ -13,7 +13,7 @@ local h={profile="thermostats-thermostat-saswell",bind_basic_on_configure=true,t
 converter=d.from_only(function(f)
 return f and"low"or"normal"
 end)
-}),b.dp_binary(106,{name="away_mode",emit=c.saswellAwayMode(),converter=d.lookup_from_to{off=false,on=true}}),b.dp_binary(130,{name="anti_scaling",emit=c.saswellAntiScaling(),converter=d.lookup_from_to{off=false,on=true}}),b.dp_system_mode(101,{converter=d.lookup_from_to{heat=true,off=false}}),b.dp_binary(108,{name="saswell_schedule_enable",
+}),b.dp_binary(106,{name="away_mode",emit=c.saswellAwayMode(),converter=d.lookup_from_to{off=false,on=true}}),b.dp_binary(130,{name="anti_scaling",emit=c.saswellAntiScaling(),converter=d.lookup_from_to{off=false,on=true}}),b.dp_system_mode(101,{emit=c.thermostat_mode(),converter=d.lookup_from_to{heat=true,off=false}}),b.dp_binary(108,{name="saswell_schedule_enable",
 from_device=function(f)
 if f then
 return"auto"end

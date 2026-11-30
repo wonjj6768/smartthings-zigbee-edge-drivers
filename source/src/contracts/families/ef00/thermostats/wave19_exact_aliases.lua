@@ -87,6 +87,7 @@ local saswell_legacy = {
     converter = converter.lookup_from_to({ off = false, on = true }),
   }),
   tuya.dp_system_mode(101, {
+    emit = emit.thermostat_mode(),
     converter = converter.lookup_from_to({ heat = true, off = false }),
   }),
   tuya.dp_binary(108, {

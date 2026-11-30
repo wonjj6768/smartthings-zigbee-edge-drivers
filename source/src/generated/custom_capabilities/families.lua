@@ -4517,6 +4517,7 @@ local ATTRIBUTE_OVERRIDES = {
   sfd02TwoBacklightSwitch = "backlightSwitch",
   sfd02TwoIndicatorBrightness = "indicatorBrightness",
   sfd02TwoVibrationGear = "vibrationGear",
+  nordtronic98426061Action = "action",
 }
 
 local function attribute_name(capability_id)
@@ -9387,5 +9388,6 @@ local text_rows = {
   {"m9proCurtainThreeName",true,"curtain_name_l3",nil},
   {"m9proCurtainFourName",true,"curtain_name_l4",nil},
   {"m9proThermostatName",true,"thermostat_name",nil},
+  {"nordtronic98426061Action",false,"nordtronic_98426061_action",128},
 }
 return { numeric = build(numeric_rows, numeric), enum = build(enum_rows, enum), text = build(text_rows, text) }

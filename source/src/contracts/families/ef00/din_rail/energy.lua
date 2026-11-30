@@ -1156,28 +1156,123 @@ register_device_definition(din_rail_model_rmdzb_1pnl63, {
 -- instead of DP103 raw, and add the DP21 leakage self test.  Sharing the single
 -- phase definition meant phases B and C were dropped and the temperature was
 -- read from a datapoint this model never sends.
+-- ZXB3-125 shares this manufacturer/model but reverses phase A and C.
+-- Match the complete interview signature before changing either phase.
+local ZXB3_APP, ZXB3_HW = "zxb3:app_version", "zxb3:hardware_version"
+local ZXB3_PENDING, ZXB3_READ_AT = "zxb3:pending_phases", "zxb3:version_read_at"
+local zxb3_phase_routes = {}
+
+local function zxb3_same_clusters(actual, expected)
+  if type(actual) ~= "table" or #actual ~= #expected then return false end
+  local present = {}
+  for _, id in ipairs(actual) do present[id] = (present[id] or 0) + 1 end
+  for _, id in ipairs(expected) do
+    if present[id] ~= 1 then return false end
+    present[id] = nil
+  end
+  return next(present) == nil
+end
+
+local function zxb3_topology(device)
+  if device:get_manufacturer() ~= "_TZE204_wbhaespm" or device:get_model() ~= "TS0601" then return false end
+  local endpoints, count = {}, 0
+  for _, endpoint in pairs(device.zigbee_endpoints or {}) do
+    endpoints[endpoint.id], count = endpoint, count + 1
+  end
+  local a, b = endpoints[1], endpoints[242]
+  return count == 2 and a ~= nil and b ~= nil
+    and a.profile_id == 0x0104 and a.device_id == 0x0051
+    and b.profile_id == 0xA1E0 and b.device_id == 0x0061
+    and zxb3_same_clusters(a.server_clusters, {0, 4, 5, 0xEF00})
+    and zxb3_same_clusters(a.client_clusters, {0x000A, 0x0019})
+    and zxb3_same_clusters(b.server_clusters, {})
+    and zxb3_same_clusters(b.client_clusters, {0x0021})
+end
+
+local function zxb3_swap(device)
+  if not zxb3_topology(device) then return false end
+  local app, hardware = device:get_field(ZXB3_APP), device:get_field(ZXB3_HW)
+  if app == nil or hardware == nil then return nil end
+  return app == 74 and hardware == 1
+end
+
+local function zxb3_read_versions(device)
+  if not zxb3_topology(device) or zxb3_swap(device) ~= nil then return end
+  local now, previous = os.time(), device:get_field(ZXB3_READ_AT)
+  if previous ~= nil and now - previous < 30 then return end
+  device:set_field(ZXB3_READ_AT, now, {persist = false})
+  for _, attribute in ipairs({towsmr_basic.attributes.ApplicationVersion, towsmr_basic.attributes.HWVersion}) do
+    device:send(attribute:read(device):to_endpoint(1))
+  end
+end
+
+local function zxb3_apply_phase(device, datapoint, context)
+  local swap = zxb3_swap(device)
+  if swap == nil then
+    local pending = device:get_field(ZXB3_PENDING) or {}
+    pending[datapoint.dp] = {datapoint = datapoint, endpoint = context.endpoint}
+    device:set_field(ZXB3_PENDING, pending, {persist = false})
+    zxb3_read_versions(device)
+    return
+  end
+  local route = zxb3_phase_routes[datapoint.dp][swap and 2 or 1]
+  tuya.apply_datapoint_mapping(device, datapoint, {route}, {
+    dp = datapoint.dp, endpoint = context.endpoint, frame = context.frame,
+  })
+end
+
+local function zxb3_phase(dp, phase, component, reversed_phase, reversed_component)
+  local function route(label, target)
+    return tuya.dp_phase_variant2(dp, {
+      signed_power = true, phase = label, component = target,
+      emit = emit_metric_bundle({voltage = true, current = true, power = true}),
+    })
+  end
+  zxb3_phase_routes[dp] = {route(phase, component), route(reversed_phase, reversed_component)}
+  return tuya.dp_raw(dp, {
+    name = "phase_" .. phase, read_only = true,
+    handler = function(device, _, datapoint, context) zxb3_apply_phase(device, datapoint, context) end,
+  })
+end
+
+local function zxb3_capture_versions(device, rx)
+  if not zxb3_topology(device) or rx.address_header.cluster.value ~= 0
+      or rx.address_header.src_endpoint.value ~= 1 then return end
+  local header, body = rx.body.zcl_header, rx.body.zcl_body
+  if header.frame_ctrl:is_cluster_specific_set() or header.frame_ctrl:is_mfg_specific_set()
+      or not header.frame_ctrl:is_direction_set() or (header.cmd.value ~= 1 and header.cmd.value ~= 10) then return end
+  for _, record in ipairs(body.attr_records or {}) do
+    local id = record.attr_id.value
+    local field = id == 1 and ZXB3_APP or (id == 3 and ZXB3_HW or nil)
+    if field then
+      if record.status and record.status.value ~= 0 then
+        device:set_field(field, false, {persist = true})
+      elseif record.data_type and record.data_type.value == 0x20 and record.data then
+        device:set_field(field, record.data.value, {persist = true})
+      end
+    end
+  end
+  if zxb3_swap(device) ~= nil then
+    local pending = device:get_field(ZXB3_PENDING) or {}
+    device:set_field(ZXB3_PENDING, nil, {persist = false})
+    for _, item in pairs(pending) do zxb3_apply_phase(device, item.datapoint, {endpoint = item.endpoint}) end
+  end
+end
+
 local din_rail_model_stb3l_125_zj = {
   profile = "din-rail-switch-power-energy-3phase-stb3l125zj",
   package_group = "energy",
+  runtime_start = zxb3_read_versions,
+  zigbee_message_handler = zxb3_capture_versions,
   tuya.dp_energy(1, { emit = emit.energy(), scale = 100 }),
-  tuya.dp_phase_variant2(6, {
-    signed_power = true,
-    phase = "a",
-    component = "l1",
-    emit = emit_metric_bundle({ voltage = true, current = true, power = true }),
-  }),
+  zxb3_phase(6, "a", "l1", "c", "l3"),
   tuya.dp_phase_variant2(7, {
     signed_power = true,
     phase = "b",
     component = "l2",
     emit = emit_metric_bundle({ voltage = true, current = true, power = true }),
   }),
-  tuya.dp_phase_variant2(8, {
-    signed_power = true,
-    phase = "c",
-    component = "l3",
-    emit = emit_metric_bundle({ voltage = true, current = true, power = true }),
-  }),
+  zxb3_phase(8, "c", "l3", "a", "l1"),
   tuya.dp_numeric(9, {
     name = "faults",
     read_only = true,

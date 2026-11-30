@@ -1821,8 +1821,16 @@ local function zt08_time_handler(device)
   return sent == true
 end
 
+local zt08_temperature = converter.from_only(function(value)
+  local number_value = tonumber(value)
+  if number_value == nil then return nil end
+  local low_word = number_value % 0x10000
+  if low_word >= 0x8000 then low_word = low_word - 0x10000 end
+  return low_word / 10
+end)
+
 local zt08 = {
-  probe_temperature(1, emit.temperature("C")),
+  probe_temperature(1, emit.temperature("C"), zt08_temperature),
   tuya.dp_humidity(2, { emit = emit.humidity(), scale = 1, read_only = true }),
   probe_battery_state(emit.zt08BatteryState()),
   tuya.dp_enum(17, {
@@ -1834,7 +1842,7 @@ local zt08 = {
       [1] = "12h",
     })),
   }),
-  probe_temperature(38, emit.temperatureProbe2aaa()),
+  probe_temperature(38, emit.temperatureProbe2aaa(), zt08_temperature),
 }
 
 register_sensor_definition({

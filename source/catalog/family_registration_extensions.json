@@ -1206,7 +1206,7 @@
         ]
       },
       "converterDeclarations": 1,
-      "dynamicEventMemberSha256": "a97d472dba7076b3fc3688be3078972cfa68f8623a4945f4439da3c298559806"
+      "dynamicEventMemberSha256": "7c54ef2a399de52f32e1fd84a6556e9afc28f39364ca2b6a630bf01f0b62130b"
     },
     "contracts.families.zcl.lights.wave19_exact_aliases": {
       "id": "zcl.lights.wave19_exact_aliases",
@@ -1340,7 +1340,7 @@
         ]
       },
       "converterDeclarations": 0,
-      "dynamicEventMemberSha256": "2001ac6fd9fca1001eef62f79217cf5a535231c0af3a9fb811e1c737bfec23b8"
+      "dynamicEventMemberSha256": "6dd9a52a94da747cfd2d33f357106676e3ae441adf34b4fcfdaec5e25f361e2d"
     },
     "contracts.families.zcl.sensors.hobeian": {
       "id": "zcl.sensors.hobeian",

@@ -752,12 +752,6 @@ register(snzb04_classic, {
   fp("SONOFF", "CK-TLSR8656-SS5-01(7003)"),
 })
 
-device_definitions[#device_definitions - 1].device_variants = {{
-  manufacturer = "eWeLink", model = "TH01", endpoint = 1,
-  server_clusters = {0x0500, 0x0001}, absent_server_clusters = {0x0402, 0x0405},
-  definition = device_definitions[#device_definitions],
-}}
-
 -- ZCL REPORTING CAPABILITIES BEGIN
 zcl.attach_reporting_capabilities(device_definitions, {
   {1, "rpt-slf"},
@@ -772,6 +766,29 @@ zcl.attach_reporting_capabilities(device_definitions, {
   {12, "rpt-svu"},
 })
 -- ZCL REPORTING CAPABILITIES END
+
+-- ZCL REPORTING POSTLUDE
+device_definitions[#device_definitions - 1].device_variants = {{
+  manufacturer = "eWeLink", model = "TH01", endpoint = 1,
+  server_clusters = {0x0500, 0x0001}, absent_server_clusters = {0x0402, 0x0405},
+  definition = device_definitions[#device_definitions],
+}}
+
+
+-- DS01 also occurs on the SNZB-02 climate firmware. Keep the contact
+-- firmware selected unless both climate clusters and no IAS cluster exist.
+local ds01_climate_variant = {}
+for key, value in pairs(device_definitions[#device_definitions - 1]) do
+  if key ~= "fingerprints" and key ~= "device_variants" then
+    ds01_climate_variant[key] = value
+  end
+end
+device_definitions[#device_definitions].device_variants = {{
+  manufacturer = "eWeLink", model = "DS01", endpoint = 1,
+  server_clusters = {0x0402, 0x0405, 0x0001}, absent_server_clusters = {0x0500},
+  definition = ds01_climate_variant,
+}}
+
 
 return {
   id = "zcl.sensors.sonoff",

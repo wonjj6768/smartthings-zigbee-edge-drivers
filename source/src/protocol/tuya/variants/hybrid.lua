@@ -97,7 +97,7 @@ function tuya.build_base_preset(options)
     if options.force_time_updates == true and options.time_start ~= "off" and
       (command == 1 or command == 2 or command == 5 or command == 6 or command == 0x24) then
       local now = os.time()
-      if now > (device:get_field("__tuya_hybrid_time_due") or 0) then
+      if command == tuya.SET_TIME or now > (device:get_field("__tuya_hybrid_time_due") or 0) then
         local offset = options.time_start == "2000" and 946684800 or 0
         local utc = os.date("!*t", now)
         utc.isdst = false

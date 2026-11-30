@@ -180,6 +180,46 @@ for _, endpoint in ipairs({ 5, 6 }) do
   end
 end
 
+-- SPZB0001's thermostat SystemMode stays HEAT; HostFlags controls forced off.
+-- SmartThings heat means normal setpoint control (ZHC auto), not boost.
+local EURO_FLAGS, EURO_PENDING = 'eurotronic:host_flags', 'eurotronic:pending_mode'
+local euro_base = require 'st.zigbee.cluster_base'
+local function euro_read_flags(device)
+  return device:send(euro_base.read_manufacturer_specific_attribute(device, 0x0201, 0x4008, 0x1037)) ~= false
+end
+local function euro_write_mode(device, mode, flags)
+  local value = (flags & 0x82) | 0x01 | (mode == 'off' and 0x20 or 0x10)
+  if device:send(euro_base.write_manufacturer_specific_attribute(
+    device, 0x0201, 0x4008, 0x1037, data_types.Uint24, value)) == false then return false end
+  euro_read_flags(device)
+  return true
+end
+thermostat_battery.zcl_clusters[4] = zcl.cluster_attribute(0x0201, 0x4008, {
+  name = 'system_mode', data_type = data_types.Uint24, mfg_code = 0x1037,
+  read_on_configure = true, configure_reporting = false,
+  suppress_optimistic_state = true,
+  from_device = function(value, device)
+    device:set_field(EURO_FLAGS, value)
+    local pending = device:get_field(EURO_PENDING)
+    if pending and euro_write_mode(device, pending, value) then device:set_field(EURO_PENDING, nil) end
+    return (value & 0x30) ~= 0 and 'off' or 'heat'
+  end,
+  sender = function(device, _, mode)
+    if mode ~= 'off' and mode ~= 'heat' and mode ~= 'auto' then return false end
+    local flags = device:get_field(EURO_FLAGS)
+    if flags == nil then
+      device:set_field(EURO_PENDING, mode)
+      return euro_read_flags(device)
+    end
+    return euro_write_mode(device, mode, flags)
+  end,
+  emit = function(_, value) return capabilities.thermostatMode.thermostatMode(value) end,
+})
+thermostat_battery.thermostat_supported_modes = {'off', 'heat'}
+thermostat_battery.runtime_start = function(device)
+  device:emit_component_event({id='main'}, capabilities.thermostatMode.supportedThermostatModes({'off','heat'}))
+end
+
 register(thermostat_battery, {
   fp("Eurotronic", "SPZB0001"),
 })
@@ -244,7 +284,7 @@ register(build_thermostat("thermostats-thermostat", { operating_state = demand_o
 
 -- ZCL REPORTING CAPABILITIES BEGIN
 zcl.attach_reporting_capabilities(device_definitions, {
-  {1, "rpt-sxbj"},
+  {1, "rpt-sxb"},
   {2, "rpt-zyl"},
   {3, "rpt-zjoj"},
   {4, "rpt-dsh"},

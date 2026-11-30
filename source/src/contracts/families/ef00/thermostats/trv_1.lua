@@ -638,6 +638,7 @@ local thermostat_trv603_wz = {
     emit = emit.trv603wzAntifrostTemperature(),
   }),
   tuya.dp_system_mode(113, {
+    emit = emit.thermostat_mode(),
      datatype = tuya.DP_TYPE_BOOL, converter = converter.lookup_from_to({ auto = false, off = true }),
   }),
   tuya.dp_local_temperature_calibration(114, {

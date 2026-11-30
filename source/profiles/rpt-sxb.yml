@@ -1,4 +1,4 @@
-name: rpt-sxbj
+name: rpt-sxb
 components:
 - id: main
   capabilities:
@@ -31,10 +31,6 @@ components:
   - id: concertmirror08464.zclDemandReportMax
     version: 1
   - id: concertmirror08464.zclDemandReportChange20
-    version: 1
-  - id: concertmirror08464.zclModeReportMin
-    version: 1
-  - id: concertmirror08464.zclModeReportMax
     version: 1
   - id: concertmirror08464.zclBatteryReportMin
     version: 1
@@ -96,10 +92,6 @@ deviceConfig:
   - component: main
     capability: concertmirror08464.zclDemandReportChange20
   - component: main
-    capability: concertmirror08464.zclModeReportMin
-  - component: main
-    capability: concertmirror08464.zclModeReportMax
-  - component: main
     capability: concertmirror08464.zclBatteryReportMin
   - component: main
     capability: concertmirror08464.zclBatteryReportMax
@@ -141,10 +133,6 @@ deviceConfig:
     - component: main
       capability: concertmirror08464.zclDemandReportChange20
     - component: main
-      capability: concertmirror08464.zclModeReportMin
-    - component: main
-      capability: concertmirror08464.zclModeReportMax
-    - component: main
       capability: concertmirror08464.zclBatteryReportMin
     - component: main
       capability: concertmirror08464.zclBatteryReportMax
@@ -175,10 +163,6 @@ deviceConfig:
       capability: concertmirror08464.zclDemandReportMax
     - component: main
       capability: concertmirror08464.zclDemandReportChange20
-    - component: main
-      capability: concertmirror08464.zclModeReportMin
-    - component: main
-      capability: concertmirror08464.zclModeReportMax
     - component: main
       capability: concertmirror08464.zclBatteryReportMin
     - component: main

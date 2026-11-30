@@ -15906,7 +15906,7 @@
             }
           ],
           "origin": {
-            "line": 259,
+            "line": 280,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -15966,7 +15966,7 @@
             }
           ],
           "origin": {
-            "line": 266,
+            "line": 287,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -15982,7 +15982,7 @@
             }
           ],
           "origin": {
-            "line": 281,
+            "line": 302,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -15998,7 +15998,7 @@
             }
           ],
           "origin": {
-            "line": 285,
+            "line": 306,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16014,7 +16014,7 @@
             }
           ],
           "origin": {
-            "line": 363,
+            "line": 384,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16030,7 +16030,7 @@
             }
           ],
           "origin": {
-            "line": 367,
+            "line": 388,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16086,7 +16086,7 @@
             }
           ],
           "origin": {
-            "line": 492,
+            "line": 513,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16106,7 +16106,7 @@
             }
           ],
           "origin": {
-            "line": 506,
+            "line": 527,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16126,7 +16126,7 @@
             }
           ],
           "origin": {
-            "line": 511,
+            "line": 532,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16150,51 +16150,11 @@
             }
           ],
           "origin": {
-            "line": 516,
+            "line": 537,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
             "index": 27,
-            "module": "contracts.families.zcl.lights.lights"
-          }
-        },
-        {
-          "fingerprints": [
-            {
-              "manufacturer": "Nordtronic",
-              "model": "98426061"
-            },
-            {
-              "manufacturer": "Nordtronic A/S",
-              "model": "98426061"
-            }
-          ],
-          "origin": {
-            "line": 522,
-            "source": "contracts/families/zcl/lights/lights.lua"
-          },
-          "owner": {
-            "index": 28,
-            "module": "contracts.families.zcl.lights.lights"
-          }
-        },
-        {
-          "fingerprints": [
-            {
-              "manufacturer": "Nordtronic",
-              "model": "WSZ 98426061"
-            },
-            {
-              "manufacturer": "Nordtronic A/S",
-              "model": "WSZ 98426061"
-            }
-          ],
-          "origin": {
-            "line": 527,
-            "source": "contracts/families/zcl/lights/lights.lua"
-          },
-          "owner": {
-            "index": 29,
             "module": "contracts.families.zcl.lights.lights"
           }
         },
@@ -16222,7 +16182,7 @@
             }
           ],
           "origin": {
-            "line": 532,
+            "line": 553,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16376,7 +16336,7 @@
             }
           ],
           "origin": {
-            "line": 289,
+            "line": 310,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16420,7 +16380,7 @@
             }
           ],
           "origin": {
-            "line": 293,
+            "line": 314,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16488,7 +16448,7 @@
             }
           ],
           "origin": {
-            "line": 304,
+            "line": 325,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16608,7 +16568,7 @@
             }
           ],
           "origin": {
-            "line": 321,
+            "line": 342,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16624,7 +16584,7 @@
             }
           ],
           "origin": {
-            "line": 371,
+            "line": 392,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16652,7 +16612,7 @@
             }
           ],
           "origin": {
-            "line": 540,
+            "line": 561,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16672,7 +16632,7 @@
             }
           ],
           "origin": {
-            "line": 547,
+            "line": 568,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16826,7 +16786,7 @@
             }
           ],
           "origin": {
-            "line": 351,
+            "line": 372,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -16980,7 +16940,7 @@
             }
           ],
           "origin": {
-            "line": 355,
+            "line": 376,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17134,7 +17094,7 @@
             }
           ],
           "origin": {
-            "line": 359,
+            "line": 380,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17331,7 +17291,7 @@
             }
           ],
           "origin": {
-            "line": 375,
+            "line": 396,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17347,7 +17307,7 @@
             }
           ],
           "origin": {
-            "line": 379,
+            "line": 400,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17367,7 +17327,7 @@
             }
           ],
           "origin": {
-            "line": 552,
+            "line": 573,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17391,7 +17351,7 @@
             }
           ],
           "origin": {
-            "line": 557,
+            "line": 578,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17411,7 +17371,7 @@
             }
           ],
           "origin": {
-            "line": 568,
+            "line": 589,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17679,7 +17639,7 @@
             }
           ],
           "origin": {
-            "line": 383,
+            "line": 404,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17703,7 +17663,7 @@
             }
           ],
           "origin": {
-            "line": 395,
+            "line": 416,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17731,7 +17691,7 @@
             }
           ],
           "origin": {
-            "line": 401,
+            "line": 422,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18003,7 +17963,7 @@
             }
           ],
           "origin": {
-            "line": 424,
+            "line": 445,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18023,7 +17983,7 @@
             }
           ],
           "origin": {
-            "line": 563,
+            "line": 584,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18063,7 +18023,7 @@
             }
           ],
           "origin": {
-            "line": 573,
+            "line": 594,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18091,7 +18051,7 @@
             }
           ],
           "origin": {
-            "line": 583,
+            "line": 604,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18347,11 +18307,112 @@
             }
           ],
           "origin": {
-            "line": 416,
+            "line": 437,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
             "index": 22,
+            "module": "contracts.families.zcl.lights.lights"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "controllers-nordtronic-98426061",
+      "capabilities": [
+        "concertmirror08464.zclBatteryReportMin",
+        "concertmirror08464.zclBatteryReportMax",
+        "concertmirror08464.zclBatteryReportChange20"
+      ],
+      "contracts": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "change": 10,
+          "cluster": 1,
+          "component": "nil",
+          "control": "zr000100211",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Battery",
+          "maximum": 65000,
+          "minimum": 3600,
+          "name": "battery",
+          "scale": 2,
+          "type": 32
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "change": 10,
+          "cluster": 1,
+          "component": "nil",
+          "control": "zr000100211",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Battery",
+          "maximum": 65000,
+          "minimum": 3600,
+          "name": "battery",
+          "scale": 2,
+          "type": 32
+        }
+      ],
+      "identity": "contracts.families.zcl.lights.lights:28",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "z9842Wlvj",
+      "profile": "rpt-zwl",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "Nordtronic",
+              "model": "98426061"
+            },
+            {
+              "manufacturer": "Nordtronic A/S",
+              "model": "98426061"
+            }
+          ],
+          "origin": {
+            "line": 543,
+            "source": "contracts/families/zcl/lights/lights.lua"
+          },
+          "owner": {
+            "index": 28,
+            "module": "contracts.families.zcl.lights.lights"
+          }
+        },
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "Nordtronic",
+              "model": "WSZ 98426061"
+            },
+            {
+              "manufacturer": "Nordtronic A/S",
+              "model": "WSZ 98426061"
+            }
+          ],
+          "origin": {
+            "line": 548,
+            "source": "contracts/families/zcl/lights/lights.lua"
+          },
+          "owner": {
+            "index": 29,
             "module": "contracts.families.zcl.lights.lights"
           }
         }
@@ -37732,8 +37793,6 @@
         "concertmirror08464.zclDemandReportMin",
         "concertmirror08464.zclDemandReportMax",
         "concertmirror08464.zclDemandReportChange20",
-        "concertmirror08464.zclModeReportMin",
-        "concertmirror08464.zclModeReportMax",
         "concertmirror08464.zclBatteryReportMin",
         "concertmirror08464.zclBatteryReportMax",
         "concertmirror08464.zclBatteryReportChange20"
@@ -37800,24 +37859,6 @@
           "minimum": 1,
           "name": "thermostat_operating_state",
           "type": 32
-        },
-        {
-          "attribute": 28,
-          "attribute_name": "SystemMode",
-          "byte_length": 1,
-          "cluster": 513,
-          "component": "nil",
-          "control": "zr0201001cauto",
-          "default_maximum": 300,
-          "default_minimum": 1,
-          "discrete": true,
-          "endpoint": "nil",
-          "index": 4,
-          "item": "Mode",
-          "maximum": 300,
-          "minimum": 1,
-          "name": "system_mode",
-          "type": 48
         },
         {
           "attribute": 33,
@@ -37905,24 +37946,6 @@
           "type": 32
         },
         {
-          "attribute": 28,
-          "attribute_name": "SystemMode",
-          "byte_length": 1,
-          "cluster": 513,
-          "component": "nil",
-          "control": "zr0201001cauto",
-          "default_maximum": 300,
-          "default_minimum": 1,
-          "discrete": true,
-          "endpoint": "nil",
-          "index": 4,
-          "item": "Mode",
-          "maximum": 300,
-          "minimum": 1,
-          "name": "system_mode",
-          "type": 48
-        },
-        {
           "attribute": 33,
           "attribute_name": "BatteryPercentageRemaining",
           "byte_length": 1,
@@ -37948,7 +37971,7 @@
       "logicalItems": {},
       "pending": [],
       "prefix": "spzb0Xbjh",
-      "profile": "rpt-sxbj",
+      "profile": "rpt-sxb",
       "registrations": [
         {
           "fingerprints": [
@@ -37958,7 +37981,7 @@
             }
           ],
           "origin": {
-            "line": 183,
+            "line": 223,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -38222,7 +38245,7 @@
             }
           ],
           "origin": {
-            "line": 187,
+            "line": 227,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -38552,7 +38575,7 @@
             }
           ],
           "origin": {
-            "line": 202,
+            "line": 242,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -38758,7 +38781,7 @@
             }
           ],
           "origin": {
-            "line": 207,
+            "line": 247,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -39053,7 +39076,7 @@
             }
           ],
           "origin": {
-            "line": 213,
+            "line": 253,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -39384,7 +39407,7 @@
             }
           ],
           "origin": {
-            "line": 217,
+            "line": 257,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -39631,7 +39654,7 @@
             }
           ],
           "origin": {
-            "line": 221,
+            "line": 261,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -39978,7 +40001,7 @@
             }
           ],
           "origin": {
-            "line": 226,
+            "line": 266,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -40351,7 +40374,7 @@
             }
           ],
           "origin": {
-            "line": 233,
+            "line": 273,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -40587,7 +40610,7 @@
             }
           ],
           "origin": {
-            "line": 237,
+            "line": 277,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -40790,7 +40813,7 @@
             }
           ],
           "origin": {
-            "line": 241,
+            "line": 281,
             "source": "contracts/families/zcl/sensors/thermostats.lua"
           },
           "owner": {
@@ -101691,7 +101714,7 @@
         "model": "SPZB0001"
       },
       "oldProfile": "thermostats-thermostat-battery",
-      "profile": "rpt-sxbj"
+      "profile": "rpt-sxb"
     },
     {
       "fingerprint": {
@@ -106970,32 +106993,32 @@
         "manufacturer": "Nordtronic",
         "model": "98426061"
       },
-      "oldProfile": "lights-dimmer",
-      "profile": "rpt-tmf"
+      "oldProfile": "controllers-nordtronic-98426061",
+      "profile": "rpt-zwl"
     },
     {
       "fingerprint": {
         "manufacturer": "Nordtronic",
         "model": "WSZ 98426061"
       },
-      "oldProfile": "lights-dimmer",
-      "profile": "rpt-tmf"
+      "oldProfile": "controllers-nordtronic-98426061",
+      "profile": "rpt-zwl"
     },
     {
       "fingerprint": {
         "manufacturer": "Nordtronic A/S",
         "model": "98426061"
       },
-      "oldProfile": "lights-dimmer",
-      "profile": "rpt-tmf"
+      "oldProfile": "controllers-nordtronic-98426061",
+      "profile": "rpt-zwl"
     },
     {
       "fingerprint": {
         "manufacturer": "Nordtronic A/S",
         "model": "WSZ 98426061"
       },
-      "oldProfile": "lights-dimmer",
-      "profile": "rpt-tmf"
+      "oldProfile": "controllers-nordtronic-98426061",
+      "profile": "rpt-zwl"
     },
     {
       "fingerprint": {

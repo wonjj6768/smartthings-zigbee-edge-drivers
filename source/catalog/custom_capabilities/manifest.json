@@ -4,8 +4,8 @@
   "expected_counts": {
     "numeric": 2324,
     "enum": 2134,
-    "text": 364,
-    "attribute_overrides": 4501,
-    "rows": 4822
+    "text": 365,
+    "attribute_overrides": 4502,
+    "rows": 4823
   }
 }

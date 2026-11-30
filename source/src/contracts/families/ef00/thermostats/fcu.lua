@@ -340,9 +340,9 @@ local thermostat_tybac006 = {
   }),
   tuya.dp_eco_mode(4, {  converter = tuya.converter.lookup_from_to({["off"] = false, ["on"] = true}), emit = emit.tybacEcoMode() }),
   tybac_setpoint,
-  tuya.dp_max_temperature_limit(19, { scale = 10, emit = emit.maxTempLimitTybacCToThirty() }),
+  tuya.dp_max_temperature_limit(19, { name = "max_temperature", scale = 10 }),
   tuya.dp_local_temperature(24, { scale = 10, emit = emit.temperature("C") }),
-  tuya.dp_min_temperature_limit(26, { scale = 10, emit = emit.minTempLimitTybacCToThirty() }),
+  tuya.dp_min_temperature_limit(26, { name = "min_temperature", scale = 10 }),
   -- Z2M TYBAC-006 (tuya.ts:18808) reads DP27 through localTemperatureCalibration
   -- and DP103 raw.
   tuya. dp_numeric (27, {  name  =  "local_temperature_calibration",

@@ -28,6 +28,39 @@ local IGNORE_ALARM_SETTING = { ignore = 0, alarm = 1 }
 -- DP112..DP117 per-phase forward and reverse energy and DP118..DP120 per-phase
 -- power factor.  Z2M marks this definition incomplete, and DP18 data report
 -- duration uses the dedicated SET-only 32-byte settings command below.
+local SDM01_V2_FIELD = "sdm01_datapoints_v2"
+local SDM01_V2_MARKERS = {
+  [23] = true, [29] = true, [32] = true, [50] = true,
+  [121] = true, [122] = true, [123] = true,
+  [126] = true, [127] = true, [128] = true,
+}
+
+local function sdm01_is_v2(device, context)
+  if device:get_field(SDM01_V2_FIELD) then return true end
+  local frame = context and context.frame
+  for _, dp in ipairs(frame and frame.datapoints or {}) do
+    if SDM01_V2_MARKERS[dp.dp] then
+      device:set_field(SDM01_V2_FIELD, true, { persist = true })
+      return true
+    end
+  end
+  return false
+end
+
+local function sdm01_variant(v1, v2)
+  return tuya.dp_numeric(v2.dp, {
+    read_only = true,
+    handler = function(device, _, dp_info, context)
+      local mapping = sdm01_is_v2(device, context) and v2 or v1
+      if mapping then
+        tuya.apply_datapoint_mapping(device, dp_info, { mapping }, {
+          dp = dp_info.dp, endpoint = context.endpoint, frame = context.frame,
+        })
+      end
+    end,
+  })
+end
+
 local power_meter_model_sdm01 = {
   profile = "meters-power-energy-voltage-current-sdm01",
   package_group = "meters",
@@ -48,24 +81,71 @@ local power_meter_model_sdm01 = {
   tuya.dp_power_factor(15, { name = "power_factor", emit = emit.powerFactorSdm01Percent() }),
   tuya.dp_ac_frequency(101, { name = "ac_frequency", emit = emit.acFrequencySdm01() }),
   tuya.dp_voltage(102, { name = "voltage_a", component = "l1", emit = emit.voltage() }),
-  tuya.dp_current(103, { name = "current_a", component = "l1", emit = emit.current() }),
-  tuya.dp_power(104, { name = "power_a", scale = 1, component = "l1", emit = emit.power() }),
-  tuya.dp_voltage(105, { name = "voltage_b", component = "l2", emit = emit.voltage() }),
+  sdm01_variant(
+    tuya.dp_current(103, { name = "current_a", component = "l1", emit = emit.current() }),
+    tuya.dp_voltage(103, { name = "voltage_a", component = "l1", emit = emit.voltage() })
+  ),
+  sdm01_variant(
+    tuya.dp_power(104, { name = "power_a", scale = 1, component = "l1", emit = emit.power() }),
+    tuya.dp_current(104, { name = "current_a", component = "l1", emit = emit.current() })
+  ),
+  sdm01_variant(
+    tuya.dp_voltage(105, { name = "voltage_b", component = "l2", emit = emit.voltage() }),
+    tuya.dp_power(105, { name = "power_a", scale = 1, component = "l1", emit = emit.power() })
+  ),
   tuya.dp_current(106, { name = "current_b", component = "l2", emit = emit.current() }),
   tuya.dp_power(107, { name = "power_b", scale = 1, component = "l2", emit = emit.power() }),
-  tuya.dp_voltage(108, { name = "voltage_c", component = "l3", emit = emit.voltage() }),
-  tuya.dp_current(109, { name = "current_c", component = "l3", emit = emit.current() }),
-  tuya.dp_power(110, { name = "power_c", scale = 1, component = "l3", emit = emit.power() }),
+  sdm01_variant(
+    tuya.dp_voltage(108, { name = "voltage_c", component = "l3", emit = emit.voltage() }),
+    tuya.dp_power_factor(108, { name = "power_factor_a", component = "l1", read_only = true, emit = emit.sdm01PhaseAFactor("%") })
+  ),
+  sdm01_variant(
+    tuya.dp_current(109, { name = "current_c", component = "l3", emit = emit.current() }),
+    tuya.dp_energy(109, { name = "energy_a", scale = 100, component = "l1", emit = emit.energy() })
+  ),
+  sdm01_variant(
+    tuya.dp_power(110, { name = "power_c", scale = 1, component = "l3", emit = emit.power() }),
+    tuya.dp_energy(110, { name = "produced_energy_a", scale = 100, component = "l1", read_only = true, from_device = unsigned_phase_energy, emit = emit.sdm01PhaseAEnergy("kWh") })
+  ),
   tuya.dp_power(111, { scale = 1, emit = emit.power() }),
-  tuya.dp_energy(112, { name = "energy_a", scale = 100, component = "l1", emit = emit.energy() }),
-  tuya.dp_energy(113, { name = "produced_energy_a", scale = 100, component = "l1", read_only = true, from_device = unsigned_phase_energy, emit = emit.sdm01PhaseAEnergy("kWh") }),
-  tuya.dp_energy(114, { name = "energy_b", scale = 100, component = "l2", emit = emit.energy() }),
+  sdm01_variant(
+    tuya.dp_energy(112, { name = "energy_a", scale = 100, component = "l1", emit = emit.energy() }),
+    tuya.dp_voltage(112, { name = "voltage_b", component = "l2", emit = emit.voltage() })
+  ),
+  sdm01_variant(
+    tuya.dp_energy(113, { name = "produced_energy_a", scale = 100, component = "l1", read_only = true, from_device = unsigned_phase_energy, emit = emit.sdm01PhaseAEnergy("kWh") }),
+    tuya.dp_current(113, { name = "current_b", component = "l2", emit = emit.current() })
+  ),
+  sdm01_variant(
+    tuya.dp_energy(114, { name = "energy_b", scale = 100, component = "l2", emit = emit.energy() }),
+    tuya.dp_power(114, { name = "power_b", scale = 1, component = "l2", emit = emit.power() })
+  ),
   tuya.dp_energy(115, { name = "produced_energy_b", scale = 100, component = "l2", read_only = true, from_device = unsigned_phase_energy, emit = emit.sdm01PhaseBEnergy("kWh") }),
   tuya.dp_energy(116, { name = "energy_c", scale = 100, component = "l3", emit = emit.energy() }),
-  tuya.dp_energy(117, { name = "produced_energy_c", scale = 100, component = "l3", read_only = true, from_device = unsigned_phase_energy, emit = emit.sdm01PhaseCEnergy("kWh") }),
-  tuya.dp_power_factor(118, { name = "power_factor_a", component = "l1", read_only = true, emit = emit.sdm01PhaseAFactor("%") }),
-  tuya.dp_power_factor(119, { name = "power_factor_b", component = "l2", read_only = true, emit = emit.sdm01PhaseBFactor("%") }),
+  sdm01_variant(
+    tuya.dp_energy(117, { name = "produced_energy_c", scale = 100, component = "l3", read_only = true, from_device = unsigned_phase_energy, emit = emit.sdm01PhaseCEnergy("kWh") }),
+    tuya.dp_power_factor(117, { name = "power_factor_b", component = "l2", read_only = true, emit = emit.sdm01PhaseBFactor("%") })
+  ),
+  sdm01_variant(
+    tuya.dp_power_factor(118, { name = "power_factor_a", component = "l1", read_only = true, emit = emit.sdm01PhaseAFactor("%") }),
+    tuya.dp_energy(118, { name = "energy_b", scale = 100, component = "l2", emit = emit.energy() })
+  ),
+  sdm01_variant(
+    tuya.dp_power_factor(119, { name = "power_factor_b", component = "l2", read_only = true, emit = emit.sdm01PhaseBFactor("%") }),
+    tuya.dp_energy(119, { name = "produced_energy_b", scale = 100, component = "l2", read_only = true, from_device = unsigned_phase_energy, emit = emit.sdm01PhaseBEnergy("kWh") })
+  ),
   tuya.dp_power_factor(120, { name = "power_factor_c", component = "l3", read_only = true, emit = emit.sdm01PhaseCFactor("%") }),
+  sdm01_variant(nil, tuya.dp_energy(23, { name = "produced_energy", scale = 100, read_only = true, emit = emit.sdm01TotalProduced("kWh") })),
+  sdm01_variant(nil, tuya.dp_power(29, { scale = 1, emit = emit.power() })),
+  sdm01_variant(nil, tuya.dp_ac_frequency(32, { name = "ac_frequency", emit = emit.acFrequencySdm01() })),
+  sdm01_variant(nil, tuya.dp_power_factor(50, { name = "power_factor", emit = emit.powerFactorSdm01Percent() })),
+  sdm01_variant(nil, tuya.dp_voltage(121, { name = "voltage_c", component = "l3", emit = emit.voltage() })),
+  sdm01_variant(nil, tuya.dp_current(122, { name = "current_c", component = "l3", emit = emit.current() })),
+  sdm01_variant(nil, tuya.dp_power(123, { name = "power_c", scale = 1, component = "l3", emit = emit.power() })),
+  sdm01_variant(nil, tuya.dp_power_factor(126, { name = "power_factor_c", component = "l3", read_only = true, emit = emit.sdm01PhaseCFactor("%") })),
+  sdm01_variant(nil, tuya.dp_energy(127, { name = "energy_c", scale = 100, component = "l3", emit = emit.energy() })),
+  sdm01_variant(nil, tuya.dp_energy(128, { name = "produced_energy_c", scale = 100, component = "l3", read_only = true, from_device = unsigned_phase_energy, emit = emit.sdm01PhaseCEnergy("kWh") })),
+
 }
 
 register_device_definition(power_meter_model_sdm01, device_helpers.create_fingerprints("TS0601", {

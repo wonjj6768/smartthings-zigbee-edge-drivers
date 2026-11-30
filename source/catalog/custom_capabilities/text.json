@@ -2182,5 +2182,11 @@
     true,
     "thermostat_name",
     null
+  ],
+  [
+    "nordtronic98426061Action",
+    false,
+    "nordtronic_98426061_action",
+    128
   ]
 ]

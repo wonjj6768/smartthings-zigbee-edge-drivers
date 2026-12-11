@@ -34,4 +34,14 @@ for _, entry in ipairs(registrations(catalog_4, "zcl.controls.ikea_e1766", "cont
   entries[#entries + 1] = entry
 end
 
+local catalog_5 = require "contracts.families.zcl.controls.ikea_bilresa_e2489"
+for _, entry in ipairs(registrations(catalog_5, "zcl.controls.ikea_bilresa_e2489", "contracts.families.zcl.controls.ikea_bilresa_e2489")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_6 = require "contracts.families.zcl.controls.ikea_bilresa_e2490"
+for _, entry in ipairs(registrations(catalog_6, "zcl.controls.ikea_bilresa_e2490", "contracts.families.zcl.controls.ikea_bilresa_e2490")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

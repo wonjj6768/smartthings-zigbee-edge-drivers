@@ -1,0 +1,37 @@
+-- Independent pinned family contract; validation evidence is kept in analysis.
+local zcl = require "protocol.zcl"
+local family = require "contracts.helpers.family"
+local runtime = require "contracts.helpers.ikea_bilresa_runtime"
+local definitions,register = family.definition_registry()
+local contract = {model="09BA",button_values={"pushed","double"},builders={
+    battery_percent=runtime.event("concertmirror08464.ikeaBilresaScrollBatteryPercent", "batteryPercent"),
+    action=runtime.event("concertmirror08464.ikeaBilresaScrollAction", "action"),
+    group=runtime.event("concertmirror08464.ikeaBilresaScrollGroup", "group"),
+    level=runtime.event("concertmirror08464.ikeaBilresaScrollLevel", "level"),
+    transition=runtime.event("concertmirror08464.ikeaBilresaScrollTransition", "transition"),
+    rate=runtime.event("concertmirror08464.ikeaBilresaScrollRate", "rate"),
+    step=runtime.event("concertmirror08464.ikeaBilresaScrollStep", "step"),
+}}
+local definition={
+    profile="buttons-ikea-bilresa-e2490",magic_packet=false,initial_custom_state_query=false,
+    query_on_announce=false,zcl_clusters=runtime.mappings("ikea_bilresa_e2490"),
+    component_to_endpoint=function() return 1 end,
+    endpoint_to_component=function(_,ep) if ep==1 then return "main" end end,
+    runtime_start=function(device) runtime.start(device,contract) end,
+    zigbee_message_handler=function(device,rx) return runtime.message(device,contract,rx) end,
+    configure=runtime.configure,parent_refresh=runtime.refresh,
+    capability_commands={
+        {capability_id="concertmirror08464.ikeaBilresaScrollIdentify",command_name="identify",
+            mapping_name="ikea_bilresa_e2490_identify",value=3},
+        {capability_id="concertmirror08464.ikeaBilresaScrollIdentify",command_name="setIdentifyTime",
+            mapping_name="ikea_bilresa_e2490_identify",argument_name="identifyTime"},
+    },
+}
+register(definition,{family.create_fingerprint("IKEA of Sweden","09BA")})
+-- ZCL REPORTING CAPABILITIES BEGIN
+zcl.attach_reporting_capabilities(definitions, {
+  {1, "rpt-zbj"},
+})
+-- ZCL REPORTING CAPABILITIES END
+
+return {id="zcl.controls.ikea_bilresa_e2490",registrations=definitions,}

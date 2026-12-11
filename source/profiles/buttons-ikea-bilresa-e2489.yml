@@ -1,0 +1,44 @@
+name: buttons-ikea-bilresa-e2489
+components:
+  - id: main
+    capabilities:
+      - id: concertmirror08464.ikeaBilresaButtonsAction
+        version: 1
+      - id: concertmirror08464.ikeaBilresaButtonsBatteryPercent
+        version: 1
+      - id: concertmirror08464.ikeaBilresaButtonsGroup
+        version: 1
+      - id: concertmirror08464.ikeaBilresaButtonsLevel
+        version: 1
+      - id: concertmirror08464.ikeaBilresaButtonsTransition
+        version: 1
+      - id: concertmirror08464.ikeaBilresaButtonsRate
+        version: 1
+      - id: concertmirror08464.ikeaBilresaButtonsStep
+        version: 1
+      - id: concertmirror08464.ikeaBilresaButtonsIdentify
+        version: 1
+      - id: battery
+        version: 1
+      - id: voltageMeasurement
+        version: 1
+      - id: refresh
+        version: 1
+      - id: signalStrength
+        version: 1
+    categories:
+      - name: RemoteController
+  - id: button1
+    label: On command
+    capabilities:
+      - id: button
+        version: 1
+    categories:
+      - name: Button
+  - id: button2
+    label: Off command
+    capabilities:
+      - id: button
+        version: 1
+    categories:
+      - name: Button

@@ -1,0 +1,190 @@
+name: rpt-lcd
+components:
+- id: main
+  label: Outdoor plug
+  capabilities:
+  - id: switch
+    version: 1
+  - id: powerMeter
+    version: 1
+    config:
+      values:
+      - key: power.value
+        range:
+        - -32767
+        - 32767
+  - id: currentMeasurement
+    version: 1
+  - id: refresh
+    version: 1
+  - id: concertmirror08464.aqh2OutdoorPowerBehavior
+    version: 1
+  - id: concertmirror08464.aqh2OutdoorChildLock
+    version: 1
+  - id: concertmirror08464.aqh2OutdoorOverload
+    version: 1
+  - id: concertmirror08464.aqh2OutdoorLedIndicator
+    version: 1
+  - id: concertmirror08464.aqh2OutdoorFlipIndicator
+    version: 1
+  - id: concertmirror08464.aqh2OutdoorChargingProtection
+    version: 1
+  - id: concertmirror08464.aqh2OutdoorOutageCount
+    version: 1
+  - id: concertmirror08464.aqh2OutdoorIdentify
+    version: 1
+  - id: concertmirror08464.aqh2OutdoorEnergy
+    version: 1
+  - id: concertmirror08464.zclSwitchReportMin
+    version: 1
+  - id: concertmirror08464.zclSwitchReportMax
+    version: 1
+  - id: concertmirror08464.zclPowerReportMin
+    version: 1
+  - id: concertmirror08464.zclPowerReportMax
+    version: 1
+  - id: concertmirror08464.zclPowerReportChange29
+    version: 1
+  categories:
+  - name: SmartPlug
+deviceConfig:
+  dashboard:
+    states:
+    - component: main
+      capability: switch
+      version: 1
+    actions:
+    - component: main
+      capability: switch
+      version: 1
+    basicPlus: []
+  detailView:
+  - component: main
+    capability: switch
+    version: 1
+  - component: main
+    capability: powerMeter
+    version: 1
+  - component: main
+    capability: currentMeasurement
+    version: 1
+  - component: main
+    capability: refresh
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2OutdoorPowerBehavior
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2OutdoorChildLock
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2OutdoorOverload
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2OutdoorLedIndicator
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2OutdoorFlipIndicator
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2OutdoorChargingProtection
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2OutdoorOutageCount
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2OutdoorIdentify
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2OutdoorEnergy
+    version: 1
+  - component: main
+    capability: concertmirror08464.zclSwitchReportMin
+  - component: main
+    capability: concertmirror08464.zclSwitchReportMax
+  - component: main
+    capability: concertmirror08464.zclPowerReportMin
+  - component: main
+    capability: concertmirror08464.zclPowerReportMax
+  - component: main
+    capability: concertmirror08464.zclPowerReportChange29
+  automation:
+    conditions:
+    - component: main
+      capability: switch
+      version: 1
+    - component: main
+      capability: powerMeter
+      version: 1
+    - component: main
+      capability: currentMeasurement
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorPowerBehavior
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorChildLock
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorOverload
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorLedIndicator
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorFlipIndicator
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorChargingProtection
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorOutageCount
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorEnergy
+      version: 1
+    - component: main
+      capability: concertmirror08464.zclSwitchReportMin
+    - component: main
+      capability: concertmirror08464.zclSwitchReportMax
+    - component: main
+      capability: concertmirror08464.zclPowerReportMin
+    - component: main
+      capability: concertmirror08464.zclPowerReportMax
+    - component: main
+      capability: concertmirror08464.zclPowerReportChange29
+    actions:
+    - component: main
+      capability: switch
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorPowerBehavior
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorChildLock
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorOverload
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorLedIndicator
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorFlipIndicator
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorChargingProtection
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2OutdoorIdentify
+      version: 1
+    - component: main
+      capability: concertmirror08464.zclSwitchReportMin
+    - component: main
+      capability: concertmirror08464.zclSwitchReportMax
+    - component: main
+      capability: concertmirror08464.zclPowerReportMin
+    - component: main
+      capability: concertmirror08464.zclPowerReportMax
+    - component: main
+      capability: concertmirror08464.zclPowerReportChange29

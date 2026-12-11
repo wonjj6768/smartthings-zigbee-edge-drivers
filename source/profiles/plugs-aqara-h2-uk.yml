@@ -1,0 +1,253 @@
+name: plugs-aqara-h2-uk
+components:
+- id: main
+  label: Socket 1 / total power
+  capabilities:
+  - id: switch
+    version: 1
+  - id: powerMeter
+    version: 1
+    config:
+      values:
+      - key: power.value
+        range:
+        - -32767
+        - 32767
+  - id: currentMeasurement
+    version: 1
+  - id: refresh
+    version: 1
+  - id: button
+    version: 1
+  - id: concertmirror08464.aqh2UkPowerBehavior
+    version: 1
+  - id: concertmirror08464.aqh2UkMultiClickOne
+    version: 1
+  - id: concertmirror08464.aqh2UkChildLockOne
+    version: 1
+  - id: concertmirror08464.aqh2UkOverload
+    version: 1
+  - id: concertmirror08464.aqh2UkLedIndicator
+    version: 1
+  - id: concertmirror08464.aqh2UkFlipIndicator
+    version: 1
+  - id: concertmirror08464.aqh2UkOutageCount
+    version: 1
+  - id: concertmirror08464.aqh2UkIdentify
+    version: 1
+  - id: concertmirror08464.aqh2UkEnergy
+    version: 1
+  categories:
+  - name: SmartPlug
+- id: socketTwo
+  label: Socket 2
+  capabilities:
+  - id: switch
+    version: 1
+  - id: powerMeter
+    version: 1
+    config:
+      values:
+      - key: power.value
+        range:
+        - -32767
+        - 32767
+  - id: button
+    version: 1
+  - id: concertmirror08464.aqh2UkMultiClickTwo
+    version: 1
+  - id: concertmirror08464.aqh2UkChildLockTwo
+    version: 1
+  categories:
+  - name: SmartPlug
+- id: usb
+  label: USB ports
+  capabilities:
+  - id: switch
+    version: 1
+  categories:
+  - name: SmartPlug
+- id: socketOneUsbPower
+  label: Socket 1 and USB power
+  capabilities:
+  - id: powerMeter
+    version: 1
+    config:
+      values:
+      - key: power.value
+        range:
+        - -32767
+        - 32767
+  categories:
+  - name: SmartPlug
+deviceConfig:
+  dashboard:
+    states:
+    - component: main
+      capability: switch
+      version: 1
+    actions:
+    - component: main
+      capability: switch
+      version: 1
+    basicPlus: []
+  detailView:
+  - component: main
+    capability: switch
+    version: 1
+  - component: main
+    capability: powerMeter
+    version: 1
+  - component: main
+    capability: currentMeasurement
+    version: 1
+  - component: main
+    capability: refresh
+    version: 1
+  - component: main
+    capability: button
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2UkPowerBehavior
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2UkMultiClickOne
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2UkChildLockOne
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2UkOverload
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2UkLedIndicator
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2UkFlipIndicator
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2UkOutageCount
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2UkIdentify
+    version: 1
+  - component: main
+    capability: concertmirror08464.aqh2UkEnergy
+    version: 1
+  - component: socketTwo
+    capability: switch
+    version: 1
+  - component: socketTwo
+    capability: powerMeter
+    version: 1
+  - component: socketTwo
+    capability: button
+    version: 1
+  - component: socketTwo
+    capability: concertmirror08464.aqh2UkMultiClickTwo
+    version: 1
+  - component: socketTwo
+    capability: concertmirror08464.aqh2UkChildLockTwo
+    version: 1
+  - component: usb
+    capability: switch
+    version: 1
+  - component: socketOneUsbPower
+    capability: powerMeter
+    version: 1
+  automation:
+    conditions:
+    - component: main
+      capability: switch
+      version: 1
+    - component: main
+      capability: powerMeter
+      version: 1
+    - component: main
+      capability: currentMeasurement
+      version: 1
+    - component: main
+      capability: button
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkPowerBehavior
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkMultiClickOne
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkChildLockOne
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkOverload
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkLedIndicator
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkFlipIndicator
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkOutageCount
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkEnergy
+      version: 1
+    - component: socketTwo
+      capability: switch
+      version: 1
+    - component: socketTwo
+      capability: powerMeter
+      version: 1
+    - component: socketTwo
+      capability: button
+      version: 1
+    - component: socketTwo
+      capability: concertmirror08464.aqh2UkMultiClickTwo
+      version: 1
+    - component: socketTwo
+      capability: concertmirror08464.aqh2UkChildLockTwo
+      version: 1
+    - component: usb
+      capability: switch
+      version: 1
+    - component: socketOneUsbPower
+      capability: powerMeter
+      version: 1
+    actions:
+    - component: main
+      capability: switch
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkPowerBehavior
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkMultiClickOne
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkChildLockOne
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkOverload
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkLedIndicator
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkFlipIndicator
+      version: 1
+    - component: main
+      capability: concertmirror08464.aqh2UkIdentify
+      version: 1
+    - component: socketTwo
+      capability: switch
+      version: 1
+    - component: socketTwo
+      capability: concertmirror08464.aqh2UkMultiClickTwo
+      version: 1
+    - component: socketTwo
+      capability: concertmirror08464.aqh2UkChildLockTwo
+      version: 1
+    - component: usb
+      capability: switch
+      version: 1

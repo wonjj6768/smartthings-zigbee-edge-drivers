@@ -19,4 +19,9 @@ for _, entry in ipairs(registrations(catalog_1, "zcl.controls", "contracts.famil
   entries[#entries + 1] = entry
 end
 
+local catalog_2 = require "contracts.families.zcl.controls.philips_rom002"
+for _, entry in ipairs(registrations(catalog_2, "zcl.controls.philips_rom002", "contracts.families.zcl.controls.philips_rom002")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

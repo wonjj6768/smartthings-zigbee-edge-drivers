@@ -2957,6 +2957,225 @@
       ],
       "converterDeclarations": 0,
       "dynamicEventMemberSha256": "1c8058f04fe183a04fb6fd30b343579af4874179e65f9d3c782d326fac7a031c"
+    },
+    "contracts.families.zcl.controls.philips_rom002": {
+      "id": "zcl.controls.philips_rom002",
+      "sourceRelativeToSrc": "contracts/families/zcl/controls/philips_rom002.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "contracts.helpers.hue_wired_codec",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "log"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "log"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "contracts.helpers.family": [
+          "helpers"
+        ],
+        "contracts.helpers.hue_wired_codec": [
+          "codec"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "data_types"
+        ],
+        "st.zigbee.cluster_base": [
+          "cluster_base"
+        ],
+        "log": [
+          "log"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/hue_wired_codec.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "4986738b999c7fcdc670c0d6a5bf1069e52a68aba801b994b132e0fce90c5832"
+    },
+    "contracts.families.zcl.lights.philips_lwm007": {
+      "id": "zcl.lights.philips_lwm007",
+      "sourceRelativeToSrc": "contracts/families/zcl/lights/philips_lwm007.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "contracts.helpers.hue_wired_codec",
+        "contracts.helpers.hue_wired_color",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "log"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "log"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "contracts.helpers.family": [
+          "helpers"
+        ],
+        "contracts.helpers.hue_wired_codec": [
+          "codec"
+        ],
+        "contracts.helpers.hue_wired_color": [
+          "color_xy"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "data_types"
+        ],
+        "st.zigbee.cluster_base": [
+          "cluster_base"
+        ],
+        "log": [
+          "log"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/hue_wired_codec.lua",
+        "contracts/helpers/hue_wired_color.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "1284a234a74e5a5ce49ddde3a0a394d33ff31921a51a781590d839ec3e3bbf91"
+    },
+    "contracts.families.zcl.controls.ikea_bilresa_e2489": {
+      "id": "zcl.controls.ikea_bilresa_e2489",
+      "sourceRelativeToSrc": "contracts/families/zcl/controls/ikea_bilresa_e2489.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "contracts.helpers.ikea_bilresa_runtime"
+      ],
+      "externalDependencies": [
+        "protocol.zcl"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "contracts.helpers.ikea_bilresa_runtime": [
+          "runtime"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/ikea_bilresa_runtime.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "6db825b2df11eb06f9510dc7f1c462c0b036adb90d09cf82d01b609461ec6dc5"
+    },
+    "contracts.families.zcl.controls.ikea_bilresa_e2490": {
+      "id": "zcl.controls.ikea_bilresa_e2490",
+      "sourceRelativeToSrc": "contracts/families/zcl/controls/ikea_bilresa_e2490.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "contracts.helpers.ikea_bilresa_runtime"
+      ],
+      "externalDependencies": [
+        "protocol.zcl"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "contracts.helpers.ikea_bilresa_runtime": [
+          "runtime"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/ikea_bilresa_runtime.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "5e55f2f8d94df250376a17518b6e44238881a98f92b78a6deaedbf05f7d10945"
+    },
+    "contracts.families.zcl.plugs.aqara_h2_uk": {
+      "id": "zcl.plugs.aqara_h2_uk",
+      "sourceRelativeToSrc": "contracts/families/zcl/plugs/aqara_h2_uk.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "contracts.helpers.aqara_h2"
+      ],
+      "externalDependencies": [
+        "protocol.zcl"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "contracts.helpers.family": [
+          "helpers"
+        ],
+        "contracts.helpers.aqara_h2": [
+          "runtime"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/aqara_h2.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "db5a6b5c48c3ac157325768ed3b0fd2aa0a4c463aa959abde1d32a0cb15b946a"
+    },
+    "contracts.families.zcl.plugs.aqara_h2_outdoor": {
+      "id": "zcl.plugs.aqara_h2_outdoor",
+      "sourceRelativeToSrc": "contracts/families/zcl/plugs/aqara_h2_outdoor.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "contracts.helpers.aqara_h2"
+      ],
+      "externalDependencies": [
+        "protocol.zcl"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "contracts.helpers.family": [
+          "helpers"
+        ],
+        "contracts.helpers.aqara_h2": [
+          "runtime"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/aqara_h2.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "7975c03f858e2d74ce29b2c9eabea6015742cfbf3f0830a2639272f6af372fde"
     }
   },
   "composers": {}

@@ -20167,11 +20167,13 @@
   },
   {
     "name": "zcl-plugs-wonjj6768",
-    "raw_size": 291305,
+    "raw_size": 324413,
     "under_limit": true,
-    "free_bytes": 232983,
+    "free_bytes": 199875,
     "meets_headroom": true,
     "profiles": [
+      "rpt-lcd",
+      "rpt-lis",
       "rpt-lsu",
       "rpt-lsuxk",
       "rpt-ogk",
@@ -20197,19 +20199,19 @@
       "rpt-zvs",
       "rpt-zyd"
     ],
-    "fingerprints": 119,
+    "fingerprints": 121,
     "custom_capabilities": {
-      "numeric": 23,
-      "enum": 28,
+      "numeric": 29,
+      "enum": 40,
       "text": 1
     },
     "pruned_lua": {
       "files": 7,
-      "bytes": 80270
+      "bytes": 80709
     },
     "lua_local_compaction": {
       "schemaVersion": 1,
-      "savedBytes": 119388,
+      "savedBytes": 122156,
       "files": {
         "app/component_mapping.lua": {
           "schemaVersion": 1,
@@ -21899,6 +21901,116 @@
               ]
             ],
             "savedBytes": 105
+          }
+        },
+        "contracts/families/zcl/plugs/aqara_h2_outdoor.lua": {
+          "schemaVersion": 1,
+          "inputSha256": "959ef29ef36a95fc8f00fd90b27404598e19d82076ba4198701e2cabe05770c9",
+          "outputSha256": "1278ce33c137dd371a699da806ef7a9fe3cc404d2e38d9dc24dff3342a3a47c5",
+          "strippedBytecodeSha256": "e619f36d6dc140e2763dc9f834ecfdf7c2d60b45d3457c61213eea9924e619aa",
+          "luaVersion": "Lua 5.4",
+          "aliases": {
+            "definitions": "a",
+            "register": "b",
+            "helpers": "c",
+            "runtime": "d",
+            "spec": "e",
+            "zcl": "f"
+          },
+          "upvalueAliases": {},
+          "numerals": [],
+          "syntax": [
+            [
+              4071,
+              ",",
+              ""
+            ],
+            [
+              4127,
+              ",",
+              ""
+            ]
+          ],
+          "savedBytes": 90,
+          "declarations": {
+            "schemaVersion": 1,
+            "inputSha256": "379b3fc9dd2ce85e3525c5d8e8979886e954a136daadd0b1caf1501a71a07db3",
+            "outputSha256": "1278ce33c137dd371a699da806ef7a9fe3cc404d2e38d9dc24dff3342a3a47c5",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "edbd2e98f809f18bebe195ab904eaeed6824a3e54cbd04798fd1224ce00bfbe2"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "e619f36d6dc140e2763dc9f834ecfdf7c2d60b45d3457c61213eea9924e619aa"
+              }
+            },
+            "rewrites": [
+              [
+                0,
+                "local f=require\"protocol.zcl\"local c=require\"contracts.helpers.family\"local d=require\"contracts.helpers.aqara_h2\"",
+                "local f,c,d=require\"protocol.zcl\",require\"contracts.helpers.family\",require\"contracts.helpers.aqara_h2\""
+              ]
+            ],
+            "savedBytes": 10
+          }
+        },
+        "contracts/families/zcl/plugs/aqara_h2_uk.lua": {
+          "schemaVersion": 1,
+          "inputSha256": "718c7260ab5a9871b9f32d5d6ab9a359f6759eb319822e97b23e48371f4949ec",
+          "outputSha256": "fc9e0e1fa35242b22626fad56da7a81b17230e80b68a52629f4001cf9a8b82be",
+          "strippedBytecodeSha256": "1b1b3d059ee55321c0c37f873293c93162a5b2deca09c260cdbb8266c7b8a095",
+          "luaVersion": "Lua 5.4",
+          "aliases": {
+            "definitions": "a",
+            "register": "b",
+            "helpers": "c",
+            "runtime": "d",
+            "spec": "e",
+            "zcl": "f"
+          },
+          "upvalueAliases": {},
+          "numerals": [],
+          "syntax": [
+            [
+              5182,
+              ",",
+              ""
+            ],
+            [
+              5233,
+              ",",
+              ""
+            ]
+          ],
+          "savedBytes": 90,
+          "declarations": {
+            "schemaVersion": 1,
+            "inputSha256": "5a12e9b5ee3e574ab91cb38e204d1eae2c2288a6aaaffc2fac2136265be4bcc1",
+            "outputSha256": "fc9e0e1fa35242b22626fad56da7a81b17230e80b68a52629f4001cf9a8b82be",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "67d65581ddc75d8e2d8c06856b2212df7f2483b8cdc54deaf0dbcd0220bf21ab"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "1b1b3d059ee55321c0c37f873293c93162a5b2deca09c260cdbb8266c7b8a095"
+              }
+            },
+            "rewrites": [
+              [
+                0,
+                "local f=require\"protocol.zcl\"local c=require\"contracts.helpers.family\"local d=require\"contracts.helpers.aqara_h2\"",
+                "local f,c,d=require\"protocol.zcl\",require\"contracts.helpers.family\",require\"contracts.helpers.aqara_h2\""
+              ]
+            ],
+            "savedBytes": 10
           }
         },
         "contracts/families/zcl/plugs/third_reality_dual.lua": {
@@ -23923,6 +24035,512 @@
             "savedBytes": 95
           }
         },
+        "contracts/helpers/aqara_h2.lua": {
+          "schemaVersion": 1,
+          "inputSha256": "4a354b3f7cbb84e051122eb9187f1fb49647a22cdec3d31a562e9d90becd2f6d",
+          "outputSha256": "6d77c89553e5d242d54edc549b332d59823c146f71b89cfd2bb7ac23aee4c20a",
+          "strippedBytecodeSha256": "0f387255fdc869d2ac2f787c89aec949e8c5443ff4355a9db81c98ff6ee5e3e1",
+          "luaVersion": "Lua 5.4",
+          "aliases": {
+            "device": "b",
+            "attribute": "c",
+            "publish": "e",
+            "endpoint": "f",
+            "options": "g",
+            "context": "i",
+            "codec": "j",
+            "cluster": "k",
+            "components": "l",
+            "manufacturer": "m",
+            "value": "n",
+            "types": "o",
+            "observe": "p",
+            "ep": "q",
+            "allow_unflagged": "r",
+            "endpoints": "s",
+            "kind": "t",
+            "spec": "u",
+            "actual": "w",
+            "decoded": "x",
+            "reports": "y",
+            "component_map": "z",
+            "record": "B",
+            "mapping": "C",
+            "LUMI": "D",
+            "mappings": "E",
+            "field": "G",
+            "zcl": "H",
+            "raw": "I",
+            "telemetry": "J",
+            "accepted": "K",
+            "capabilities": "L",
+            "rx_endpoints": "O",
+            "uk": "P",
+            "values": "Q",
+            "writer": "R",
+            "MFG": "S",
+            "carrier": "T",
+            "refresh": "U",
+            "capability": "V",
+            "reads": "X",
+            "typed": "Y",
+            "component": "Z",
+            "driver": "aa",
+            "report": "ab",
+            "expected": "ac",
+            "metadata": "ad",
+            "readable": "ae",
+            "tag_name": "af",
+            "KINDS": "ag",
+            "row": "ah",
+            "payload": "ai",
+            "comp": "al",
+            "decode": "am",
+            "log": "an",
+            "scalar": "ao",
+            "target": "ap",
+            "unit": "aq",
+            "power": "ar",
+            "relay": "as",
+            "write": "at",
+            "add": "au",
+            "base": "av"
+          },
+          "upvalueAliases": {
+            "c": "attribute",
+            "e": "publish",
+            "j": "codec",
+            "l": "components",
+            "o": "types",
+            "q": "ep",
+            "s": "endpoints",
+            "u": "spec",
+            "y": "reports",
+            "D": "LUMI",
+            "E": "mappings",
+            "H": "zcl",
+            "J": "telemetry",
+            "L": "capabilities",
+            "P": "uk",
+            "S": "MFG",
+            "T": "carrier",
+            "U": "refresh",
+            "X": "reads",
+            "ac": "expected",
+            "ag": "KINDS",
+            "am": "decode",
+            "an": "log",
+            "ao": "scalar",
+            "ap": "target",
+            "at": "write",
+            "au": "add",
+            "av": "base"
+          },
+          "numerals": [
+            [
+              228,
+              "0x115f",
+              "4447"
+            ],
+            [
+              233,
+              "0xfcc0",
+              "64704"
+            ],
+            [
+              250,
+              "0x10",
+              "16"
+            ],
+            [
+              265,
+              "0x20",
+              "32"
+            ],
+            [
+              278,
+              "0x21",
+              "33"
+            ],
+            [
+              292,
+              "0x29",
+              "41"
+            ],
+            [
+              305,
+              "0x23",
+              "35"
+            ],
+            [
+              319,
+              "0x39",
+              "57"
+            ],
+            [
+              347,
+              "0x41",
+              "65"
+            ],
+            [
+              1285,
+              "0x39",
+              "57"
+            ],
+            [
+              2565,
+              "0x10",
+              "16"
+            ],
+            [
+              3114,
+              "0x0b04",
+              "2820"
+            ],
+            [
+              3119,
+              "0x050b",
+              "1291"
+            ],
+            [
+              3143,
+              "0x29",
+              "41"
+            ],
+            [
+              3358,
+              "0x0b04",
+              "2820"
+            ],
+            [
+              3373,
+              "0x050b",
+              "1291"
+            ],
+            [
+              4101,
+              "0x10",
+              "16"
+            ],
+            [
+              5121,
+              "0x10",
+              "16"
+            ],
+            [
+              5140,
+              "0x20",
+              "32"
+            ],
+            [
+              5159,
+              "0x2d",
+              "45"
+            ],
+            [
+              5177,
+              "0x39",
+              "57"
+            ],
+            [
+              5195,
+              "0x3a",
+              "58"
+            ],
+            [
+              5238,
+              "0x00f7",
+              "247"
+            ],
+            [
+              5261,
+              "0x41",
+              "65"
+            ],
+            [
+              5518,
+              "0x0012",
+              "18"
+            ],
+            [
+              5521,
+              "0x0055",
+              "85"
+            ],
+            [
+              5542,
+              "0x21",
+              "33"
+            ],
+            [
+              6577,
+              "0x0b04",
+              "2820"
+            ]
+          ],
+          "syntax": [
+            [
+              1226,
+              ",",
+              ""
+            ],
+            [
+              2192,
+              ",",
+              ""
+            ],
+            [
+              2499,
+              ",",
+              ""
+            ],
+            [
+              6742,
+              ",",
+              ""
+            ]
+          ],
+          "savedBytes": 1886,
+          "literalCalls": {
+            "schemaVersion": 1,
+            "inputSha256": "99f343b13acead230f1a8644f5a7ed5401e54fb041edad8751d5bc6309eeb383",
+            "outputSha256": "b31a40d586412697bb1a7c0825fc3dde722e0ce331ea72bd8c20435fcc67955f",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "7c5fb53b8841485f2dca7e0f1995f043893ab03b22f5c237b7141f5035f793d7"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "0f387255fdc869d2ac2f787c89aec949e8c5443ff4355a9db81c98ff6ee5e3e1"
+              }
+            },
+            "rewrites": [
+              [
+                1316,
+                "(",
+                ""
+              ],
+              [
+                1324,
+                ")",
+                ""
+              ],
+              [
+                4934,
+                "(",
+                ""
+              ],
+              [
+                4953,
+                ")",
+                ""
+              ],
+              [
+                5401,
+                "(",
+                ""
+              ],
+              [
+                5424,
+                ")",
+                ""
+              ],
+              [
+                6286,
+                "(",
+                ""
+              ],
+              [
+                6306,
+                ")",
+                ""
+              ]
+            ],
+            "savedBytes": 8
+          },
+          "declarations": {
+            "schemaVersion": 1,
+            "inputSha256": "b31a40d586412697bb1a7c0825fc3dde722e0ce331ea72bd8c20435fcc67955f",
+            "outputSha256": "6d77c89553e5d242d54edc549b332d59823c146f71b89cfd2bb7ac23aee4c20a",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "7c5fb53b8841485f2dca7e0f1995f043893ab03b22f5c237b7141f5035f793d7"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "0f387255fdc869d2ac2f787c89aec949e8c5443ff4355a9db81c98ff6ee5e3e1"
+              }
+            },
+            "rewrites": [
+              [
+                0,
+                "local j=require\"contracts.helpers.aqara_h2_codec\"local H=require\"protocol.zcl\"local o=require\"st.zigbee.data_types\"local av=require\"st.zigbee.cluster_base\"local L=require\"st.capabilities\"local an=require\"log\"local M={}local S,D=4447,64704",
+                "local j,H,o,av,L,an,M,S,D=require\"contracts.helpers.aqara_h2_codec\",require\"protocol.zcl\",require\"st.zigbee.data_types\",require\"st.zigbee.cluster_base\",require\"st.capabilities\",require\"log\",{},4447,64704"
+              ],
+              [
+                486,
+                "local ai=aq and{value=n,unit=aq}or n\nlocal V=L.get_capability_definition(id,1)",
+                "local ai,V=aq and{value=n,unit=aq}or n,L.get_capability_definition(id,1)\n"
+              ],
+              [
+                1466,
+                "local s=P and{1,2,3}or{1}local l=P and{[1]=\"main\",[2]=\"socketTwo\",[3]=\"usb\"}or{[1]=\"main\"}local E,X,y={},{},{}",
+                "local s,l,E,X,y=P and{1,2,3}or{1},P and{[1]=\"main\",[2]=\"socketTwo\",[3]=\"usb\"}or{[1]=\"main\"},{},{},{}"
+              ]
+            ],
+            "savedBytes": 50
+          }
+        },
+        "contracts/helpers/aqara_h2_codec.lua": {
+          "schemaVersion": 1,
+          "inputSha256": "7ce3d37791219ed823f8e5b87ba2db4fbc40cae91ea45dea25c37810991bb42f",
+          "outputSha256": "ba4ba97d9cc20240c91f1c2579e04067aa306f61aa389f33df01a70b26fd8d2b",
+          "strippedBytecodeSha256": "5d69c7e65ee8c1bffb64844049be8e92fd53769665d1963e8fde3a3d54ae1ddd",
+          "luaVersion": "Lua 5.4",
+          "aliases": {
+            "value": "a",
+            "kind": "b",
+            "actual": "c",
+            "width": "d",
+            "data": "e",
+            "pos": "f",
+            "expected": "g",
+            "following": "k",
+            "lookup": "l",
+            "tag": "m",
+            "unpack_value": "o",
+            "result": "p",
+            "integral": "q",
+            "maximum": "r",
+            "name": "t",
+            "hi": "u",
+            "lo": "w",
+            "raw": "y"
+          },
+          "upvalueAliases": {
+            "o": "unpack_value"
+          },
+          "numerals": [
+            [
+              982,
+              "0x10",
+              "16"
+            ],
+            [
+              991,
+              "0x20",
+              "32"
+            ],
+            [
+              1000,
+              "0x30",
+              "48"
+            ],
+            [
+              1022,
+              "0x21",
+              "33"
+            ],
+            [
+              1032,
+              "0x27",
+              "39"
+            ],
+            [
+              1044,
+              "0x1f",
+              "31"
+            ],
+            [
+              1057,
+              "0x28",
+              "40"
+            ],
+            [
+              1067,
+              "0x2f",
+              "47"
+            ],
+            [
+              1086,
+              "0x27",
+              "39"
+            ],
+            [
+              1104,
+              "0x39",
+              "57"
+            ],
+            [
+              1182,
+              "0x3a",
+              "58"
+            ],
+            [
+              1260,
+              "0x08",
+              "8"
+            ],
+            [
+              1269,
+              "0x0f",
+              "15"
+            ],
+            [
+              1293,
+              "0x18",
+              "24"
+            ],
+            [
+              1303,
+              "0x1f",
+              "31"
+            ],
+            [
+              1315,
+              "0x17",
+              "23"
+            ],
+            [
+              1328,
+              "0x31",
+              "49"
+            ],
+            [
+              1350,
+              "0x41",
+              "65"
+            ],
+            [
+              1359,
+              "0x42",
+              "66"
+            ],
+            [
+              2307,
+              "0x0104",
+              "260"
+            ],
+            [
+              2527,
+              "0x0a",
+              "10"
+            ],
+            [
+              2544,
+              "0x01",
+              "1"
+            ]
+          ],
+          "syntax": [],
+          "savedBytes": 606
+        },
         "contracts/helpers/family.lua": {
           "schemaVersion": 1,
           "inputSha256": "47230af2cb3464f487b913dab4ac9b771288fd7f6d102f0c4f5f31960643694c",
@@ -24649,25 +25267,27 @@
         },
         "generated/package_registry.lua": {
           "schemaVersion": 1,
-          "inputSha256": "95a2179ddb92d76fcf3d58427e653802c5fd05ea1e3db393a2697612a8d3639b",
-          "outputSha256": "26e008e328a5f6f15a3660a311f2bb7b66670507e85a787e9da5f22cfb9c4f50",
-          "strippedBytecodeSha256": "3a2ed2b9089adec02288fef3e54cb7a80c9bdc39255180df9570ee63d96f3d56",
+          "inputSha256": "bdf6ce32dbc65a6a31934bd3d9e132908471d4a552f76c186ab7db02fc82895e",
+          "outputSha256": "c20b325d0b60b23efe9782afaa3903ab47bf27a219f08aa41136f0f4a7d51cf2",
+          "strippedBytecodeSha256": "025b8bee26438b887307bfc738184808c1cf0c3a0a7ff4f463916d4632219e78",
           "luaVersion": "Lua 5.4",
           "aliases": {
             "entries": "a",
             "registrations": "b",
-            "catalog": "c",
-            "entry": "d",
+            "entry": "c",
+            "catalog": "d",
             "expected_id": "e",
             "catalog_1": "f",
             "catalog_2": "g",
             "catalog_3": "h",
-            "key": "i"
+            "catalog_4": "i",
+            "catalog_5": "j",
+            "key": "k"
           },
           "upvalueAliases": {},
           "numerals": [],
           "syntax": [],
-          "savedBytes": 232
+          "savedBytes": 328
         },
         "init.lua": {
           "schemaVersion": 1,
@@ -25000,9 +25620,9 @@
         },
         "runtime/capability_metadata.lua": {
           "schemaVersion": 1,
-          "inputSha256": "dc546fab0b50661bea6628220c2d2340dec589ed5b05dd98e783c428cabc419b",
-          "outputSha256": "d308c66984dee2a23e6536d1dcd6bd731cb5fe8255d3cecbef4d9f4275317de8",
-          "strippedBytecodeSha256": "33f9e0239bd06c21abe9f31e2385c5cef5543a5340647e1b91f55282f5414166",
+          "inputSha256": "2de277d81da3180bb635d221a6d468324ba6f6345d47e28b26be05af6a77e4b8",
+          "outputSha256": "9ad318d3246bc8a7cd4e025caf9be0bd214e326e4dcc255fad259cd18e8ee5eb",
+          "strippedBytecodeSha256": "864cce543a29a83c0258ceb01ebb2ed0f13d845f6b142c6da540c0562e996a0e",
           "luaVersion": "Lua 5.4",
           "aliases": {
             "custom_capabilities": "a",
@@ -25060,7 +25680,7 @@
           "numerals": [],
           "syntax": [
             [
-              11149,
+              13442,
               ",",
               ""
             ]
@@ -25068,33 +25688,33 @@
           "savedBytes": 2137,
           "declarations": {
             "schemaVersion": 1,
-            "inputSha256": "2f76dcdaf8e6deb4747a3f62dabe48f96e0042592e7196ced2a8abdd1d5e5acd",
-            "outputSha256": "d308c66984dee2a23e6536d1dcd6bd731cb5fe8255d3cecbef4d9f4275317de8",
+            "inputSha256": "ac29fe5a65aba594d7ba6a1416f1e5507995057e9349ca9925bb6fdfcb93b653",
+            "outputSha256": "9ad318d3246bc8a7cd4e025caf9be0bd214e326e4dcc255fad259cd18e8ee5eb",
             "compilers": {
               "53": {
                 "luaVersion": "Lua 5.3",
                 "equal": true,
-                "strippedBytecodeSha256": "89e1933914148fe3537cc26a5d3bb06dfc806d81b20fe545bf15caec5b63a7f3"
+                "strippedBytecodeSha256": "09ed874bc61755e3f697556af033de8b7903fb37ddb6bb66415cc3d19e086c1e"
               },
               "54": {
                 "luaVersion": "Lua 5.4",
                 "equal": true,
-                "strippedBytecodeSha256": "33f9e0239bd06c21abe9f31e2385c5cef5543a5340647e1b91f55282f5414166"
+                "strippedBytecodeSha256": "864cce543a29a83c0258ceb01ebb2ed0f13d845f6b142c6da540c0562e996a0e"
               }
             },
             "rewrites": [
               [
                 0,
-                "local a={}local H={\"off\",\"on\",\"s\",\"%\",\"previous\",\"Hz\",\"restore\",\"off_on\",\"on_off\",\"childLock\",\"release\",\"press\",\"toggle\",\"Reset\",\"countdown\",\"indicatorMode\",\"powerOnBehavior\",\"power_poll_interval\",\"countdownTimerZclTwelveHours\",\"countdownToTurnOff\",\"countdownToTurnOn\",\"acFrequency\",\"powerFactor\",\"indicator_mode\",\"power_outage_memory\",\"powerOutageMemory\",\"identify\",\"resetTotalEnergy\",\"meteringOnlyMode\",\"ts011fPlug1Countdown\",\"bacchusPumpDuration\",\"nousA11zCountdown\",\"hg06620Countdown\",\"nousA6zCountdown\",\"thirdPlugGen3LedBrightness\",\"ledBrightness\",\"thirdPlugGen3CountdownOff\",\"thirdPlugGen3CountdownOn\",\"thirdPlugGen3PowerRiseThreshold\",\"thirdPlugGen3PowerDropThreshold\",\"thirdPlugGen3Frequency\",\"thirdPlugGen3PowerFactor\",\"thirdDualCountdownOffOne\",\"thirdDualCountdownOffTwo\",\"thirdDualCountdownOnOne\",\"thirdDualCountdownOnTwo\",\"thirdDualFrequencyOne\",\"thirdDualFrequencyTwo\",\"thirdDualLedBrightness\",\"thirdDualPowerFactorOne\",\"thirdDualPowerFactorTwo\",\"off/on\",\"on/off\",\"ts011fPlug1PowerOutageMemory\",\"ts011fPlug1IndicatorMode\",\"ts011fPlug1ChildLock\",\"ts011fPlug1SwitchTypeButton\",\"bacchusBeeperOnLeak\",\"bacchusTankFull\",\"normal\",\"full\",\"nousA11zPowerBehavior\",\"nousA11zIndicatorMode\",\"nousA11zChildLock\",\"nousA11zSwitchType\",\"nousA11zIdentify\",\"nousA6zPowerMemory\",\"nousA6zIndicator\",\"nousA6zChildLock\",\"nousA6zButtonType\",\"thirdPlugGen3PowerOnBehavior\",\"thirdPlugGen3EnergyReset\",\"thirdPlugGen3MeteringOnlyMode\",\"thirdPlugGen3OverloadProtection\",\"thirdDualEnergyResetOne\",\"thirdDualEnergyResetTwo\",\"thirdDualMeteringOnlyOne\",\"thirdDualMeteringOnlyTwo\",\"thirdDualPowerOnOne\",\"thirdDualPowerOnTwo\",\"lastPowerResponseTime\"}",
-                "local a,H={},{\"off\",\"on\",\"s\",\"%\",\"previous\",\"Hz\",\"restore\",\"off_on\",\"on_off\",\"childLock\",\"release\",\"press\",\"toggle\",\"Reset\",\"countdown\",\"indicatorMode\",\"powerOnBehavior\",\"power_poll_interval\",\"countdownTimerZclTwelveHours\",\"countdownToTurnOff\",\"countdownToTurnOn\",\"acFrequency\",\"powerFactor\",\"indicator_mode\",\"power_outage_memory\",\"powerOutageMemory\",\"identify\",\"resetTotalEnergy\",\"meteringOnlyMode\",\"ts011fPlug1Countdown\",\"bacchusPumpDuration\",\"nousA11zCountdown\",\"hg06620Countdown\",\"nousA6zCountdown\",\"thirdPlugGen3LedBrightness\",\"ledBrightness\",\"thirdPlugGen3CountdownOff\",\"thirdPlugGen3CountdownOn\",\"thirdPlugGen3PowerRiseThreshold\",\"thirdPlugGen3PowerDropThreshold\",\"thirdPlugGen3Frequency\",\"thirdPlugGen3PowerFactor\",\"thirdDualCountdownOffOne\",\"thirdDualCountdownOffTwo\",\"thirdDualCountdownOnOne\",\"thirdDualCountdownOnTwo\",\"thirdDualFrequencyOne\",\"thirdDualFrequencyTwo\",\"thirdDualLedBrightness\",\"thirdDualPowerFactorOne\",\"thirdDualPowerFactorTwo\",\"off/on\",\"on/off\",\"ts011fPlug1PowerOutageMemory\",\"ts011fPlug1IndicatorMode\",\"ts011fPlug1ChildLock\",\"ts011fPlug1SwitchTypeButton\",\"bacchusBeeperOnLeak\",\"bacchusTankFull\",\"normal\",\"full\",\"nousA11zPowerBehavior\",\"nousA11zIndicatorMode\",\"nousA11zChildLock\",\"nousA11zSwitchType\",\"nousA11zIdentify\",\"nousA6zPowerMemory\",\"nousA6zIndicator\",\"nousA6zChildLock\",\"nousA6zButtonType\",\"thirdPlugGen3PowerOnBehavior\",\"thirdPlugGen3EnergyReset\",\"thirdPlugGen3MeteringOnlyMode\",\"thirdPlugGen3OverloadProtection\",\"thirdDualEnergyResetOne\",\"thirdDualEnergyResetTwo\",\"thirdDualMeteringOnlyOne\",\"thirdDualMeteringOnlyTwo\",\"thirdDualPowerOnOne\",\"thirdDualPowerOnTwo\",\"lastPowerResponseTime\"}"
+                "local a={}local H={\"off\",\"on\",\"s\",\"previous\",\"%\",\"ON\",\"OFF\",\"W\",\"childLock\",\"Hz\",\"restore\",\"off_on\",\"on_off\",\"release\",\"press\",\"toggle\",\"Reset\",\"LOCK\",\"UNLOCK\",\"countdown\",\"kWh\",\"overload\",\"indicatorMode\",\"powerOnBehavior\",\"inverted\",\"enabled\",\"disabled\",\"power_poll_interval\",\"countdownTimerZclTwelveHours\",\"countdownToTurnOff\",\"countdownToTurnOn\",\"acFrequency\",\"powerFactor\",\"indicator_mode\",\"power_outage_memory\",\"powerOutageMemory\",\"identify\",\"resetTotalEnergy\",\"meteringOnlyMode\",\"ts011fPlug1Countdown\",\"bacchusPumpDuration\",\"nousA11zCountdown\",\"hg06620Countdown\",\"nousA6zCountdown\",\"thirdPlugGen3LedBrightness\",\"ledBrightness\",\"thirdPlugGen3CountdownOff\",\"thirdPlugGen3CountdownOn\",\"thirdPlugGen3PowerRiseThreshold\",\"thirdPlugGen3PowerDropThreshold\",\"thirdPlugGen3Frequency\",\"thirdPlugGen3PowerFactor\",\"thirdDualCountdownOffOne\",\"thirdDualCountdownOffTwo\",\"thirdDualCountdownOnOne\",\"thirdDualCountdownOnTwo\",\"thirdDualFrequencyOne\",\"thirdDualFrequencyTwo\",\"thirdDualLedBrightness\",\"thirdDualPowerFactorOne\",\"thirdDualPowerFactorTwo\",\"aqh2OutdoorEnergy\",\"energy\",\"lumi_energy\",\"aqh2OutdoorOutageCount\",\"outageCount\",\"outage_count\",\"aqh2OutdoorOverload\",\"aqh2UkEnergy\",\"aqh2UkOutageCount\",\"aqh2UkOverload\",\"off/on\",\"on/off\",\"ts011fPlug1PowerOutageMemory\",\"ts011fPlug1IndicatorMode\",\"ts011fPlug1ChildLock\",\"ts011fPlug1SwitchTypeButton\",\"bacchusBeeperOnLeak\",\"bacchusTankFull\",\"normal\",\"full\",\"nousA11zPowerBehavior\",\"nousA11zIndicatorMode\",\"nousA11zChildLock\",\"nousA11zSwitchType\",\"nousA11zIdentify\",\"child_lock\",\"nousA6zPowerMemory\",\"nousA6zIndicator\",\"nousA6zChildLock\",\"nousA6zButtonType\",\"thirdPlugGen3PowerOnBehavior\",\"thirdPlugGen3EnergyReset\",\"thirdPlugGen3MeteringOnlyMode\",\"thirdPlugGen3OverloadProtection\",\"thirdDualEnergyResetOne\",\"thirdDualEnergyResetTwo\",\"thirdDualMeteringOnlyOne\",\"thirdDualMeteringOnlyTwo\",\"thirdDualPowerOnOne\",\"thirdDualPowerOnTwo\",\"aqh2OutdoorChargingProtection\",\"aqh2OutdoorChildLock\",\"aqh2OutdoorFlipIndicator\",\"flipIndicator\",\"flip_indicator\",\"aqh2OutdoorLedIndicator\",\"ledIndicator\",\"led_indicator\",\"aqh2OutdoorPowerBehavior\",\"powerBehavior\",\"power_behavior\",\"aqh2UkChildLockOne\",\"aqh2UkChildLockTwo\",\"aqh2UkFlipIndicator\",\"aqh2UkLedIndicator\",\"aqh2UkMultiClickOne\",\"aqh2UkMultiClickTwo\",\"aqh2UkPowerBehavior\",\"lastPowerResponseTime\"}",
+                "local a,H={},{\"off\",\"on\",\"s\",\"previous\",\"%\",\"ON\",\"OFF\",\"W\",\"childLock\",\"Hz\",\"restore\",\"off_on\",\"on_off\",\"release\",\"press\",\"toggle\",\"Reset\",\"LOCK\",\"UNLOCK\",\"countdown\",\"kWh\",\"overload\",\"indicatorMode\",\"powerOnBehavior\",\"inverted\",\"enabled\",\"disabled\",\"power_poll_interval\",\"countdownTimerZclTwelveHours\",\"countdownToTurnOff\",\"countdownToTurnOn\",\"acFrequency\",\"powerFactor\",\"indicator_mode\",\"power_outage_memory\",\"powerOutageMemory\",\"identify\",\"resetTotalEnergy\",\"meteringOnlyMode\",\"ts011fPlug1Countdown\",\"bacchusPumpDuration\",\"nousA11zCountdown\",\"hg06620Countdown\",\"nousA6zCountdown\",\"thirdPlugGen3LedBrightness\",\"ledBrightness\",\"thirdPlugGen3CountdownOff\",\"thirdPlugGen3CountdownOn\",\"thirdPlugGen3PowerRiseThreshold\",\"thirdPlugGen3PowerDropThreshold\",\"thirdPlugGen3Frequency\",\"thirdPlugGen3PowerFactor\",\"thirdDualCountdownOffOne\",\"thirdDualCountdownOffTwo\",\"thirdDualCountdownOnOne\",\"thirdDualCountdownOnTwo\",\"thirdDualFrequencyOne\",\"thirdDualFrequencyTwo\",\"thirdDualLedBrightness\",\"thirdDualPowerFactorOne\",\"thirdDualPowerFactorTwo\",\"aqh2OutdoorEnergy\",\"energy\",\"lumi_energy\",\"aqh2OutdoorOutageCount\",\"outageCount\",\"outage_count\",\"aqh2OutdoorOverload\",\"aqh2UkEnergy\",\"aqh2UkOutageCount\",\"aqh2UkOverload\",\"off/on\",\"on/off\",\"ts011fPlug1PowerOutageMemory\",\"ts011fPlug1IndicatorMode\",\"ts011fPlug1ChildLock\",\"ts011fPlug1SwitchTypeButton\",\"bacchusBeeperOnLeak\",\"bacchusTankFull\",\"normal\",\"full\",\"nousA11zPowerBehavior\",\"nousA11zIndicatorMode\",\"nousA11zChildLock\",\"nousA11zSwitchType\",\"nousA11zIdentify\",\"child_lock\",\"nousA6zPowerMemory\",\"nousA6zIndicator\",\"nousA6zChildLock\",\"nousA6zButtonType\",\"thirdPlugGen3PowerOnBehavior\",\"thirdPlugGen3EnergyReset\",\"thirdPlugGen3MeteringOnlyMode\",\"thirdPlugGen3OverloadProtection\",\"thirdDualEnergyResetOne\",\"thirdDualEnergyResetTwo\",\"thirdDualMeteringOnlyOne\",\"thirdDualMeteringOnlyTwo\",\"thirdDualPowerOnOne\",\"thirdDualPowerOnTwo\",\"aqh2OutdoorChargingProtection\",\"aqh2OutdoorChildLock\",\"aqh2OutdoorFlipIndicator\",\"flipIndicator\",\"flip_indicator\",\"aqh2OutdoorLedIndicator\",\"ledIndicator\",\"led_indicator\",\"aqh2OutdoorPowerBehavior\",\"powerBehavior\",\"power_behavior\",\"aqh2UkChildLockOne\",\"aqh2UkChildLockTwo\",\"aqh2UkFlipIndicator\",\"aqh2UkLedIndicator\",\"aqh2UkMultiClickOne\",\"aqh2UkMultiClickTwo\",\"aqh2UkPowerBehavior\",\"lastPowerResponseTime\"}"
               ],
               [
-                3025,
+                3672,
                 "local attribute_name=b(f[4])local u=s(f[10],f[12])local r=s(f[11],f[14])",
                 "local attribute_name,u,r=b(f[4]),s(f[10],f[12]),s(f[11],f[14])"
               ],
               [
-                10502,
+                12795,
                 "local d=type(e.default_range)==\"table\"and e.default_range or nil\nlocal C=type(v)==\"table\"and v.presence_capability_ranges or nil",
                 "local d,C=type(e.default_range)==\"table\"and e.default_range or nil,type(v)==\"table\"and v.presence_capability_ranges or nil\n"
               ]
@@ -29851,7 +30471,7 @@
     },
     "canonical_loader": {
       "source_bootstrap_module": "generated.packages.zcl_plugs_wonjj6768",
-      "catalogs": 3,
+      "catalogs": 5,
       "registry_module": "generated.package_registry",
       "bootstrap_files": 0,
       "device_files": 0
@@ -29994,7 +30614,7 @@
         "reasons": [
           "entry 5: unproved mapping fields"
         ],
-        "entry_count": 38,
+        "entry_count": 40,
         "profile_count": 3,
         "advanced_remote_count": 0,
         "source_sha256": "c781e00f35bbf990cb0a161a05676db94a25fc59ac3912f82ed3f0ccad1234c0",
@@ -64675,9 +65295,9 @@
   },
   {
     "name": "zcl-controls-wonjj6768",
-    "raw_size": 305735,
+    "raw_size": 313755,
     "under_limit": true,
-    "free_bytes": 218553,
+    "free_bytes": 210533,
     "meets_headroom": true,
     "profiles": [
       "buttons-button-1-battery",
@@ -64688,6 +65308,7 @@
       "buttons-button-4-battery-voltage",
       "buttons-button-5-battery",
       "buttons-button-6-battery",
+      "buttons-philips-rom002",
       "buttons-shelly-one-input",
       "controllers-dimming-remote-action",
       "controllers-ir-transceiver",
@@ -64727,19 +65348,19 @@
       "rpt-ybg",
       "scene-switches-4-plus-4"
     ],
-    "fingerprints": 327,
+    "fingerprints": 328,
     "custom_capabilities": {
       "numeric": 13,
-      "enum": 18,
+      "enum": 20,
       "text": 4
     },
     "pruned_lua": {
       "files": 5,
-      "bytes": 59589
+      "bytes": 59819
     },
     "lua_local_compaction": {
       "schemaVersion": 1,
-      "savedBytes": 141508,
+      "savedBytes": 143783,
       "files": {
         "app/component_mapping.lua": {
           "schemaVersion": 1,
@@ -68125,6 +68746,256 @@
             "savedBytes": 10
           }
         },
+        "contracts/families/zcl/controls/philips_rom002.lua": {
+          "schemaVersion": 1,
+          "inputSha256": "c579c9dc082114cf8d9f78b5fa2b80fe44f74627b60e1575f88565da9bac0b8d",
+          "outputSha256": "434f2822a163b0597f72fb38c55fdaa604fd2823a19eac35af8e8b00157e4a86",
+          "strippedBytecodeSha256": "5902c2082b8a9eb04a036448c5cb68bb08e6b96fa1d45e9bd47e701fc6d96f87",
+          "luaVersion": "Lua 5.4",
+          "aliases": {
+            "device": "a",
+            "transactions": "b",
+            "scalar": "c",
+            "component": "d",
+            "data_types": "e",
+            "manufacturer": "f",
+            "value": "g",
+            "command": "h",
+            "action": "i",
+            "cluster": "j",
+            "body": "k",
+            "definition": "l",
+            "capabilities": "m",
+            "publish": "n",
+            "request": "o",
+            "disable_response": "p",
+            "sequence": "q",
+            "header": "r",
+            "raw_button": "s",
+            "write_mode": "t",
+            "control": "u",
+            "receive_action": "v",
+            "read_mode": "w",
+            "codec": "x",
+            "cluster_base": "y",
+            "mode": "z",
+            "raw_type": "A",
+            "definitions": "B",
+            "MODE_ID": "C",
+            "helpers": "D",
+            "ACTION_ID": "E",
+            "attribute": "F",
+            "driver": "G",
+            "zcl": "H",
+            "endpoint": "I",
+            "item": "J",
+            "register": "K",
+            "entry": "L",
+            "index": "M",
+            "profile": "N",
+            "now": "P",
+            "rx": "Q",
+            "event": "R",
+            "id": "S",
+            "raw": "T",
+            "sent": "U",
+            "log": "V"
+          },
+          "upvalueAliases": {
+            "c": "scalar",
+            "e": "data_types",
+            "m": "capabilities",
+            "n": "publish",
+            "t": "write_mode",
+            "w": "read_mode",
+            "x": "codec",
+            "y": "cluster_base",
+            "C": "MODE_ID",
+            "E": "ACTION_ID",
+            "H": "zcl",
+            "V": "log"
+          },
+          "numerals": [
+            [
+              551,
+              "0x0034",
+              "52"
+            ],
+            [
+              556,
+              "0x100B",
+              "4107"
+            ],
+            [
+              702,
+              "0x0034",
+              "52"
+            ],
+            [
+              815,
+              "0x100B",
+              "4107"
+            ],
+            [
+              1292,
+              "0x0104",
+              "260"
+            ],
+            [
+              1372,
+              "0xFC00",
+              "64512"
+            ],
+            [
+              1428,
+              "0xFC00",
+              "64512"
+            ],
+            [
+              1450,
+              "0x100B",
+              "4107"
+            ],
+            [
+              2806,
+              "0x0034",
+              "52"
+            ],
+            [
+              2874,
+              "0x100B",
+              "4107"
+            ],
+            [
+              3138,
+              "0xFC00",
+              "64512"
+            ],
+            [
+              3464,
+              "0xFC00",
+              "64512"
+            ],
+            [
+              3472,
+              "0x100B",
+              "4107"
+            ]
+          ],
+          "syntax": [
+            [
+              3038,
+              ",",
+              ""
+            ],
+            [
+              3442,
+              ",",
+              ""
+            ],
+            [
+              3798,
+              ",",
+              ""
+            ]
+          ],
+          "savedBytes": 1382,
+          "literalCalls": {
+            "schemaVersion": 1,
+            "inputSha256": "54b791674d3e57ab3a804e840c563e7a5358d7f4655abba5e63dd107a96bcb64",
+            "outputSha256": "236610f52a6e39e1402df04ae3e76e4ba7b71f0ffa38cac5d068921180ee4434",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "f9806ea2434ff037126cddaa73e0f6570c77796d680bac2a63d238d63bf61467"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "5902c2082b8a9eb04a036448c5cb68bb08e6b96fa1d45e9bd47e701fc6d96f87"
+              }
+            },
+            "rewrites": [
+              [
+                933,
+                "(",
+                ""
+              ],
+              [
+                967,
+                ")",
+                ""
+              ],
+              [
+                2085,
+                "(",
+                ""
+              ],
+              [
+                2107,
+                ")",
+                ""
+              ],
+              [
+                3258,
+                "(",
+                ""
+              ],
+              [
+                3274,
+                ")",
+                ""
+              ],
+              [
+                3455,
+                "(",
+                ""
+              ],
+              [
+                3501,
+                ")",
+                ""
+              ]
+            ],
+            "savedBytes": 8
+          },
+          "declarations": {
+            "schemaVersion": 1,
+            "inputSha256": "236610f52a6e39e1402df04ae3e76e4ba7b71f0ffa38cac5d068921180ee4434",
+            "outputSha256": "434f2822a163b0597f72fb38c55fdaa604fd2823a19eac35af8e8b00157e4a86",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "f9806ea2434ff037126cddaa73e0f6570c77796d680bac2a63d238d63bf61467"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "5902c2082b8a9eb04a036448c5cb68bb08e6b96fa1d45e9bd47e701fc6d96f87"
+              }
+            },
+            "rewrites": [
+              [
+                0,
+                "local H=require\"protocol.zcl\"local D=require\"contracts.helpers.family\"local x=require\"contracts.helpers.hue_wired_codec\"local m=require\"st.capabilities\"local e=require\"st.zigbee.data_types\"local y=require\"st.zigbee.cluster_base\"local V=require\"log\"",
+                "local H,D,x,m,e,y,V=require\"protocol.zcl\",require\"contracts.helpers.family\",require\"contracts.helpers.hue_wired_codec\",require\"st.capabilities\",require\"st.zigbee.data_types\",require\"st.zigbee.cluster_base\",require\"log\""
+              ],
+              [
+                1060,
+                "local I=c(Q.address_header.src_endpoint)local j=c(Q.address_header.cluster)local N=c(Q.address_header.profile)local r,k=Q.body.zcl_header,Q.body.zcl_body",
+                "local I,j,N,r,k=c(Q.address_header.src_endpoint),c(Q.address_header.cluster),c(Q.address_header.profile),Q.body.zcl_header,Q.body.zcl_body"
+              ],
+              [
+                2004,
+                "local P=os.time()local b=a:get_field\"hue_rom_transactions\"or{}",
+                "local P,b=os.time(),a:get_field\"hue_rom_transactions\"or{}"
+              ]
+            ],
+            "savedBytes": 50
+          }
+        },
         "contracts/families/zcl/controls/remotes.lua": {
           "schemaVersion": 1,
           "inputSha256": "9305682e59e2206b630a7a1a61fa658032633cd2129ec5cc75dd37dfa7f4120e",
@@ -69866,6 +70737,134 @@
             "savedBytes": 15
           }
         },
+        "contracts/helpers/hue_wired_codec.lua": {
+          "schemaVersion": 1,
+          "inputSha256": "78fc2fcc5595a96d1221c5b0206b11a6116e8fd6583f583ec7f158a3b32e89e2",
+          "outputSha256": "79d6819c7d9c78d3439e633c0493dfe0c104a4f617fce59b44910c128815dd22",
+          "strippedBytecodeSha256": "bd94df3f88d59e9eda00e0f515a398e87b082073e5a4f9d62589c665717c82f0",
+          "luaVersion": "Lua 5.4",
+          "aliases": {
+            "value": "a",
+            "codec": "b",
+            "position": "c",
+            "fields": "d",
+            "manufacturer": "e",
+            "standard": "g",
+            "effect_names": "h",
+            "result": "i",
+            "cluster_specific": "j",
+            "disable_response": "k",
+            "context": "l",
+            "field": "m",
+            "record": "n",
+            "raw": "o",
+            "size": "p",
+            "sequence": "q",
+            "side": "r",
+            "flags": "s",
+            "found": "t",
+            "command": "u",
+            "control": "v",
+            "button": "x",
+            "kind": "y",
+            "index": "z",
+            "mode": "A",
+            "name": "B"
+          },
+          "upvalueAliases": {
+            "b": "codec",
+            "h": "effect_names"
+          },
+          "numerals": [
+            [
+              689,
+              "0x0034",
+              "52"
+            ],
+            [
+              738,
+              "0x30",
+              "48"
+            ],
+            [
+              1808,
+              "0x20",
+              "32"
+            ],
+            [
+              1895,
+              "0x21",
+              "33"
+            ],
+            [
+              2075,
+              "0x80",
+              "128"
+            ],
+            [
+              2324,
+              "0xFE00",
+              "65024"
+            ]
+          ],
+          "syntax": [],
+          "savedBytes": 845,
+          "literalCalls": {
+            "schemaVersion": 1,
+            "inputSha256": "97579ba8fab46ca0010513f418f1cc0443032fd59ee1773cae1aea6a8e2a7abb",
+            "outputSha256": "c0c1b7d825401081e90fce0c464f9da48c276bffe5ada57f37646ba026fd2128",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "ebc691f05dbdd69904a8d7d4c36b137eb636fe42fe0229b75e2ea26f6d787613"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "bd94df3f88d59e9eda00e0f515a398e87b082073e5a4f9d62589c665717c82f0"
+              }
+            },
+            "rewrites": [
+              [
+                2376,
+                "(",
+                ""
+              ],
+              [
+                2438,
+                ")",
+                ""
+              ]
+            ],
+            "savedBytes": 2
+          },
+          "declarations": {
+            "schemaVersion": 1,
+            "inputSha256": "c0c1b7d825401081e90fce0c464f9da48c276bffe5ada57f37646ba026fd2128",
+            "outputSha256": "79d6819c7d9c78d3439e633c0493dfe0c104a4f617fce59b44910c128815dd22",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "ebc691f05dbdd69904a8d7d4c36b137eb636fe42fe0229b75e2ea26f6d787613"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "bd94df3f88d59e9eda00e0f515a398e87b082073e5a4f9d62589c665717c82f0"
+              }
+            },
+            "rewrites": [
+              [
+                986,
+                "local r=({[1]=\"left\",[2]=\"right\"})[x]local action=({[0]=\"press\",\"hold\",\"press_release\",\"hold_release\"})[y]",
+                "local r,action=({[1]=\"left\",[2]=\"right\"})[x],({[0]=\"press\",\"hold\",\"press_release\",\"hold_release\"})[y]"
+              ]
+            ],
+            "savedBytes": 5
+          }
+        },
         "contracts/helpers/shelly_gen4.lua": {
           "schemaVersion": 1,
           "inputSha256": "94662e82cdbbcc6c59228bc30f468cb9e2ccb7ddb6164e5c8c068cc8f38a3e12",
@@ -70493,23 +71492,24 @@
         },
         "generated/package_registry.lua": {
           "schemaVersion": 1,
-          "inputSha256": "36fd1646ce19d0ecfab5c75c7f8c110ecdb6a1315c32d159a89fe8ddac5d080e",
-          "outputSha256": "0ebfc8827715ecc911763211523e0c014d60b560626ccf5741886c2c9df91b0d",
-          "strippedBytecodeSha256": "9f293e5d7e8d24cfb3f48a593c7dcaf76acce801353279e7c3a43039d247f012",
+          "inputSha256": "8c50fa2cbc327d23e92df665ea618ce892a7d5f9a53faf4124b7052127f8d7cb",
+          "outputSha256": "2f1d15a26463450cafc5493d25970c63dd566ec6daeb1b76b696d4923e4ddb35",
+          "strippedBytecodeSha256": "2751ea86415593b877c2b4f5b3ba0f5fc97134c35da23326860938a068cb9fc8",
           "luaVersion": "Lua 5.4",
           "aliases": {
             "catalog": "a",
             "entries": "b",
             "registrations": "c",
             "expected_id": "d",
-            "catalog_1": "e",
-            "key": "f",
-            "entry": "h"
+            "entry": "e",
+            "catalog_1": "f",
+            "catalog_2": "g",
+            "key": "h"
           },
           "upvalueAliases": {},
           "numerals": [],
           "syntax": [],
-          "savedBytes": 136
+          "savedBytes": 184
         },
         "init.lua": {
           "schemaVersion": 1,
@@ -71180,9 +72180,9 @@
         },
         "runtime/capability_metadata.lua": {
           "schemaVersion": 1,
-          "inputSha256": "46c81dc68df799fc836d9294049eb1930dc5611aa3adc5086cc0624b895f0fbf",
-          "outputSha256": "bbce084b0cf13e6bfd569c122e7fdad0a92503dde48373a7dff2c3ee45bf18aa",
-          "strippedBytecodeSha256": "39faef10761c854f33b064f7bf1f7bdd0cfd2024772fd30de21473b8f0626f86",
+          "inputSha256": "952b623698c93ca2c7e8c652af6ffaa02b8ad0fe61bc16b279230c47ffcec283",
+          "outputSha256": "d5991b10329a26eb89f03086a85d2b94e1da25aa82afa549e83d057fb615db2e",
+          "strippedBytecodeSha256": "22584004066a6c8337105c2cbbb01fad347f0ee47130c00f631c1d4ef483e458",
           "luaVersion": "Lua 5.4",
           "aliases": {
             "custom_capabilities": "a",
@@ -71240,7 +72240,7 @@
           "numerals": [],
           "syntax": [
             [
-              8597,
+              9116,
               ",",
               ""
             ]
@@ -71248,33 +72248,33 @@
           "savedBytes": 2137,
           "declarations": {
             "schemaVersion": 1,
-            "inputSha256": "ba22bd9d59548247d75071ecceab828c2b0e34244a19f68538df9bca53f18735",
-            "outputSha256": "bbce084b0cf13e6bfd569c122e7fdad0a92503dde48373a7dff2c3ee45bf18aa",
+            "inputSha256": "d41d5479d73c9137a30fd1c39967e00c594c5fffd5fbfc40877e0fec0d99fe92",
+            "outputSha256": "d5991b10329a26eb89f03086a85d2b94e1da25aa82afa549e83d057fb615db2e",
             "compilers": {
               "53": {
                 "luaVersion": "Lua 5.3",
                 "equal": true,
-                "strippedBytecodeSha256": "5a830e37bd7bcca385b34a2b8ac6fd89290d690a0ec110db8c04a525df420eea"
+                "strippedBytecodeSha256": "f488ac9e5a9d62260b3c58ad5ec2f3b667a0ffab4ee1c9385d8c12f4ffae0984"
               },
               "54": {
                 "luaVersion": "Lua 5.4",
                 "equal": true,
-                "strippedBytecodeSha256": "39faef10761c854f33b064f7bf1f7bdd0cfd2024772fd30de21473b8f0626f86"
+                "strippedBytecodeSha256": "22584004066a6c8337105c2cbbb01fad347f0ee47130c00f631c1d4ef483e458"
               }
             },
             "rewrites": [
               [
                 0,
-                "local a={}local H={\"off\",\"on\",\"toggle\",\"stop\",\"action\",\"open\",\"close\",\"s\",\"actionGroup\",\"previous\",\"switch\",\"scene\",\"operation_mode\",\"command\",\"event\",\"disarm\",\"arm_all_zones\",\"emergency\",\"single\",\"double\",\"brightness_step_up\",\"brightness_step_down\",\"battery_low\",\"power_on_behavior\",\"switch_mode\",\"switchMode\",\"operationMode\",\"learn_ir_code\",\"security_remote_action\",\"heiman_rc_partial_security_action\",\"tsfKnobStep\",\"tsfKnobBrightnessDelta\",\"mired\",\"tsfKnobColorDelta\",\"tsfKnobTransition\",\"tsfKnobRate\",\"shellyRcGroup\",\"shellyRcLevel\",\"shellyRcRate\",\"shellyRcStep\",\"shellyRcTransition\",\"ysiaOneGroup\",\"ysiaFiveGroup\",\"situoFourGroup\",\"batteryLow\",\"normal\",\"powerOnBehavior\",\"learnIrCode\",\"start\",\"securityRemoteAction\",\"arm_day_zones\",\"arm_night_zones\",\"exit_delay\",\"heimanRcPartialSecurityAction\",\"arm_partial_zones\",\"shellyOneSwitchType\",\"momentary\",\"candeoRd1pRemAction\",\"pressed\",\"double_pressed\",\"held\",\"released\",\"started_rotating_left\",\"started_rotating_right\",\"rotating_right\",\"rotating_left\",\"stopped_rotating\",\"ts0726FourScenePowerBehavior\",\"ts0726FourSceneSwitchMode\",\"tsfKnobAction\",\"hold\",\"rotate_left\",\"rotate_right\",\"color_temperature_step_up\",\"color_temperature_step_down\",\"hue_move\",\"hue_down\",\"hue_stop\",\"tsfKnobMode\",\"shellyRcAction\",\"brightness_move_to_level\",\"brightness_move_up\",\"brightness_move_down\",\"brightness_stop\",\"shellyToughAction\",\"triple\",\"single_long\",\"double_long\",\"triple_long\",\"ysiaOneAction\",\"ysiaFiveAction\",\"situoFourAction\",\"lastPowerResponseTime\",\"remoteAction\",\"learnedIrCode\",\"irCodeToSend\"}",
-                "local a,H={},{\"off\",\"on\",\"toggle\",\"stop\",\"action\",\"open\",\"close\",\"s\",\"actionGroup\",\"previous\",\"switch\",\"scene\",\"operation_mode\",\"command\",\"event\",\"disarm\",\"arm_all_zones\",\"emergency\",\"single\",\"double\",\"brightness_step_up\",\"brightness_step_down\",\"battery_low\",\"power_on_behavior\",\"switch_mode\",\"switchMode\",\"operationMode\",\"learn_ir_code\",\"security_remote_action\",\"heiman_rc_partial_security_action\",\"tsfKnobStep\",\"tsfKnobBrightnessDelta\",\"mired\",\"tsfKnobColorDelta\",\"tsfKnobTransition\",\"tsfKnobRate\",\"shellyRcGroup\",\"shellyRcLevel\",\"shellyRcRate\",\"shellyRcStep\",\"shellyRcTransition\",\"ysiaOneGroup\",\"ysiaFiveGroup\",\"situoFourGroup\",\"batteryLow\",\"normal\",\"powerOnBehavior\",\"learnIrCode\",\"start\",\"securityRemoteAction\",\"arm_day_zones\",\"arm_night_zones\",\"exit_delay\",\"heimanRcPartialSecurityAction\",\"arm_partial_zones\",\"shellyOneSwitchType\",\"momentary\",\"candeoRd1pRemAction\",\"pressed\",\"double_pressed\",\"held\",\"released\",\"started_rotating_left\",\"started_rotating_right\",\"rotating_right\",\"rotating_left\",\"stopped_rotating\",\"ts0726FourScenePowerBehavior\",\"ts0726FourSceneSwitchMode\",\"tsfKnobAction\",\"hold\",\"rotate_left\",\"rotate_right\",\"color_temperature_step_up\",\"color_temperature_step_down\",\"hue_move\",\"hue_down\",\"hue_stop\",\"tsfKnobMode\",\"shellyRcAction\",\"brightness_move_to_level\",\"brightness_move_up\",\"brightness_move_down\",\"brightness_stop\",\"shellyToughAction\",\"triple\",\"single_long\",\"double_long\",\"triple_long\",\"ysiaOneAction\",\"ysiaFiveAction\",\"situoFourAction\",\"lastPowerResponseTime\",\"remoteAction\",\"learnedIrCode\",\"irCodeToSend\"}"
+                "local a={}local H={\"toggle\",\"off\",\"on\",\"stop\",\"action\",\"open\",\"close\",\"s\",\"actionGroup\",\"previous\",\"switch\",\"scene\",\"operation_mode\",\"command\",\"event\",\"disarm\",\"arm_all_zones\",\"emergency\",\"single\",\"double\",\"brightness_step_up\",\"brightness_step_down\",\"brightness_move_up\",\"brightness_move_down\",\"brightness_stop\",\"battery_low\",\"power_on_behavior\",\"switch_mode\",\"switchMode\",\"operationMode\",\"learn_ir_code\",\"security_remote_action\",\"heiman_rc_partial_security_action\",\"tsfKnobStep\",\"tsfKnobBrightnessDelta\",\"mired\",\"tsfKnobColorDelta\",\"tsfKnobTransition\",\"tsfKnobRate\",\"shellyRcGroup\",\"shellyRcLevel\",\"shellyRcRate\",\"shellyRcStep\",\"shellyRcTransition\",\"ysiaOneGroup\",\"ysiaFiveGroup\",\"situoFourGroup\",\"batteryLow\",\"normal\",\"powerOnBehavior\",\"learnIrCode\",\"start\",\"securityRemoteAction\",\"arm_day_zones\",\"arm_night_zones\",\"exit_delay\",\"heimanRcPartialSecurityAction\",\"arm_partial_zones\",\"shellyOneSwitchType\",\"momentary\",\"candeoRd1pRemAction\",\"pressed\",\"double_pressed\",\"held\",\"released\",\"started_rotating_left\",\"started_rotating_right\",\"rotating_right\",\"rotating_left\",\"stopped_rotating\",\"ts0726FourScenePowerBehavior\",\"ts0726FourSceneSwitchMode\",\"tsfKnobAction\",\"hold\",\"rotate_left\",\"rotate_right\",\"color_temperature_step_up\",\"color_temperature_step_down\",\"hue_move\",\"hue_down\",\"hue_stop\",\"tsfKnobMode\",\"shellyRcAction\",\"brightness_move_to_level\",\"shellyToughAction\",\"triple\",\"single_long\",\"double_long\",\"triple_long\",\"ysiaOneAction\",\"ysiaFiveAction\",\"situoFourAction\",\"hueRomAction\",\"left_press\",\"left_press_release\",\"left_hold\",\"left_hold_release\",\"right_press\",\"right_press_release\",\"right_hold\",\"right_hold_release\",\"hueRomDeviceMode\",\"single_rocker\",\"single_push_button\",\"dual_rocker\",\"dual_push_button\",\"lastPowerResponseTime\",\"remoteAction\",\"learnedIrCode\",\"irCodeToSend\"}",
+                "local a,H={},{\"toggle\",\"off\",\"on\",\"stop\",\"action\",\"open\",\"close\",\"s\",\"actionGroup\",\"previous\",\"switch\",\"scene\",\"operation_mode\",\"command\",\"event\",\"disarm\",\"arm_all_zones\",\"emergency\",\"single\",\"double\",\"brightness_step_up\",\"brightness_step_down\",\"brightness_move_up\",\"brightness_move_down\",\"brightness_stop\",\"battery_low\",\"power_on_behavior\",\"switch_mode\",\"switchMode\",\"operationMode\",\"learn_ir_code\",\"security_remote_action\",\"heiman_rc_partial_security_action\",\"tsfKnobStep\",\"tsfKnobBrightnessDelta\",\"mired\",\"tsfKnobColorDelta\",\"tsfKnobTransition\",\"tsfKnobRate\",\"shellyRcGroup\",\"shellyRcLevel\",\"shellyRcRate\",\"shellyRcStep\",\"shellyRcTransition\",\"ysiaOneGroup\",\"ysiaFiveGroup\",\"situoFourGroup\",\"batteryLow\",\"normal\",\"powerOnBehavior\",\"learnIrCode\",\"start\",\"securityRemoteAction\",\"arm_day_zones\",\"arm_night_zones\",\"exit_delay\",\"heimanRcPartialSecurityAction\",\"arm_partial_zones\",\"shellyOneSwitchType\",\"momentary\",\"candeoRd1pRemAction\",\"pressed\",\"double_pressed\",\"held\",\"released\",\"started_rotating_left\",\"started_rotating_right\",\"rotating_right\",\"rotating_left\",\"stopped_rotating\",\"ts0726FourScenePowerBehavior\",\"ts0726FourSceneSwitchMode\",\"tsfKnobAction\",\"hold\",\"rotate_left\",\"rotate_right\",\"color_temperature_step_up\",\"color_temperature_step_down\",\"hue_move\",\"hue_down\",\"hue_stop\",\"tsfKnobMode\",\"shellyRcAction\",\"brightness_move_to_level\",\"shellyToughAction\",\"triple\",\"single_long\",\"double_long\",\"triple_long\",\"ysiaOneAction\",\"ysiaFiveAction\",\"situoFourAction\",\"hueRomAction\",\"left_press\",\"left_press_release\",\"left_hold\",\"left_hold_release\",\"right_press\",\"right_press_release\",\"right_hold\",\"right_hold_release\",\"hueRomDeviceMode\",\"single_rocker\",\"single_push_button\",\"dual_rocker\",\"dual_push_button\",\"lastPowerResponseTime\",\"remoteAction\",\"learnedIrCode\",\"irCodeToSend\"}"
               ],
               [
-                2932,
+                3172,
                 "local attribute_name=b(f[4])local u=s(f[10],f[12])local r=s(f[11],f[14])",
                 "local attribute_name,u,r=b(f[4]),s(f[10],f[12]),s(f[11],f[14])"
               ],
               [
-                7950,
+                8469,
                 "local d=type(e.default_range)==\"table\"and e.default_range or nil\nlocal C=type(v)==\"table\"and v.presence_capability_ranges or nil",
                 "local d,C=type(e.default_range)==\"table\"and e.default_range or nil,type(v)==\"table\"and v.presence_capability_ranges or nil\n"
               ]
@@ -76609,7 +77609,7 @@
     },
     "canonical_loader": {
       "source_bootstrap_module": "generated.packages.zcl_controls_wonjj6768",
-      "catalogs": 1,
+      "catalogs": 2,
       "registry_module": "generated.package_registry",
       "bootstrap_files": 0,
       "device_files": 0
@@ -76766,7 +77766,7 @@
         "reasons": [
           "entry 18: dynamic fields present: button_count"
         ],
-        "entry_count": 91,
+        "entry_count": 92,
         "profile_count": 7,
         "advanced_remote_count": 0,
         "source_sha256": "c781e00f35bbf990cb0a161a05676db94a25fc59ac3912f82ed3f0ccad1234c0",
@@ -274404,9 +275404,9 @@
   },
   {
     "name": "zcl-lights-2-wonjj6768",
-    "raw_size": 260293,
+    "raw_size": 272504,
     "under_limit": true,
-    "free_bytes": 263995,
+    "free_bytes": 251784,
     "meets_headroom": true,
     "profiles": [
       "lights-color-temperature",
@@ -274421,23 +275421,24 @@
       "rpt-cxt",
       "rpt-doh",
       "rpt-dwy",
+      "rpt-lgu",
       "rpt-tcn",
       "rpt-tkj",
       "rpt-tmf"
     ],
-    "fingerprints": 47,
+    "fingerprints": 48,
     "custom_capabilities": {
-      "numeric": 22,
-      "enum": 31,
+      "numeric": 23,
+      "enum": 34,
       "text": 13
     },
     "pruned_lua": {
       "files": 7,
-      "bytes": 80975
+      "bytes": 81199
     },
     "lua_local_compaction": {
       "schemaVersion": 1,
-      "savedBytes": 124126,
+      "savedBytes": 127168,
       "files": {
         "app/component_mapping.lua": {
           "schemaVersion": 1,
@@ -276752,6 +277753,319 @@
               ]
             ],
             "savedBytes": 50
+          }
+        },
+        "contracts/families/zcl/lights/philips_lwm007.lua": {
+          "schemaVersion": 1,
+          "inputSha256": "4286292900223d27bf77bf3f3c10c7de800ccbe667250360a47b67440b4dddc6",
+          "outputSha256": "cadc05b2bd3e9558db27dd92506f3b683ef1b7dbfe3502f2f6e3f8a0ce29ccc5",
+          "strippedBytecodeSha256": "7157c7fa97aedcde463288bfeba3c08282434257fdfbfe016726046801f6bd9d",
+          "luaVersion": "Lua 5.4",
+          "aliases": {
+            "device": "a",
+            "PREFIX": "b",
+            "payload": "c",
+            "data_types": "d",
+            "value": "e",
+            "decoded": "f",
+            "codec": "g",
+            "definition": "h",
+            "capabilities": "i",
+            "zcl": "j",
+            "request": "k",
+            "cluster_base": "l",
+            "read_mode": "m",
+            "mapping": "n",
+            "definitions": "o",
+            "read_native": "p",
+            "standard": "q",
+            "receive_native": "r",
+            "write_recovery": "s",
+            "requested": "t",
+            "event": "u",
+            "effect": "v",
+            "native": "w",
+            "send_setting": "z",
+            "sync_native": "A",
+            "MODE_ID": "B",
+            "helpers": "C",
+            "write_mode": "E",
+            "attribute": "F",
+            "raw": "G",
+            "color_xy": "H",
+            "register": "I",
+            "active": "J",
+            "sent": "K",
+            "log": "L",
+            "driver": "N",
+            "id": "Q"
+          },
+          "upvalueAliases": {
+            "a": "device",
+            "b": "PREFIX",
+            "d": "data_types",
+            "g": "codec",
+            "i": "capabilities",
+            "j": "zcl",
+            "l": "cluster_base",
+            "m": "read_mode",
+            "p": "read_native",
+            "u": "event",
+            "w": "native",
+            "A": "sync_native",
+            "B": "MODE_ID",
+            "H": "color_xy",
+            "L": "log"
+          },
+          "numerals": [
+            [
+              563,
+              "0xFC03",
+              "64515"
+            ],
+            [
+              574,
+              "0x100B",
+              "4107"
+            ],
+            [
+              833,
+              "0xFC03",
+              "64515"
+            ],
+            [
+              850,
+              "0x100B",
+              "4107"
+            ],
+            [
+              990,
+              "0x0034",
+              "52"
+            ],
+            [
+              995,
+              "0x100B",
+              "4107"
+            ],
+            [
+              1137,
+              "0x0034",
+              "52"
+            ],
+            [
+              1250,
+              "0x100B",
+              "4107"
+            ],
+            [
+              2152,
+              "0x40",
+              "64"
+            ],
+            [
+              2512,
+              "0x28",
+              "40"
+            ],
+            [
+              2836,
+              "0x4003",
+              "16387"
+            ],
+            [
+              2933,
+              "0x4003",
+              "16387"
+            ],
+            [
+              4358,
+              "0x0034",
+              "52"
+            ],
+            [
+              4404,
+              "0x100B",
+              "4107"
+            ],
+            [
+              4592,
+              "0x4003",
+              "16387"
+            ],
+            [
+              4931,
+              "0xFC03",
+              "64515"
+            ],
+            [
+              4984,
+              "0x100B",
+              "4107"
+            ],
+            [
+              5144,
+              "0x4003",
+              "16387"
+            ],
+            [
+              5250,
+              "0xFC03",
+              "64515"
+            ],
+            [
+              5273,
+              "0xFC03",
+              "64515"
+            ],
+            [
+              5296,
+              "0xFC03",
+              "64515"
+            ],
+            [
+              5384,
+              "0xFFF0",
+              "65520"
+            ]
+          ],
+          "syntax": [
+            [
+              4041,
+              ",",
+              ""
+            ],
+            [
+              5039,
+              ",",
+              ""
+            ],
+            [
+              5216,
+              ",",
+              ""
+            ],
+            [
+              5608,
+              ",",
+              ""
+            ],
+            [
+              5663,
+              ",",
+              ""
+            ]
+          ],
+          "savedBytes": 1468,
+          "literalCalls": {
+            "schemaVersion": 1,
+            "inputSha256": "ef0a1a28a5ecdbc27e4080db2360cd23616018103b87d052e61cd01c3f660c8f",
+            "outputSha256": "32129c6e12a86e35dfb5e84060bd3e0b27644d8c001c71750ac7b0c502fef86d",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "76a380478c5c0246c05c40bcf8e835661341acc8bdb6dce92451930acfcfaafc"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "7157c7fa97aedcde463288bfeba3c08282434257fdfbfe016726046801f6bd9d"
+              }
+            },
+            "rewrites": [
+              [
+                887,
+                "(",
+                ""
+              ],
+              [
+                924,
+                ")",
+                ""
+              ],
+              [
+                1284,
+                "(",
+                ""
+              ],
+              [
+                1318,
+                ")",
+                ""
+              ],
+              [
+                4061,
+                "(",
+                ""
+              ],
+              [
+                4167,
+                ")",
+                ""
+              ],
+              [
+                4175,
+                "(",
+                ""
+              ],
+              [
+                4327,
+                ")",
+                ""
+              ],
+              [
+                5119,
+                "(",
+                ""
+              ],
+              [
+                5142,
+                ")",
+                ""
+              ],
+              [
+                5228,
+                "(",
+                ""
+              ],
+              [
+                5307,
+                ")",
+                ""
+              ]
+            ],
+            "savedBytes": 12
+          },
+          "declarations": {
+            "schemaVersion": 1,
+            "inputSha256": "32129c6e12a86e35dfb5e84060bd3e0b27644d8c001c71750ac7b0c502fef86d",
+            "outputSha256": "cadc05b2bd3e9558db27dd92506f3b683ef1b7dbfe3502f2f6e3f8a0ce29ccc5",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "76a380478c5c0246c05c40bcf8e835661341acc8bdb6dce92451930acfcfaafc"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "7157c7fa97aedcde463288bfeba3c08282434257fdfbfe016726046801f6bd9d"
+              }
+            },
+            "rewrites": [
+              [
+                0,
+                "local j=require\"protocol.zcl\"local C=require\"contracts.helpers.family\"local g=require\"contracts.helpers.hue_wired_codec\"local H=require\"contracts.helpers.hue_wired_color\"local i=require\"st.capabilities\"local d=require\"st.zigbee.data_types\"local l=require\"st.zigbee.cluster_base\"local L=require\"log\"",
+                "local j,C,g,H,i,d,l,L=require\"protocol.zcl\",require\"contracts.helpers.family\",require\"contracts.helpers.hue_wired_codec\",require\"contracts.helpers.hue_wired_color\",require\"st.capabilities\",require\"st.zigbee.data_types\",require\"st.zigbee.cluster_base\",require\"log\""
+              ],
+              [
+                296,
+                "local b=\"hue_lwm_\"local B=\"concertmirror08464.hueLwmDeviceMode\"",
+                "local b,B=\"hue_lwm_\",\"concertmirror08464.hueLwmDeviceMode\""
+              ]
+            ],
+            "savedBytes": 40
           }
         },
         "contracts/families/zcl/lights/philips_recent.lua": {
@@ -279964,6 +281278,269 @@
             "savedBytes": 15
           }
         },
+        "contracts/helpers/hue_wired_codec.lua": {
+          "schemaVersion": 1,
+          "inputSha256": "78fc2fcc5595a96d1221c5b0206b11a6116e8fd6583f583ec7f158a3b32e89e2",
+          "outputSha256": "79d6819c7d9c78d3439e633c0493dfe0c104a4f617fce59b44910c128815dd22",
+          "strippedBytecodeSha256": "bd94df3f88d59e9eda00e0f515a398e87b082073e5a4f9d62589c665717c82f0",
+          "luaVersion": "Lua 5.4",
+          "aliases": {
+            "value": "a",
+            "codec": "b",
+            "position": "c",
+            "fields": "d",
+            "manufacturer": "e",
+            "standard": "g",
+            "effect_names": "h",
+            "result": "i",
+            "cluster_specific": "j",
+            "disable_response": "k",
+            "context": "l",
+            "field": "m",
+            "record": "n",
+            "raw": "o",
+            "size": "p",
+            "sequence": "q",
+            "side": "r",
+            "flags": "s",
+            "found": "t",
+            "command": "u",
+            "control": "v",
+            "button": "x",
+            "kind": "y",
+            "index": "z",
+            "mode": "A",
+            "name": "B"
+          },
+          "upvalueAliases": {
+            "b": "codec",
+            "h": "effect_names"
+          },
+          "numerals": [
+            [
+              689,
+              "0x0034",
+              "52"
+            ],
+            [
+              738,
+              "0x30",
+              "48"
+            ],
+            [
+              1808,
+              "0x20",
+              "32"
+            ],
+            [
+              1895,
+              "0x21",
+              "33"
+            ],
+            [
+              2075,
+              "0x80",
+              "128"
+            ],
+            [
+              2324,
+              "0xFE00",
+              "65024"
+            ]
+          ],
+          "syntax": [],
+          "savedBytes": 845,
+          "literalCalls": {
+            "schemaVersion": 1,
+            "inputSha256": "97579ba8fab46ca0010513f418f1cc0443032fd59ee1773cae1aea6a8e2a7abb",
+            "outputSha256": "c0c1b7d825401081e90fce0c464f9da48c276bffe5ada57f37646ba026fd2128",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "ebc691f05dbdd69904a8d7d4c36b137eb636fe42fe0229b75e2ea26f6d787613"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "bd94df3f88d59e9eda00e0f515a398e87b082073e5a4f9d62589c665717c82f0"
+              }
+            },
+            "rewrites": [
+              [
+                2376,
+                "(",
+                ""
+              ],
+              [
+                2438,
+                ")",
+                ""
+              ]
+            ],
+            "savedBytes": 2
+          },
+          "declarations": {
+            "schemaVersion": 1,
+            "inputSha256": "c0c1b7d825401081e90fce0c464f9da48c276bffe5ada57f37646ba026fd2128",
+            "outputSha256": "79d6819c7d9c78d3439e633c0493dfe0c104a4f617fce59b44910c128815dd22",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "ebc691f05dbdd69904a8d7d4c36b137eb636fe42fe0229b75e2ea26f6d787613"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "bd94df3f88d59e9eda00e0f515a398e87b082073e5a4f9d62589c665717c82f0"
+              }
+            },
+            "rewrites": [
+              [
+                986,
+                "local r=({[1]=\"left\",[2]=\"right\"})[x]local action=({[0]=\"press\",\"hold\",\"press_release\",\"hold_release\"})[y]",
+                "local r,action=({[1]=\"left\",[2]=\"right\"})[x],({[0]=\"press\",\"hold\",\"press_release\",\"hold_release\"})[y]"
+              ]
+            ],
+            "savedBytes": 5
+          }
+        },
+        "contracts/helpers/hue_wired_color.lua": {
+          "schemaVersion": 1,
+          "inputSha256": "ff0058d18f5aadb6987baff1746303f487acddc34c4d549c2192ea6775093beb",
+          "outputSha256": "45b917631c4df70609fe7fa678925414ffd733b3cc14fa28c272f66605829f54",
+          "strippedBytecodeSha256": "988700098e689b0e9d589555de35aea1a418047019b3904a61b284f99624d657",
+          "luaVersion": "Lua 5.4",
+          "aliases": {
+            "value": "a",
+            "saturation": "d",
+            "raw_brightness": "e",
+            "lightness": "f",
+            "green": "i",
+            "rgb_to_xy": "j",
+            "correct": "m",
+            "falling": "n",
+            "color_xy": "o",
+            "format": "p",
+            "fraction": "q",
+            "red": "t",
+            "rising": "u",
+            "hue": "w",
+            "low": "z",
+            "decoded": "A",
+            "hex": "B",
+            "rgb": "C",
+            "sector": "D",
+            "sum": "E",
+            "third": "F",
+            "json": "G",
+            "ok": "H"
+          },
+          "upvalueAliases": {
+            "j": "rgb_to_xy",
+            "o": "color_xy",
+            "G": "json"
+          },
+          "numerals": [],
+          "syntax": [],
+          "savedBytes": 681,
+          "literalCalls": {
+            "schemaVersion": 1,
+            "inputSha256": "022e21e77c24cbd8a8f9ca4878273e59a929846ad774e3dc8832c9ed862592b9",
+            "outputSha256": "aa5db31b243f7f6cd5c5d836b7a1f2bcecafabbcb1ce8052a190dd344461dc6c",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "26138383d188c5ac0011c6e5ecc342c0204d9bdeda401be84da25ef297547cc3"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "988700098e689b0e9d589555de35aea1a418047019b3904a61b284f99624d657"
+              }
+            },
+            "rewrites": [
+              [
+                444,
+                "(",
+                ""
+              ],
+              [
+                462,
+                ")",
+                ""
+              ],
+              [
+                864,
+                "(",
+                ""
+              ],
+              [
+                891,
+                ")",
+                ""
+              ],
+              [
+                1070,
+                "(",
+                ""
+              ],
+              [
+                1089,
+                ")",
+                ""
+              ],
+              [
+                1142,
+                "(",
+                ""
+              ],
+              [
+                1169,
+                ")",
+                ""
+              ]
+            ],
+            "savedBytes": 8
+          },
+          "declarations": {
+            "schemaVersion": 1,
+            "inputSha256": "aa5db31b243f7f6cd5c5d836b7a1f2bcecafabbcb1ce8052a190dd344461dc6c",
+            "outputSha256": "45b917631c4df70609fe7fa678925414ffd733b3cc14fa28c272f66605829f54",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "26138383d188c5ac0011c6e5ecc342c0204d9bdeda401be84da25ef297547cc3"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "988700098e689b0e9d589555de35aea1a418047019b3904a61b284f99624d657"
+              }
+            },
+            "rewrites": [
+              [
+                155,
+                "local x=t*0.664511+i*0.154324+blue*0.162028\nlocal y=t*0.283881+i*0.668433+blue*0.047685",
+                "local x,y=t*0.664511+i*0.154324+blue*0.162028,t*0.283881+i*0.668433+blue*0.047685\n"
+              ],
+              [
+                1321,
+                "local w,d=tonumber(a.hue or a.h)or 0,tonumber(a.saturation or a.s)or 100\nlocal brightness=tonumber(a.value or a.v or a.brightness or a.b)or 100",
+                "local w,d,brightness=tonumber(a.hue or a.h)or 0,tonumber(a.saturation or a.s)or 100,tonumber(a.value or a.v or a.brightness or a.b)or 100\n"
+              ],
+              [
+                1629,
+                "local D,q=math.floor(w),w%1\nlocal z=brightness*(1-d)",
+                "local D,q,z=math.floor(w),w%1,brightness*(1-d)\n"
+              ]
+            ],
+            "savedBytes": 15
+          }
+        },
         "contracts/helpers/shelly_gen4.lua": {
           "schemaVersion": 1,
           "inputSha256": "94662e82cdbbcc6c59228bc30f468cb9e2ccb7ddb6164e5c8c068cc8f38a3e12",
@@ -280591,9 +282168,9 @@
         },
         "generated/package_registry.lua": {
           "schemaVersion": 1,
-          "inputSha256": "102cdf85cdb86afd7ab95be8a518a640409030653f8bd26ef598136cffcb94ac",
-          "outputSha256": "930267a9f6028da7cc8ac8b85696952cee411aa57616e245dd9f30850d3b46e3",
-          "strippedBytecodeSha256": "82bfecafec25f9a430b619dcee0ba6b250c64854bb13f88c21dc3c3c72f56cff",
+          "inputSha256": "d2944a59638866ad332f01ab6fb19c65df6d34e4efa2d1e1c381905fae750239",
+          "outputSha256": "c9d80ba2b6f047942f5a452a3e02e73d0f8106e1ee841c0d2820448f29a7787e",
+          "strippedBytecodeSha256": "a48b34ef8beab1fcb274fe23c73c639a3236d9a1743736523d4d1e13a7deed4a",
           "luaVersion": "Lua 5.4",
           "aliases": {
             "entries": "a",
@@ -280607,12 +282184,13 @@
             "catalog_4": "i",
             "catalog_5": "j",
             "catalog_6": "k",
-            "key": "l"
+            "catalog_7": "l",
+            "key": "m"
           },
           "upvalueAliases": {},
           "numerals": [],
           "syntax": [],
-          "savedBytes": 376
+          "savedBytes": 424
         },
         "init.lua": {
           "schemaVersion": 1,
@@ -280945,9 +282523,9 @@
         },
         "runtime/capability_metadata.lua": {
           "schemaVersion": 1,
-          "inputSha256": "c2e8795591128222c3bb7e3677a10df8ef8192a264da847420f2a095ccbf9e2d",
-          "outputSha256": "62bb8321b8414839c7c01232cabab4af8d7c99e7406e8e46acc4bbabd24b8fea",
-          "strippedBytecodeSha256": "d735e7808f1959dec681ed257c94b2b7340bd91c0bf5f1b95fb60d2ff5ccab81",
+          "inputSha256": "0efc3d5f5152e30ca4c44d72093df6a9615de65bdd4c19410fe3162641cee565",
+          "outputSha256": "8bd8cf8329e95389de31dae7222bd2f210cbbcf804ec892f68e36b1ea6132fbd",
+          "strippedBytecodeSha256": "1a076060bafc435f5a1dbc5c07610b8896b9deb5f164a8e4b6b5d018105faa71",
           "luaVersion": "Lua 5.4",
           "aliases": {
             "custom_capabilities": "a",
@@ -281005,7 +282583,7 @@
           "numerals": [],
           "syntax": [
             [
-              15332,
+              15993,
               ",",
               ""
             ]
@@ -281013,33 +282591,33 @@
           "savedBytes": 2137,
           "declarations": {
             "schemaVersion": 1,
-            "inputSha256": "cc26a8ab36eb7fa166f3631cd9f58b58c025a70f1ef7c69f92e4f5d1eb7f3515",
-            "outputSha256": "62bb8321b8414839c7c01232cabab4af8d7c99e7406e8e46acc4bbabd24b8fea",
+            "inputSha256": "5cfeb58968d13809711e9054a5a333f06793b61464712c80ded3de787b02a9fb",
+            "outputSha256": "8bd8cf8329e95389de31dae7222bd2f210cbbcf804ec892f68e36b1ea6132fbd",
             "compilers": {
               "53": {
                 "luaVersion": "Lua 5.3",
                 "equal": true,
-                "strippedBytecodeSha256": "81e474a6b7a158ae060b31bcf8278842371a1b2f8c6bb5a2ccf1a5878adbcc9e"
+                "strippedBytecodeSha256": "989cf4ba1d953bb3c32c376de8f3ae33609f9c338e72c5d8cec06f723e5262c1"
               },
               "54": {
                 "luaVersion": "Lua 5.4",
                 "equal": true,
-                "strippedBytecodeSha256": "d735e7808f1959dec681ed257c94b2b7340bd91c0bf5f1b95fb60d2ff5ccab81"
+                "strippedBytecodeSha256": "1a076060bafc435f5a1dbc5c07610b8896b9deb5f164a8e4b6b5d018105faa71"
               }
             },
             "rewrites": [
               [
                 0,
-                "local a={}local H={\"previous\",\"off\",\"on\",\"blink\",\"breathe\",\"okay\",\"channel_change\",\"finish_effect\",\"stop_effect\",\"toggle\",\"s\",\"colorloop\",\"disabled\",\"enabled\",\"stop_colorloop\",\"effect\",\"shellyDimmerActionGroup\",\"shellyDimmerActionLevel\",\"shellyDimmerActionTransition\",\"shellyDimmerActionRate\",\"shellyDimmerActionStepSize\",\"double_pressed\",\"held\",\"released\",\"false\",\"true\",\"ON\",\"OFF\",\"doNotDisturb\",\"initial\",\"customized\",\"candle\",\"fireplace\",\"sunset\",\"sunrise\",\"sparkle\",\"opal\",\"glisten\",\"underwater\",\"cosmos\",\"sunbeam\",\"enchant\",\"none\",\"stop_hue_effect\",\"paulmannRgbwwStartupCct\",\"paulmannRgbwwPowerOnBehavior\",\"paulmannRgbwwEffect\",\"powerOnBehavior\",\"shellyDimmerAction\",\"shellyDimmerDhcpEnabled\",\"shellyDimmerWifiEnabled\",\"shellyDimmerPowerOnBehavior\",\"shellyDimmerEffect\",\"identify\",\"shellyDimmerWifiStatus\",\"shellyDimmerIpAddress\",\"shellyDimmerWifiSsid\",\"shellyDimmerWifiPassword\",\"shellyDimmerStaticIp\",\"shellyDimmerNetMask\",\"shellyDimmerGateway\",\"shellyDimmerNameServer\",\"mired\",\"candeoRd1pDpmOnLevel\",\"onLevel\",\"candeoRd1pDpmStartupLevel\",\"startupLevel\",\"candeoRd1pDpmOnTransitionTime\",\"candeoRd1pDpmOffTransitionTime\",\"candeoRotaryDimOnLevel\",\"candeoRotaryDimStartupLevel\",\"candeoRotaryDimOnTransition\",\"candeoRotaryDimOffTransition\",\"terncyDimRatedCurrent\",\"terncyDimStartupCalibration\",\"terncyDimMinKelvin\",\"terncyDimMaxKelvin\",\"hueFluxEffectSpeed\",\"effectSpeed\",\"hueFluxGradientScale\",\"hueFluxGradientOffset\",\"hueEssentialEffectSpeed\",\"candeoRd1pDpmAction\",\"pressed\",\"started_rotating_left\",\"started_rotating_right\",\"rotating_right\",\"rotating_left\",\"stopped_rotating\",\"candeoRd1pDpmPowerBehavior\",\"on_2\",\"on_3\",\"on_4\",\"off_2\",\"off_3\",\"off_4\",\"toggle_2\",\"toggle_3\",\"toggle_4\",\"brightness_move_to_level_4\",\"brightness_move_up_4\",\"brightness_move_down_4\",\"brightness_step_up_4\",\"brightness_step_down_4\",\"brightness_stop_4\",\"open_4\",\"close_4\",\"stop_4\",\"candeoRotaryDimAction\",\"candeoRotaryDimExtraCommands\",\"candeoRotaryDimPowerBehavior\",\"terncyDimIoReversed\",\"terncyDimLightCurve\",\"fast_start\",\"uniform\",\"slow_start\",\"luumrG9Effect\",\"luumrG9DoNotDisturb\",\"ts0505bHsEffect\",\"ts0505bHsDoNotDisturb\",\"ts0505bHsColorPowerOnBehavior\",\"colorPowerOnBehavior\",\"ts0503bHsEffect\",\"ts0503bHsDoNotDisturb\",\"ts0503bHsColorPowerOnBehavior\",\"hueFluxEffect\",\"hueFluxGradientScene\",\"blossom\",\"crocus\",\"precious\",\"narcissa\",\"beginnings\",\"first_light\",\"horizon\",\"valley_dawn\",\"sunflare\",\"emerald_flutter\",\"memento\",\"resplendent\",\"scarlet_dream\",\"lovebirds\",\"smitten\",\"glitz_and_glam\",\"promise\",\"ruby_romance\",\"city_of_love\",\"honolulu\",\"savanna_sunset\",\"golden_pond\",\"runy_glow\",\"tropical_twilight\",\"cancun\",\"chinatown\",\"motown\",\"fairfax\",\"galaxy\",\"starlight\",\"blood moon\",\"artic_aurora\",\"moonlight\",\"nebula\",\"sundown\",\"blue_lagoon\",\"palm_beach\",\"lake_placid\",\"mountain_breeze\",\"lake_mist\",\"ocean_dawn\",\"frosty_dawn\",\"sunday_morning\",\"emerald_isle\",\"spring_blossom\",\"midsummer_sun\",\"autumn_gold\",\"spring_lake\",\"winter_mountain\",\"midwinter\",\"amber_bloom\",\"painted_sky\",\"winter_beauty\",\"orange_fields\",\"forest_adventure\",\"blue_planet\",\"vapor_wave\",\"magneto\",\"tyrell\",\"disturbia\",\"golden_star\",\"under_the_tree\",\"silent_night\",\"rosy_sparkle\",\"festive_fun\",\"colour_burst\",\"crystalline\",\"hueFluxGradientStyle\",\"linear\",\"scattered\",\"mirrored\",\"hueFluxPowerOnBehavior\",\"hueFluxIdentify\",\"ecodoRepeaterDoNotDisturb\",\"hueEssentialEffect\",\"hueEssentialPowerOnBehavior\",\"hueEssentialDimToWarm\",\"lastPowerResponseTime\",\"hueFluxEffectColor\",\"hueFluxGradient\",\"hueFluxStartupColorTemperature\",\"startupColorTemperature\",\"hueEssentialStartupCct\"}",
-                "local a,H={},{\"previous\",\"off\",\"on\",\"blink\",\"breathe\",\"okay\",\"channel_change\",\"finish_effect\",\"stop_effect\",\"toggle\",\"s\",\"colorloop\",\"disabled\",\"enabled\",\"stop_colorloop\",\"effect\",\"shellyDimmerActionGroup\",\"shellyDimmerActionLevel\",\"shellyDimmerActionTransition\",\"shellyDimmerActionRate\",\"shellyDimmerActionStepSize\",\"double_pressed\",\"held\",\"released\",\"false\",\"true\",\"ON\",\"OFF\",\"doNotDisturb\",\"initial\",\"customized\",\"candle\",\"fireplace\",\"sunset\",\"sunrise\",\"sparkle\",\"opal\",\"glisten\",\"underwater\",\"cosmos\",\"sunbeam\",\"enchant\",\"none\",\"stop_hue_effect\",\"paulmannRgbwwStartupCct\",\"paulmannRgbwwPowerOnBehavior\",\"paulmannRgbwwEffect\",\"powerOnBehavior\",\"shellyDimmerAction\",\"shellyDimmerDhcpEnabled\",\"shellyDimmerWifiEnabled\",\"shellyDimmerPowerOnBehavior\",\"shellyDimmerEffect\",\"identify\",\"shellyDimmerWifiStatus\",\"shellyDimmerIpAddress\",\"shellyDimmerWifiSsid\",\"shellyDimmerWifiPassword\",\"shellyDimmerStaticIp\",\"shellyDimmerNetMask\",\"shellyDimmerGateway\",\"shellyDimmerNameServer\",\"mired\",\"candeoRd1pDpmOnLevel\",\"onLevel\",\"candeoRd1pDpmStartupLevel\",\"startupLevel\",\"candeoRd1pDpmOnTransitionTime\",\"candeoRd1pDpmOffTransitionTime\",\"candeoRotaryDimOnLevel\",\"candeoRotaryDimStartupLevel\",\"candeoRotaryDimOnTransition\",\"candeoRotaryDimOffTransition\",\"terncyDimRatedCurrent\",\"terncyDimStartupCalibration\",\"terncyDimMinKelvin\",\"terncyDimMaxKelvin\",\"hueFluxEffectSpeed\",\"effectSpeed\",\"hueFluxGradientScale\",\"hueFluxGradientOffset\",\"hueEssentialEffectSpeed\",\"candeoRd1pDpmAction\",\"pressed\",\"started_rotating_left\",\"started_rotating_right\",\"rotating_right\",\"rotating_left\",\"stopped_rotating\",\"candeoRd1pDpmPowerBehavior\",\"on_2\",\"on_3\",\"on_4\",\"off_2\",\"off_3\",\"off_4\",\"toggle_2\",\"toggle_3\",\"toggle_4\",\"brightness_move_to_level_4\",\"brightness_move_up_4\",\"brightness_move_down_4\",\"brightness_step_up_4\",\"brightness_step_down_4\",\"brightness_stop_4\",\"open_4\",\"close_4\",\"stop_4\",\"candeoRotaryDimAction\",\"candeoRotaryDimExtraCommands\",\"candeoRotaryDimPowerBehavior\",\"terncyDimIoReversed\",\"terncyDimLightCurve\",\"fast_start\",\"uniform\",\"slow_start\",\"luumrG9Effect\",\"luumrG9DoNotDisturb\",\"ts0505bHsEffect\",\"ts0505bHsDoNotDisturb\",\"ts0505bHsColorPowerOnBehavior\",\"colorPowerOnBehavior\",\"ts0503bHsEffect\",\"ts0503bHsDoNotDisturb\",\"ts0503bHsColorPowerOnBehavior\",\"hueFluxEffect\",\"hueFluxGradientScene\",\"blossom\",\"crocus\",\"precious\",\"narcissa\",\"beginnings\",\"first_light\",\"horizon\",\"valley_dawn\",\"sunflare\",\"emerald_flutter\",\"memento\",\"resplendent\",\"scarlet_dream\",\"lovebirds\",\"smitten\",\"glitz_and_glam\",\"promise\",\"ruby_romance\",\"city_of_love\",\"honolulu\",\"savanna_sunset\",\"golden_pond\",\"runy_glow\",\"tropical_twilight\",\"cancun\",\"chinatown\",\"motown\",\"fairfax\",\"galaxy\",\"starlight\",\"blood moon\",\"artic_aurora\",\"moonlight\",\"nebula\",\"sundown\",\"blue_lagoon\",\"palm_beach\",\"lake_placid\",\"mountain_breeze\",\"lake_mist\",\"ocean_dawn\",\"frosty_dawn\",\"sunday_morning\",\"emerald_isle\",\"spring_blossom\",\"midsummer_sun\",\"autumn_gold\",\"spring_lake\",\"winter_mountain\",\"midwinter\",\"amber_bloom\",\"painted_sky\",\"winter_beauty\",\"orange_fields\",\"forest_adventure\",\"blue_planet\",\"vapor_wave\",\"magneto\",\"tyrell\",\"disturbia\",\"golden_star\",\"under_the_tree\",\"silent_night\",\"rosy_sparkle\",\"festive_fun\",\"colour_burst\",\"crystalline\",\"hueFluxGradientStyle\",\"linear\",\"scattered\",\"mirrored\",\"hueFluxPowerOnBehavior\",\"hueFluxIdentify\",\"ecodoRepeaterDoNotDisturb\",\"hueEssentialEffect\",\"hueEssentialPowerOnBehavior\",\"hueEssentialDimToWarm\",\"lastPowerResponseTime\",\"hueFluxEffectColor\",\"hueFluxGradient\",\"hueFluxStartupColorTemperature\",\"startupColorTemperature\",\"hueEssentialStartupCct\"}"
+                "local a={}local H={\"previous\",\"off\",\"on\",\"blink\",\"breathe\",\"okay\",\"channel_change\",\"finish_effect\",\"stop_effect\",\"toggle\",\"s\",\"colorloop\",\"disabled\",\"enabled\",\"stop_colorloop\",\"effect\",\"candle\",\"sunset\",\"sunrise\",\"sparkle\",\"opal\",\"glisten\",\"underwater\",\"cosmos\",\"sunbeam\",\"enchant\",\"none\",\"stop_hue_effect\",\"shellyDimmerActionGroup\",\"shellyDimmerActionLevel\",\"shellyDimmerActionTransition\",\"shellyDimmerActionRate\",\"shellyDimmerActionStepSize\",\"double_pressed\",\"held\",\"released\",\"powerOnBehavior\",\"false\",\"true\",\"ON\",\"OFF\",\"doNotDisturb\",\"initial\",\"customized\",\"fireplace\",\"paulmannRgbwwStartupCct\",\"effectSpeed\",\"paulmannRgbwwPowerOnBehavior\",\"paulmannRgbwwEffect\",\"shellyDimmerAction\",\"shellyDimmerDhcpEnabled\",\"shellyDimmerWifiEnabled\",\"shellyDimmerPowerOnBehavior\",\"shellyDimmerEffect\",\"identify\",\"shellyDimmerWifiStatus\",\"shellyDimmerIpAddress\",\"shellyDimmerWifiSsid\",\"shellyDimmerWifiPassword\",\"shellyDimmerStaticIp\",\"shellyDimmerNetMask\",\"shellyDimmerGateway\",\"shellyDimmerNameServer\",\"mired\",\"candeoRd1pDpmOnLevel\",\"onLevel\",\"candeoRd1pDpmStartupLevel\",\"startupLevel\",\"candeoRd1pDpmOnTransitionTime\",\"candeoRd1pDpmOffTransitionTime\",\"candeoRotaryDimOnLevel\",\"candeoRotaryDimStartupLevel\",\"candeoRotaryDimOnTransition\",\"candeoRotaryDimOffTransition\",\"terncyDimRatedCurrent\",\"terncyDimStartupCalibration\",\"terncyDimMinKelvin\",\"terncyDimMaxKelvin\",\"hueFluxEffectSpeed\",\"hueFluxGradientScale\",\"hueFluxGradientOffset\",\"hueEssentialEffectSpeed\",\"hueLwmEffectSpeed\",\"candeoRd1pDpmAction\",\"pressed\",\"started_rotating_left\",\"started_rotating_right\",\"rotating_right\",\"rotating_left\",\"stopped_rotating\",\"candeoRd1pDpmPowerBehavior\",\"on_2\",\"on_3\",\"on_4\",\"off_2\",\"off_3\",\"off_4\",\"toggle_2\",\"toggle_3\",\"toggle_4\",\"brightness_move_to_level_4\",\"brightness_move_up_4\",\"brightness_move_down_4\",\"brightness_step_up_4\",\"brightness_step_down_4\",\"brightness_stop_4\",\"open_4\",\"close_4\",\"stop_4\",\"candeoRotaryDimAction\",\"candeoRotaryDimExtraCommands\",\"candeoRotaryDimPowerBehavior\",\"terncyDimIoReversed\",\"terncyDimLightCurve\",\"fast_start\",\"uniform\",\"slow_start\",\"luumrG9Effect\",\"luumrG9DoNotDisturb\",\"ts0505bHsEffect\",\"ts0505bHsDoNotDisturb\",\"ts0505bHsColorPowerOnBehavior\",\"colorPowerOnBehavior\",\"ts0503bHsEffect\",\"ts0503bHsDoNotDisturb\",\"ts0503bHsColorPowerOnBehavior\",\"hueFluxEffect\",\"hueFluxGradientScene\",\"blossom\",\"crocus\",\"precious\",\"narcissa\",\"beginnings\",\"first_light\",\"horizon\",\"valley_dawn\",\"sunflare\",\"emerald_flutter\",\"memento\",\"resplendent\",\"scarlet_dream\",\"lovebirds\",\"smitten\",\"glitz_and_glam\",\"promise\",\"ruby_romance\",\"city_of_love\",\"honolulu\",\"savanna_sunset\",\"golden_pond\",\"runy_glow\",\"tropical_twilight\",\"cancun\",\"chinatown\",\"motown\",\"fairfax\",\"galaxy\",\"starlight\",\"blood moon\",\"artic_aurora\",\"moonlight\",\"nebula\",\"sundown\",\"blue_lagoon\",\"palm_beach\",\"lake_placid\",\"mountain_breeze\",\"lake_mist\",\"ocean_dawn\",\"frosty_dawn\",\"sunday_morning\",\"emerald_isle\",\"spring_blossom\",\"midsummer_sun\",\"autumn_gold\",\"spring_lake\",\"winter_mountain\",\"midwinter\",\"amber_bloom\",\"painted_sky\",\"winter_beauty\",\"orange_fields\",\"forest_adventure\",\"blue_planet\",\"vapor_wave\",\"magneto\",\"tyrell\",\"disturbia\",\"golden_star\",\"under_the_tree\",\"silent_night\",\"rosy_sparkle\",\"festive_fun\",\"colour_burst\",\"crystalline\",\"hueFluxGradientStyle\",\"linear\",\"scattered\",\"mirrored\",\"hueFluxPowerOnBehavior\",\"hueFluxIdentify\",\"ecodoRepeaterDoNotDisturb\",\"hueEssentialEffect\",\"hueEssentialPowerOnBehavior\",\"hueEssentialDimToWarm\",\"hueLwmDeviceMode\",\"single_rocker\",\"single_push_button\",\"dual_rocker\",\"dual_push_button\",\"hueLwmEffect\",\"hueLwmPowerOnBehavior\",\"lastPowerResponseTime\",\"hueFluxEffectColor\",\"hueFluxGradient\",\"hueFluxStartupColorTemperature\",\"startupColorTemperature\",\"hueEssentialStartupCct\"}",
+                "local a,H={},{\"previous\",\"off\",\"on\",\"blink\",\"breathe\",\"okay\",\"channel_change\",\"finish_effect\",\"stop_effect\",\"toggle\",\"s\",\"colorloop\",\"disabled\",\"enabled\",\"stop_colorloop\",\"effect\",\"candle\",\"sunset\",\"sunrise\",\"sparkle\",\"opal\",\"glisten\",\"underwater\",\"cosmos\",\"sunbeam\",\"enchant\",\"none\",\"stop_hue_effect\",\"shellyDimmerActionGroup\",\"shellyDimmerActionLevel\",\"shellyDimmerActionTransition\",\"shellyDimmerActionRate\",\"shellyDimmerActionStepSize\",\"double_pressed\",\"held\",\"released\",\"powerOnBehavior\",\"false\",\"true\",\"ON\",\"OFF\",\"doNotDisturb\",\"initial\",\"customized\",\"fireplace\",\"paulmannRgbwwStartupCct\",\"effectSpeed\",\"paulmannRgbwwPowerOnBehavior\",\"paulmannRgbwwEffect\",\"shellyDimmerAction\",\"shellyDimmerDhcpEnabled\",\"shellyDimmerWifiEnabled\",\"shellyDimmerPowerOnBehavior\",\"shellyDimmerEffect\",\"identify\",\"shellyDimmerWifiStatus\",\"shellyDimmerIpAddress\",\"shellyDimmerWifiSsid\",\"shellyDimmerWifiPassword\",\"shellyDimmerStaticIp\",\"shellyDimmerNetMask\",\"shellyDimmerGateway\",\"shellyDimmerNameServer\",\"mired\",\"candeoRd1pDpmOnLevel\",\"onLevel\",\"candeoRd1pDpmStartupLevel\",\"startupLevel\",\"candeoRd1pDpmOnTransitionTime\",\"candeoRd1pDpmOffTransitionTime\",\"candeoRotaryDimOnLevel\",\"candeoRotaryDimStartupLevel\",\"candeoRotaryDimOnTransition\",\"candeoRotaryDimOffTransition\",\"terncyDimRatedCurrent\",\"terncyDimStartupCalibration\",\"terncyDimMinKelvin\",\"terncyDimMaxKelvin\",\"hueFluxEffectSpeed\",\"hueFluxGradientScale\",\"hueFluxGradientOffset\",\"hueEssentialEffectSpeed\",\"hueLwmEffectSpeed\",\"candeoRd1pDpmAction\",\"pressed\",\"started_rotating_left\",\"started_rotating_right\",\"rotating_right\",\"rotating_left\",\"stopped_rotating\",\"candeoRd1pDpmPowerBehavior\",\"on_2\",\"on_3\",\"on_4\",\"off_2\",\"off_3\",\"off_4\",\"toggle_2\",\"toggle_3\",\"toggle_4\",\"brightness_move_to_level_4\",\"brightness_move_up_4\",\"brightness_move_down_4\",\"brightness_step_up_4\",\"brightness_step_down_4\",\"brightness_stop_4\",\"open_4\",\"close_4\",\"stop_4\",\"candeoRotaryDimAction\",\"candeoRotaryDimExtraCommands\",\"candeoRotaryDimPowerBehavior\",\"terncyDimIoReversed\",\"terncyDimLightCurve\",\"fast_start\",\"uniform\",\"slow_start\",\"luumrG9Effect\",\"luumrG9DoNotDisturb\",\"ts0505bHsEffect\",\"ts0505bHsDoNotDisturb\",\"ts0505bHsColorPowerOnBehavior\",\"colorPowerOnBehavior\",\"ts0503bHsEffect\",\"ts0503bHsDoNotDisturb\",\"ts0503bHsColorPowerOnBehavior\",\"hueFluxEffect\",\"hueFluxGradientScene\",\"blossom\",\"crocus\",\"precious\",\"narcissa\",\"beginnings\",\"first_light\",\"horizon\",\"valley_dawn\",\"sunflare\",\"emerald_flutter\",\"memento\",\"resplendent\",\"scarlet_dream\",\"lovebirds\",\"smitten\",\"glitz_and_glam\",\"promise\",\"ruby_romance\",\"city_of_love\",\"honolulu\",\"savanna_sunset\",\"golden_pond\",\"runy_glow\",\"tropical_twilight\",\"cancun\",\"chinatown\",\"motown\",\"fairfax\",\"galaxy\",\"starlight\",\"blood moon\",\"artic_aurora\",\"moonlight\",\"nebula\",\"sundown\",\"blue_lagoon\",\"palm_beach\",\"lake_placid\",\"mountain_breeze\",\"lake_mist\",\"ocean_dawn\",\"frosty_dawn\",\"sunday_morning\",\"emerald_isle\",\"spring_blossom\",\"midsummer_sun\",\"autumn_gold\",\"spring_lake\",\"winter_mountain\",\"midwinter\",\"amber_bloom\",\"painted_sky\",\"winter_beauty\",\"orange_fields\",\"forest_adventure\",\"blue_planet\",\"vapor_wave\",\"magneto\",\"tyrell\",\"disturbia\",\"golden_star\",\"under_the_tree\",\"silent_night\",\"rosy_sparkle\",\"festive_fun\",\"colour_burst\",\"crystalline\",\"hueFluxGradientStyle\",\"linear\",\"scattered\",\"mirrored\",\"hueFluxPowerOnBehavior\",\"hueFluxIdentify\",\"ecodoRepeaterDoNotDisturb\",\"hueEssentialEffect\",\"hueEssentialPowerOnBehavior\",\"hueEssentialDimToWarm\",\"hueLwmDeviceMode\",\"single_rocker\",\"single_push_button\",\"dual_rocker\",\"dual_push_button\",\"hueLwmEffect\",\"hueLwmPowerOnBehavior\",\"lastPowerResponseTime\",\"hueFluxEffectColor\",\"hueFluxGradient\",\"hueFluxStartupColorTemperature\",\"startupColorTemperature\",\"hueEssentialStartupCct\"}"
               ],
               [
-                4914,
+                5062,
                 "local attribute_name=b(f[4])local u=s(f[10],f[12])local r=s(f[11],f[14])",
                 "local attribute_name,u,r=b(f[4]),s(f[10],f[12]),s(f[11],f[14])"
               ],
               [
-                14685,
+                15346,
                 "local d=type(e.default_range)==\"table\"and e.default_range or nil\nlocal C=type(v)==\"table\"and v.presence_capability_ranges or nil",
                 "local d,C=type(e.default_range)==\"table\"and e.default_range or nil,type(v)==\"table\"and v.presence_capability_ranges or nil\n"
               ]
@@ -285855,7 +287433,7 @@
     },
     "canonical_loader": {
       "source_bootstrap_module": "generated.packages.zcl_lights_2_wonjj6768",
-      "catalogs": 6,
+      "catalogs": 7,
       "registry_module": "generated.package_registry",
       "bootstrap_files": 0,
       "device_files": 0
@@ -285999,7 +287577,7 @@
         "reasons": [
           "entry 1: dynamic fields present: remote_action_emit_name, standard_command_action_resolver, unprefixed_remote_actions"
         ],
-        "entry_count": 17,
+        "entry_count": 18,
         "profile_count": 0,
         "advanced_remote_count": 0,
         "source_sha256": "c781e00f35bbf990cb0a161a05676db94a25fc59ac3912f82ed3f0ccad1234c0",
@@ -304709,9 +306287,9 @@
   },
   {
     "name": "zcl-controls-2-wonjj6768",
-    "raw_size": 252452,
+    "raw_size": 268594,
     "under_limit": true,
-    "free_bytes": 271836,
+    "free_bytes": 255694,
     "meets_headroom": true,
     "profiles": [
       "buttons-button-3-battery",
@@ -304736,23 +306314,25 @@
       "rpt-tcpu",
       "rpt-twy",
       "rpt-wik",
+      "rpt-zbj",
+      "rpt-ziq",
       "rpt-zjz",
       "rpt-zny",
       "rpt-zuf"
     ],
-    "fingerprints": 34,
+    "fingerprints": 36,
     "custom_capabilities": {
-      "numeric": 46,
-      "enum": 39,
+      "numeric": 58,
+      "enum": 41,
       "text": 25
     },
     "pruned_lua": {
       "files": 7,
-      "bytes": 80491
+      "bytes": 80975
     },
     "lua_local_compaction": {
       "schemaVersion": 1,
-      "savedBytes": 122285,
+      "savedBytes": 124549,
       "files": {
         "app/component_mapping.lua": {
           "schemaVersion": 1,
@@ -306442,6 +308022,220 @@
               ]
             ],
             "savedBytes": 105
+          }
+        },
+        "contracts/families/zcl/controls/ikea_bilresa_e2489.lua": {
+          "schemaVersion": 1,
+          "inputSha256": "5522c80a16d4a5ec619a660b6ab683267c37970d614d0d1906837aa0d07d43a3",
+          "outputSha256": "27f2d6668459c27023e3729d4bebf61bf7e9ee58877c9eb7c12d7606e464b444",
+          "strippedBytecodeSha256": "7bb6adc2b92011c37300bd46fd647f08919bf6f56d65b34259ba68d69df2aee6",
+          "luaVersion": "Lua 5.4",
+          "aliases": {
+            "runtime": "a",
+            "definitions": "b",
+            "contract": "c",
+            "device": "d",
+            "definition": "e",
+            "family": "f",
+            "register": "g",
+            "zcl": "h",
+            "ep": "i",
+            "rx": "j"
+          },
+          "upvalueAliases": {
+            "a": "runtime",
+            "c": "contract"
+          },
+          "numerals": [],
+          "syntax": [
+            [
+              746,
+              ",",
+              ""
+            ],
+            [
+              1511,
+              ",",
+              ""
+            ],
+            [
+              1512,
+              ",",
+              ""
+            ],
+            [
+              1613,
+              ",",
+              ""
+            ],
+            [
+              1674,
+              ",",
+              ""
+            ]
+          ],
+          "savedBytes": 221,
+          "literalCalls": {
+            "schemaVersion": 1,
+            "inputSha256": "52c5912187b5baa833c226ac1d9945b3a1a8d0df720f5a8b1e73141864d25046",
+            "outputSha256": "b6502923c3e2b95ac1fadd8ecb7576dfde4dec51737208107aa9ad33193aa056",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "d369c9f7b834b9fb0ff395e1c606089a859fe44e802ec4843b15f4872def5750"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "7bb6adc2b92011c37300bd46fd647f08919bf6f56d65b34259ba68d69df2aee6"
+              }
+            },
+            "rewrites": [
+              [
+                893,
+                "(",
+                ""
+              ],
+              [
+                913,
+                ")",
+                ""
+              ]
+            ],
+            "savedBytes": 2
+          },
+          "declarations": {
+            "schemaVersion": 1,
+            "inputSha256": "b6502923c3e2b95ac1fadd8ecb7576dfde4dec51737208107aa9ad33193aa056",
+            "outputSha256": "27f2d6668459c27023e3729d4bebf61bf7e9ee58877c9eb7c12d7606e464b444",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "d369c9f7b834b9fb0ff395e1c606089a859fe44e802ec4843b15f4872def5750"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "7bb6adc2b92011c37300bd46fd647f08919bf6f56d65b34259ba68d69df2aee6"
+              }
+            },
+            "rewrites": [
+              [
+                0,
+                "local h=require\"protocol.zcl\"local f=require\"contracts.helpers.family\"local a=require\"contracts.helpers.ikea_bilresa_runtime\"",
+                "local h,f,a=require\"protocol.zcl\",require\"contracts.helpers.family\",require\"contracts.helpers.ikea_bilresa_runtime\""
+              ]
+            ],
+            "savedBytes": 10
+          }
+        },
+        "contracts/families/zcl/controls/ikea_bilresa_e2490.lua": {
+          "schemaVersion": 1,
+          "inputSha256": "2546c307f9af89eb20ab3f9f9990d3d43fd8ced68f2be145af01e5b54fb4d68c",
+          "outputSha256": "67ac0ea9892c9594c024390d24cbce4bc1bb987d92adecae86962c1209c973c9",
+          "strippedBytecodeSha256": "1a8a42a786d97e50a84dbaec6df798f240280f1c5f4ef81af0a93f8a6ea7128e",
+          "luaVersion": "Lua 5.4",
+          "aliases": {
+            "runtime": "a",
+            "definitions": "b",
+            "contract": "c",
+            "device": "d",
+            "definition": "e",
+            "family": "f",
+            "register": "g",
+            "zcl": "h",
+            "ep": "i",
+            "rx": "j"
+          },
+          "upvalueAliases": {
+            "a": "runtime",
+            "c": "contract"
+          },
+          "numerals": [],
+          "syntax": [
+            [
+              732,
+              ",",
+              ""
+            ],
+            [
+              1495,
+              ",",
+              ""
+            ],
+            [
+              1496,
+              ",",
+              ""
+            ],
+            [
+              1597,
+              ",",
+              ""
+            ],
+            [
+              1658,
+              ",",
+              ""
+            ]
+          ],
+          "savedBytes": 221,
+          "literalCalls": {
+            "schemaVersion": 1,
+            "inputSha256": "2c7435980ff2da8bb40ee80004a586e324074f10ac895c4350ccaf6011bd3e7c",
+            "outputSha256": "fb79a549c91eaa3b20c1bb18bc53d3359d3e9c9f408d867a767c80c63d63ac33",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "26b7a4353a67e4b5489cd2417b7c77f195c69438b1ec611c748c91a34ef2fd0d"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "1a8a42a786d97e50a84dbaec6df798f240280f1c5f4ef81af0a93f8a6ea7128e"
+              }
+            },
+            "rewrites": [
+              [
+                879,
+                "(",
+                ""
+              ],
+              [
+                899,
+                ")",
+                ""
+              ]
+            ],
+            "savedBytes": 2
+          },
+          "declarations": {
+            "schemaVersion": 1,
+            "inputSha256": "fb79a549c91eaa3b20c1bb18bc53d3359d3e9c9f408d867a767c80c63d63ac33",
+            "outputSha256": "67ac0ea9892c9594c024390d24cbce4bc1bb987d92adecae86962c1209c973c9",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "26b7a4353a67e4b5489cd2417b7c77f195c69438b1ec611c748c91a34ef2fd0d"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "1a8a42a786d97e50a84dbaec6df798f240280f1c5f4ef81af0a93f8a6ea7128e"
+              }
+            },
+            "rewrites": [
+              [
+                0,
+                "local h=require\"protocol.zcl\"local f=require\"contracts.helpers.family\"local a=require\"contracts.helpers.ikea_bilresa_runtime\"",
+                "local h,f,a=require\"protocol.zcl\",require\"contracts.helpers.family\",require\"contracts.helpers.ikea_bilresa_runtime\""
+              ]
+            ],
+            "savedBytes": 10
           }
         },
         "contracts/families/zcl/controls/ikea_e1766.lua": {
@@ -310148,6 +311942,410 @@
             "savedBytes": 15
           }
         },
+        "contracts/helpers/ikea_bilresa_codec.lua": {
+          "schemaVersion": 1,
+          "inputSha256": "5eb35dd408cae1eafc3015bc9e2f9cbfbea3cbb8187264753b57d799f81a80ba",
+          "outputSha256": "c2e31c1103b32d293bfd60148da2cb8b99de9b7c54ad98cd5a59a3fccd477c5c",
+          "strippedBytecodeSha256": "b34064bc968941d05e7295e3fa25fe90fd65fc74908d9a4fcdbe20fad9da1237",
+          "luaVersion": "Lua 5.4",
+          "aliases": {
+            "payload": "a",
+            "event": "b",
+            "entries": "c",
+            "payload_size": "d",
+            "meta": "e",
+            "result": "f",
+            "entry": "g",
+            "options": "h",
+            "previous": "k",
+            "frame_type": "l",
+            "options_allowed": "m",
+            "state": "n",
+            "cluster": "o",
+            "current": "q",
+            "direction": "r",
+            "bytes": "s",
+            "declared": "t",
+            "manufacturer": "u",
+            "fixed_width": "w",
+            "seconds": "x",
+            "success": "y",
+            "attributes": "z",
+            "flags": "A",
+            "oldest": "C",
+            "size": "D",
+            "dtype": "E",
+            "raw": "G",
+            "value": "H",
+            "command": "I",
+            "is_read": "J",
+            "attr": "L",
+            "base": "N",
+            "name": "P",
+            "now": "Q",
+            "value2": "R",
+            "model": "S",
+            "high": "T",
+            "low": "V",
+            "seq": "W"
+          },
+          "upvalueAliases": {
+            "d": "payload_size",
+            "t": "declared",
+            "w": "fixed_width",
+            "z": "attributes",
+            "I": "command"
+          },
+          "numerals": [
+            [
+              630,
+              "0x40",
+              "64"
+            ],
+            [
+              663,
+              "0x40",
+              "64"
+            ],
+            [
+              1440,
+              "0x10",
+              "16"
+            ],
+            [
+              1447,
+              "0x18",
+              "24"
+            ],
+            [
+              1454,
+              "0x19",
+              "25"
+            ],
+            [
+              1461,
+              "0x1b",
+              "27"
+            ],
+            [
+              1468,
+              "0x20",
+              "32"
+            ],
+            [
+              1475,
+              "0x21",
+              "33"
+            ],
+            [
+              1482,
+              "0x23",
+              "35"
+            ],
+            [
+              1489,
+              "0x28",
+              "40"
+            ],
+            [
+              1496,
+              "0x29",
+              "41"
+            ],
+            [
+              1503,
+              "0x2b",
+              "43"
+            ],
+            [
+              1510,
+              "0x30",
+              "48"
+            ],
+            [
+              1517,
+              "0x31",
+              "49"
+            ],
+            [
+              1524,
+              "0x39",
+              "57"
+            ],
+            [
+              1974,
+              "0x20",
+              "32"
+            ],
+            [
+              1988,
+              "0x21",
+              "33"
+            ],
+            [
+              2051,
+              "0x20",
+              "32"
+            ],
+            [
+              2261,
+              "0x0104",
+              "260"
+            ],
+            [
+              2412,
+              "0xe4",
+              "228"
+            ],
+            [
+              2737,
+              "0xfff7",
+              "65527"
+            ],
+            [
+              2823,
+              "0x0a",
+              "10"
+            ],
+            [
+              3526,
+              "0x40",
+              "64"
+            ]
+          ],
+          "syntax": [
+            [
+              237,
+              ",",
+              ""
+            ]
+          ],
+          "savedBytes": 927,
+          "declarations": {
+            "schemaVersion": 1,
+            "inputSha256": "82e357407fe7e151982be7b7e0753c485218e32f4a5adf9c79b0b8c9464e4b3a",
+            "outputSha256": "c2e31c1103b32d293bfd60148da2cb8b99de9b7c54ad98cd5a59a3fccd477c5c",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "be9f1437b2832d8352be6d977b6bebb61e858c82dc53b77d8385c08e96a48bc2"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "b34064bc968941d05e7295e3fa25fe90fd65fc74908d9a4fcdbe20fad9da1237"
+              }
+            },
+            "rewrites": [
+              [
+                0,
+                "local M={}local t={[\"09B9\"]={on=true,off=true,on_double=true,off_double=true,brightness_move_up=true,brightness_move_down=true,brightness_stop=true},[\"09BA\"]={on=true,off=true,on_double=true,off_double=true,brightness_move_to_level=true}}",
+                "local M,t={},{[\"09B9\"]={on=true,off=true,on_double=true,off_double=true,brightness_move_up=true,brightness_move_down=true,brightness_stop=true},[\"09BA\"]={on=true,off=true,on_double=true,off_double=true,brightness_move_to_level=true}}"
+              ],
+              [
+                2468,
+                "local l,r=A&3,(A>>3)&1\nlocal p=s:sub(4)",
+                "local l,r,p=A&3,(A>>3)&1,s:sub(4)\n"
+              ],
+              [
+                3359,
+                "local q=math.floor(b.level*100/254+0.5)local k=n.level_percent",
+                "local q,k=math.floor(b.level*100/254+0.5),n.level_percent"
+              ]
+            ],
+            "savedBytes": 15
+          }
+        },
+        "contracts/helpers/ikea_bilresa_runtime.lua": {
+          "schemaVersion": 1,
+          "inputSha256": "a602877452c0c7ca46fc9e0c2ae819fa101c2933fdb8a975cabfb270db561755",
+          "outputSha256": "0aa79bdae03bd871c013d440a0ac735d50faa0e7efd2d5ef4632967ec06be462",
+          "strippedBytecodeSha256": "b167aa98de6c65927fddacf9fcae5faa3c9a56438281ce5cc1bdfe86bf6321de",
+          "luaVersion": "Lua 5.4",
+          "aliases": {
+            "device": "c",
+            "component": "d",
+            "publish": "g",
+            "context": "i",
+            "caps": "k",
+            "zcl": "l",
+            "maps": "m",
+            "codec": "n",
+            "builder": "o",
+            "payload": "p",
+            "capability": "q",
+            "identifier": "r",
+            "state": "s",
+            "attribute": "t",
+            "events": "u",
+            "prefix": "v",
+            "meta": "w",
+            "repeated": "x",
+            "field": "y",
+            "types": "z",
+            "cluster": "A",
+            "driver": "C",
+            "reason": "D",
+            "unit": "E",
+            "delta": "F",
+            "hub": "G",
+            "log": "I",
+            "data": "N",
+            "now": "P",
+            "ok": "Q",
+            "rx": "R"
+          },
+          "upvalueAliases": {
+            "g": "publish",
+            "k": "caps",
+            "l": "zcl",
+            "n": "codec",
+            "r": "identifier",
+            "t": "attribute",
+            "z": "types",
+            "I": "log"
+          },
+          "numerals": [
+            [
+              2964,
+              "0x21",
+              "33"
+            ],
+            [
+              2990,
+              "0x20",
+              "32"
+            ],
+            [
+              3136,
+              "0x21",
+              "33"
+            ],
+            [
+              3247,
+              "0x21",
+              "33"
+            ],
+            [
+              3575,
+              "0x21",
+              "33"
+            ],
+            [
+              3578,
+              "0x20",
+              "32"
+            ]
+          ],
+          "syntax": [],
+          "savedBytes": 799,
+          "literalCalls": {
+            "schemaVersion": 1,
+            "inputSha256": "890c66f750f21339d410b32db06e3aaf7a94913bf0db0afd2699bb71c3d1eb5f",
+            "outputSha256": "c95bb414cc820b5e3a4bf01a5ca7c82848ef86da4307dbc1d932ab12be0efa99",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "a7c529864b372b7cae8b63bf66d2a2660a70acbae075dd3297a91055f4af21cc"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "b167aa98de6c65927fddacf9fcae5faa3c9a56438281ce5cc1bdfe86bf6321de"
+              }
+            },
+            "rewrites": [
+              [
+                608,
+                "(",
+                ""
+              ],
+              [
+                629,
+                ")",
+                ""
+              ],
+              [
+                1406,
+                "(",
+                ""
+              ],
+              [
+                1459,
+                ")",
+                ""
+              ],
+              [
+                2884,
+                "(",
+                ""
+              ],
+              [
+                2899,
+                ")",
+                ""
+              ],
+              [
+                3263,
+                "(",
+                ""
+              ],
+              [
+                3268,
+                ")",
+                ""
+              ],
+              [
+                3463,
+                "(",
+                ""
+              ],
+              [
+                3493,
+                ")",
+                ""
+              ],
+              [
+                3563,
+                "(",
+                ""
+              ],
+              [
+                3570,
+                ")",
+                ""
+              ]
+            ],
+            "savedBytes": 12
+          },
+          "declarations": {
+            "schemaVersion": 1,
+            "inputSha256": "c95bb414cc820b5e3a4bf01a5ca7c82848ef86da4307dbc1d932ab12be0efa99",
+            "outputSha256": "0aa79bdae03bd871c013d440a0ac735d50faa0e7efd2d5ef4632967ec06be462",
+            "compilers": {
+              "53": {
+                "luaVersion": "Lua 5.3",
+                "equal": true,
+                "strippedBytecodeSha256": "a7c529864b372b7cae8b63bf66d2a2660a70acbae075dd3297a91055f4af21cc"
+              },
+              "54": {
+                "luaVersion": "Lua 5.4",
+                "equal": true,
+                "strippedBytecodeSha256": "b167aa98de6c65927fddacf9fcae5faa3c9a56438281ce5cc1bdfe86bf6321de"
+              }
+            },
+            "rewrites": [
+              [
+                0,
+                "local n=require\"contracts.helpers.ikea_bilresa_codec\"local l=require\"protocol.zcl\"local k=require\"st.capabilities\"local z=require\"st.zigbee.data_types\"local I=require\"log\"local M={}",
+                "local n,l,k,z,I,M=require\"contracts.helpers.ikea_bilresa_codec\",require\"protocol.zcl\",require\"st.capabilities\",require\"st.zigbee.data_types\",require\"log\",{}"
+              ]
+            ],
+            "savedBytes": 25
+          }
+        },
         "contracts/helpers/zcl.lua": {
           "schemaVersion": 1,
           "inputSha256": "0b3c0bef9b3ce735723805773800416f88cba78a9741e097abc8ff8ad5370085",
@@ -310500,26 +312698,28 @@
         },
         "generated/package_registry.lua": {
           "schemaVersion": 1,
-          "inputSha256": "9529f623ac7d805cee8c3656f432c4ab178f49101b327f3d63672234654030b9",
-          "outputSha256": "524e48ee4cc202b317829b4e2e4a50cb53eae83952ed80735f4361f816afb59a",
-          "strippedBytecodeSha256": "80071170ef70a5d69f67a9e267fe41a537698fec24c02ffc9bb30ae6ff64fda9",
+          "inputSha256": "800e38ffcea81301a5970c6631b081b6f2dcda0d56250ac7df5ddfbdedd129ec",
+          "outputSha256": "6f8f20c0f0ae274431328c498b3ab5c2b1fb1f6b396a8ed38acbbf7987ce9b65",
+          "strippedBytecodeSha256": "3021204a1b6b836856c777a2e01d8991469d3a10c4ff356530eb58fd52c04635",
           "luaVersion": "Lua 5.4",
           "aliases": {
             "entries": "a",
             "registrations": "b",
-            "catalog": "c",
-            "entry": "d",
+            "entry": "c",
+            "catalog": "d",
             "expected_id": "e",
             "catalog_1": "f",
             "catalog_2": "g",
             "catalog_3": "h",
             "catalog_4": "i",
-            "key": "j"
+            "catalog_5": "j",
+            "catalog_6": "k",
+            "key": "l"
           },
           "upvalueAliases": {},
           "numerals": [],
           "syntax": [],
-          "savedBytes": 280
+          "savedBytes": 376
         },
         "init.lua": {
           "schemaVersion": 1,
@@ -310852,9 +313052,9 @@
         },
         "runtime/capability_metadata.lua": {
           "schemaVersion": 1,
-          "inputSha256": "3e924c445fd3cdd7c08e9f24e4f97a38fbbfbf171e5e202147b2f0df5f3b0c41",
-          "outputSha256": "9e8cbd84d1f876605482c444b584dae06fa39aeeac03994debb4e5cd15698e94",
-          "strippedBytecodeSha256": "eaff405b5944b0491c48bc32ddfad6cb18e14d56512a8448976279ed43c53e00",
+          "inputSha256": "264afa94ea5de0c98bbc482a9fdecd3bee290b6b45f93f8eb4ac636b86a6f30a",
+          "outputSha256": "399b16c6ccc63cab81100caaf70e25e8a99c8ced824759c4529c83347d658243",
+          "strippedBytecodeSha256": "5e118055e9de2c0146f82ab971914760a8733edcf1c792ab948cf8e2ee769827",
           "luaVersion": "Lua 5.4",
           "aliases": {
             "custom_capabilities": "a",
@@ -310912,7 +313112,7 @@
           "numerals": [],
           "syntax": [
             [
-              19247,
+              21517,
               ",",
               ""
             ]
@@ -310920,33 +313120,33 @@
           "savedBytes": 2137,
           "declarations": {
             "schemaVersion": 1,
-            "inputSha256": "04c260b9b546fafe5bda916ce509ae861b9f11f5a9b5934045a6b41bbc85956a",
-            "outputSha256": "9e8cbd84d1f876605482c444b584dae06fa39aeeac03994debb4e5cd15698e94",
+            "inputSha256": "2bd20324437562e8ee97169a69373a7385ebc606533edbcc5fb7b983b71c640b",
+            "outputSha256": "399b16c6ccc63cab81100caaf70e25e8a99c8ced824759c4529c83347d658243",
             "compilers": {
               "53": {
                 "luaVersion": "Lua 5.3",
                 "equal": true,
-                "strippedBytecodeSha256": "fb9bf7b549a37f9755067c534f43296859e04153c3405524b4cf06211988b651"
+                "strippedBytecodeSha256": "d5908e83707cbf320fb1a49adfe3458f9c873612dee6532624a8cf4f291a92d9"
               },
               "54": {
                 "luaVersion": "Lua 5.4",
                 "equal": true,
-                "strippedBytecodeSha256": "eaff405b5944b0491c48bc32ddfad6cb18e14d56512a8448976279ed43c53e00"
+                "strippedBytecodeSha256": "5e118055e9de2c0146f82ab971914760a8733edcf1c792ab948cf8e2ee769827"
               }
             },
             "rewrites": [
               [
                 0,
-                "local a={}local H={\"OFF\",\"ON\",\"min\",\"off\",\"toggle\",\"action\",\"s\",\"on\",\"single\",\"single_up_button_1\",\"double_up_button_1\",\"release_up_button_1\",\"hold_up_button_1\",\"single_down_button_1\",\"double_down_button_1\",\"release_down_button_1\",\"hold_down_button_1\",\"%\",\"momentary\",\"multifunction\",\"brightness_level\",\"brightness_level_up\",\"brightness_level_down\",\"move_to_color_temperature\",\"move_to_color_temperature_up\",\"move_to_color_temperature_down\",\"scene\",\"hold\",\"double\",\"single_up_button_2\",\"double_up_button_2\",\"release_up_button_2\",\"hold_up_button_2\",\"single_down_button_2\",\"double_down_button_2\",\"release_down_button_2\",\"hold_down_button_2\",\"zigbee\",\"keypad\",\"fingerprintsensor\",\"rfid\",\"unattributed\",\"self\",\"unknown\",\"ms\",\"pressed\",\"released\",\"release\",\"ring\",\"AUTO\",\"SCHEDULE\",\"slackyThreeSceneIdOne\",\"slackyThreeGroupIdOne\",\"slackyThreeMinLevelOne\",\"slackyThreeMaxLevelOne\",\"slackyThreeSceneIdTwo\",\"slackyThreeGroupIdTwo\",\"slackyThreeMinLevelTwo\",\"slackyThreeMaxLevelTwo\",\"slackyThreeSceneIdThree\",\"slackyThreeGroupIdThree\",\"slackyThreeMinLevelThree\",\"slackyThreeMaxLevelThree\",\"slackyThreeSwitchActionOne\",\"slackyThreeSwitchTypeOne\",\"slackyThreeSwitchActionTwo\",\"slackyThreeSwitchTypeTwo\",\"slackyThreeSwitchActionThree\",\"slackyThreeSwitchTypeThree\",\"aqH1RotationAngle\",\"aqH1RotationAngleSpeed\",\"aqH1RotationPercent\",\"aqH1RotationPercentSpeed\",\"aqH1RotationTime\",\"stredaSn2OnOffTransitionTime\",\"stredaSn2OnTransitionTime\",\"stredaSn2OffTransitionTime\",\"stredaSn2OnLevel\",\"stredaSn2StartupLevel\",\"srCctStepSize\",\"srCctTransitionTime\",\"mired\",\"srCctTemperatureDelta\",\"srCctGroup\",\"group\",\"airwickBatteryLevel\",\"airwickDuration\",\"airwickAutoInterval\",\"airwickTimeZone\",\"airwickSprayCount\",\"airwickMonInterval\",\"airwickTueInterval\",\"airwickWedInterval\",\"airwickThuInterval\",\"airwickFriInterval\",\"airwickSatInterval\",\"airwickSunInterval\",\"nimlyCodeActionUser\",\"nimlyCodeEventSource\",\"nimlyCodePinCapacity\",\"nimlyCodeMinPinLength\",\"nimlyCodeMaxPinLength\",\"nimlyCodeRelockTime\",\"iris3460Group\",\"ikeaE1766ActionGroup\",\"candeoRd1pRemAction\",\"double_pressed\",\"started_rotating_left\",\"started_rotating_right\",\"rotating_right\",\"rotating_left\",\"stopped_rotating\",\"jetHomeWs7Action\",\"release_in1\",\"single_in1\",\"double_in1\",\"triple_in1\",\"hold_in1\",\"release_in2\",\"single_in2\",\"double_in2\",\"triple_in2\",\"hold_in2\",\"release_in3\",\"single_in3\",\"double_in3\",\"triple_in3\",\"hold_in3\",\"sonoffKfAction\",\"aqH1Action\",\"start_rotating\",\"rotation\",\"stop_rotating\",\"aqH1RotationButtonState\",\"aqH1OperationMode\",\"command\",\"aqH1Sensitivity\",\"medium\",\"stredaBn0sAction\",\"stredaBn0tAction\",\"stredaSn3Action\",\"stredaSn3Doorbell\",\"doorbell\",\"stredaSn3kDoorbell\",\"stredaSn2ExecuteIfOff\",\"r3sb22bzAction\",\"triple\",\"quadruple\",\"airwickMode\",\"PROGRAMMABLE\",\"UNKNOWN\",\"airwickLastReason\",\"Zigbee\",\"Button\",\"PROGRAM\",\"airwickTimeValid\",\"airwickMonEnabled\",\"airwickTueEnabled\",\"airwickWedEnabled\",\"airwickThuEnabled\",\"airwickFriEnabled\",\"airwickSatEnabled\",\"airwickSunEnabled\",\"nimlyCodeLastLockSource\",\"nimlyCodeLastUnlockSource\",\"nimlyCodeActionSource\",\"manual\",\"fingerprint\",\"nimlyCodeSoundVolume\",\"silent_mode\",\"low_volume\",\"high_volume\",\"nimlyCodeAutoRelock\",\"stredaSn3kButtonAction\",\"single_up_doorbell_button\",\"double_up_doorbell_button\",\"release_up_doorbell_button\",\"hold_up_doorbell_button\",\"samjinButtonAction\",\"iris3460Action\",\"ikeaE1766Action\",\"lastPowerResponseTime\",\"remoteAction\",\"srCctAction\",\"airwickScheduleInfo\",\"airwickLastSpray\",\"airwickNextSpray\",\"airwickMonStart\",\"airwickMonEnd\",\"airwickTueStart\",\"airwickTueEnd\",\"airwickWedStart\",\"airwickWedEnd\",\"airwickThuStart\",\"airwickThuEnd\",\"airwickFriStart\",\"airwickFriEnd\",\"airwickSatStart\",\"airwickSatEnd\",\"airwickSunStart\",\"airwickSunEnd\",\"nimlyCodeLastLockUser\",\"nimlyCodeLastUnlockUser\",\"nimlyCodeLastPin\",\"nimlyCodeAction\",\"nimlyCodePin\"}",
-                "local a,H={},{\"OFF\",\"ON\",\"min\",\"off\",\"toggle\",\"action\",\"s\",\"on\",\"single\",\"single_up_button_1\",\"double_up_button_1\",\"release_up_button_1\",\"hold_up_button_1\",\"single_down_button_1\",\"double_down_button_1\",\"release_down_button_1\",\"hold_down_button_1\",\"%\",\"momentary\",\"multifunction\",\"brightness_level\",\"brightness_level_up\",\"brightness_level_down\",\"move_to_color_temperature\",\"move_to_color_temperature_up\",\"move_to_color_temperature_down\",\"scene\",\"hold\",\"double\",\"single_up_button_2\",\"double_up_button_2\",\"release_up_button_2\",\"hold_up_button_2\",\"single_down_button_2\",\"double_down_button_2\",\"release_down_button_2\",\"hold_down_button_2\",\"zigbee\",\"keypad\",\"fingerprintsensor\",\"rfid\",\"unattributed\",\"self\",\"unknown\",\"ms\",\"pressed\",\"released\",\"release\",\"ring\",\"AUTO\",\"SCHEDULE\",\"slackyThreeSceneIdOne\",\"slackyThreeGroupIdOne\",\"slackyThreeMinLevelOne\",\"slackyThreeMaxLevelOne\",\"slackyThreeSceneIdTwo\",\"slackyThreeGroupIdTwo\",\"slackyThreeMinLevelTwo\",\"slackyThreeMaxLevelTwo\",\"slackyThreeSceneIdThree\",\"slackyThreeGroupIdThree\",\"slackyThreeMinLevelThree\",\"slackyThreeMaxLevelThree\",\"slackyThreeSwitchActionOne\",\"slackyThreeSwitchTypeOne\",\"slackyThreeSwitchActionTwo\",\"slackyThreeSwitchTypeTwo\",\"slackyThreeSwitchActionThree\",\"slackyThreeSwitchTypeThree\",\"aqH1RotationAngle\",\"aqH1RotationAngleSpeed\",\"aqH1RotationPercent\",\"aqH1RotationPercentSpeed\",\"aqH1RotationTime\",\"stredaSn2OnOffTransitionTime\",\"stredaSn2OnTransitionTime\",\"stredaSn2OffTransitionTime\",\"stredaSn2OnLevel\",\"stredaSn2StartupLevel\",\"srCctStepSize\",\"srCctTransitionTime\",\"mired\",\"srCctTemperatureDelta\",\"srCctGroup\",\"group\",\"airwickBatteryLevel\",\"airwickDuration\",\"airwickAutoInterval\",\"airwickTimeZone\",\"airwickSprayCount\",\"airwickMonInterval\",\"airwickTueInterval\",\"airwickWedInterval\",\"airwickThuInterval\",\"airwickFriInterval\",\"airwickSatInterval\",\"airwickSunInterval\",\"nimlyCodeActionUser\",\"nimlyCodeEventSource\",\"nimlyCodePinCapacity\",\"nimlyCodeMinPinLength\",\"nimlyCodeMaxPinLength\",\"nimlyCodeRelockTime\",\"iris3460Group\",\"ikeaE1766ActionGroup\",\"candeoRd1pRemAction\",\"double_pressed\",\"started_rotating_left\",\"started_rotating_right\",\"rotating_right\",\"rotating_left\",\"stopped_rotating\",\"jetHomeWs7Action\",\"release_in1\",\"single_in1\",\"double_in1\",\"triple_in1\",\"hold_in1\",\"release_in2\",\"single_in2\",\"double_in2\",\"triple_in2\",\"hold_in2\",\"release_in3\",\"single_in3\",\"double_in3\",\"triple_in3\",\"hold_in3\",\"sonoffKfAction\",\"aqH1Action\",\"start_rotating\",\"rotation\",\"stop_rotating\",\"aqH1RotationButtonState\",\"aqH1OperationMode\",\"command\",\"aqH1Sensitivity\",\"medium\",\"stredaBn0sAction\",\"stredaBn0tAction\",\"stredaSn3Action\",\"stredaSn3Doorbell\",\"doorbell\",\"stredaSn3kDoorbell\",\"stredaSn2ExecuteIfOff\",\"r3sb22bzAction\",\"triple\",\"quadruple\",\"airwickMode\",\"PROGRAMMABLE\",\"UNKNOWN\",\"airwickLastReason\",\"Zigbee\",\"Button\",\"PROGRAM\",\"airwickTimeValid\",\"airwickMonEnabled\",\"airwickTueEnabled\",\"airwickWedEnabled\",\"airwickThuEnabled\",\"airwickFriEnabled\",\"airwickSatEnabled\",\"airwickSunEnabled\",\"nimlyCodeLastLockSource\",\"nimlyCodeLastUnlockSource\",\"nimlyCodeActionSource\",\"manual\",\"fingerprint\",\"nimlyCodeSoundVolume\",\"silent_mode\",\"low_volume\",\"high_volume\",\"nimlyCodeAutoRelock\",\"stredaSn3kButtonAction\",\"single_up_doorbell_button\",\"double_up_doorbell_button\",\"release_up_doorbell_button\",\"hold_up_doorbell_button\",\"samjinButtonAction\",\"iris3460Action\",\"ikeaE1766Action\",\"lastPowerResponseTime\",\"remoteAction\",\"srCctAction\",\"airwickScheduleInfo\",\"airwickLastSpray\",\"airwickNextSpray\",\"airwickMonStart\",\"airwickMonEnd\",\"airwickTueStart\",\"airwickTueEnd\",\"airwickWedStart\",\"airwickWedEnd\",\"airwickThuStart\",\"airwickThuEnd\",\"airwickFriStart\",\"airwickFriEnd\",\"airwickSatStart\",\"airwickSatEnd\",\"airwickSunStart\",\"airwickSunEnd\",\"nimlyCodeLastLockUser\",\"nimlyCodeLastUnlockUser\",\"nimlyCodeLastPin\",\"nimlyCodeAction\",\"nimlyCodePin\"}"
+                "local a={}local H={\"OFF\",\"off\",\"ON\",\"min\",\"toggle\",\"s\",\"on\",\"action\",\"%\",\"single\",\"single_up_button_1\",\"double_up_button_1\",\"release_up_button_1\",\"hold_up_button_1\",\"single_down_button_1\",\"double_down_button_1\",\"release_down_button_1\",\"hold_down_button_1\",\"momentary\",\"multifunction\",\"brightness_level\",\"brightness_level_up\",\"brightness_level_down\",\"move_to_color_temperature\",\"move_to_color_temperature_up\",\"move_to_color_temperature_down\",\"scene\",\"hold\",\"double\",\"single_up_button_2\",\"double_up_button_2\",\"release_up_button_2\",\"hold_up_button_2\",\"single_down_button_2\",\"double_down_button_2\",\"release_down_button_2\",\"hold_down_button_2\",\"zigbee\",\"keypad\",\"fingerprintsensor\",\"rfid\",\"unattributed\",\"self\",\"unknown\",\"ms\",\"group\",\"pressed\",\"released\",\"release\",\"ring\",\"AUTO\",\"SCHEDULE\",\"brightness_move_to_level\",\"brightness_move_up\",\"brightness_move_down\",\"brightness_step_up\",\"brightness_step_down\",\"brightness_stop\",\"on_double\",\"off_double\",\"slackyThreeSceneIdOne\",\"slackyThreeGroupIdOne\",\"slackyThreeMinLevelOne\",\"slackyThreeMaxLevelOne\",\"slackyThreeSceneIdTwo\",\"slackyThreeGroupIdTwo\",\"slackyThreeMinLevelTwo\",\"slackyThreeMaxLevelTwo\",\"slackyThreeSceneIdThree\",\"slackyThreeGroupIdThree\",\"slackyThreeMinLevelThree\",\"slackyThreeMaxLevelThree\",\"slackyThreeSwitchActionOne\",\"slackyThreeSwitchTypeOne\",\"slackyThreeSwitchActionTwo\",\"slackyThreeSwitchTypeTwo\",\"slackyThreeSwitchActionThree\",\"slackyThreeSwitchTypeThree\",\"aqH1RotationAngle\",\"aqH1RotationAngleSpeed\",\"aqH1RotationPercent\",\"aqH1RotationPercentSpeed\",\"aqH1RotationTime\",\"stredaSn2OnOffTransitionTime\",\"stredaSn2OnTransitionTime\",\"stredaSn2OffTransitionTime\",\"stredaSn2OnLevel\",\"stredaSn2StartupLevel\",\"srCctStepSize\",\"srCctTransitionTime\",\"mired\",\"srCctTemperatureDelta\",\"srCctGroup\",\"airwickBatteryLevel\",\"airwickDuration\",\"airwickAutoInterval\",\"airwickTimeZone\",\"airwickSprayCount\",\"airwickMonInterval\",\"airwickTueInterval\",\"airwickWedInterval\",\"airwickThuInterval\",\"airwickFriInterval\",\"airwickSatInterval\",\"airwickSunInterval\",\"nimlyCodeActionUser\",\"nimlyCodeEventSource\",\"nimlyCodePinCapacity\",\"nimlyCodeMinPinLength\",\"nimlyCodeMaxPinLength\",\"nimlyCodeRelockTime\",\"iris3460Group\",\"ikeaE1766ActionGroup\",\"ikeaBilresaButtonsBatteryPercent\",\"batteryPercent\",\"ikeaBilresaButtonsGroup\",\"ikeaBilresaButtonsLevel\",\"ikeaBilresaButtonsRate\",\"ikeaBilresaButtonsStep\",\"ikeaBilresaButtonsTransition\",\"transition\",\"ikeaBilresaScrollBatteryPercent\",\"ikeaBilresaScrollGroup\",\"ikeaBilresaScrollLevel\",\"ikeaBilresaScrollRate\",\"ikeaBilresaScrollStep\",\"ikeaBilresaScrollTransition\",\"candeoRd1pRemAction\",\"double_pressed\",\"started_rotating_left\",\"started_rotating_right\",\"rotating_right\",\"rotating_left\",\"stopped_rotating\",\"jetHomeWs7Action\",\"release_in1\",\"single_in1\",\"double_in1\",\"triple_in1\",\"hold_in1\",\"release_in2\",\"single_in2\",\"double_in2\",\"triple_in2\",\"hold_in2\",\"release_in3\",\"single_in3\",\"double_in3\",\"triple_in3\",\"hold_in3\",\"sonoffKfAction\",\"aqH1Action\",\"start_rotating\",\"rotation\",\"stop_rotating\",\"aqH1RotationButtonState\",\"aqH1OperationMode\",\"command\",\"aqH1Sensitivity\",\"medium\",\"stredaBn0sAction\",\"stredaBn0tAction\",\"stredaSn3Action\",\"stredaSn3Doorbell\",\"doorbell\",\"stredaSn3kDoorbell\",\"stredaSn2ExecuteIfOff\",\"r3sb22bzAction\",\"triple\",\"quadruple\",\"airwickMode\",\"PROGRAMMABLE\",\"UNKNOWN\",\"airwickLastReason\",\"Zigbee\",\"Button\",\"PROGRAM\",\"airwickTimeValid\",\"airwickMonEnabled\",\"airwickTueEnabled\",\"airwickWedEnabled\",\"airwickThuEnabled\",\"airwickFriEnabled\",\"airwickSatEnabled\",\"airwickSunEnabled\",\"nimlyCodeLastLockSource\",\"nimlyCodeLastUnlockSource\",\"nimlyCodeActionSource\",\"manual\",\"fingerprint\",\"nimlyCodeSoundVolume\",\"silent_mode\",\"low_volume\",\"high_volume\",\"nimlyCodeAutoRelock\",\"stredaSn3kButtonAction\",\"single_up_doorbell_button\",\"double_up_doorbell_button\",\"release_up_doorbell_button\",\"hold_up_doorbell_button\",\"samjinButtonAction\",\"iris3460Action\",\"ikeaE1766Action\",\"ikeaBilresaButtonsAction\",\"ikeaBilresaScrollAction\",\"lastPowerResponseTime\",\"remoteAction\",\"srCctAction\",\"airwickScheduleInfo\",\"airwickLastSpray\",\"airwickNextSpray\",\"airwickMonStart\",\"airwickMonEnd\",\"airwickTueStart\",\"airwickTueEnd\",\"airwickWedStart\",\"airwickWedEnd\",\"airwickThuStart\",\"airwickThuEnd\",\"airwickFriStart\",\"airwickFriEnd\",\"airwickSatStart\",\"airwickSatEnd\",\"airwickSunStart\",\"airwickSunEnd\",\"nimlyCodeLastLockUser\",\"nimlyCodeLastUnlockUser\",\"nimlyCodeLastPin\",\"nimlyCodeAction\",\"nimlyCodePin\"}",
+                "local a,H={},{\"OFF\",\"off\",\"ON\",\"min\",\"toggle\",\"s\",\"on\",\"action\",\"%\",\"single\",\"single_up_button_1\",\"double_up_button_1\",\"release_up_button_1\",\"hold_up_button_1\",\"single_down_button_1\",\"double_down_button_1\",\"release_down_button_1\",\"hold_down_button_1\",\"momentary\",\"multifunction\",\"brightness_level\",\"brightness_level_up\",\"brightness_level_down\",\"move_to_color_temperature\",\"move_to_color_temperature_up\",\"move_to_color_temperature_down\",\"scene\",\"hold\",\"double\",\"single_up_button_2\",\"double_up_button_2\",\"release_up_button_2\",\"hold_up_button_2\",\"single_down_button_2\",\"double_down_button_2\",\"release_down_button_2\",\"hold_down_button_2\",\"zigbee\",\"keypad\",\"fingerprintsensor\",\"rfid\",\"unattributed\",\"self\",\"unknown\",\"ms\",\"group\",\"pressed\",\"released\",\"release\",\"ring\",\"AUTO\",\"SCHEDULE\",\"brightness_move_to_level\",\"brightness_move_up\",\"brightness_move_down\",\"brightness_step_up\",\"brightness_step_down\",\"brightness_stop\",\"on_double\",\"off_double\",\"slackyThreeSceneIdOne\",\"slackyThreeGroupIdOne\",\"slackyThreeMinLevelOne\",\"slackyThreeMaxLevelOne\",\"slackyThreeSceneIdTwo\",\"slackyThreeGroupIdTwo\",\"slackyThreeMinLevelTwo\",\"slackyThreeMaxLevelTwo\",\"slackyThreeSceneIdThree\",\"slackyThreeGroupIdThree\",\"slackyThreeMinLevelThree\",\"slackyThreeMaxLevelThree\",\"slackyThreeSwitchActionOne\",\"slackyThreeSwitchTypeOne\",\"slackyThreeSwitchActionTwo\",\"slackyThreeSwitchTypeTwo\",\"slackyThreeSwitchActionThree\",\"slackyThreeSwitchTypeThree\",\"aqH1RotationAngle\",\"aqH1RotationAngleSpeed\",\"aqH1RotationPercent\",\"aqH1RotationPercentSpeed\",\"aqH1RotationTime\",\"stredaSn2OnOffTransitionTime\",\"stredaSn2OnTransitionTime\",\"stredaSn2OffTransitionTime\",\"stredaSn2OnLevel\",\"stredaSn2StartupLevel\",\"srCctStepSize\",\"srCctTransitionTime\",\"mired\",\"srCctTemperatureDelta\",\"srCctGroup\",\"airwickBatteryLevel\",\"airwickDuration\",\"airwickAutoInterval\",\"airwickTimeZone\",\"airwickSprayCount\",\"airwickMonInterval\",\"airwickTueInterval\",\"airwickWedInterval\",\"airwickThuInterval\",\"airwickFriInterval\",\"airwickSatInterval\",\"airwickSunInterval\",\"nimlyCodeActionUser\",\"nimlyCodeEventSource\",\"nimlyCodePinCapacity\",\"nimlyCodeMinPinLength\",\"nimlyCodeMaxPinLength\",\"nimlyCodeRelockTime\",\"iris3460Group\",\"ikeaE1766ActionGroup\",\"ikeaBilresaButtonsBatteryPercent\",\"batteryPercent\",\"ikeaBilresaButtonsGroup\",\"ikeaBilresaButtonsLevel\",\"ikeaBilresaButtonsRate\",\"ikeaBilresaButtonsStep\",\"ikeaBilresaButtonsTransition\",\"transition\",\"ikeaBilresaScrollBatteryPercent\",\"ikeaBilresaScrollGroup\",\"ikeaBilresaScrollLevel\",\"ikeaBilresaScrollRate\",\"ikeaBilresaScrollStep\",\"ikeaBilresaScrollTransition\",\"candeoRd1pRemAction\",\"double_pressed\",\"started_rotating_left\",\"started_rotating_right\",\"rotating_right\",\"rotating_left\",\"stopped_rotating\",\"jetHomeWs7Action\",\"release_in1\",\"single_in1\",\"double_in1\",\"triple_in1\",\"hold_in1\",\"release_in2\",\"single_in2\",\"double_in2\",\"triple_in2\",\"hold_in2\",\"release_in3\",\"single_in3\",\"double_in3\",\"triple_in3\",\"hold_in3\",\"sonoffKfAction\",\"aqH1Action\",\"start_rotating\",\"rotation\",\"stop_rotating\",\"aqH1RotationButtonState\",\"aqH1OperationMode\",\"command\",\"aqH1Sensitivity\",\"medium\",\"stredaBn0sAction\",\"stredaBn0tAction\",\"stredaSn3Action\",\"stredaSn3Doorbell\",\"doorbell\",\"stredaSn3kDoorbell\",\"stredaSn2ExecuteIfOff\",\"r3sb22bzAction\",\"triple\",\"quadruple\",\"airwickMode\",\"PROGRAMMABLE\",\"UNKNOWN\",\"airwickLastReason\",\"Zigbee\",\"Button\",\"PROGRAM\",\"airwickTimeValid\",\"airwickMonEnabled\",\"airwickTueEnabled\",\"airwickWedEnabled\",\"airwickThuEnabled\",\"airwickFriEnabled\",\"airwickSatEnabled\",\"airwickSunEnabled\",\"nimlyCodeLastLockSource\",\"nimlyCodeLastUnlockSource\",\"nimlyCodeActionSource\",\"manual\",\"fingerprint\",\"nimlyCodeSoundVolume\",\"silent_mode\",\"low_volume\",\"high_volume\",\"nimlyCodeAutoRelock\",\"stredaSn3kButtonAction\",\"single_up_doorbell_button\",\"double_up_doorbell_button\",\"release_up_doorbell_button\",\"hold_up_doorbell_button\",\"samjinButtonAction\",\"iris3460Action\",\"ikeaE1766Action\",\"ikeaBilresaButtonsAction\",\"ikeaBilresaScrollAction\",\"lastPowerResponseTime\",\"remoteAction\",\"srCctAction\",\"airwickScheduleInfo\",\"airwickLastSpray\",\"airwickNextSpray\",\"airwickMonStart\",\"airwickMonEnd\",\"airwickTueStart\",\"airwickTueEnd\",\"airwickWedStart\",\"airwickWedEnd\",\"airwickThuStart\",\"airwickThuEnd\",\"airwickFriStart\",\"airwickFriEnd\",\"airwickSatStart\",\"airwickSatEnd\",\"airwickSunStart\",\"airwickSunEnd\",\"nimlyCodeLastLockUser\",\"nimlyCodeLastUnlockUser\",\"nimlyCodeLastPin\",\"nimlyCodeAction\",\"nimlyCodePin\"}"
               ],
               [
-                5162,
+                5733,
                 "local attribute_name=b(f[4])local u=s(f[10],f[12])local r=s(f[11],f[14])",
                 "local attribute_name,u,r=b(f[4]),s(f[10],f[12]),s(f[11],f[14])"
               ],
               [
-                18600,
+                20870,
                 "local d=type(e.default_range)==\"table\"and e.default_range or nil\nlocal C=type(v)==\"table\"and v.presence_capability_ranges or nil",
                 "local d,C=type(e.default_range)==\"table\"and e.default_range or nil,type(v)==\"table\"and v.presence_capability_ranges or nil\n"
               ]
@@ -315672,7 +317872,7 @@
     },
     "canonical_loader": {
       "source_bootstrap_module": "generated.packages.zcl_controls_2_wonjj6768",
-      "catalogs": 4,
+      "catalogs": 6,
       "registry_module": "generated.package_registry",
       "bootstrap_files": 0,
       "device_files": 0
@@ -315821,7 +318021,7 @@
         "reasons": [
           "entry 2: dynamic fields present: button_count"
         ],
-        "entry_count": 25,
+        "entry_count": 27,
         "profile_count": 1,
         "advanced_remote_count": 0,
         "source_sha256": "c781e00f35bbf990cb0a161a05676db94a25fc59ac3912f82ed3f0ccad1234c0",

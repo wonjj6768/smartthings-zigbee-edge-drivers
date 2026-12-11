@@ -549,6 +549,24 @@
       "newOwner": "zcl-sensors-5-wonjj6768"
     },
     {
+      "catalogId": "zcl.lights.philips_lwm007",
+      "catalogModule": "contracts.families.zcl.lights.philips_lwm007",
+      "oldOwner": "zcl-lights-2-wonjj6768",
+      "newOwner": "zcl-lights-2-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.controls.ikea_bilresa_e2489",
+      "catalogModule": "contracts.families.zcl.controls.ikea_bilresa_e2489",
+      "oldOwner": "zcl-controls-2-wonjj6768",
+      "newOwner": "zcl-controls-2-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.controls.ikea_bilresa_e2490",
+      "catalogModule": "contracts.families.zcl.controls.ikea_bilresa_e2490",
+      "oldOwner": "zcl-controls-2-wonjj6768",
+      "newOwner": "zcl-controls-2-wonjj6768"
+    },
+    {
       "catalogId": "zcl.sensors.zg204zl",
       "catalogModule": "contracts.families.zcl.sensors.zg204zl",
       "oldOwner": "zcl-sensors-2-wonjj6768",
@@ -2399,6 +2417,78 @@
       "baseProfile": "plugs-third-reality-dual",
       "auditEvidence": "analysis/recent_2026_wave2_20261211.md",
       "profile": "rpt-zyd"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "model": "ROM002",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "modelUtf8Hex": "524f4d303032",
+      "owner": "zcl-controls-wonjj6768",
+      "catalogId": "zcl.controls.philips_rom002",
+      "catalogModule": "contracts.families.zcl.controls.philips_rom002",
+      "baseProfile": "buttons-philips-rom002",
+      "auditEvidence": "analysis/recent_2026_2025_wave3_20261212.md",
+      "profile": "buttons-philips-rom002"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "model": "LWM007",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "modelUtf8Hex": "4c574d303037",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_lwm007",
+      "catalogModule": "contracts.families.zcl.lights.philips_lwm007",
+      "baseProfile": "lights-philips-lwm007",
+      "auditEvidence": "analysis/recent_2026_2025_wave3_20261212.md",
+      "profile": "rpt-lgu"
+    },
+    {
+      "manufacturer": "IKEA of Sweden",
+      "model": "09B9",
+      "manufacturerUtf8Hex": "494b4541206f662053776564656e",
+      "modelUtf8Hex": "30394239",
+      "owner": "zcl-controls-2-wonjj6768",
+      "catalogId": "zcl.controls.ikea_bilresa_e2489",
+      "catalogModule": "contracts.families.zcl.controls.ikea_bilresa_e2489",
+      "baseProfile": "buttons-ikea-bilresa-e2489",
+      "auditEvidence": "analysis/recent_2026_2025_wave3_20261212.md",
+      "profile": "rpt-ziq"
+    },
+    {
+      "manufacturer": "IKEA of Sweden",
+      "model": "09BA",
+      "manufacturerUtf8Hex": "494b4541206f662053776564656e",
+      "modelUtf8Hex": "30394241",
+      "owner": "zcl-controls-2-wonjj6768",
+      "catalogId": "zcl.controls.ikea_bilresa_e2490",
+      "catalogModule": "contracts.families.zcl.controls.ikea_bilresa_e2490",
+      "baseProfile": "buttons-ikea-bilresa-e2490",
+      "auditEvidence": "analysis/recent_2026_2025_wave3_20261212.md",
+      "profile": "rpt-zbj"
+    },
+    {
+      "manufacturer": "Aqara",
+      "model": "lumi.plug.aeu002",
+      "manufacturerUtf8Hex": "4171617261",
+      "modelUtf8Hex": "6c756d692e706c75672e616575303032",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs.aqara_h2_uk",
+      "catalogModule": "contracts.families.zcl.plugs.aqara_h2_uk",
+      "baseProfile": "plugs-aqara-h2-uk",
+      "auditEvidence": "analysis/recent_2026_2025_wave3_20261212.md",
+      "profile": "rpt-lis"
+    },
+    {
+      "manufacturer": "Aqara",
+      "model": "lumi.plug.aeu006",
+      "manufacturerUtf8Hex": "4171617261",
+      "modelUtf8Hex": "6c756d692e706c75672e616575303036",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs.aqara_h2_outdoor",
+      "catalogModule": "contracts.families.zcl.plugs.aqara_h2_outdoor",
+      "baseProfile": "plugs-aqara-h2-outdoor",
+      "auditEvidence": "analysis/recent_2026_2025_wave3_20261212.md",
+      "profile": "rpt-lcd"
     }
   ],
   "approvedFailClosedExacts": [],
@@ -3263,6 +3353,10 @@
         {
           "module": "contracts.families.zcl.lights.philips_recent",
           "id": "zcl.lights.philips_recent"
+        },
+        {
+          "module": "contracts.families.zcl.lights.philips_lwm007",
+          "id": "zcl.lights.philips_lwm007"
         }
       ],
       "exactCount": 42,
@@ -3782,6 +3876,15 @@
         {
           "catalogId": "zcl.lights.philips_recent",
           "catalogModule": "contracts.families.zcl.lights.philips_recent",
+          "oldOwner": "zcl-lights-2-wonjj6768",
+          "newOwner": "zcl-lights-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "zcl.lights.philips_lwm007",
+          "catalogModule": "contracts.families.zcl.lights.philips_lwm007",
           "oldOwner": "zcl-lights-2-wonjj6768",
           "newOwner": "zcl-lights-2-wonjj6768",
           "moved": false,
@@ -7660,6 +7763,14 @@
         {
           "module": "contracts.families.zcl.controls.ikea_e1766",
           "id": "zcl.controls.ikea_e1766"
+        },
+        {
+          "module": "contracts.families.zcl.controls.ikea_bilresa_e2489",
+          "id": "zcl.controls.ikea_bilresa_e2489"
+        },
+        {
+          "module": "contracts.families.zcl.controls.ikea_bilresa_e2490",
+          "id": "zcl.controls.ikea_bilresa_e2490"
         }
       ],
       "exactCount": 34,
@@ -8077,6 +8188,24 @@
               "catalogModule": "contracts.families.zcl.controls.ikea_e1766"
             }
           ]
+        },
+        {
+          "catalogId": "zcl.controls.ikea_bilresa_e2489",
+          "catalogModule": "contracts.families.zcl.controls.ikea_bilresa_e2489",
+          "oldOwner": "zcl-controls-2-wonjj6768",
+          "newOwner": "zcl-controls-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "zcl.controls.ikea_bilresa_e2490",
+          "catalogModule": "contracts.families.zcl.controls.ikea_bilresa_e2490",
+          "oldOwner": "zcl-controls-2-wonjj6768",
+          "newOwner": "zcl-controls-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
         }
       ]
     },
@@ -15645,13 +15774,13 @@
     "legacyExactCount": 3280,
     "legacyOwnerChangeCount": 0,
     "newPackageCount": 30,
-    "newCatalogCount": 122,
+    "newCatalogCount": 125,
     "newExactCount": 992,
     "fingerprintOnlyAliasCount": 126,
-    "newFamilyExactCount": 23,
+    "newFamilyExactCount": 29,
     "failClosedExactCount": 0,
     "restoredLegacyExactCount": 5,
-    "runtimeExactCount": 4416,
+    "runtimeExactCount": 4422,
     "movedCatalogCount": 62,
     "movedExactCount": 540,
     "historicalPartitionCount": 17

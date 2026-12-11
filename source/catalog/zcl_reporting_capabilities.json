@@ -16855,6 +16855,247 @@
       ]
     },
     {
+      "baseProfile": "plugs-aqara-h2-uk",
+      "capabilities": [
+        "concertmirror08464.zclSwitchReportMin",
+        "concertmirror08464.zclSwitchReportMax",
+        "concertmirror08464.zclSwitchTwoReportMin",
+        "concertmirror08464.zclSwitchTwoReportMax",
+        "concertmirror08464.zclSwitchThreeReportMin",
+        "concertmirror08464.zclSwitchThreeReportMax"
+      ],
+      "contracts": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "main",
+          "control": "zr000600001",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "name": "observed_switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "socketTwo",
+          "control": "zr000600002",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 2,
+          "index": 4,
+          "item": "Switch",
+          "name": "observed_switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "usb",
+          "control": "zr000600003",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 3,
+          "index": 7,
+          "item": "Switch",
+          "name": "observed_switch",
+          "type": 16
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "main",
+          "control": "zr000600001",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "name": "observed_switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "socketTwo",
+          "control": "zr000600002",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 2,
+          "index": 4,
+          "item": "Switch",
+          "name": "observed_switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "usb",
+          "control": "zr000600003",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 3,
+          "index": 7,
+          "item": "Switch",
+          "name": "observed_switch",
+          "type": 16
+        }
+      ],
+      "identity": "contracts.families.zcl.plugs.aqara_h2_uk:1",
+      "logicalItems": {
+        "zr000600001": "Switch",
+        "zr000600002": "SwitchTwo",
+        "zr000600003": "SwitchThree"
+      },
+      "pending": [],
+      "prefix": "lumipIsls",
+      "profile": "rpt-lis",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "Aqara",
+              "model": "lumi.plug.aeu002"
+            }
+          ],
+          "origin": {
+            "line": 239,
+            "source": "contracts/families/zcl/plugs/aqara_h2_uk.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.plugs.aqara_h2_uk"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "plugs-aqara-h2-outdoor",
+      "capabilities": [
+        "concertmirror08464.zclSwitchReportMin",
+        "concertmirror08464.zclSwitchReportMax",
+        "concertmirror08464.zclPowerReportMin",
+        "concertmirror08464.zclPowerReportMax",
+        "concertmirror08464.zclPowerReportChange29"
+      ],
+      "contracts": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "main",
+          "control": "zr000600001",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "name": "observed_switch",
+          "type": 16
+        },
+        {
+          "attribute": 1291,
+          "attribute_name": "ActivePower",
+          "byte_length": 2,
+          "cluster": 2820,
+          "component": "main",
+          "control": "zr0b04050b1",
+          "default_change": 5,
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 3,
+          "item": "Power",
+          "name": "observed_power",
+          "type": 41
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "main",
+          "control": "zr000600001",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "name": "observed_switch",
+          "type": 16
+        },
+        {
+          "attribute": 1291,
+          "attribute_name": "ActivePower",
+          "byte_length": 2,
+          "cluster": 2820,
+          "component": "main",
+          "control": "zr0b04050b1",
+          "default_change": 5,
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 3,
+          "item": "Power",
+          "name": "observed_power",
+          "type": 41
+        }
+      ],
+      "identity": "contracts.families.zcl.plugs.aqara_h2_outdoor:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "lumipCdzh",
+      "profile": "rpt-lcd",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "Aqara",
+              "model": "lumi.plug.aeu006"
+            }
+          ],
+          "origin": {
+            "line": 185,
+            "source": "contracts/families/zcl/plugs/aqara_h2_outdoor.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.plugs.aqara_h2_outdoor"
+          }
+        }
+      ]
+    },
+    {
       "baseProfile": "lights-dimmer",
       "capabilities": [
         "concertmirror08464.zclSwitchReportMin",
@@ -61598,6 +61839,121 @@
       ]
     },
     {
+      "baseProfile": "lights-philips-lwm007",
+      "capabilities": [
+        "concertmirror08464.zclSwitchReportMin",
+        "concertmirror08464.zclSwitchReportMax",
+        "concertmirror08464.zclLevelReportMin",
+        "concertmirror08464.zclLevelReportMax",
+        "concertmirror08464.zclLevelReportChange20"
+      ],
+      "contracts": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "change": 1,
+          "cluster": 6,
+          "component": "nil",
+          "control": "zr0006000011",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 11,
+          "index": 1,
+          "item": "Switch",
+          "maximum": 65000,
+          "minimum": 0,
+          "name": "switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "CurrentLevel",
+          "byte_length": 1,
+          "change": 1,
+          "cluster": 8,
+          "component": "nil",
+          "control": "zr0008000011",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 5,
+          "discrete": false,
+          "endpoint": 11,
+          "index": 2,
+          "item": "Level",
+          "maximum": 65000,
+          "minimum": 5,
+          "name": "brightness",
+          "type": 32
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "change": 1,
+          "cluster": 6,
+          "component": "nil",
+          "control": "zr0006000011",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 11,
+          "index": 1,
+          "item": "Switch",
+          "maximum": 65000,
+          "minimum": 0,
+          "name": "switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "CurrentLevel",
+          "byte_length": 1,
+          "change": 1,
+          "cluster": 8,
+          "component": "nil",
+          "control": "zr0008000011",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 5,
+          "discrete": false,
+          "endpoint": 11,
+          "index": 2,
+          "item": "Level",
+          "maximum": 65000,
+          "minimum": 5,
+          "name": "brightness",
+          "type": 32
+        }
+      ],
+      "identity": "contracts.families.zcl.lights.philips_lwm007:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "lwm00Guob",
+      "profile": "rpt-lgu",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "Signify Netherlands B.V.",
+              "model": "LWM007"
+            }
+          ],
+          "origin": {
+            "line": 131,
+            "source": "contracts/families/zcl/lights/philips_lwm007.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.lights.philips_lwm007"
+          }
+        }
+      ]
+    },
+    {
       "baseProfile": "safety-co-detector-battery-voltage-ewelink-7037",
       "capabilities": [
         "concertmirror08464.zclIasReportMin",
@@ -79715,6 +80071,144 @@
           "owner": {
             "index": 1,
             "module": "contracts.families.zcl.controls.ikea_e1766"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "buttons-ikea-bilresa-e2489",
+      "capabilities": [
+        "concertmirror08464.zclBatteryReportMin",
+        "concertmirror08464.zclBatteryReportMax",
+        "concertmirror08464.zclBatteryReportChange20"
+      ],
+      "contracts": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "cluster": 1,
+          "component": "main",
+          "control": "zr000100211",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Battery",
+          "name": "ikea_bilresa_e2489_observed_33",
+          "type": 32
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "cluster": 1,
+          "component": "main",
+          "control": "zr000100211",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Battery",
+          "name": "ikea_bilresa_e2489_observed_33",
+          "type": 32
+        }
+      ],
+      "identity": "contracts.families.zcl.controls.ikea_bilresa_e2489:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "z09b9Iqdq",
+      "profile": "rpt-ziq",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "IKEA of Sweden",
+              "model": "09B9"
+            }
+          ],
+          "origin": {
+            "line": 30,
+            "source": "contracts/families/zcl/controls/ikea_bilresa_e2489.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.controls.ikea_bilresa_e2489"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "buttons-ikea-bilresa-e2490",
+      "capabilities": [
+        "concertmirror08464.zclBatteryReportMin",
+        "concertmirror08464.zclBatteryReportMax",
+        "concertmirror08464.zclBatteryReportChange20"
+      ],
+      "contracts": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "cluster": 1,
+          "component": "main",
+          "control": "zr000100211",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Battery",
+          "name": "ikea_bilresa_e2490_observed_33",
+          "type": 32
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "cluster": 1,
+          "component": "main",
+          "control": "zr000100211",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Battery",
+          "name": "ikea_bilresa_e2490_observed_33",
+          "type": 32
+        }
+      ],
+      "identity": "contracts.families.zcl.controls.ikea_bilresa_e2490:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "z09baBjlu",
+      "profile": "rpt-zbj",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "IKEA of Sweden",
+              "model": "09BA"
+            }
+          ],
+          "origin": {
+            "line": 30,
+            "source": "contracts/families/zcl/controls/ikea_bilresa_e2490.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.controls.ikea_bilresa_e2490"
           }
         }
       ]
@@ -101272,6 +101766,22 @@
     {
       "fingerprint": {
         "manufacturer": "Aqara",
+        "model": "lumi.plug.aeu002"
+      },
+      "oldProfile": "plugs-aqara-h2-uk",
+      "profile": "rpt-lis"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "Aqara",
+        "model": "lumi.plug.aeu006"
+      },
+      "oldProfile": "plugs-aqara-h2-outdoor",
+      "profile": "rpt-lcd"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "Aqara",
         "model": "lumi.sensor_ht.agl001"
       },
       "oldProfile": "sensors-aqara-w100-core",
@@ -104404,6 +104914,22 @@
       },
       "oldProfile": "switches-switch-1",
       "profile": "rpt-sit"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "IKEA of Sweden",
+        "model": "09B9"
+      },
+      "oldProfile": "buttons-ikea-bilresa-e2489",
+      "profile": "rpt-ziq"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "IKEA of Sweden",
+        "model": "09BA"
+      },
+      "oldProfile": "buttons-ikea-bilresa-e2490",
+      "profile": "rpt-zbj"
     },
     {
       "fingerprint": {
@@ -110052,6 +110578,14 @@
       },
       "oldProfile": "switches-switch-1",
       "profile": "rpt-sit"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "Signify Netherlands B.V.",
+        "model": "LWM007"
+      },
+      "oldProfile": "lights-philips-lwm007",
+      "profile": "rpt-lgu"
     },
     {
       "fingerprint": {

@@ -50,6 +50,14 @@
         {
           "module": "contracts.families.zcl.plugs.third_reality_dual",
           "id": "zcl.plugs.third_reality_dual"
+        },
+        {
+          "module": "contracts.families.zcl.plugs.aqara_h2_uk",
+          "id": "zcl.plugs.aqara_h2_uk"
+        },
+        {
+          "module": "contracts.families.zcl.plugs.aqara_h2_outdoor",
+          "id": "zcl.plugs.aqara_h2_outdoor"
         }
       ]
     },
@@ -98,6 +106,10 @@
         {
           "module": "contracts.families.zcl.controls",
           "id": "zcl.controls"
+        },
+        {
+          "module": "contracts.families.zcl.controls.philips_rom002",
+          "id": "zcl.controls.philips_rom002"
         }
       ]
     },
@@ -418,6 +430,10 @@
         {
           "module": "contracts.families.zcl.lights.philips_recent",
           "id": "zcl.lights.philips_recent"
+        },
+        {
+          "module": "contracts.families.zcl.lights.philips_lwm007",
+          "id": "zcl.lights.philips_lwm007"
         }
       ]
     },
@@ -490,6 +506,14 @@
         {
           "module": "contracts.families.zcl.controls.ikea_e1766",
           "id": "zcl.controls.ikea_e1766"
+        },
+        {
+          "module": "contracts.families.zcl.controls.ikea_bilresa_e2489",
+          "id": "zcl.controls.ikea_bilresa_e2489"
+        },
+        {
+          "module": "contracts.families.zcl.controls.ikea_bilresa_e2490",
+          "id": "zcl.controls.ikea_bilresa_e2490"
         }
       ]
     },

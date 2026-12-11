@@ -2788,6 +2788,175 @@
       ],
       "converterDeclarations": 0,
       "dynamicEventMemberSha256": "73b3574ec989bc77b8ee7ad8adb2ef6330b348a02033959c6b3a4f45276101d4"
+    },
+    "contracts.families.zcl.sensors.aqara_fp400": {
+      "id": "zcl.sensors.aqara_fp400",
+      "sourceRelativeToSrc": "contracts/families/zcl/sensors/aqara_fp400.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "contracts.helpers.aqara_fp400_edge",
+        "contracts.helpers.aqara_fp400_contract",
+        "st.zigbee.data_types"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.zigbee.data_types"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "contracts.helpers.family": [
+          "device_helpers"
+        ],
+        "contracts.helpers.aqara_fp400_edge": [
+          "edge"
+        ],
+        "contracts.helpers.aqara_fp400_contract": [
+          "contract"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/aqara_fp400_edge.lua",
+        "contracts/helpers/aqara_fp400_contract.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "405dfa55b71c8f557af93b68023d5b83bdeea082766c56987a9bd2d42145f45a"
+    },
+    "contracts.families.zcl.lights.aqara_t2_strip_6212": {
+      "id": "zcl.lights.aqara_t2_strip_6212",
+      "sourceRelativeToSrc": "contracts/families/zcl/lights/aqara_t2_strip_6212.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "contracts.helpers.aqara_next_lights",
+        "st.capabilities"
+      ],
+      "externalDependencies": [
+        "st.capabilities"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "device_helpers"
+        ],
+        "contracts.helpers.aqara_next_lights": [
+          "runtime"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/aqara_next_lights.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "f69ae41ec55050edba8fc6f4a6d8cd92ef45a28ddf19a21a7ee790b7ce88f044"
+    },
+    "contracts.families.zcl.lights.aqara_t2_downlight_6213": {
+      "id": "zcl.lights.aqara_t2_downlight_6213",
+      "sourceRelativeToSrc": "contracts/families/zcl/lights/aqara_t2_downlight_6213.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "contracts.helpers.aqara_next_lights",
+        "st.capabilities"
+      ],
+      "externalDependencies": [
+        "st.capabilities"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "device_helpers"
+        ],
+        "contracts.helpers.aqara_next_lights": [
+          "runtime"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/aqara_next_lights.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "fd8d9771adf6c5a1c685d470fb05e88c17aa5053e6c661131ea251052e104408"
+    },
+    "contracts.families.zcl.lights.aqara_t1_floor_6207": {
+      "id": "zcl.lights.aqara_t1_floor_6207",
+      "sourceRelativeToSrc": "contracts/families/zcl/lights/aqara_t1_floor_6207.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "contracts.helpers.aqara_next_lights",
+        "st.capabilities"
+      ],
+      "externalDependencies": [
+        "st.capabilities"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "device_helpers"
+        ],
+        "contracts.helpers.aqara_next_lights": [
+          "runtime"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/aqara_next_lights.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "3d7f7745506634288f94d841d57dce85471c051400a361cdab9b5f2942161b00"
+    },
+    "contracts.families.zcl.plugs.third_reality_dual": {
+      "id": "zcl.plugs.third_reality_dual",
+      "sourceRelativeToSrc": "contracts/families/zcl/plugs/third_reality_dual.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "capabilities.events.all",
+        "contracts.helpers.family",
+        "st.zigbee.data_types",
+        "contracts.helpers.third_reality_dual_wire",
+        "contracts.helpers.third_reality_dual_codec"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.zigbee.data_types"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "st.zigbee.data_types": [
+          "data_types"
+        ],
+        "contracts.helpers.third_reality_dual_wire": [
+          "wire"
+        ],
+        "contracts.helpers.third_reality_dual_codec": [
+          "codec"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/third_reality_dual_wire.lua",
+        "contracts/helpers/third_reality_dual_codec.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "1c8058f04fe183a04fb6fd30b343579af4874179e65f9d3c782d326fac7a031c"
     }
   },
   "composers": {}

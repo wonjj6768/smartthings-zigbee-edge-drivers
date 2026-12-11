@@ -333,4 +333,16 @@ for _, entry in ipairs(package_55) do
   entries[#entries + 1] = entry
 end
 
+local package_56 = require "generated.packages.zcl_sensors_6_wonjj6768"
+assert(type(package_56) == "table", "Canonical package bootstrap must return a table: generated.packages.zcl_sensors_6_wonjj6768")
+for _, entry in ipairs(package_56) do
+  entries[#entries + 1] = entry
+end
+
+local package_57 = require "generated.packages.zcl_lights_3_wonjj6768"
+assert(type(package_57) == "table", "Canonical package bootstrap must return a table: generated.packages.zcl_lights_3_wonjj6768")
+for _, entry in ipairs(package_57) do
+  entries[#entries + 1] = entry
+end
+
 return entries

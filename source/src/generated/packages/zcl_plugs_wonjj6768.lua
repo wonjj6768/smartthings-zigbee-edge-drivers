@@ -24,4 +24,9 @@ for _, entry in ipairs(registrations(catalog_2, "zcl.plugs.third_reality_gen3", 
   entries[#entries + 1] = entry
 end
 
+local catalog_3 = require "contracts.families.zcl.plugs.third_reality_dual"
+for _, entry in ipairs(registrations(catalog_3, "zcl.plugs.third_reality_dual", "contracts.families.zcl.plugs.third_reality_dual")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

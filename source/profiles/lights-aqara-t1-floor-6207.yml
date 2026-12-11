@@ -1,0 +1,50 @@
+name: lights-aqara-t1-floor-6207
+components:
+- id: main
+  capabilities:
+  - id: switch
+    version: 1
+  - id: switchLevel
+    version: 1
+  - id: colorControl
+    version: 1
+  - id: colorTemperature
+    version: 1
+  - id: momentary
+    version: 1
+  - id: refresh
+    version: 1
+  - id: concertmirror08464.aqt1fPowerBehavior
+    version: 1
+  - id: concertmirror08464.aqt1fStartupMired
+    version: 1
+  - id: concertmirror08464.aqt1fDimToWarm
+    version: 1
+  - id: concertmirror08464.aqt1fLevelMove
+    version: 1
+  - id: concertmirror08464.aqt1fLevelStep
+    version: 1
+  - id: concertmirror08464.aqt1fTempMove
+    version: 1
+  - id: concertmirror08464.aqt1fTempStep
+    version: 1
+  - id: concertmirror08464.aqt1fFadeOn
+    version: 1
+  - id: concertmirror08464.aqt1fFadeOff
+    version: 1
+  - id: concertmirror08464.aqt1fMusicSync
+    version: 1
+  - id: concertmirror08464.aqt1fMusicEffect
+    version: 1
+  - id: concertmirror08464.aqt1fSensitivity
+    version: 1
+  - id: concertmirror08464.aqt1fScene
+    version: 1
+  - id: concertmirror08464.aqt1fCustomScene
+    version: 1
+  - id: concertmirror08464.aqt1fCustomEffect
+    version: 1
+  - id: concertmirror08464.aqt1fSegments
+    version: 1
+  categories:
+  - name: Light

@@ -1,0 +1,6 @@
+name: "ZCL Lights 3 wonjj6768"
+packageKey: "zcl-lights-3-wonjj6768"
+description: "Aqara T2 strip and downlight and T1 floor lighting controls."
+vendorSupportInformation: "Report issues with hub logcat: <a href=\"https://github.com/wonjj6768/smartthings-zigbee-edge-drivers\">GitHub</a> | URL: https://github.com/wonjj6768/smartthings-zigbee-edge-drivers"
+permissions:
+  zigbee: {}

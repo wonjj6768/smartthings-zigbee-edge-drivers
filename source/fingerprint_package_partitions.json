@@ -519,6 +519,30 @@
       "newOwner": "zcl-lights-2-wonjj6768"
     },
     {
+      "catalogId": "zcl.sensors.aqara_fp400",
+      "catalogModule": "contracts.families.zcl.sensors.aqara_fp400",
+      "oldOwner": "zcl-sensors-6-wonjj6768",
+      "newOwner": "zcl-sensors-6-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.lights.aqara_t2_strip_6212",
+      "catalogModule": "contracts.families.zcl.lights.aqara_t2_strip_6212",
+      "oldOwner": "zcl-lights-3-wonjj6768",
+      "newOwner": "zcl-lights-3-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.lights.aqara_t2_downlight_6213",
+      "catalogModule": "contracts.families.zcl.lights.aqara_t2_downlight_6213",
+      "oldOwner": "zcl-lights-3-wonjj6768",
+      "newOwner": "zcl-lights-3-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.lights.aqara_t1_floor_6207",
+      "catalogModule": "contracts.families.zcl.lights.aqara_t1_floor_6207",
+      "oldOwner": "zcl-lights-3-wonjj6768",
+      "newOwner": "zcl-lights-3-wonjj6768"
+    },
+    {
       "catalogId": "zcl.sensors.sonoff_ul",
       "catalogModule": "contracts.families.zcl.sensors.sonoff_ul",
       "oldOwner": "zcl-sensors-5-wonjj6768",
@@ -2303,6 +2327,78 @@
       "baseProfile": "lights-philips-recent-essential",
       "auditEvidence": "analysis/recent_2025_2026_20261211.md",
       "profile": "lights-philips-recent-essential"
+    },
+    {
+      "manufacturer": "Aqara",
+      "model": "lumi.models.4447_8295",
+      "manufacturerUtf8Hex": "4171617261",
+      "modelUtf8Hex": "6c756d692e6d6f64656c732e343434375f38323935",
+      "owner": "zcl-sensors-6-wonjj6768",
+      "catalogId": "zcl.sensors.aqara_fp400",
+      "catalogModule": "contracts.families.zcl.sensors.aqara_fp400",
+      "baseProfile": "sensors-aqara-fp400",
+      "auditEvidence": "analysis/recent_2026_wave2_20261211.md",
+      "profile": "sensors-aqara-fp400"
+    },
+    {
+      "manufacturer": "Aqara",
+      "model": "lumi.models.4447_6212",
+      "manufacturerUtf8Hex": "4171617261",
+      "modelUtf8Hex": "6c756d692e6d6f64656c732e343434375f36323132",
+      "owner": "zcl-lights-3-wonjj6768",
+      "catalogId": "zcl.lights.aqara_t2_strip_6212",
+      "catalogModule": "contracts.families.zcl.lights.aqara_t2_strip_6212",
+      "baseProfile": "lights-aqara-t2-strip-6212",
+      "auditEvidence": "analysis/recent_2026_wave2_20261211.md",
+      "profile": "lights-aqara-t2-strip-6212"
+    },
+    {
+      "manufacturer": "Aqara",
+      "model": "lumi.models.4447_6213",
+      "manufacturerUtf8Hex": "4171617261",
+      "modelUtf8Hex": "6c756d692e6d6f64656c732e343434375f36323133",
+      "owner": "zcl-lights-3-wonjj6768",
+      "catalogId": "zcl.lights.aqara_t2_downlight_6213",
+      "catalogModule": "contracts.families.zcl.lights.aqara_t2_downlight_6213",
+      "baseProfile": "lights-aqara-t2-downlight-6213",
+      "auditEvidence": "analysis/recent_2026_wave2_20261211.md",
+      "profile": "lights-aqara-t2-downlight-6213"
+    },
+    {
+      "manufacturer": "Aqara",
+      "model": "lumi.models.4447_6207",
+      "manufacturerUtf8Hex": "4171617261",
+      "modelUtf8Hex": "6c756d692e6d6f64656c732e343434375f36323037",
+      "owner": "zcl-lights-3-wonjj6768",
+      "catalogId": "zcl.lights.aqara_t1_floor_6207",
+      "catalogModule": "contracts.families.zcl.lights.aqara_t1_floor_6207",
+      "baseProfile": "lights-aqara-t1-floor-6207",
+      "auditEvidence": "analysis/recent_2026_wave2_20261211.md",
+      "profile": "lights-aqara-t1-floor-6207"
+    },
+    {
+      "manufacturer": "Third Reality, Inc",
+      "model": "3RDP01072Z",
+      "manufacturerUtf8Hex": "5468697264205265616c6974792c20496e63",
+      "modelUtf8Hex": "3352445030313037325a",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs.third_reality_dual",
+      "catalogModule": "contracts.families.zcl.plugs.third_reality_dual",
+      "baseProfile": "plugs-third-reality-dual",
+      "auditEvidence": "analysis/recent_2026_wave2_20261211.md",
+      "profile": "rpt-zyd"
+    },
+    {
+      "manufacturer": "Third Reality, Inc",
+      "model": "3RWP01073Z",
+      "manufacturerUtf8Hex": "5468697264205265616c6974792c20496e63",
+      "modelUtf8Hex": "3352575030313037335a",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs.third_reality_dual",
+      "catalogModule": "contracts.families.zcl.plugs.third_reality_dual",
+      "baseProfile": "plugs-third-reality-dual",
+      "auditEvidence": "analysis/recent_2026_wave2_20261211.md",
+      "profile": "rpt-zyd"
     }
   ],
   "approvedFailClosedExacts": [],
@@ -15474,20 +15570,88 @@
           ]
         }
       ]
+    },
+    {
+      "package": "zcl-sensors-6-wonjj6768",
+      "catalogs": [
+        {
+          "module": "contracts.families.zcl.sensors.aqara_fp400",
+          "id": "zcl.sensors.aqara_fp400"
+        }
+      ],
+      "exactCount": 0,
+      "catalogMigrations": [
+        {
+          "catalogId": "zcl.sensors.aqara_fp400",
+          "catalogModule": "contracts.families.zcl.sensors.aqara_fp400",
+          "oldOwner": "zcl-sensors-6-wonjj6768",
+          "newOwner": "zcl-sensors-6-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        }
+      ]
+    },
+    {
+      "package": "zcl-lights-3-wonjj6768",
+      "catalogs": [
+        {
+          "module": "contracts.families.zcl.lights.aqara_t2_strip_6212",
+          "id": "zcl.lights.aqara_t2_strip_6212"
+        },
+        {
+          "module": "contracts.families.zcl.lights.aqara_t2_downlight_6213",
+          "id": "zcl.lights.aqara_t2_downlight_6213"
+        },
+        {
+          "module": "contracts.families.zcl.lights.aqara_t1_floor_6207",
+          "id": "zcl.lights.aqara_t1_floor_6207"
+        }
+      ],
+      "exactCount": 0,
+      "catalogMigrations": [
+        {
+          "catalogId": "zcl.lights.aqara_t2_strip_6212",
+          "catalogModule": "contracts.families.zcl.lights.aqara_t2_strip_6212",
+          "oldOwner": "zcl-lights-3-wonjj6768",
+          "newOwner": "zcl-lights-3-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "zcl.lights.aqara_t2_downlight_6213",
+          "catalogModule": "contracts.families.zcl.lights.aqara_t2_downlight_6213",
+          "oldOwner": "zcl-lights-3-wonjj6768",
+          "newOwner": "zcl-lights-3-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "zcl.lights.aqara_t1_floor_6207",
+          "catalogModule": "contracts.families.zcl.lights.aqara_t1_floor_6207",
+          "oldOwner": "zcl-lights-3-wonjj6768",
+          "newOwner": "zcl-lights-3-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        }
+      ]
     }
   ],
   "summary": {
     "legacyPackageCount": 27,
     "legacyExactCount": 3280,
     "legacyOwnerChangeCount": 0,
-    "newPackageCount": 28,
-    "newCatalogCount": 118,
+    "newPackageCount": 30,
+    "newCatalogCount": 122,
     "newExactCount": 992,
     "fingerprintOnlyAliasCount": 126,
-    "newFamilyExactCount": 17,
+    "newFamilyExactCount": 23,
     "failClosedExactCount": 0,
     "restoredLegacyExactCount": 5,
-    "runtimeExactCount": 4410,
+    "runtimeExactCount": 4416,
     "movedCatalogCount": 62,
     "movedExactCount": 540,
     "historicalPartitionCount": 17

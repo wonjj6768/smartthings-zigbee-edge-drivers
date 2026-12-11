@@ -1,0 +1,246 @@
+name: sensors-aqara-fp400
+components:
+- id: main
+  label: 방
+  capabilities:
+  - id: occupancySensor
+    version: 1
+  - id: concertmirror08464.fp4Mode
+    version: 1
+  - id: concertmirror08464.fp4Side
+    version: 1
+  - id: concertmirror08464.fp4Height
+    version: 1
+  - id: concertmirror08464.fp4HeightMin
+    version: 1
+  - id: concertmirror08464.fp4HeightMax
+    version: 1
+  - id: concertmirror08464.fp4Orientation
+    version: 1
+  - id: concertmirror08464.fp4Angle
+    version: 1
+  - id: concertmirror08464.fp4Counting
+    version: 1
+  - id: concertmirror08464.fp4Precision
+    version: 1
+  - id: concertmirror08464.fp4Adaptation
+    version: 1
+  - id: concertmirror08464.fp4EntryAI
+    version: 1
+  - id: concertmirror08464.fp4NoiseAI
+    version: 1
+  - id: concertmirror08464.fp4Reverse
+    version: 1
+  - id: concertmirror08464.fp4Direction
+    version: 1
+  - id: concertmirror08464.fp4Proximity
+    version: 1
+  - id: concertmirror08464.fp4RoomSense
+    version: 1
+  - id: concertmirror08464.fp4RoomTimeout
+    version: 1
+  - id: concertmirror08464.fp4RoomCount
+    version: 1
+  - id: concertmirror08464.fp4TimeoutBounds
+    version: 1
+  - id: concertmirror08464.fp4Activity
+    version: 1
+  - id: concertmirror08464.fp4Movement
+    version: 1
+  - id: concertmirror08464.fp4Targets
+    version: 1
+  - id: concertmirror08464.fp4Tracking
+    version: 1
+  - id: concertmirror08464.fp4EntryMask
+    version: 1
+  - id: concertmirror08464.fp4NoiseMask
+    version: 1
+  - id: concertmirror08464.fp4EdgeMask
+    version: 1
+  - id: concertmirror08464.fp4Learn
+    version: 1
+  - id: concertmirror08464.fp4Zones
+    version: 1
+  - id: concertmirror08464.fp4SetZone
+    version: 1
+  - id: concertmirror08464.fp4RemoveZone
+    version: 1
+  - id: concertmirror08464.fp4Rectangles
+    version: 1
+  - id: concertmirror08464.fp4SoftPresence
+    version: 1
+  - id: concertmirror08464.fp4SoftCount
+    version: 1
+  - id: concertmirror08464.fp4ZoneReply
+    version: 1
+  - id: concertmirror08464.fp4Identify
+    version: 1
+  - id: signalStrength
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: MotionSensor
+- id: light
+  label: 조도
+  capabilities:
+  - id: illuminanceMeasurement
+    version: 1
+  - id: concertmirror08464.fp4LuxRaw
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: MotionSensor
+- id: epThree
+  label: 센서 영역 채널 EP3
+  capabilities:
+  - id: occupancySensor
+    version: 1
+  - id: concertmirror08464.fp4ZoneSense
+    version: 1
+  - id: concertmirror08464.fp4ZoneTimeout
+    version: 1
+  - id: concertmirror08464.fp4ZoneCount
+    version: 1
+  - id: concertmirror08464.fp4Movement
+    version: 1
+  - id: concertmirror08464.fp4ZoneId
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: MotionSensor
+- id: epFour
+  label: 센서 영역 채널 EP4
+  capabilities:
+  - id: occupancySensor
+    version: 1
+  - id: concertmirror08464.fp4ZoneSense
+    version: 1
+  - id: concertmirror08464.fp4ZoneTimeout
+    version: 1
+  - id: concertmirror08464.fp4ZoneCount
+    version: 1
+  - id: concertmirror08464.fp4Movement
+    version: 1
+  - id: concertmirror08464.fp4ZoneId
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: MotionSensor
+- id: epFive
+  label: 센서 영역 채널 EP5
+  capabilities:
+  - id: occupancySensor
+    version: 1
+  - id: concertmirror08464.fp4ZoneSense
+    version: 1
+  - id: concertmirror08464.fp4ZoneTimeout
+    version: 1
+  - id: concertmirror08464.fp4ZoneCount
+    version: 1
+  - id: concertmirror08464.fp4Movement
+    version: 1
+  - id: concertmirror08464.fp4ZoneId
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: MotionSensor
+- id: epSix
+  label: 센서 영역 채널 EP6
+  capabilities:
+  - id: occupancySensor
+    version: 1
+  - id: concertmirror08464.fp4ZoneSense
+    version: 1
+  - id: concertmirror08464.fp4ZoneTimeout
+    version: 1
+  - id: concertmirror08464.fp4ZoneCount
+    version: 1
+  - id: concertmirror08464.fp4Movement
+    version: 1
+  - id: concertmirror08464.fp4ZoneId
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: MotionSensor
+- id: epSeven
+  label: 센서 영역 채널 EP7
+  capabilities:
+  - id: occupancySensor
+    version: 1
+  - id: concertmirror08464.fp4ZoneSense
+    version: 1
+  - id: concertmirror08464.fp4ZoneTimeout
+    version: 1
+  - id: concertmirror08464.fp4ZoneCount
+    version: 1
+  - id: concertmirror08464.fp4Movement
+    version: 1
+  - id: concertmirror08464.fp4ZoneId
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: MotionSensor
+- id: epEight
+  label: 센서 영역 채널 EP8
+  capabilities:
+  - id: occupancySensor
+    version: 1
+  - id: concertmirror08464.fp4ZoneSense
+    version: 1
+  - id: concertmirror08464.fp4ZoneTimeout
+    version: 1
+  - id: concertmirror08464.fp4ZoneCount
+    version: 1
+  - id: concertmirror08464.fp4Movement
+    version: 1
+  - id: concertmirror08464.fp4ZoneId
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: MotionSensor
+- id: epNine
+  label: 센서 영역 채널 EP9
+  capabilities:
+  - id: occupancySensor
+    version: 1
+  - id: concertmirror08464.fp4ZoneSense
+    version: 1
+  - id: concertmirror08464.fp4ZoneTimeout
+    version: 1
+  - id: concertmirror08464.fp4ZoneCount
+    version: 1
+  - id: concertmirror08464.fp4Movement
+    version: 1
+  - id: concertmirror08464.fp4ZoneId
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: MotionSensor
+- id: epTen
+  label: 센서 영역 채널 EP10
+  capabilities:
+  - id: occupancySensor
+    version: 1
+  - id: concertmirror08464.fp4ZoneSense
+    version: 1
+  - id: concertmirror08464.fp4ZoneTimeout
+    version: 1
+  - id: concertmirror08464.fp4ZoneCount
+    version: 1
+  - id: concertmirror08464.fp4Movement
+    version: 1
+  - id: concertmirror08464.fp4ZoneId
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: MotionSensor

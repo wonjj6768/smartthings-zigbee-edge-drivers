@@ -1,0 +1,295 @@
+name: plugs-third-reality-dual
+components:
+  - id: main
+    label: Outlet One
+    capabilities:
+      - id: switch
+        version: 1
+      - id: powerMeter
+        version: 1
+      - id: currentMeasurement
+        version: 1
+      - id: voltageMeasurement
+        version: 1
+      - id: energyMeter
+        version: 1
+      - id: concertmirror08464.thirdDualPowerOnOne
+        version: 1
+      - id: concertmirror08464.thirdDualEnergyResetOne
+        version: 1
+      - id: concertmirror08464.thirdDualMeteringOnlyOne
+        version: 1
+      - id: concertmirror08464.thirdDualCountdownOffOne
+        version: 1
+      - id: concertmirror08464.thirdDualCountdownOnOne
+        version: 1
+      - id: concertmirror08464.thirdDualFrequencyOne
+        version: 1
+      - id: concertmirror08464.thirdDualPowerFactorOne
+        version: 1
+      - id: concertmirror08464.thirdDualLedBrightness
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: SmartPlug
+  - id: switch2
+    label: Outlet Two
+    capabilities:
+      - id: switch
+        version: 1
+      - id: powerMeter
+        version: 1
+      - id: currentMeasurement
+        version: 1
+      - id: voltageMeasurement
+        version: 1
+      - id: energyMeter
+        version: 1
+      - id: concertmirror08464.thirdDualPowerOnTwo
+        version: 1
+      - id: concertmirror08464.thirdDualEnergyResetTwo
+        version: 1
+      - id: concertmirror08464.thirdDualMeteringOnlyTwo
+        version: 1
+      - id: concertmirror08464.thirdDualCountdownOffTwo
+        version: 1
+      - id: concertmirror08464.thirdDualCountdownOnTwo
+        version: 1
+      - id: concertmirror08464.thirdDualFrequencyTwo
+        version: 1
+      - id: concertmirror08464.thirdDualPowerFactorTwo
+        version: 1
+    categories:
+      - name: SmartPlug
+deviceConfig:
+  dashboard:
+    states:
+      - component: main
+        capability: switch
+        version: 1
+        group: main
+        composite: true
+      - component: switch2
+        capability: switch
+        version: 1
+        group: switch2
+        composite: true
+    actions:
+      - component: main
+        capability: switch
+        version: 1
+        group: main
+        values:
+          - command: 'on'
+          - command: 'off'
+      - component: switch2
+        capability: switch
+        version: 1
+        group: switch2
+        values:
+          - command: 'on'
+          - command: 'off'
+    basicPlus: []
+  detailView:
+    - component: main
+      capability: switch
+      version: 1
+    - component: main
+      capability: powerMeter
+      version: 1
+    - component: main
+      capability: currentMeasurement
+      version: 1
+    - component: main
+      capability: voltageMeasurement
+      version: 1
+    - component: main
+      capability: energyMeter
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdDualPowerOnOne
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdDualEnergyResetOne
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdDualMeteringOnlyOne
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdDualCountdownOffOne
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdDualCountdownOnOne
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdDualFrequencyOne
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdDualPowerFactorOne
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdDualLedBrightness
+      version: 1
+    - component: main
+      capability: refresh
+      version: 1
+    - component: switch2
+      capability: switch
+      version: 1
+    - component: switch2
+      capability: powerMeter
+      version: 1
+    - component: switch2
+      capability: currentMeasurement
+      version: 1
+    - component: switch2
+      capability: voltageMeasurement
+      version: 1
+    - component: switch2
+      capability: energyMeter
+      version: 1
+    - component: switch2
+      capability: concertmirror08464.thirdDualPowerOnTwo
+      version: 1
+    - component: switch2
+      capability: concertmirror08464.thirdDualEnergyResetTwo
+      version: 1
+    - component: switch2
+      capability: concertmirror08464.thirdDualMeteringOnlyTwo
+      version: 1
+    - component: switch2
+      capability: concertmirror08464.thirdDualCountdownOffTwo
+      version: 1
+    - component: switch2
+      capability: concertmirror08464.thirdDualCountdownOnTwo
+      version: 1
+    - component: switch2
+      capability: concertmirror08464.thirdDualFrequencyTwo
+      version: 1
+    - component: switch2
+      capability: concertmirror08464.thirdDualPowerFactorTwo
+      version: 1
+  automation:
+    conditions:
+      - component: main
+        capability: switch
+        version: 1
+      - component: main
+        capability: powerMeter
+        version: 1
+      - component: main
+        capability: currentMeasurement
+        version: 1
+      - component: main
+        capability: voltageMeasurement
+        version: 1
+      - component: main
+        capability: energyMeter
+        version: 1
+      - component: main
+        capability: concertmirror08464.thirdDualPowerOnOne
+        version: 1
+      - component: main
+        capability: concertmirror08464.thirdDualEnergyResetOne
+        version: 1
+      - component: main
+        capability: concertmirror08464.thirdDualMeteringOnlyOne
+        version: 1
+      - component: main
+        capability: concertmirror08464.thirdDualCountdownOffOne
+        version: 1
+      - component: main
+        capability: concertmirror08464.thirdDualCountdownOnOne
+        version: 1
+      - component: main
+        capability: concertmirror08464.thirdDualFrequencyOne
+        version: 1
+      - component: main
+        capability: concertmirror08464.thirdDualPowerFactorOne
+        version: 1
+      - component: main
+        capability: concertmirror08464.thirdDualLedBrightness
+        version: 1
+      - component: switch2
+        capability: switch
+        version: 1
+      - component: switch2
+        capability: powerMeter
+        version: 1
+      - component: switch2
+        capability: currentMeasurement
+        version: 1
+      - component: switch2
+        capability: voltageMeasurement
+        version: 1
+      - component: switch2
+        capability: energyMeter
+        version: 1
+      - component: switch2
+        capability: concertmirror08464.thirdDualPowerOnTwo
+        version: 1
+      - component: switch2
+        capability: concertmirror08464.thirdDualEnergyResetTwo
+        version: 1
+      - component: switch2
+        capability: concertmirror08464.thirdDualMeteringOnlyTwo
+        version: 1
+      - component: switch2
+        capability: concertmirror08464.thirdDualCountdownOffTwo
+        version: 1
+      - component: switch2
+        capability: concertmirror08464.thirdDualCountdownOnTwo
+        version: 1
+      - component: switch2
+        capability: concertmirror08464.thirdDualFrequencyTwo
+        version: 1
+      - component: switch2
+        capability: concertmirror08464.thirdDualPowerFactorTwo
+        version: 1
+    actions:
+      - component: main
+        capability: switch
+        version: 1
+      - component: main
+        capability: concertmirror08464.thirdDualPowerOnOne
+        version: 1
+      - component: main
+        capability: concertmirror08464.thirdDualEnergyResetOne
+        version: 1
+      - component: main
+        capability: concertmirror08464.thirdDualMeteringOnlyOne
+        version: 1
+      - component: main
+        capability: concertmirror08464.thirdDualCountdownOffOne
+        version: 1
+      - component: main
+        capability: concertmirror08464.thirdDualCountdownOnOne
+        version: 1
+      - component: main
+        capability: concertmirror08464.thirdDualLedBrightness
+        version: 1
+      - component: switch2
+        capability: switch
+        version: 1
+      - component: switch2
+        capability: concertmirror08464.thirdDualPowerOnTwo
+        version: 1
+      - component: switch2
+        capability: concertmirror08464.thirdDualEnergyResetTwo
+        version: 1
+      - component: switch2
+        capability: concertmirror08464.thirdDualMeteringOnlyTwo
+        version: 1
+      - component: switch2
+        capability: concertmirror08464.thirdDualCountdownOffTwo
+        version: 1
+      - component: switch2
+        capability: concertmirror08464.thirdDualCountdownOnTwo
+        version: 1
+      - component: main
+        capability: energyMeter
+        version: 1
+      - component: switch2
+        capability: energyMeter
+        version: 1

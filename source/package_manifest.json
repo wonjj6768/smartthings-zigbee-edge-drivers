@@ -46,6 +46,10 @@
         {
           "module": "contracts.families.zcl.plugs.third_reality_gen3",
           "id": "zcl.plugs.third_reality_gen3"
+        },
+        {
+          "module": "contracts.families.zcl.plugs.third_reality_dual",
+          "id": "zcl.plugs.third_reality_dual"
         }
       ]
     },
@@ -1089,6 +1093,42 @@
         {
           "module": "contracts.families.zcl.sensors.sonoff_ul",
           "id": "zcl.sensors.sonoff_ul"
+        }
+      ]
+    },
+    {
+      "name": "zcl-sensors-6-wonjj6768",
+      "display_name": "ZCL Sensors 6 wonjj6768",
+      "description": "Aqara FP400 presence and room-zone sensing controls.",
+      "protocol": "zcl",
+      "generic_ids": [],
+      "runtime_features": [],
+      "catalogs": [
+        {
+          "module": "contracts.families.zcl.sensors.aqara_fp400",
+          "id": "zcl.sensors.aqara_fp400"
+        }
+      ]
+    },
+    {
+      "name": "zcl-lights-3-wonjj6768",
+      "display_name": "ZCL Lights 3 wonjj6768",
+      "description": "Aqara T2 strip and downlight and T1 floor lighting controls.",
+      "protocol": "zcl",
+      "generic_ids": [],
+      "runtime_features": [],
+      "catalogs": [
+        {
+          "module": "contracts.families.zcl.lights.aqara_t2_strip_6212",
+          "id": "zcl.lights.aqara_t2_strip_6212"
+        },
+        {
+          "module": "contracts.families.zcl.lights.aqara_t2_downlight_6213",
+          "id": "zcl.lights.aqara_t2_downlight_6213"
+        },
+        {
+          "module": "contracts.families.zcl.lights.aqara_t1_floor_6207",
+          "id": "zcl.lights.aqara_t1_floor_6207"
         }
       ]
     }

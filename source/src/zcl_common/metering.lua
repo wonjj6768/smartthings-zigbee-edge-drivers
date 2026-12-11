@@ -613,6 +613,38 @@ local function load_metering(zcl)
     end
   end
 
+  local function valid_scaler_source(cluster_id, attribute_id, raw_value, attribute_info)
+    local datatype = type(raw_value) == TYPE_TABLE and raw_value.ID or nil
+    if type(attribute_info) == TYPE_TABLE then
+      if attribute_info.mfg_code ~= nil then return false end
+      if attribute_info.zb_rx ~= nil then
+        local body = attribute_info.zb_rx.body
+        local header = body and body.zcl_header
+        local frame = header and header.frame_ctrl
+        if frame == nil or type(frame.is_mfg_specific_set) ~= TYPE_FUNCTION or frame:is_mfg_specific_set()
+            or type(frame.get_frame_type) ~= TYPE_FUNCTION or frame:get_frame_type() ~= 0 then return false end
+        local command = header.cmd and header.cmd.value
+        if command ~= 0x01 and command ~= 0x0A then return false end
+        datatype = nil
+        -- SDK augmentation can replace the scalar metatable; retain the original record's wire type/status.
+        for _, record in ipairs(body.zcl_body and body.zcl_body.attr_records or {}) do
+          if record.attr_id.value == attribute_id then
+            local status = record.status and record.status.value
+            if (command == 0x01 and status ~= 0) or (status ~= nil and status ~= 0) then return false end
+            datatype = record.data_type and record.data_type.value
+            break
+          end
+        end
+        if datatype == nil then return false end
+      end
+    end
+    -- Trusted numeric calls have no wire carrier (including existing source-only callers).
+    if datatype == nil then return true end
+    -- ZHC defines UInt24; API16 defines Int24 for SimpleMetering. Preserve both evidenced 24-bit contracts.
+    if cluster_id == 0x0702 then return datatype == 0x22 or datatype == 0x2A end
+    return datatype == 0x21
+  end
+
   function zcl.handle_internal_attribute(device, cluster_id, attribute_id, raw_value, attribute_info)
     ensure_metering_specs()
 
@@ -622,6 +654,7 @@ local function load_metering(zcl)
     for _, spec in pairs(metering_specs) do
       if spec ~= nil and cluster_id == spec.cluster_id then
         if attribute_id == spec.multiplier_attribute_id then
+          if not valid_scaler_source(cluster_id, attribute_id, raw_value, attribute_info) then return false end
           local applied = set_scaler(device, spec, "multiplier", raw_value, endpoint)
           if applied then
             note_scaler_pair_report(device, spec, "multiplier", endpoint, zcl_clusters)
@@ -630,6 +663,7 @@ local function load_metering(zcl)
         end
 
         if attribute_id == spec.divisor_attribute_id then
+          if not valid_scaler_source(cluster_id, attribute_id, raw_value, attribute_info) then return false end
           local applied = set_scaler(device, spec, "divisor", raw_value, endpoint)
           if applied then
             note_scaler_pair_report(device, spec, "divisor", endpoint, zcl_clusters)

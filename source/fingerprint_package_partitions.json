@@ -507,6 +507,18 @@
       "newOwner": "zcl-thermostat-wonjj6768"
     },
     {
+      "catalogId": "zcl.thermostats.aqara_w600",
+      "catalogModule": "contracts.families.zcl.thermostats.aqara_w600",
+      "oldOwner": "zcl-thermostat-wonjj6768",
+      "newOwner": "zcl-thermostat-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.lights.philips_recent",
+      "catalogModule": "contracts.families.zcl.lights.philips_recent",
+      "oldOwner": "zcl-lights-2-wonjj6768",
+      "newOwner": "zcl-lights-2-wonjj6768"
+    },
+    {
       "catalogId": "zcl.sensors.sonoff_ul",
       "catalogModule": "contracts.families.zcl.sensors.sonoff_ul",
       "oldOwner": "zcl-sensors-5-wonjj6768",
@@ -2074,6 +2086,17 @@
       "catalogModule": "contracts.families.ef00.presence.general_2",
       "profile": "safety-presence-zg204zv-illuminance-temp-humidity-battery",
       "auditEvidence": "analysis/issues40_41_49_55_57_20261126.md#issue49-exact-identities"
+    },
+    {
+      "manufacturer": "_TZE284_stvgmdjz",
+      "manufacturerUtf8Hex": "5f545a453238345f737476676d646a7a",
+      "model": "TS0601",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-switch-2-wonjj6768",
+      "catalogId": "ef00.switch.star_feather",
+      "catalogModule": "contracts.families.ef00.switch_star_feather",
+      "profile": "switches-moes-sfl02-z1",
+      "auditEvidence": "analysis/recent_2025_2026_20261211.md#moes-fingerprint-only-audit"
     }
   ],
   "approvedNewFamilyExacts": [
@@ -2148,6 +2171,138 @@
       "baseProfile": "safety-tuya-ts0210-ef00",
       "auditEvidence": "analysis/issues40_41_49_55_57_20261126.md",
       "profile": "rpt-txh"
+    },
+    {
+      "manufacturer": "Third Reality, Inc",
+      "model": "3RSP02064Z",
+      "manufacturerUtf8Hex": "5468697264205265616c6974792c20496e63",
+      "modelUtf8Hex": "3352535030323036345a",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs.third_reality_gen3",
+      "catalogModule": "contracts.families.zcl.plugs.third_reality_gen3",
+      "baseProfile": "plugs-third-reality-gen3",
+      "auditEvidence": "analysis/recent_2025_2026_20261211.md",
+      "profile": "rpt-zvr"
+    },
+    {
+      "manufacturer": "Third Reality, Inc",
+      "model": "3RSPU01080Z",
+      "manufacturerUtf8Hex": "5468697264205265616c6974792c20496e63",
+      "modelUtf8Hex": "335253505530313038305a",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs.third_reality_gen3",
+      "catalogModule": "contracts.families.zcl.plugs.third_reality_gen3",
+      "baseProfile": "plugs-third-reality-gen3",
+      "auditEvidence": "analysis/recent_2025_2026_20261211.md",
+      "profile": "rpt-zvr"
+    },
+    {
+      "manufacturer": "Third Reality, Inc",
+      "model": "3RSPE02065Z",
+      "manufacturerUtf8Hex": "5468697264205265616c6974792c20496e63",
+      "modelUtf8Hex": "335253504530323036355a",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs.third_reality_gen3",
+      "catalogModule": "contracts.families.zcl.plugs.third_reality_gen3",
+      "baseProfile": "plugs-third-reality-gen3",
+      "auditEvidence": "analysis/recent_2025_2026_20261211.md",
+      "profile": "rpt-zvr"
+    },
+    {
+      "manufacturer": "Third Reality, Inc",
+      "model": "3RSP0186Z",
+      "manufacturerUtf8Hex": "5468697264205265616c6974792c20496e63",
+      "modelUtf8Hex": "33525350303138365a",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs.third_reality_gen3",
+      "catalogModule": "contracts.families.zcl.plugs.third_reality_gen3",
+      "baseProfile": "plugs-third-reality-gen3",
+      "auditEvidence": "analysis/recent_2025_2026_20261211.md",
+      "profile": "rpt-zvr"
+    },
+    {
+      "manufacturer": "Third Reality, Inc",
+      "model": "3RSPJ0187Z",
+      "manufacturerUtf8Hex": "5468697264205265616c6974792c20496e63",
+      "modelUtf8Hex": "335253504a303138375a",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs.third_reality_gen3",
+      "catalogModule": "contracts.families.zcl.plugs.third_reality_gen3",
+      "baseProfile": "plugs-third-reality-gen3",
+      "auditEvidence": "analysis/recent_2025_2026_20261211.md",
+      "profile": "rpt-zvr"
+    },
+    {
+      "manufacturer": "Aqara",
+      "model": "lumi.airrtc.aeu005",
+      "manufacturerUtf8Hex": "4171617261",
+      "modelUtf8Hex": "6c756d692e6169727274632e616575303035",
+      "owner": "zcl-thermostat-wonjj6768",
+      "catalogId": "zcl.thermostats.aqara_w600",
+      "catalogModule": "contracts.families.zcl.thermostats.aqara_w600",
+      "baseProfile": "thermostats-aqara-w600",
+      "auditEvidence": "analysis/recent_2025_2026_20261211.md",
+      "profile": "rpt-lawn"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "model": "LCA016",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "modelUtf8Hex": "4c4341303136",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_recent",
+      "catalogModule": "contracts.families.zcl.lights.philips_recent",
+      "baseProfile": "lights-philips-recent-essential",
+      "auditEvidence": "analysis/recent_2025_2026_20261211.md",
+      "profile": "lights-philips-recent-essential"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "model": "LCA017",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "modelUtf8Hex": "4c4341303137",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_recent",
+      "catalogModule": "contracts.families.zcl.lights.philips_recent",
+      "baseProfile": "lights-philips-recent-essential",
+      "auditEvidence": "analysis/recent_2025_2026_20261211.md",
+      "profile": "lights-philips-recent-essential"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "model": "LCG008",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "modelUtf8Hex": "4c4347303038",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_recent",
+      "catalogModule": "contracts.families.zcl.lights.philips_recent",
+      "baseProfile": "lights-philips-recent-essential",
+      "auditEvidence": "analysis/recent_2025_2026_20261211.md",
+      "profile": "lights-philips-recent-essential"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "model": "929004294901",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "modelUtf8Hex": "393239303034323934393031",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_recent",
+      "catalogModule": "contracts.families.zcl.lights.philips_recent",
+      "baseProfile": "lights-philips-recent-essential",
+      "auditEvidence": "analysis/recent_2025_2026_20261211.md",
+      "profile": "lights-philips-recent-essential"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "model": "929004294903",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "modelUtf8Hex": "393239303034323934393033",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_recent",
+      "catalogModule": "contracts.families.zcl.lights.philips_recent",
+      "baseProfile": "lights-philips-recent-essential",
+      "auditEvidence": "analysis/recent_2025_2026_20261211.md",
+      "profile": "lights-philips-recent-essential"
     }
   ],
   "approvedFailClosedExacts": [],
@@ -3008,6 +3163,10 @@
         {
           "module": "contracts.families.zcl.lights.philips_flux",
           "id": "zcl.lights.philips_flux"
+        },
+        {
+          "module": "contracts.families.zcl.lights.philips_recent",
+          "id": "zcl.lights.philips_recent"
         }
       ],
       "exactCount": 42,
@@ -3523,6 +3682,15 @@
               "catalogModule": "contracts.families.zcl.lights.philips_flux"
             }
           ]
+        },
+        {
+          "catalogId": "zcl.lights.philips_recent",
+          "catalogModule": "contracts.families.zcl.lights.philips_recent",
+          "oldOwner": "zcl-lights-2-wonjj6768",
+          "newOwner": "zcl-lights-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
         }
       ]
     },
@@ -8018,6 +8186,10 @@
         {
           "id": "zcl.thermostats.nodon_irb",
           "module": "contracts.families.zcl.thermostats.nodon_irb"
+        },
+        {
+          "module": "contracts.families.zcl.thermostats.aqara_w600",
+          "id": "zcl.thermostats.aqara_w600"
         }
       ],
       "exactCount": 10,
@@ -8211,6 +8383,15 @@
               "catalogModule": "contracts.families.zcl.thermostats.nodon_irb"
             }
           ]
+        },
+        {
+          "catalogId": "zcl.thermostats.aqara_w600",
+          "catalogModule": "contracts.families.zcl.thermostats.aqara_w600",
+          "oldOwner": "zcl-thermostat-wonjj6768",
+          "newOwner": "zcl-thermostat-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
         }
       ]
     },
@@ -15300,13 +15481,13 @@
     "legacyExactCount": 3280,
     "legacyOwnerChangeCount": 0,
     "newPackageCount": 28,
-    "newCatalogCount": 116,
+    "newCatalogCount": 118,
     "newExactCount": 992,
-    "fingerprintOnlyAliasCount": 125,
-    "newFamilyExactCount": 6,
+    "fingerprintOnlyAliasCount": 126,
+    "newFamilyExactCount": 17,
     "failClosedExactCount": 0,
     "restoredLegacyExactCount": 5,
-    "runtimeExactCount": 4398,
+    "runtimeExactCount": 4410,
     "movedCatalogCount": 62,
     "movedExactCount": 540,
     "historicalPartitionCount": 17

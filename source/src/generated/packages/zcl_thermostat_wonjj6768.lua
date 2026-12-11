@@ -54,4 +54,9 @@ for _, entry in ipairs(registrations(catalog_8, "zcl.thermostats.nodon_irb", "co
   entries[#entries + 1] = entry
 end
 
+local catalog_9 = require "contracts.families.zcl.thermostats.aqara_w600"
+for _, entry in ipairs(registrations(catalog_9, "zcl.thermostats.aqara_w600", "contracts.families.zcl.thermostats.aqara_w600")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

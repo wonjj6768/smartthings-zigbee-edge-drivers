@@ -15878,6 +15878,346 @@
       ]
     },
     {
+      "baseProfile": "plugs-third-reality-gen3",
+      "capabilities": [
+        "concertmirror08464.zclSwitchReportMin",
+        "concertmirror08464.zclSwitchReportMax",
+        "concertmirror08464.zclPowerReportMin",
+        "concertmirror08464.zclPowerReportMax",
+        "concertmirror08464.zclPowerReportChange29",
+        "concertmirror08464.zclCurrentReportMin",
+        "concertmirror08464.zclCurrentReportMax",
+        "concertmirror08464.zclCurrentReportChange21",
+        "concertmirror08464.zclVoltageReportMin",
+        "concertmirror08464.zclVoltageReportMax",
+        "concertmirror08464.zclVoltageReportChange21",
+        "concertmirror08464.zclEnergyReportMin",
+        "concertmirror08464.zclEnergyReportMax",
+        "concertmirror08464.zclEnergyReportChange25",
+        "concertmirror08464.zclFrequencyReportMin",
+        "concertmirror08464.zclFrequencyReportMax",
+        "concertmirror08464.zclFrequencyReportChange21"
+      ],
+      "contracts": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "change": 1,
+          "cluster": 6,
+          "component": "nil",
+          "control": "zr000600001",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "maximum": 65000,
+          "minimum": 0,
+          "name": "switch",
+          "type": 16
+        },
+        {
+          "attribute": 1291,
+          "attribute_name": "ActivePower",
+          "byte_length": 2,
+          "change": 1,
+          "cluster": 2820,
+          "component": "nil",
+          "control": "zr0b04050b1",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 2,
+          "item": "Power",
+          "kind": "power",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "power",
+          "physical": 5,
+          "scale": 1,
+          "type": 41
+        },
+        {
+          "attribute": 1288,
+          "attribute_name": "RMSCurrent",
+          "byte_length": 2,
+          "change": 1,
+          "cluster": 2820,
+          "component": "nil",
+          "control": "zr0b0405081",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 3,
+          "item": "Current",
+          "kind": "current",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "current",
+          "physical": 0.05,
+          "scale": 1,
+          "type": 33
+        },
+        {
+          "attribute": 1285,
+          "attribute_name": "RMSVoltage",
+          "byte_length": 2,
+          "change": 1,
+          "cluster": 2820,
+          "component": "nil",
+          "control": "zr0b0405051",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 4,
+          "item": "Voltage",
+          "kind": "voltage",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "voltage",
+          "physical": 5,
+          "scale": 1,
+          "type": 33
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "CurrentSummationDelivered",
+          "byte_length": 6,
+          "cluster": 1794,
+          "component": "nil",
+          "control": "zr070200001",
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 5,
+          "item": "Energy",
+          "kind": "energy",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "energy",
+          "physical": 0.1,
+          "scale": 1,
+          "type": 37
+        },
+        {
+          "attribute": 768,
+          "attribute_name": "ACFrequency",
+          "byte_length": 2,
+          "cluster": 2820,
+          "component": "nil",
+          "control": "zr0b0403001",
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 6,
+          "item": "Frequency",
+          "kind": "frequency",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "third_reality_gen3_ac_frequency",
+          "physical": 1,
+          "scale": 1,
+          "type": 33
+        },
+        {
+          "attribute": 1296,
+          "attribute_name": "PowerFactor",
+          "byte_length": 1,
+          "change": 10,
+          "cluster": 2820,
+          "component": "nil",
+          "discrete": false,
+          "endpoint": 1,
+          "index": 7,
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "third_reality_gen3_power_factor",
+          "type": 40
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "change": 1,
+          "cluster": 6,
+          "component": "nil",
+          "control": "zr000600001",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "maximum": 65000,
+          "minimum": 0,
+          "name": "switch",
+          "type": 16
+        },
+        {
+          "attribute": 1291,
+          "attribute_name": "ActivePower",
+          "byte_length": 2,
+          "change": 1,
+          "cluster": 2820,
+          "component": "nil",
+          "control": "zr0b04050b1",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 2,
+          "item": "Power",
+          "kind": "power",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "power",
+          "physical": 5,
+          "scale": 1,
+          "type": 41
+        },
+        {
+          "attribute": 1288,
+          "attribute_name": "RMSCurrent",
+          "byte_length": 2,
+          "change": 1,
+          "cluster": 2820,
+          "component": "nil",
+          "control": "zr0b0405081",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 3,
+          "item": "Current",
+          "kind": "current",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "current",
+          "physical": 0.05,
+          "scale": 1,
+          "type": 33
+        },
+        {
+          "attribute": 1285,
+          "attribute_name": "RMSVoltage",
+          "byte_length": 2,
+          "change": 1,
+          "cluster": 2820,
+          "component": "nil",
+          "control": "zr0b0405051",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 4,
+          "item": "Voltage",
+          "kind": "voltage",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "voltage",
+          "physical": 5,
+          "scale": 1,
+          "type": 33
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "CurrentSummationDelivered",
+          "byte_length": 6,
+          "cluster": 1794,
+          "component": "nil",
+          "control": "zr070200001",
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 5,
+          "item": "Energy",
+          "kind": "energy",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "energy",
+          "physical": 0.1,
+          "scale": 1,
+          "type": 37
+        },
+        {
+          "attribute": 768,
+          "attribute_name": "ACFrequency",
+          "byte_length": 2,
+          "cluster": 2820,
+          "component": "nil",
+          "control": "zr0b0403001",
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 6,
+          "item": "Frequency",
+          "kind": "frequency",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "third_reality_gen3_ac_frequency",
+          "physical": 1,
+          "scale": 1,
+          "type": 33
+        }
+      ],
+      "identity": "contracts.families.zcl.plugs.third_reality_gen3:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "z3rspVrtj",
+      "profile": "rpt-zvr",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "Third Reality, Inc",
+              "model": "3RSP02064Z"
+            },
+            {
+              "manufacturer": "Third Reality, Inc",
+              "model": "3RSPU01080Z"
+            },
+            {
+              "manufacturer": "Third Reality, Inc",
+              "model": "3RSPE02065Z"
+            },
+            {
+              "manufacturer": "Third Reality, Inc",
+              "model": "3RSP0186Z"
+            },
+            {
+              "manufacturer": "Third Reality, Inc",
+              "model": "3RSPJ0187Z"
+            }
+          ],
+          "origin": {
+            "line": 143,
+            "source": "contracts/families/zcl/plugs/third_reality_gen3.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.plugs.third_reality_gen3"
+          }
+        }
+      ]
+    },
+    {
       "baseProfile": "lights-dimmer",
       "capabilities": [
         "concertmirror08464.zclSwitchReportMin",
@@ -80896,6 +81236,112 @@
       ]
     },
     {
+      "baseProfile": "thermostats-aqara-w600",
+      "capabilities": [
+        "concertmirror08464.zclLocalTempReportMin",
+        "concertmirror08464.zclLocalTempReportMax",
+        "concertmirror08464.zclLocalTempReportChange29",
+        "concertmirror08464.zclHeatSetReportMin",
+        "concertmirror08464.zclHeatSetReportMax",
+        "concertmirror08464.zclHeatSetReportChange29"
+      ],
+      "contracts": [
+        {
+          "attribute": 0,
+          "attribute_name": "LocalTemperature",
+          "byte_length": 2,
+          "cluster": 513,
+          "component": "nil",
+          "control": "zr020100001",
+          "default_change": 10,
+          "default_maximum": 3600,
+          "default_minimum": 0,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 1,
+          "item": "LocalTemp",
+          "name": "local_temperature",
+          "type": 41
+        },
+        {
+          "attribute": 18,
+          "attribute_name": "OccupiedHeatingSetpoint",
+          "byte_length": 2,
+          "cluster": 513,
+          "component": "nil",
+          "control": "zr020100121",
+          "default_change": 10,
+          "default_maximum": 3600,
+          "default_minimum": 0,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 3,
+          "item": "HeatSet",
+          "name": "observed_heating_setpoint",
+          "type": 41
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 0,
+          "attribute_name": "LocalTemperature",
+          "byte_length": 2,
+          "cluster": 513,
+          "component": "nil",
+          "control": "zr020100001",
+          "default_change": 10,
+          "default_maximum": 3600,
+          "default_minimum": 0,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 1,
+          "item": "LocalTemp",
+          "name": "local_temperature",
+          "type": 41
+        },
+        {
+          "attribute": 18,
+          "attribute_name": "OccupiedHeatingSetpoint",
+          "byte_length": 2,
+          "cluster": 513,
+          "component": "nil",
+          "control": "zr020100121",
+          "default_change": 10,
+          "default_maximum": 3600,
+          "default_minimum": 0,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 3,
+          "item": "HeatSet",
+          "name": "observed_heating_setpoint",
+          "type": 41
+        }
+      ],
+      "identity": "contracts.families.zcl.thermostats.aqara_w600:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "lumiaAwnt",
+      "profile": "rpt-lawn",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "Aqara",
+              "model": "lumi.airrtc.aeu005"
+            }
+          ],
+          "origin": {
+            "line": 257,
+            "source": "contracts/families/zcl/thermostats/aqara_w600.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.thermostats.aqara_w600"
+          }
+        }
+      ]
+    },
+    {
       "baseProfile": "covers-wave10-moes-adcbzi01",
       "capabilities": [
         "concertmirror08464.zclPositionReportMin",
@@ -100117,6 +100563,14 @@
     {
       "fingerprint": {
         "manufacturer": "Aqara",
+        "model": "lumi.airrtc.aeu005"
+      },
+      "oldProfile": "thermostats-aqara-w600",
+      "profile": "rpt-lawn"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "Aqara",
         "model": "lumi.curtain.acn04"
       },
       "oldProfile": "covers-cover",
@@ -109997,6 +110451,14 @@
     {
       "fingerprint": {
         "manufacturer": "Third Reality, Inc",
+        "model": "3RSP0186Z"
+      },
+      "oldProfile": "plugs-third-reality-gen3",
+      "profile": "rpt-zvr"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "Third Reality, Inc",
         "model": "3RSP019BZ"
       },
       "oldProfile": "plugs-switch",
@@ -110013,10 +110475,42 @@
     {
       "fingerprint": {
         "manufacturer": "Third Reality, Inc",
+        "model": "3RSP02064Z"
+      },
+      "oldProfile": "plugs-third-reality-gen3",
+      "profile": "rpt-zvr"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "Third Reality, Inc",
         "model": "3RSPE01044BZ"
       },
       "oldProfile": "plugs-switch-power-energy-voltage-current",
       "profile": "rpt-tcb"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "Third Reality, Inc",
+        "model": "3RSPE02065Z"
+      },
+      "oldProfile": "plugs-third-reality-gen3",
+      "profile": "rpt-zvr"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "Third Reality, Inc",
+        "model": "3RSPJ0187Z"
+      },
+      "oldProfile": "plugs-third-reality-gen3",
+      "profile": "rpt-zvr"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "Third Reality, Inc",
+        "model": "3RSPU01080Z"
+      },
+      "oldProfile": "plugs-third-reality-gen3",
+      "profile": "rpt-zvr"
     },
     {
       "fingerprint": {

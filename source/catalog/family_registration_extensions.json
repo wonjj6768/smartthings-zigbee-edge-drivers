@@ -2638,6 +2638,156 @@
       },
       "converterDeclarations": 0,
       "dynamicEventMemberSha256": "4a5aff32adaf53a338b7d65961a4c8fac082ada5717eadc9630296c748a1cc0c"
+    },
+    "contracts.families.zcl.plugs.third_reality_gen3": {
+      "id": "zcl.plugs.third_reality_gen3",
+      "sourceRelativeToSrc": "contracts/families/zcl/plugs/third_reality_gen3.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "capabilities.events.all",
+        "contracts.helpers.family",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "log"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "log"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "st.zigbee.data_types": [
+          "data_types"
+        ],
+        "st.zigbee.cluster_base": [
+          "cluster_base"
+        ],
+        "log": [
+          "log"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "217fe74b7c8337421d683673a53da20a4800a07923a00a4950587baf75c936f7"
+    },
+    "contracts.families.zcl.thermostats.aqara_w600": {
+      "id": "zcl.thermostats.aqara_w600",
+      "sourceRelativeToSrc": "contracts/families/zcl/thermostats/aqara_w600.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "contracts.helpers.aqara_w600",
+        "contracts.helpers.aqara_w600_codec",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "contracts.helpers.family": [
+          "helpers"
+        ],
+        "contracts.helpers.aqara_w600": [
+          "runtime"
+        ],
+        "contracts.helpers.aqara_w600_codec": [
+          "codec"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "st.zigbee.cluster_base": [
+          "base"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/aqara_w600.lua",
+        "contracts/helpers/aqara_w600_codec.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "9a9eed11057ac9ec712cc6c0a965562b0fa3d5acfbb3bc38fdf6ba85cc17b290"
+    },
+    "contracts.families.zcl.lights.philips_recent": {
+      "id": "zcl.lights.philips_recent",
+      "sourceRelativeToSrc": "contracts/families/zcl/lights/philips_recent.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "capabilities.events.all",
+        "contracts.helpers.family",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.json",
+        "st.utils.safe_xy_to_hsv",
+        "log",
+        "st.zigbee.cluster_base"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.json",
+        "st.utils.safe_xy_to_hsv",
+        "log",
+        "st.zigbee.cluster_base"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "contracts.helpers.family": [
+          "device_helpers"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "data_types"
+        ],
+        "st.json": [
+          "json"
+        ],
+        "st.utils.safe_xy_to_hsv": [
+          "safe_xy_to_hsv"
+        ],
+        "log": [
+          "log"
+        ],
+        "st.zigbee.cluster_base": [
+          "cluster_base"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "73b3574ec989bc77b8ee7ad8adb2ef6330b348a02033959c6b3a4f45276101d4"
     }
   },
   "composers": {}

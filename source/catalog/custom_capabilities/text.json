@@ -2188,5 +2188,53 @@
     false,
     "nordtronic_98426061_action",
     128
+  ],
+  [
+    "aqaraW600WeeklyScheduleSunday",
+    true,
+    "aqara_w600_weekly_schedule_sunday",
+    null
+  ],
+  [
+    "aqaraW600WeeklyScheduleMonday",
+    true,
+    "aqara_w600_weekly_schedule_monday",
+    null
+  ],
+  [
+    "aqaraW600WeeklyScheduleTuesday",
+    true,
+    "aqara_w600_weekly_schedule_tuesday",
+    null
+  ],
+  [
+    "aqaraW600WeeklyScheduleWednesday",
+    true,
+    "aqara_w600_weekly_schedule_wednesday",
+    null
+  ],
+  [
+    "aqaraW600WeeklyScheduleThursday",
+    true,
+    "aqara_w600_weekly_schedule_thursday",
+    null
+  ],
+  [
+    "aqaraW600WeeklyScheduleFriday",
+    true,
+    "aqara_w600_weekly_schedule_friday",
+    null
+  ],
+  [
+    "aqaraW600WeeklyScheduleSaturday",
+    true,
+    "aqara_w600_weekly_schedule_saturday",
+    null
+  ],
+  [
+    "hueEssentialStartupCct",
+    true,
+    "philips_essential_startup_color_temperature",
+    8
   ]
 ]

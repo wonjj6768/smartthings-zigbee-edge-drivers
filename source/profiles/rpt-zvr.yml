@@ -1,0 +1,326 @@
+name: rpt-zvr
+components:
+- id: main
+  capabilities:
+  - id: switch
+    version: 1
+  - id: powerMeter
+    version: 1
+  - id: currentMeasurement
+    version: 1
+  - id: voltageMeasurement
+    version: 1
+  - id: energyMeter
+    version: 1
+  - id: concertmirror08464.thirdPlugGen3Frequency
+    version: 1
+  - id: concertmirror08464.thirdPlugGen3PowerFactor
+    version: 1
+  - id: concertmirror08464.thirdPlugGen3PowerOnBehavior
+    version: 1
+  - id: concertmirror08464.thirdPlugGen3LedBrightness
+    version: 1
+  - id: concertmirror08464.thirdPlugGen3EnergyReset
+    version: 1
+  - id: concertmirror08464.thirdPlugGen3MeteringOnlyMode
+    version: 1
+  - id: concertmirror08464.thirdPlugGen3OverloadProtection
+    version: 1
+  - id: concertmirror08464.thirdPlugGen3CountdownOff
+    version: 1
+  - id: concertmirror08464.thirdPlugGen3CountdownOn
+    version: 1
+  - id: concertmirror08464.thirdPlugGen3PowerRiseThreshold
+    version: 1
+  - id: concertmirror08464.thirdPlugGen3PowerDropThreshold
+    version: 1
+  - id: refresh
+    version: 1
+  - id: concertmirror08464.zclSwitchReportMin
+    version: 1
+  - id: concertmirror08464.zclSwitchReportMax
+    version: 1
+  - id: concertmirror08464.zclPowerReportMin
+    version: 1
+  - id: concertmirror08464.zclPowerReportMax
+    version: 1
+  - id: concertmirror08464.zclPowerReportChange29
+    version: 1
+  - id: concertmirror08464.zclCurrentReportMin
+    version: 1
+  - id: concertmirror08464.zclCurrentReportMax
+    version: 1
+  - id: concertmirror08464.zclCurrentReportChange21
+    version: 1
+  - id: concertmirror08464.zclVoltageReportMin
+    version: 1
+  - id: concertmirror08464.zclVoltageReportMax
+    version: 1
+  - id: concertmirror08464.zclVoltageReportChange21
+    version: 1
+  - id: concertmirror08464.zclEnergyReportMin
+    version: 1
+  - id: concertmirror08464.zclEnergyReportMax
+    version: 1
+  - id: concertmirror08464.zclEnergyReportChange25
+    version: 1
+  - id: concertmirror08464.zclFrequencyReportMin
+    version: 1
+  - id: concertmirror08464.zclFrequencyReportMax
+    version: 1
+  - id: concertmirror08464.zclFrequencyReportChange21
+    version: 1
+  categories:
+  - name: SmartPlug
+deviceConfig:
+  dashboard:
+    states:
+    - component: main
+      capability: switch
+      version: 1
+      group: main
+      composite: true
+    actions:
+    - component: main
+      capability: switch
+      version: 1
+      group: main
+      values:
+      - command: 'on'
+      - command: 'off'
+    basicPlus: []
+  detailView:
+  - component: main
+    capability: switch
+    version: 1
+  - component: main
+    capability: powerMeter
+    version: 1
+  - component: main
+    capability: currentMeasurement
+    version: 1
+  - component: main
+    capability: voltageMeasurement
+    version: 1
+  - component: main
+    capability: energyMeter
+    version: 1
+  - component: main
+    capability: concertmirror08464.thirdPlugGen3Frequency
+    version: 1
+  - component: main
+    capability: concertmirror08464.thirdPlugGen3PowerFactor
+    version: 1
+  - component: main
+    capability: concertmirror08464.thirdPlugGen3PowerOnBehavior
+    version: 1
+  - component: main
+    capability: concertmirror08464.thirdPlugGen3LedBrightness
+    version: 1
+  - component: main
+    capability: concertmirror08464.thirdPlugGen3EnergyReset
+    version: 1
+  - component: main
+    capability: concertmirror08464.thirdPlugGen3MeteringOnlyMode
+    version: 1
+  - component: main
+    capability: concertmirror08464.thirdPlugGen3OverloadProtection
+    version: 1
+  - component: main
+    capability: concertmirror08464.thirdPlugGen3CountdownOff
+    version: 1
+  - component: main
+    capability: concertmirror08464.thirdPlugGen3CountdownOn
+    version: 1
+  - component: main
+    capability: concertmirror08464.thirdPlugGen3PowerRiseThreshold
+    version: 1
+  - component: main
+    capability: concertmirror08464.thirdPlugGen3PowerDropThreshold
+    version: 1
+  - component: main
+    capability: refresh
+    version: 1
+  - component: main
+    capability: concertmirror08464.zclSwitchReportMin
+  - component: main
+    capability: concertmirror08464.zclSwitchReportMax
+  - component: main
+    capability: concertmirror08464.zclPowerReportMin
+  - component: main
+    capability: concertmirror08464.zclPowerReportMax
+  - component: main
+    capability: concertmirror08464.zclPowerReportChange29
+  - component: main
+    capability: concertmirror08464.zclCurrentReportMin
+  - component: main
+    capability: concertmirror08464.zclCurrentReportMax
+  - component: main
+    capability: concertmirror08464.zclCurrentReportChange21
+  - component: main
+    capability: concertmirror08464.zclVoltageReportMin
+  - component: main
+    capability: concertmirror08464.zclVoltageReportMax
+  - component: main
+    capability: concertmirror08464.zclVoltageReportChange21
+  - component: main
+    capability: concertmirror08464.zclEnergyReportMin
+  - component: main
+    capability: concertmirror08464.zclEnergyReportMax
+  - component: main
+    capability: concertmirror08464.zclEnergyReportChange25
+  - component: main
+    capability: concertmirror08464.zclFrequencyReportMin
+  - component: main
+    capability: concertmirror08464.zclFrequencyReportMax
+  - component: main
+    capability: concertmirror08464.zclFrequencyReportChange21
+  automation:
+    conditions:
+    - component: main
+      capability: switch
+      version: 1
+    - component: main
+      capability: powerMeter
+      version: 1
+    - component: main
+      capability: currentMeasurement
+      version: 1
+    - component: main
+      capability: voltageMeasurement
+      version: 1
+    - component: main
+      capability: energyMeter
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3Frequency
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3PowerFactor
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3PowerOnBehavior
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3LedBrightness
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3EnergyReset
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3MeteringOnlyMode
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3OverloadProtection
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3CountdownOff
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3CountdownOn
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3PowerRiseThreshold
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3PowerDropThreshold
+      version: 1
+    - component: main
+      capability: concertmirror08464.zclSwitchReportMin
+    - component: main
+      capability: concertmirror08464.zclSwitchReportMax
+    - component: main
+      capability: concertmirror08464.zclPowerReportMin
+    - component: main
+      capability: concertmirror08464.zclPowerReportMax
+    - component: main
+      capability: concertmirror08464.zclPowerReportChange29
+    - component: main
+      capability: concertmirror08464.zclCurrentReportMin
+    - component: main
+      capability: concertmirror08464.zclCurrentReportMax
+    - component: main
+      capability: concertmirror08464.zclCurrentReportChange21
+    - component: main
+      capability: concertmirror08464.zclVoltageReportMin
+    - component: main
+      capability: concertmirror08464.zclVoltageReportMax
+    - component: main
+      capability: concertmirror08464.zclVoltageReportChange21
+    - component: main
+      capability: concertmirror08464.zclEnergyReportMin
+    - component: main
+      capability: concertmirror08464.zclEnergyReportMax
+    - component: main
+      capability: concertmirror08464.zclEnergyReportChange25
+    - component: main
+      capability: concertmirror08464.zclFrequencyReportMin
+    - component: main
+      capability: concertmirror08464.zclFrequencyReportMax
+    - component: main
+      capability: concertmirror08464.zclFrequencyReportChange21
+    actions:
+    - component: main
+      capability: switch
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3PowerOnBehavior
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3LedBrightness
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3EnergyReset
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3MeteringOnlyMode
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3OverloadProtection
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3CountdownOff
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3CountdownOn
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3PowerRiseThreshold
+      version: 1
+    - component: main
+      capability: concertmirror08464.thirdPlugGen3PowerDropThreshold
+      version: 1
+    - component: main
+      capability: concertmirror08464.zclSwitchReportMin
+    - component: main
+      capability: concertmirror08464.zclSwitchReportMax
+    - component: main
+      capability: concertmirror08464.zclPowerReportMin
+    - component: main
+      capability: concertmirror08464.zclPowerReportMax
+    - component: main
+      capability: concertmirror08464.zclPowerReportChange29
+    - component: main
+      capability: concertmirror08464.zclCurrentReportMin
+    - component: main
+      capability: concertmirror08464.zclCurrentReportMax
+    - component: main
+      capability: concertmirror08464.zclCurrentReportChange21
+    - component: main
+      capability: concertmirror08464.zclVoltageReportMin
+    - component: main
+      capability: concertmirror08464.zclVoltageReportMax
+    - component: main
+      capability: concertmirror08464.zclVoltageReportChange21
+    - component: main
+      capability: concertmirror08464.zclEnergyReportMin
+    - component: main
+      capability: concertmirror08464.zclEnergyReportMax
+    - component: main
+      capability: concertmirror08464.zclEnergyReportChange25
+    - component: main
+      capability: concertmirror08464.zclFrequencyReportMin
+    - component: main
+      capability: concertmirror08464.zclFrequencyReportMax
+    - component: main
+      capability: concertmirror08464.zclFrequencyReportChange21

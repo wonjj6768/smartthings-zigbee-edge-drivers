@@ -42,6 +42,10 @@
         {
           "module": "contracts.families.zcl.plugs",
           "id": "zcl.plugs"
+        },
+        {
+          "module": "contracts.families.zcl.plugs.third_reality_gen3",
+          "id": "zcl.plugs.third_reality_gen3"
         }
       ]
     },
@@ -406,6 +410,10 @@
         {
           "module": "contracts.families.zcl.lights.philips_flux",
           "id": "zcl.lights.philips_flux"
+        },
+        {
+          "module": "contracts.families.zcl.lights.philips_recent",
+          "id": "zcl.lights.philips_recent"
         }
       ]
     },
@@ -552,6 +560,10 @@
         {
           "id": "zcl.thermostats.nodon_irb",
           "module": "contracts.families.zcl.thermostats.nodon_irb"
+        },
+        {
+          "module": "contracts.families.zcl.thermostats.aqara_w600",
+          "id": "zcl.thermostats.aqara_w600"
         }
       ]
     },

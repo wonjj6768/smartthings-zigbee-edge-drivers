@@ -1,0 +1,97 @@
+name: thermostats-aqara-w600
+components:
+- id: main
+  capabilities:
+  - id: temperatureMeasurement
+    version: 1
+  - id: thermostatHeatingSetpoint
+    version: 1
+  - id: thermostatMode
+    version: 1
+  - id: thermostatOperatingState
+    version: 1
+  - id: battery
+    version: 1
+  - id: voltageMeasurement
+    version: 1
+  - id: signalStrength
+    version: 1
+  - id: refresh
+    version: 1
+  - id: concertmirror08464.aqaraW600TemperatureCalibration
+    version: 1
+  - id: concertmirror08464.aqaraW600HoldDuration
+    version: 1
+  - id: concertmirror08464.aqaraW600Preset
+    version: 1
+  - id: concertmirror08464.aqaraW600Schedule
+    version: 1
+  - id: concertmirror08464.aqaraW600OverrideActive
+    version: 1
+  - id: concertmirror08464.aqaraW600SensorSource
+    version: 1
+  - id: concertmirror08464.aqaraW600ExternalTemperature
+    version: 1
+  - id: concertmirror08464.aqaraW600ExternalProblem
+    version: 1
+  - id: concertmirror08464.aqaraW600Calibrate
+    version: 1
+  - id: concertmirror08464.aqaraW600CalibrationStatus
+    version: 1
+  - id: concertmirror08464.aqaraW600TemperatureControlAlert
+    version: 1
+  - id: concertmirror08464.aqaraW600DisplayFlip
+    version: 1
+  - id: concertmirror08464.aqaraW600WindowDetection
+    version: 1
+  - id: concertmirror08464.aqaraW600ChildLock
+    version: 1
+  - id: concertmirror08464.aqaraW600AntiFreezeTemperature
+    version: 1
+  - id: concertmirror08464.aqaraW600ValvePosition
+    version: 1
+  - id: concertmirror08464.aqaraW600ValveAlarm
+    version: 1
+  - id: concertmirror08464.aqaraW600WindowOpen
+    version: 1
+  - id: concertmirror08464.aqaraW600HomeTemperature
+    version: 1
+  - id: concertmirror08464.aqaraW600AwayTemperature
+    version: 1
+  - id: concertmirror08464.aqaraW600SleepTemperature
+    version: 1
+  - id: concertmirror08464.aqaraW600VacationTemperature
+    version: 1
+  - id: concertmirror08464.aqaraW600WindDownTemperature
+    version: 1
+  - id: concertmirror08464.aqaraW600WeeklyScheduleSunday
+    version: 1
+  - id: concertmirror08464.aqaraW600WeeklyScheduleMonday
+    version: 1
+  - id: concertmirror08464.aqaraW600WeeklyScheduleTuesday
+    version: 1
+  - id: concertmirror08464.aqaraW600WeeklyScheduleWednesday
+    version: 1
+  - id: concertmirror08464.aqaraW600WeeklyScheduleThursday
+    version: 1
+  - id: concertmirror08464.aqaraW600WeeklyScheduleFriday
+    version: 1
+  - id: concertmirror08464.aqaraW600WeeklyScheduleSaturday
+    version: 1
+  - id: concertmirror08464.aqaraW600SaveSchedule
+    version: 1
+  - id: concertmirror08464.aqaraW600ClearSchedule
+    version: 1
+  - id: concertmirror08464.aqaraW600ScheduleUploadStatus
+    version: 1
+  - id: concertmirror08464.aqaraW600Identify
+    version: 1
+  categories:
+  - name: Thermostat
+- id: internal
+  label: Internal sensor
+  capabilities:
+  - id: temperatureMeasurement
+    version: 1
+  categories:
+  - name: TempSensor

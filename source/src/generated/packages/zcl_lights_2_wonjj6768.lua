@@ -39,4 +39,9 @@ for _, entry in ipairs(registrations(catalog_5, "zcl.lights.philips_flux", "cont
   entries[#entries + 1] = entry
 end
 
+local catalog_6 = require "contracts.families.zcl.lights.philips_recent"
+for _, entry in ipairs(registrations(catalog_6, "zcl.lights.philips_recent", "contracts.families.zcl.lights.philips_recent")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

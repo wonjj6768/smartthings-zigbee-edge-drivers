@@ -1,0 +1,30 @@
+name: lights-philips-recent-essential
+components:
+- id: main
+  capabilities:
+  - id: switch
+    version: 1
+  - id: switchLevel
+    version: 1
+  - id: colorControl
+    version: 1
+  - id: colorTemperature
+    version: 1
+  - id: concertmirror08464.hueEssentialEffect
+    version: 1
+  - id: concertmirror08464.hueEssentialEffectSpeed
+    version: 1
+  - id: concertmirror08464.hueEssentialEffectColor
+    version: 1
+  - id: concertmirror08464.hueEssentialPowerOnBehavior
+    version: 1
+  - id: concertmirror08464.hueEssentialStartupCct
+    version: 1
+  - id: concertmirror08464.hueEssentialDimToWarm
+    version: 1
+  - id: concertmirror08464.hueEssentialIdentify
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: Light

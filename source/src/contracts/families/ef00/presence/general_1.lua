@@ -1154,6 +1154,219 @@ register_device_definition(presence_model_rd24g01, ts0601_fingerprints({
 
 }))
 
+-- HS204ZX. Keep earlier registrations intact, including the two ZG-204ZX aliases.
+do
+  local previous = presence_model_zg204zx.datapoints
+  local sensor = {
+    profile = "safety-presence-hs204zx", package_group = "presence-general-1",
+    datapoints = {}, magic_packet = false, mcu_version_request_on_configure = false,
+    capability_commands = {
+      { capability_id = "concertmirror08464.hs204zxStaticDetectionSensitivity", command_name = "setStaticDetectionSensitivity",
+        argument_name = "staticDetectionSensitivity", mapping_name = "static_detection_sensitivity" },
+      { capability_id = "concertmirror08464.hs204zxDetectionDistance", command_name = "setDetectionDistance",
+        argument_name = "detectionDistance", mapping_name = "detection_distance" },
+      { capability_id = "concertmirror08464.hs204zxFadingTime", command_name = "setFadingTime",
+        argument_name = "fadingTime", mapping_name = "fading_time" },
+      { capability_id = "concertmirror08464.hs204zxAntiInterference", command_name = "setAntiInterference",
+        argument_name = "antiInterference", mapping_name = "anti_interference" },
+      { capability_id = "concertmirror08464.hs204zxHumidityCalibration", command_name = "setHumidityCalibration",
+        argument_name = "humidityCalibration", mapping_name = "humidity_calibration" },
+      { capability_id = "concertmirror08464.hs204zxTemperatureCalibration", command_name = "setTemperatureCalibration",
+        argument_name = "temperatureCalibration", mapping_name = "temperature_calibration" },
+      { capability_id = "concertmirror08464.hs204zxIlluminanceInterval", command_name = "setIlluminanceInterval",
+        argument_name = "illuminanceInterval", mapping_name = "illuminance_interval" },
+      { capability_id = "concertmirror08464.hs204zxIndicator", command_name = "setIndicator",
+        argument_name = "indicator", mapping_name = "indicator" },
+      { capability_id = "concertmirror08464.hs204zxTemperatureUnit", command_name = "setTemperatureUnit",
+        argument_name = "temperatureUnit", mapping_name = "temperature_unit" },
+      { capability_id = "concertmirror08464.hs204zxMotionDetectionSensitivity", command_name = "setMotionDetectionSensitivity",
+        argument_name = "motionDetectionSensitivity", mapping_name = "motion_detection_sensitivity" },
+    },
+  }
+  local limits = { [2] = {0, 10}, [4] = {0, 500, 100}, [123] = {0, 10} }
+  local display_unit = emit.hs204zxTemperatureUnit()
+  -- HOBEIAN's converter reads the previous state, not the partially built result.
+  local function celsius(raw, _, _, context)
+    local degrees = raw / 10
+    if context.frame.hs204_previous_unit == "fahrenheit" then degrees = (degrees - 32) * 5 / 9 end
+    return math.floor(degrees * 100 + 0.5) / 100
+  end
+  sensor.query_on_configure, sensor.query_on_announce = false, false
+  sensor.initial_custom_state_query, sensor.refresh_state_query = false, true
+  sensor.auto_time, sensor.force_time_updates, sensor.time_start = false, false, "off"
+  sensor.auto_connection_status, sensor.respond_to_mcu_version_response = false, false
+  sensor.message = { datapoints = false } -- apply the validated frame exactly once
+
+  local function endpoint(device)
+    local ep = device:get_endpoint(0xEF00)
+    local cached = device:get_field("tuya_cluster_endpoint")
+    if type(ep) == "number" and ep % 1 == 0 and ep > 0 and ep <= 240 and (not cached or ep == cached) then
+      return ep
+    end
+  end
+
+  -- Limits are expressed in raw device units. Never round an invalid setting into range.
+  limits[102], limits[104], limits[105], limits[107] = {0, 28800}, {-30, 30}, {-20, 20, 10}, {1, 720}
+  local function reject(device, value, mapping)
+    if not endpoint(device) then return true end
+    local dp = mapping.dp
+    if dp == 103 or dp == 108 then return value ~= "on" and value ~= "off" end
+    if dp == 109 then return value ~= "celsius" and value ~= "fahrenheit" end
+    local bounds = limits[dp]
+    if not bounds or type(value) ~= "number" or value ~= value then return true end
+    local scale = bounds[3] or 1
+    return value < bounds[1] / scale or value > bounds[2] / scale
+      or math.floor(value * scale + 0.5) / scale ~= value
+  end
+
+  -- Copy mappings before changing policy. Do not copy the neighbour's ZCL or lifecycle.
+  local emitters = {
+    [102] = emit.hs204zxFadingTime(),
+    [103] = emit.hs204zxAntiInterference(),
+    [4] = emit.hs204zxDetectionDistance(),
+    [2] = emit.hs204zxStaticDetectionSensitivity(),
+    [123] = emit.hs204zxMotionDetectionSensitivity(),
+    [108] = emit.hs204zxIndicator(),
+    [105] = emit.hs204zxTemperatureCalibration(),
+    [104] = emit.hs204zxHumidityCalibration(),
+    [107] = emit.hs204zxIlluminanceInterval(),
+  }
+  local by_dp = {}
+  for _, original in ipairs(previous) do
+    local item = {}
+    for key, value in pairs(original) do item[key] = value end
+    local dp = item.dp
+    item.component = "main"
+    if emitters[dp] then item.emit = emitters[dp] end
+    item.read_only = dp == 1 or dp == 101 or dp == 106 or dp == 110 or dp == 111
+    if dp == 109 then
+      local unit_converter = converter.lookup_from_to({ celsius = 0, fahrenheit = 1 })
+      item.converter = unit_converter
+      item.emit = display_unit
+      item.field, item.persist = "hs204_reported_unit", true
+    elseif dp == 111 then
+      item.from_device, item.emit = celsius, emit.temperature("C")
+    end
+    if not item.read_only then
+      item.skip, item.suppress_optimistic_state = reject, true
+      item.command_id, item.transaction = 0x00, 0x0100 -- UINT16 seq 1 via the shared >I2 encoder
+    end
+    by_dp[dp] = item
+    sensor.datapoints[#sensor.datapoints + 1] = item
+  end
+
+  local function valid(info)
+    local dp, kind, length, value = info.dp, info.datatype, info.length, info.value
+    if not by_dp[dp] then return false end
+    if dp == 103 or dp == 108 then
+      return kind == 1 and length == 1 and type(value) == "boolean"
+    end
+    -- ZHC getDataValue distinguishes a number from a boolean. trueFalse1 uses numeric 1.
+    if type(value) ~= "number" or not ((kind == 2 and length == 4) or (kind == 4 and length == 1)
+        or (kind == 5 and (length == 1 or length == 2 or length == 4))) then return false end
+    if dp == 1 or dp == 109 then return value == 0 or value == 1 end
+    if dp == 101 or dp == 110 then return value >= 0 and value <= 100 end
+    if dp == 106 then return value >= 0 and value <= 100000 end
+    if dp == 111 then return true end
+    local bounds = limits[dp]
+    return bounds and value >= bounds[1] and value <= bounds[2]
+  end
+
+  local function duplicate(device, ep, sequence)
+    if sequence == nil then return false end
+    local key = "hs204_recent_" .. ep
+    local recent, now = device:get_field(key) or {}, os.time()
+    for i = #recent, 1, -1 do
+      if recent[i].expires <= now then table.remove(recent, i)
+      elseif recent[i].seq == sequence then return true end
+    end
+    if #recent == 5 then table.remove(recent, 1) end
+    recent[#recent + 1] = { seq = sequence, expires = now + 10 }
+    device:set_field(key, recent, { persist = false })
+    return false
+  end
+  local function remember(device, key, value)
+    if value and device:get_field(key) ~= value then device:set_field(key, value, { persist = true }) end
+  end
+  local function native_build(device)
+    local native = device:get_field("hs204_sw_build") or (device.data and device.data.firmwareFullVersion)
+    if type(native) == "string" and native ~= "" then return native end
+  end
+  local function basic_version(device, body)
+    for _, row in ipairs(body.attr_records or {}) do
+      if (not row.status or row.status.value == 0) and row.attr_id and row.data_type and row.data then
+        local id, kind, value = row.attr_id.value, row.data_type.value, row.data.value
+        if id == 0x4000 and kind == 0x42 and type(value) == "string" and value ~= "" then
+          remember(device, "hs204_sw_build", value)
+        elseif id == 1 and kind == 0x20 and type(value) == "number" and value > 0 and value <= 255 then
+          remember(device, "hs204_app", string.format("%d.%d.%d", value >> 6, (value >> 4) & 3, value & 15))
+        end
+      end
+    end
+    local version = native_build(device)
+    if device:get_model() ~= "TS0601" then version = version or device:get_field("hs204_app") end
+    remember(device, "hs204_firmware", version)
+  end
+
+  local carriers = { [1] = true, [2] = true, [5] = true, [6] = true, [10] = true }
+  sensor.zigbee_message_handler = function(device, msg)
+    local address = msg and msg.address_header
+    local header = msg and msg.body and msg.body.zcl_header
+    local body = msg and msg.body and msg.body.zcl_body
+    if not address or not header or not body or not address.profile or address.profile.value ~= 0x0104
+        or not address.dest_endpoint or address.dest_endpoint.value ~= 1
+        or not address.cluster or not address.src_endpoint or not address.src_addr then return end
+    local peer = device:get_short_address()
+    if type(peer) == "string" then peer = tonumber(peer, 16) end
+    if not peer or address.src_addr.value ~= peer then return end
+    local cluster, ep = address.cluster.value, address.src_endpoint.value
+    local fc, cmd = header.frame_ctrl and header.frame_ctrl.value, header.cmd and header.cmd.value
+    if cluster == 0 and ep and ep == device:get_endpoint(0) and (fc == 8 or fc == 24) and (cmd == 1 or cmd == 10) then
+      basic_version(device, body)
+      return
+    end
+    if cluster ~= 0xEF00 or not ep or ep ~= endpoint(device) or (fc ~= 9 and fc ~= 25)
+        or type(body.body_bytes) ~= "string" then return end
+    if cmd == 0x25 then
+      if #body.body_bytes == 2 then tuya.send_connection_status(device, nil, "\1") end
+      return
+    end
+    if cmd == 0x11 and device:get_model() == "TS0601" and not native_build(device) then
+      local app = device:get_field("hs204_app")
+      local mcu = #body.body_bytes == 3 and tuya.parse_mcu_version_response(msg)
+      if app and mcu and mcu.version_raw ~= 0 then
+        remember(device, "hs204_firmware", "Zigbee module: " .. app .. ", MCU module: " .. mcu.version)
+      end
+      return
+    end
+    if not carriers[cmd] then return end
+    local frame = tuya.parse_datapoint_report(msg)
+    if not frame or frame.endpoint ~= ep then return end
+    local last = {}
+    for _, info in ipairs(frame.datapoints) do last[info.dp] = info end
+    frame.hs204_previous_unit = device:get_field("hs204_reported_unit")
+    local accepted = false
+    for _, info in ipairs(frame.datapoints) do
+      if last[info.dp] == info and valid(info) then
+        if not accepted and duplicate(device, ep, header.seqno and header.seqno.value) then return end
+        accepted = true
+        tuya.apply_datapoint_mapping(device, info, sensor.datapoints, { frame = frame, endpoint = ep })
+      end
+    end
+  end
+  sensor.configure = function(_, device)
+    if not tuya.send_magic_packet(device) or native_build(device) then return end
+    device.thread:call_with_delay(1, function()
+      if device:get_model() == "TS0601" and endpoint(device) and not native_build(device) then
+        tuya.send_mcu_version_request(device, 0x0200) -- UINT16 seq 2 on wire
+      end
+    end)
+  end
+  register_presence_definition(sensor, {
+    device_helpers.create_fingerprint("_TZD200_5ziwcyoe", "TS0601"),
+  })
+end
+
 return {
   id = "ef00.presence.general.1",
   registrations = device_definitions,

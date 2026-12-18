@@ -1,18 +1,21 @@
-local function b(c,e,module_name)
-assert(type(c)=="table","Canonical catalog must return a table: "..module_name)for j in next,c do
-assert(j=="id"or j=="registrations","Canonical catalog has extra key: "..module_name ..":"..tostring(j))end
-assert(c.id==e,"Canonical catalog id mismatch: "..module_name)assert(type(c.registrations)=="table","Canonical catalog registrations missing: "..module_name)return c.registrations
+local function b(d,e,module_name)
+assert(type(d)=="table","Canonical catalog must return a table: "..module_name)for k in next,d do
+assert(k=="id"or k=="registrations","Canonical catalog has extra key: "..module_name ..":"..tostring(k))end
+assert(d.id==e,"Canonical catalog id mismatch: "..module_name)assert(type(d.registrations)=="table","Canonical catalog registrations missing: "..module_name)return d.registrations
 end
-local a={}local f=require"contracts.families.ef00.covers.z2m_absorption"for _,d in ipairs(b(f,"ef00.covers.z2m_absorption","contracts.families.ef00.covers.z2m_absorption"))do
-a[#a+1]=d
+local a={}local f=require"contracts.families.ef00.covers.z2m_absorption"for _,c in ipairs(b(f,"ef00.covers.z2m_absorption","contracts.families.ef00.covers.z2m_absorption"))do
+a[#a+1]=c
 end
-local g=require"contracts.families.ef00.covers.wave10"for _,d in ipairs(b(g,"ef00.covers.wave10","contracts.families.ef00.covers.wave10"))do
-a[#a+1]=d
+local g=require"contracts.families.ef00.covers.wave10"for _,c in ipairs(b(g,"ef00.covers.wave10","contracts.families.ef00.covers.wave10"))do
+a[#a+1]=c
 end
-local h=require"contracts.families.ef00.covers.wave15"for _,d in ipairs(b(h,"ef00.covers.wave15","contracts.families.ef00.covers.wave15"))do
-a[#a+1]=d
+local h=require"contracts.families.ef00.covers.wave15"for _,c in ipairs(b(h,"ef00.covers.wave15","contracts.families.ef00.covers.wave15"))do
+a[#a+1]=c
 end
-local i=require"contracts.families.ef00.covers.wave19_legacy"for _,d in ipairs(b(i,"ef00.covers.wave19_legacy","contracts.families.ef00.covers.wave19_legacy"))do
-a[#a+1]=d
+local i=require"contracts.families.ef00.covers.wave19_legacy"for _,c in ipairs(b(i,"ef00.covers.wave19_legacy","contracts.families.ef00.covers.wave19_legacy"))do
+a[#a+1]=c
+end
+local j=require"contracts.families.ef00.covers.sygonix_sy6872860"for _,c in ipairs(b(j,"ef00.covers.sygonix_sy6872860","contracts.families.ef00.covers.sygonix_sy6872860"))do
+a[#a+1]=c
 end
 return a

@@ -1,0 +1,234 @@
+name: rpt-mhu
+components:
+- id: main
+  label: Channel one
+  capabilities:
+  - id: switch
+    version: 1
+  - id: momentary
+    version: 1
+  - id: refresh
+    version: 1
+  - id: concertmirror08464.sdlStartupOne
+    version: 1
+  - id: concertmirror08464.sdlTriggerOne
+    version: 1
+  - id: concertmirror08464.sdlDelayStateOne
+    version: 1
+  - id: concertmirror08464.sdlDelayTimeOne
+    version: 1
+  - id: concertmirror08464.sdlDetachOne
+    version: 1
+  - id: concertmirror08464.sdlActionOne
+    version: 1
+  - id: concertmirror08464.zclSwitchReportMin
+    version: 1
+  - id: concertmirror08464.zclSwitchReportMax
+    version: 1
+  - id: concertmirror08464.zclSwitchTwoReportMin
+    version: 1
+  - id: concertmirror08464.zclSwitchTwoReportMax
+    version: 1
+  categories:
+  - name: Switch
+- id: switchTwo
+  label: Channel two
+  capabilities:
+  - id: switch
+    version: 1
+  - id: momentary
+    version: 1
+  - id: concertmirror08464.sdlStartupTwo
+    version: 1
+  - id: concertmirror08464.sdlTriggerTwo
+    version: 1
+  - id: concertmirror08464.sdlDelayStateTwo
+    version: 1
+  - id: concertmirror08464.sdlDelayTimeTwo
+    version: 1
+  - id: concertmirror08464.sdlDetachTwo
+    version: 1
+  - id: concertmirror08464.sdlActionTwo
+    version: 1
+  categories:
+  - name: Switch
+deviceConfig:
+  dashboard:
+    states:
+    - component: main
+      capability: switch
+      version: 1
+    - component: switchTwo
+      capability: switch
+      version: 1
+    actions:
+    - component: main
+      capability: switch
+      version: 1
+    - component: switchTwo
+      capability: switch
+      version: 1
+    basicPlus: []
+  detailView:
+  - component: main
+    capability: switch
+    version: 1
+  - component: main
+    capability: momentary
+    version: 1
+  - component: main
+    capability: refresh
+    version: 1
+  - component: main
+    capability: concertmirror08464.sdlStartupOne
+    version: 1
+  - component: main
+    capability: concertmirror08464.sdlTriggerOne
+    version: 1
+  - component: main
+    capability: concertmirror08464.sdlDelayStateOne
+    version: 1
+  - component: main
+    capability: concertmirror08464.sdlDelayTimeOne
+    version: 1
+  - component: main
+    capability: concertmirror08464.sdlDetachOne
+    version: 1
+  - component: main
+    capability: concertmirror08464.sdlActionOne
+    version: 1
+  - component: switchTwo
+    capability: switch
+    version: 1
+  - component: switchTwo
+    capability: momentary
+    version: 1
+  - component: switchTwo
+    capability: concertmirror08464.sdlStartupTwo
+    version: 1
+  - component: switchTwo
+    capability: concertmirror08464.sdlTriggerTwo
+    version: 1
+  - component: switchTwo
+    capability: concertmirror08464.sdlDelayStateTwo
+    version: 1
+  - component: switchTwo
+    capability: concertmirror08464.sdlDelayTimeTwo
+    version: 1
+  - component: switchTwo
+    capability: concertmirror08464.sdlDetachTwo
+    version: 1
+  - component: switchTwo
+    capability: concertmirror08464.sdlActionTwo
+    version: 1
+  - component: main
+    capability: concertmirror08464.zclSwitchReportMin
+  - component: main
+    capability: concertmirror08464.zclSwitchReportMax
+  - component: main
+    capability: concertmirror08464.zclSwitchTwoReportMin
+  - component: main
+    capability: concertmirror08464.zclSwitchTwoReportMax
+  automation:
+    conditions:
+    - component: switchTwo
+      capability: switch
+      version: 1
+    - component: main
+      capability: switch
+      version: 1
+    - component: main
+      capability: concertmirror08464.sdlStartupOne
+      version: 1
+    - component: switchTwo
+      capability: concertmirror08464.sdlStartupTwo
+      version: 1
+    - component: main
+      capability: concertmirror08464.sdlTriggerOne
+      version: 1
+    - component: switchTwo
+      capability: concertmirror08464.sdlTriggerTwo
+      version: 1
+    - component: main
+      capability: concertmirror08464.sdlDelayStateOne
+      version: 1
+    - component: switchTwo
+      capability: concertmirror08464.sdlDelayStateTwo
+      version: 1
+    - component: main
+      capability: concertmirror08464.sdlDelayTimeOne
+      version: 1
+    - component: switchTwo
+      capability: concertmirror08464.sdlDelayTimeTwo
+      version: 1
+    - component: main
+      capability: concertmirror08464.sdlDetachOne
+      version: 1
+    - component: switchTwo
+      capability: concertmirror08464.sdlDetachTwo
+      version: 1
+    - component: main
+      capability: concertmirror08464.sdlActionOne
+      version: 1
+    - component: switchTwo
+      capability: concertmirror08464.sdlActionTwo
+      version: 1
+    - component: main
+      capability: concertmirror08464.zclSwitchReportMin
+    - component: main
+      capability: concertmirror08464.zclSwitchReportMax
+    - component: main
+      capability: concertmirror08464.zclSwitchTwoReportMin
+    - component: main
+      capability: concertmirror08464.zclSwitchTwoReportMax
+    actions:
+    - component: switchTwo
+      capability: switch
+      version: 1
+    - component: main
+      capability: switch
+      version: 1
+    - component: main
+      capability: concertmirror08464.sdlStartupOne
+      version: 1
+    - component: switchTwo
+      capability: concertmirror08464.sdlStartupTwo
+      version: 1
+    - component: main
+      capability: concertmirror08464.sdlTriggerOne
+      version: 1
+    - component: switchTwo
+      capability: concertmirror08464.sdlTriggerTwo
+      version: 1
+    - component: main
+      capability: concertmirror08464.sdlDelayStateOne
+      version: 1
+    - component: switchTwo
+      capability: concertmirror08464.sdlDelayStateTwo
+      version: 1
+    - component: main
+      capability: concertmirror08464.sdlDelayTimeOne
+      version: 1
+    - component: switchTwo
+      capability: concertmirror08464.sdlDelayTimeTwo
+      version: 1
+    - component: main
+      capability: concertmirror08464.sdlDetachOne
+      version: 1
+    - component: switchTwo
+      capability: concertmirror08464.sdlDetachTwo
+      version: 1
+    - component: main
+      capability: momentary
+      version: 1
+    - component: switchTwo
+      capability: momentary
+      version: 1
+    - component: main
+      capability: concertmirror08464.zclSwitchReportMin
+    - component: main
+      capability: concertmirror08464.zclSwitchReportMax
+    - component: main
+      capability: concertmirror08464.zclSwitchTwoReportMin
+    - component: main
+      capability: concertmirror08464.zclSwitchTwoReportMax

@@ -1,0 +1,20 @@
+name: presence-girier-ntqql63p
+components:
+  - id: main
+    capabilities:
+      - id: motionSensor
+        version: 1
+      - id: presenceSensor
+        version: 1
+      - id: concertmirror08464.girierPresenceState
+        version: 1
+      - id: concertmirror08464.girierPresenceDelay
+        version: 1
+      - id: concertmirror08464.girierDetectionDistance
+        version: 1
+      - id: signalStrength
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: PresenceSensor

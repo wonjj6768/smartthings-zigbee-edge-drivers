@@ -19,4 +19,29 @@ for _, entry in ipairs(registrations(catalog_1, "zcl.switches.sonoff_legacy_addi
   entries[#entries + 1] = entry
 end
 
+local catalog_2 = require "contracts.families.zcl.switches.sonoff_mini_zb2gs"
+for _, entry in ipairs(registrations(catalog_2, "zcl.switches.sonoff_mini_zb2gs", "contracts.families.zcl.switches.sonoff_mini_zb2gs")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_3 = require "contracts.families.zcl.switches.sonoff_mini_zb2gs_l"
+for _, entry in ipairs(registrations(catalog_3, "zcl.switches.sonoff_mini_zb2gs_l", "contracts.families.zcl.switches.sonoff_mini_zb2gs_l")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_4 = require "contracts.families.zcl.switches.engo_erel16zb"
+for _, entry in ipairs(registrations(catalog_4, "zcl.switches.engo_erel16zb", "contracts.families.zcl.switches.engo_erel16zb")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_5 = require "contracts.families.zcl.switches.easyiot_zb_sw"
+for _, entry in ipairs(registrations(catalog_5, "zcl.switches.easyiot_zb_sw", "contracts.families.zcl.switches.easyiot_zb_sw")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_6 = require "contracts.families.zcl.switches.ts0003_three_gang"
+for _, entry in ipairs(registrations(catalog_6, "zcl.switches.ts0003_three_gang", "contracts.families.zcl.switches.ts0003_three_gang")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

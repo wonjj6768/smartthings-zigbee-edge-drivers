@@ -91,6 +91,9 @@ local function get_preset(device)
   -- BUILD_FEATURE dynamic_endpoint_children BEGIN
   -- Verified children cache their parent's contract without a Zigbee identity.
   if cached and cached._definition == nil then return cached end
+  -- Never use the Zigbee identity on an unverified or quarantined card.
+  if device.parent_assigned_child_key ~= nil or
+      (device.network_type ~= nil and device.network_type == device_lib.NETWORK_TYPE_CHILD) then return nil end
   -- BUILD_FEATURE dynamic_endpoint_children END
 
   local manufacturer = device:get_manufacturer()
@@ -498,9 +501,8 @@ local function resolve_expected_child_definition(driver, device)
   end
 
   local parent = driver:get_device_info(device.parent_device_id)
-  if parent == nil then
-    return nil
-  end
+  if parent == nil or is_child_device(parent) or type(parent.get_manufacturer) ~= TYPE_FUNCTION or
+      type(parent.get_model) ~= TYPE_FUNCTION then return nil end
 
   return resolve_definition(parent), parent
 end
@@ -520,6 +522,35 @@ local function activate_expected_child(driver, device)
     definition.child_runtime_start(device, definition, parent)
   end
   return true
+end
+
+-- A manually selected card can be restored before its parent. Never send it
+-- through destructive endpoint cleanup. The normal DALI path remains separate.
+local function preserve_manual_child(driver, device)
+  local definition = resolve_expected_child_definition(driver, device)
+  if definition and definition.manual_child_prefix then return true end
+  local key = device.parent_assigned_child_key
+  if type(key) ~= TYPE_STRING then return false end
+  for _, by_model in pairs(registry.all()) do
+    for _, candidate in pairs(by_model) do
+      local prefix = candidate.manual_child_prefix
+      if prefix and key:sub(1, #prefix) == prefix then
+        return true
+      end
+    end
+  end
+  return false
+end
+
+local function restore_manual_children(driver, parent, definition)
+  if not (definition and definition.manual_child_keys) or
+      type(parent.get_child_by_parent_assigned_key) ~= TYPE_FUNCTION then return end
+  for _, key in ipairs(definition.manual_child_keys) do
+    local child = parent:get_child_by_parent_assigned_key(key)
+    if child and child.parent_device_id == parent.id and child.parent_assigned_child_key == key then
+      activate_expected_child(driver, child)
+    end
+  end
 end
 
 child_mapping_allowed = function(preset, device, name)
@@ -923,6 +954,13 @@ local function build_capability_handlers()
                 if own_command.argument_name ~= nil then
                   value = command.args and command.args[own_command.argument_name] or nil
                 end
+                -- BUILD_FEATURE dynamic_endpoint_children BEGIN
+                if own_command.manual_child == true then
+                  local writer = preset.protocol_writers and preset.protocol_writers[own_command.mapping_name]
+                  if is_child_device(device) or type(writer) ~= TYPE_FUNCTION then return false end
+                  return writer(device, value, command, driver)
+                end
+                -- BUILD_FEATURE dynamic_endpoint_children END
                 return send(device, command, own_command.mapping_name, value)
               end
             end
@@ -939,6 +977,10 @@ local function build_capability_handlers()
   handlers[capabilities.switch.ID] = handlers[capabilities.switch.ID] or {}
   handlers[capabilities.switch.ID][capabilities.switch.commands.on.NAME] = function(driver, device, command)
     -- BUILD_FEATURE dynamic_endpoint_children BEGIN
+    local child_contract = is_child_device(device) and preset_cache[device]
+    if child_contract and type(child_contract.child_switch_command) == TYPE_FUNCTION then
+      return child_contract.child_switch_command(device, command, true)
+    end
     if not child_mapping_allowed(get_preset(device), device, "switch") then return end
     -- BUILD_FEATURE dynamic_endpoint_children END
     switch_command_router.route({
@@ -960,6 +1002,10 @@ local function build_capability_handlers()
   end
   handlers[capabilities.switch.ID][capabilities.switch.commands.off.NAME] = function(driver, device, command)
     -- BUILD_FEATURE dynamic_endpoint_children BEGIN
+    local child_contract = is_child_device(device) and preset_cache[device]
+    if child_contract and type(child_contract.child_switch_command) == TYPE_FUNCTION then
+      return child_contract.child_switch_command(device, command, false)
+    end
     if not child_mapping_allowed(get_preset(device), device, "switch") then return end
     -- BUILD_FEATURE dynamic_endpoint_children END
     switch_command_router.route({
@@ -1181,6 +1227,15 @@ local driver_template = {
         -- BUILD_FEATURE dynamic_endpoint_children BEGIN
         if activate_expected_child(driver, device) then return end
 
+        if preserve_manual_child(driver, device) then
+          preset_cache[device] = nil
+          if device.thread and type(device.thread.call_with_delay) == TYPE_FUNCTION then
+            device.thread:call_with_delay(1, function()
+              activate_expected_child(driver, device)
+            end, "revalidate manual child")
+          end
+          return
+        end
         schedule_unexpected_child_cleanup(driver, device, function()
           return activate_expected_child(driver, device)
         end)
@@ -1211,6 +1266,7 @@ local driver_template = {
 -- BUILD_FEATURE window_shade_commands END
       custom_capability_runtime.maybe_request_initial_custom_state(device, preset)
       -- BUILD_FEATURE dynamic_endpoint_children BEGIN
+      restore_manual_children(driver, device, definition)
       schedule_dynamic_child_creation(driver, device, definition)
       -- BUILD_FEATURE dynamic_endpoint_children END
     end,

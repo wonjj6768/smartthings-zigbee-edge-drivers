@@ -49,4 +49,9 @@ for _, entry in ipairs(registrations(catalog_7, "ef00.presence.simple_sensors", 
   entries[#entries + 1] = entry
 end
 
+local catalog_8 = require "contracts.families.ef00.presence.girier_ntqql63p"
+for _, entry in ipairs(registrations(catalog_8, "ef00.presence.girier_ntqql63p", "contracts.families.ef00.presence.girier_ntqql63p")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

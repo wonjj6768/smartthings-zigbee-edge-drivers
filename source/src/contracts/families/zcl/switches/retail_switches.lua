@@ -219,11 +219,13 @@ local function latest_sonoff_state(device, suffix, default)
   return device:get_latest_state("main", capability_id, attribute) or default
 end
 
+-- FC11 protocolData is SET-only. Keep the last submitted tuple separate from physical state.
+local SONOFF_INCHING_REQUEST = "__sonoff_zbmini_r2_inching_request"
 local function send_sonoff_inching(device, mapping, value, context)
-  local control = latest_sonoff_state(device, "InchingControl", "off")
-  local time = tonumber(latest_sonoff_state(device, "InchingTime", 0.5)) or 0.5
-  local mode = latest_sonoff_state(device, "InchingMode", "off")
-
+  local last = device:get_field(SONOFF_INCHING_REQUEST)
+  local control = last and last.control or latest_sonoff_state(device, "InchingControl", "off")
+  local time = last and last.time or tonumber(latest_sonoff_state(device, "InchingTime", 0.5)) or 0.5
+  local mode = last and last.mode or latest_sonoff_state(device, "InchingMode", "off")
   if mapping.name == "sonoff_zbmini_r2_inching_control" then
     control = value
   elseif mapping.name == "sonoff_zbmini_r2_inching_time" then
@@ -231,29 +233,39 @@ local function send_sonoff_inching(device, mapping, value, context)
   elseif mapping.name == "sonoff_zbmini_r2_inching_mode" then
     mode = value
   end
-
   local encoded_time = math.floor((math.max(0.5, math.min(3599.5, time)) * 2) + 0.5)
   local mode_byte = (control == "on" and 0x80 or 0) + (mode == "on" and 0x01 or 0)
   local bytes = { 0x01, 0x17, 0x07, 0x80, mode_byte, 0x00, encoded_time % 0x100, math.floor(encoded_time / 0x100), 0x00, 0x00 }
   local checksum = 0
   for _, byte in ipairs(bytes) do checksum = checksum ~ byte end
   bytes[#bytes + 1] = checksum
-
-  return zcl.send_raw_cluster_command(
-    device,
-    SONOFF_CLUSTER,
-    0x01,
-    string.char(table.unpack(bytes)),
-    context.endpoint,
-    nil,
-    SONOFF_MFG_CODE
-  )
+  local sent = zcl.send_raw_cluster_command(
+    device, SONOFF_CLUSTER, 0x01, string.char(table.unpack(bytes)),
+    context.endpoint, nil, SONOFF_MFG_CODE)
+  if sent then
+    device:set_field(SONOFF_INCHING_REQUEST, {
+      control = control, time = encoded_time / 2, mode = mode,
+    }, { persist = true })
+  end
+  return sent
 end
 
 local sonoff_zbmini_r2 = {
   profile = "switches-switch-1-sonoff-zbmini-r2",
   runtime_start = sonoff_settings_start,
   zigbee_message_handler = sonoff_settings_message,
+  capability_commands = {
+    { capability_id = "concertmirror08464.sonoffZbminir2InchingTime", command_name = "setInchingOneSecond",
+      mapping_name = "sonoff_zbmini_r2_inching_time", value = 1 },
+    { capability_id = "concertmirror08464.sonoffZbminir2InchingControl", command_name = "disableInching",
+      mapping_name = "sonoff_zbmini_r2_inching_control", value = "off" },
+    { capability_id = "concertmirror08464.sonoffZbminir2InchingControl", command_name = "enableInching",
+      mapping_name = "sonoff_zbmini_r2_inching_control", value = "on" },
+    { capability_id = "concertmirror08464.sonoffZbminir2InchingMode", command_name = "selectAutoOff",
+      mapping_name = "sonoff_zbmini_r2_inching_mode", value = "off" },
+    { capability_id = "concertmirror08464.sonoffZbminir2InchingMode", command_name = "selectAutoOn",
+      mapping_name = "sonoff_zbmini_r2_inching_mode", value = "on" },
+  },
   zcl_clusters = {
     zcl.switch(),
     zcl.cluster_attribute(zcl.CLUSTER_ON_OFF, 0x4003, {

@@ -25,6 +25,7 @@ components:
       - {id: concertmirror08464.mhSixSwitchNameSix, version: 1}
       - {id: concertmirror08464.mhSixPressOnFunction, version: 1}
       - {id: concertmirror08464.mhSixPressOffFunction, version: 1}
+      - {id: concertmirror08464.mhSixAddCard, version: 1}
       - {id: refresh, version: 1}
     categories:
       - name: Switch

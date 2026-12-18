@@ -9443,7 +9443,7 @@
             }
           ],
           "origin": {
-            "line": 354,
+            "line": 366,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -9550,7 +9550,7 @@
             }
           ],
           "origin": {
-            "line": 361,
+            "line": 373,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -9667,7 +9667,7 @@
             }
           ],
           "origin": {
-            "line": 365,
+            "line": 377,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -9735,7 +9735,7 @@
             }
           ],
           "origin": {
-            "line": 370,
+            "line": 382,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -9755,7 +9755,7 @@
             }
           ],
           "origin": {
-            "line": 383,
+            "line": 395,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -9855,7 +9855,7 @@
             }
           ],
           "origin": {
-            "line": 395,
+            "line": 407,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -9891,7 +9891,7 @@
             }
           ],
           "origin": {
-            "line": 420,
+            "line": 432,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -9907,7 +9907,7 @@
             }
           ],
           "origin": {
-            "line": 429,
+            "line": 441,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -9935,7 +9935,7 @@
             }
           ],
           "origin": {
-            "line": 448,
+            "line": 460,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -10007,7 +10007,7 @@
             }
           ],
           "origin": {
-            "line": 374,
+            "line": 386,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -10251,7 +10251,7 @@
             }
           ],
           "origin": {
-            "line": 379,
+            "line": 391,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -10364,7 +10364,7 @@
             }
           ],
           "origin": {
-            "line": 388,
+            "line": 400,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -10436,7 +10436,7 @@
             }
           ],
           "origin": {
-            "line": 433,
+            "line": 445,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -10547,7 +10547,7 @@
             }
           ],
           "origin": {
-            "line": 438,
+            "line": 450,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -10695,7 +10695,7 @@
             }
           ],
           "origin": {
-            "line": 443,
+            "line": 455,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -10802,7 +10802,7 @@
             }
           ],
           "origin": {
-            "line": 455,
+            "line": 467,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -10826,7 +10826,7 @@
             }
           ],
           "origin": {
-            "line": 466,
+            "line": 478,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -10907,7 +10907,7 @@
             }
           ],
           "origin": {
-            "line": 459,
+            "line": 471,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -10988,7 +10988,7 @@
             }
           ],
           "origin": {
-            "line": 472,
+            "line": 484,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -11261,7 +11261,7 @@
             }
           ],
           "origin": {
-            "line": 479,
+            "line": 491,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -11479,7 +11479,7 @@
             }
           ],
           "origin": {
-            "line": 506,
+            "line": 518,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -11601,7 +11601,7 @@
             }
           ],
           "origin": {
-            "line": 510,
+            "line": 522,
             "source": "contracts/families/zcl/switches/retail_switches.lua"
           },
           "owner": {
@@ -17096,6 +17096,383 @@
       ]
     },
     {
+      "baseProfile": "plugs-easyiot-zb-mpl01",
+      "capabilities": [
+        "concertmirror08464.zclSwitchReportMin",
+        "concertmirror08464.zclSwitchReportMax",
+        "concertmirror08464.zclPowerReportMin",
+        "concertmirror08464.zclPowerReportMax",
+        "concertmirror08464.zclPowerReportChange29",
+        "concertmirror08464.zclCurrentReportMin",
+        "concertmirror08464.zclCurrentReportMax",
+        "concertmirror08464.zclCurrentReportChange21",
+        "concertmirror08464.zclVoltageReportMin",
+        "concertmirror08464.zclVoltageReportMax",
+        "concertmirror08464.zclVoltageReportChange21",
+        "concertmirror08464.zclEnergyReportMin",
+        "concertmirror08464.zclEnergyReportMax",
+        "concertmirror08464.zclEnergyReportChange25"
+      ],
+      "contracts": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "change": 1,
+          "cluster": 6,
+          "component": "main",
+          "control": "zr00060000auto",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": "function",
+          "index": 1,
+          "item": "Switch",
+          "maximum": 65000,
+          "minimum": 0,
+          "name": "switch",
+          "type": 16
+        },
+        {
+          "attribute": 1291,
+          "attribute_name": "ActivePower",
+          "byte_length": 2,
+          "change": 1,
+          "cluster": 2820,
+          "component": "main",
+          "control": "zr0b04050bauto",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": "function",
+          "index": 4,
+          "item": "Power",
+          "kind": "power",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "power",
+          "physical": 5,
+          "scale": 1,
+          "type": 41
+        },
+        {
+          "attribute": 1288,
+          "attribute_name": "RMSCurrent",
+          "byte_length": 2,
+          "change": 1,
+          "cluster": 2820,
+          "component": "main",
+          "control": "zr0b040508auto",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": "function",
+          "index": 5,
+          "item": "Current",
+          "kind": "current",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "current",
+          "physical": 0.05,
+          "scale": 1,
+          "type": 33
+        },
+        {
+          "attribute": 1285,
+          "attribute_name": "RMSVoltage",
+          "byte_length": 2,
+          "change": 1,
+          "cluster": 2820,
+          "component": "main",
+          "control": "zr0b040505auto",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": "function",
+          "index": 6,
+          "item": "Voltage",
+          "kind": "voltage",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "voltage",
+          "physical": 5,
+          "scale": 1,
+          "type": 33
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "CurrentSummationDelivered",
+          "byte_length": 6,
+          "cluster": 1794,
+          "component": "main",
+          "control": "zr07020000auto",
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": "function",
+          "index": 7,
+          "item": "Energy",
+          "kind": "energy",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "energy",
+          "physical": 0.1,
+          "scale": 1,
+          "type": 37
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "change": 1,
+          "cluster": 6,
+          "component": "main",
+          "control": "zr00060000auto",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": "function",
+          "index": 1,
+          "item": "Switch",
+          "maximum": 65000,
+          "minimum": 0,
+          "name": "switch",
+          "type": 16
+        },
+        {
+          "attribute": 1291,
+          "attribute_name": "ActivePower",
+          "byte_length": 2,
+          "change": 1,
+          "cluster": 2820,
+          "component": "main",
+          "control": "zr0b04050bauto",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": "function",
+          "index": 4,
+          "item": "Power",
+          "kind": "power",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "power",
+          "physical": 5,
+          "scale": 1,
+          "type": 41
+        },
+        {
+          "attribute": 1288,
+          "attribute_name": "RMSCurrent",
+          "byte_length": 2,
+          "change": 1,
+          "cluster": 2820,
+          "component": "main",
+          "control": "zr0b040508auto",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": "function",
+          "index": 5,
+          "item": "Current",
+          "kind": "current",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "current",
+          "physical": 0.05,
+          "scale": 1,
+          "type": 33
+        },
+        {
+          "attribute": 1285,
+          "attribute_name": "RMSVoltage",
+          "byte_length": 2,
+          "change": 1,
+          "cluster": 2820,
+          "component": "main",
+          "control": "zr0b040505auto",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": "function",
+          "index": 6,
+          "item": "Voltage",
+          "kind": "voltage",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "voltage",
+          "physical": 5,
+          "scale": 1,
+          "type": 33
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "CurrentSummationDelivered",
+          "byte_length": 6,
+          "cluster": 1794,
+          "component": "main",
+          "control": "zr07020000auto",
+          "default_maximum": 65000,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": "function",
+          "index": 7,
+          "item": "Energy",
+          "kind": "energy",
+          "maximum": 65000,
+          "minimum": 10,
+          "name": "energy",
+          "physical": 0.1,
+          "scale": 1,
+          "type": 37
+        }
+      ],
+      "identity": "contracts.families.zcl.plugs.easyiot_zb_mpl01:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "zbmplCsbi",
+      "profile": "rpt-zcs",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "easyiot",
+              "model": "ZB-MPL01"
+            }
+          ],
+          "origin": {
+            "line": 187,
+            "source": "contracts/families/zcl/plugs/easyiot_zb_mpl01.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.plugs.easyiot_zb_mpl01"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "plugs-switch-power-energy-voltage-current",
+      "capabilities": [
+        "concertmirror08464.zclSwitchReportMin",
+        "concertmirror08464.zclSwitchReportMax",
+        "concertmirror08464.zclEnergyReportMin",
+        "concertmirror08464.zclEnergyReportMax",
+        "concertmirror08464.zclEnergyReportChange25"
+      ],
+      "contracts": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "main",
+          "control": "zr000600001",
+          "default_maximum": 1800,
+          "default_minimum": 1,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "maximum": 1800,
+          "minimum": 1,
+          "name": "switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "CurrentSummationDelivered",
+          "byte_length": 6,
+          "change": 257,
+          "cluster": 1794,
+          "component": "main",
+          "control": "zr070200001",
+          "default_change": 257,
+          "default_maximum": 3600,
+          "default_minimum": 5,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 5,
+          "item": "Energy",
+          "kind": "energy",
+          "maximum": 3600,
+          "minimum": 5,
+          "name": "energy",
+          "type": 37
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "main",
+          "control": "zr000600001",
+          "default_maximum": 1800,
+          "default_minimum": 1,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "maximum": 1800,
+          "minimum": 1,
+          "name": "switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "CurrentSummationDelivered",
+          "byte_length": 6,
+          "change": 257,
+          "cluster": 1794,
+          "component": "main",
+          "control": "zr070200001",
+          "default_change": 257,
+          "default_maximum": 3600,
+          "default_minimum": 5,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 5,
+          "item": "Energy",
+          "kind": "energy",
+          "maximum": 3600,
+          "minimum": 5,
+          "name": "energy",
+          "type": 37
+        }
+      ],
+      "identity": "contracts.families.zcl.plugs.sonoff_s60zbtpf:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "s60zbSjwp",
+      "profile": "rpt-ssj",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "SONOFF",
+              "model": "S60ZBTPF"
+            }
+          ],
+          "origin": {
+            "line": 61,
+            "source": "contracts/families/zcl/plugs/sonoff_s60zbtpf.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.plugs.sonoff_s60zbtpf"
+          }
+        }
+      ]
+    },
+    {
       "baseProfile": "lights-dimmer",
       "capabilities": [
         "concertmirror08464.zclSwitchReportMin",
@@ -17208,7 +17585,7 @@
             }
           ],
           "origin": {
-            "line": 280,
+            "line": 292,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17268,7 +17645,7 @@
             }
           ],
           "origin": {
-            "line": 287,
+            "line": 299,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17284,7 +17661,7 @@
             }
           ],
           "origin": {
-            "line": 302,
+            "line": 314,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17300,7 +17677,7 @@
             }
           ],
           "origin": {
-            "line": 306,
+            "line": 318,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17316,7 +17693,7 @@
             }
           ],
           "origin": {
-            "line": 384,
+            "line": 396,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17332,7 +17709,7 @@
             }
           ],
           "origin": {
-            "line": 388,
+            "line": 400,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17388,7 +17765,7 @@
             }
           ],
           "origin": {
-            "line": 513,
+            "line": 526,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17408,7 +17785,7 @@
             }
           ],
           "origin": {
-            "line": 527,
+            "line": 540,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17428,7 +17805,7 @@
             }
           ],
           "origin": {
-            "line": 532,
+            "line": 545,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17452,7 +17829,7 @@
             }
           ],
           "origin": {
-            "line": 537,
+            "line": 550,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17484,7 +17861,7 @@
             }
           ],
           "origin": {
-            "line": 553,
+            "line": 566,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17638,7 +18015,7 @@
             }
           ],
           "origin": {
-            "line": 310,
+            "line": 322,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17682,7 +18059,7 @@
             }
           ],
           "origin": {
-            "line": 314,
+            "line": 326,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17750,7 +18127,7 @@
             }
           ],
           "origin": {
-            "line": 325,
+            "line": 337,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17870,7 +18247,7 @@
             }
           ],
           "origin": {
-            "line": 342,
+            "line": 354,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17886,7 +18263,7 @@
             }
           ],
           "origin": {
-            "line": 392,
+            "line": 404,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17914,7 +18291,7 @@
             }
           ],
           "origin": {
-            "line": 561,
+            "line": 574,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -17934,7 +18311,7 @@
             }
           ],
           "origin": {
-            "line": 568,
+            "line": 581,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18088,7 +18465,7 @@
             }
           ],
           "origin": {
-            "line": 372,
+            "line": 384,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18242,7 +18619,7 @@
             }
           ],
           "origin": {
-            "line": 376,
+            "line": 388,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18396,7 +18773,7 @@
             }
           ],
           "origin": {
-            "line": 380,
+            "line": 392,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18593,7 +18970,7 @@
             }
           ],
           "origin": {
-            "line": 396,
+            "line": 408,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18609,7 +18986,7 @@
             }
           ],
           "origin": {
-            "line": 400,
+            "line": 412,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18629,7 +19006,7 @@
             }
           ],
           "origin": {
-            "line": 573,
+            "line": 586,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18653,7 +19030,7 @@
             }
           ],
           "origin": {
-            "line": 578,
+            "line": 591,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18673,7 +19050,7 @@
             }
           ],
           "origin": {
-            "line": 589,
+            "line": 602,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18941,7 +19318,7 @@
             }
           ],
           "origin": {
-            "line": 404,
+            "line": 416,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18965,7 +19342,7 @@
             }
           ],
           "origin": {
-            "line": 416,
+            "line": 428,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -18993,7 +19370,7 @@
             }
           ],
           "origin": {
-            "line": 422,
+            "line": 434,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -19265,7 +19642,7 @@
             }
           ],
           "origin": {
-            "line": 445,
+            "line": 458,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -19285,7 +19662,7 @@
             }
           ],
           "origin": {
-            "line": 584,
+            "line": 597,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -19325,7 +19702,7 @@
             }
           ],
           "origin": {
-            "line": 594,
+            "line": 607,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -19353,7 +19730,7 @@
             }
           ],
           "origin": {
-            "line": 604,
+            "line": 617,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -19609,7 +19986,7 @@
             }
           ],
           "origin": {
-            "line": 437,
+            "line": 450,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -19690,7 +20067,7 @@
             }
           ],
           "origin": {
-            "line": 543,
+            "line": 556,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -19710,7 +20087,7 @@
             }
           ],
           "origin": {
-            "line": 548,
+            "line": 561,
             "source": "contracts/families/zcl/lights/lights.lua"
           },
           "owner": {
@@ -51312,6 +51689,75 @@
       ]
     },
     {
+      "baseProfile": "covers-easyiot-zb-wc02",
+      "capabilities": [
+        "concertmirror08464.zclPositionReportMin",
+        "concertmirror08464.zclPositionReportMax",
+        "concertmirror08464.zclPositionReportChange20"
+      ],
+      "contracts": [
+        {
+          "attribute": 8,
+          "attribute_name": "CurrentPositionLiftPercentage",
+          "byte_length": 1,
+          "cluster": 258,
+          "component": "main",
+          "control": "zr01020008auto",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 1,
+          "discrete": false,
+          "endpoint": "nil",
+          "index": 1,
+          "item": "Position",
+          "name": "cover_position",
+          "type": 32
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 8,
+          "attribute_name": "CurrentPositionLiftPercentage",
+          "byte_length": 1,
+          "cluster": 258,
+          "component": "main",
+          "control": "zr01020008auto",
+          "default_change": 1,
+          "default_maximum": 65000,
+          "default_minimum": 1,
+          "discrete": false,
+          "endpoint": "nil",
+          "index": 1,
+          "item": "Position",
+          "name": "cover_position",
+          "type": 32
+        }
+      ],
+      "identity": "contracts.families.zcl.covers.easyiot_zb_wc02:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "zbwc0Gwwc",
+      "profile": "rpt-zgw",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "easyiot",
+              "model": "ZB-WC02"
+            }
+          ],
+          "origin": {
+            "line": 164,
+            "source": "contracts/families/zcl/covers/easyiot_zb_wc02.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.covers.easyiot_zb_wc02"
+          }
+        }
+      ]
+    },
+    {
       "baseProfile": "buttons-button-4-battery-operation-mode-remote-action",
       "capabilities": [
         "concertmirror08464.zclBatteryReportMin",
@@ -51382,7 +51828,7 @@
             }
           ],
           "origin": {
-            "line": 1115,
+            "line": 1178,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -51491,7 +51937,7 @@
             }
           ],
           "origin": {
-            "line": 1120,
+            "line": 1183,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -51568,7 +52014,7 @@
             }
           ],
           "origin": {
-            "line": 1132,
+            "line": 1195,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -51669,7 +52115,7 @@
             }
           ],
           "origin": {
-            "line": 1136,
+            "line": 1199,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -51746,7 +52192,7 @@
             }
           ],
           "origin": {
-            "line": 1148,
+            "line": 1211,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -51831,7 +52277,7 @@
             }
           ],
           "origin": {
-            "line": 1152,
+            "line": 1215,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -51916,7 +52362,7 @@
             }
           ],
           "origin": {
-            "line": 1158,
+            "line": 1221,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -51997,7 +52443,7 @@
             }
           ],
           "origin": {
-            "line": 1169,
+            "line": 1232,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -52074,7 +52520,7 @@
             }
           ],
           "origin": {
-            "line": 1174,
+            "line": 1237,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -52151,7 +52597,7 @@
             }
           ],
           "origin": {
-            "line": 1178,
+            "line": 1241,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -52225,14 +52671,86 @@
             {
               "manufacturer": "Shelly",
               "model": "BLU RC Button 4 ZB"
+            },
+            {
+              "manufacturer": "Shelly",
+              "model": "BLU Wall Switch 4 ZB"
             }
           ],
           "origin": {
-            "line": 1182,
+            "line": 1245,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
             "index": 11,
+            "module": "contracts.families.zcl.controls.advanced"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "buttons-shelly-one-input",
+      "capabilities": [
+        "concertmirror08464.zclSwitchReportMin",
+        "concertmirror08464.zclSwitchReportMax"
+      ],
+      "contracts": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "main",
+          "control": "zr000600001",
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 2,
+          "item": "Switch",
+          "maximum": 65000,
+          "minimum": 0,
+          "name": "switch",
+          "type": 16
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "main",
+          "control": "zr000600001",
+          "default_maximum": 65000,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 2,
+          "item": "Switch",
+          "maximum": 65000,
+          "minimum": 0,
+          "name": "switch",
+          "type": 16
+        }
+      ],
+      "identity": "contracts.families.zcl.controls.advanced:12",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "z1Nwyn",
+      "profile": "rpt-znw",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "Shelly",
+              "model": "1"
+            }
+          ],
+          "origin": {
+            "line": 1249,
+            "source": "contracts/families/zcl/controls/advanced.lua"
+          },
+          "owner": {
+            "index": 12,
             "module": "contracts.families.zcl.controls.advanced"
           }
         }
@@ -52378,7 +52896,7 @@
             }
           ],
           "origin": {
-            "line": 1190,
+            "line": 1253,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -52483,7 +53001,7 @@
             }
           ],
           "origin": {
-            "line": 1213,
+            "line": 1276,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -52561,10 +53079,18 @@
             {
               "manufacturer": "_TZ3000_gwkzibhs",
               "model": "TS004F"
+            },
+            {
+              "manufacturer": "HYSYIOT",
+              "model": "HS101Z_D_1"
+            },
+            {
+              "manufacturer": "HYSYIOT",
+              "model": "HS101ZD"
             }
           ],
           "origin": {
-            "line": 1224,
+            "line": 1288,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -52649,7 +53175,7 @@
             }
           ],
           "origin": {
-            "line": 1229,
+            "line": 1295,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -52726,7 +53252,7 @@
             }
           ],
           "origin": {
-            "line": 1234,
+            "line": 1300,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -52803,7 +53329,7 @@
             }
           ],
           "origin": {
-            "line": 1235,
+            "line": 1301,
             "source": "contracts/families/zcl/controls/advanced.lua"
           },
           "owner": {
@@ -99115,6 +99641,500 @@
       ]
     },
     {
+      "baseProfile": "switches-sonoff-mini-zb2gs-base",
+      "capabilities": [
+        "concertmirror08464.zclSwitchReportMin",
+        "concertmirror08464.zclSwitchReportMax",
+        "concertmirror08464.zclSwitchTwoReportMin",
+        "concertmirror08464.zclSwitchTwoReportMax"
+      ],
+      "contracts": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "main",
+          "control": "zr000600001",
+          "default_change": 0,
+          "default_maximum": 1800,
+          "default_minimum": 1,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "name": "observed_switch_1",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "switchTwo",
+          "control": "zr000600002",
+          "default_change": 0,
+          "default_maximum": 1800,
+          "default_minimum": 1,
+          "discrete": true,
+          "endpoint": 2,
+          "index": 3,
+          "item": "Switch",
+          "name": "observed_switch_2",
+          "type": 16
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "main",
+          "control": "zr000600001",
+          "default_change": 0,
+          "default_maximum": 1800,
+          "default_minimum": 1,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "name": "observed_switch_1",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "switchTwo",
+          "control": "zr000600002",
+          "default_change": 0,
+          "default_maximum": 1800,
+          "default_minimum": 1,
+          "discrete": true,
+          "endpoint": 2,
+          "index": 3,
+          "item": "Switch",
+          "name": "observed_switch_2",
+          "type": 16
+        }
+      ],
+      "identity": "contracts.families.zcl.switches.sonoff_mini_zb2gs:1",
+      "logicalItems": {
+        "zr000600001": "Switch",
+        "zr000600002": "SwitchTwo"
+      },
+      "pending": [],
+      "prefix": "minizOmpf",
+      "profile": "rpt-mom",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "SONOFF",
+              "model": "MINI-ZB2GS"
+            }
+          ],
+          "origin": {
+            "line": 50,
+            "source": "contracts/families/zcl/switches/sonoff_mini_zb2gs.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.switches.sonoff_mini_zb2gs"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "switches-sonoff-mini-zb2gs-l-base",
+      "capabilities": [
+        "concertmirror08464.zclSwitchReportMin",
+        "concertmirror08464.zclSwitchReportMax",
+        "concertmirror08464.zclSwitchTwoReportMin",
+        "concertmirror08464.zclSwitchTwoReportMax"
+      ],
+      "contracts": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "main",
+          "control": "zr000600001",
+          "default_change": 0,
+          "default_maximum": 1800,
+          "default_minimum": 1,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "name": "observed_switch_1",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "switchTwo",
+          "control": "zr000600002",
+          "default_change": 0,
+          "default_maximum": 1800,
+          "default_minimum": 1,
+          "discrete": true,
+          "endpoint": 2,
+          "index": 3,
+          "item": "Switch",
+          "name": "observed_switch_2",
+          "type": 16
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "main",
+          "control": "zr000600001",
+          "default_change": 0,
+          "default_maximum": 1800,
+          "default_minimum": 1,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "name": "observed_switch_1",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "switchTwo",
+          "control": "zr000600002",
+          "default_change": 0,
+          "default_maximum": 1800,
+          "default_minimum": 1,
+          "discrete": true,
+          "endpoint": 2,
+          "index": 3,
+          "item": "Switch",
+          "name": "observed_switch_2",
+          "type": 16
+        }
+      ],
+      "identity": "contracts.families.zcl.switches.sonoff_mini_zb2gs_l:1",
+      "logicalItems": {
+        "zr000600001": "Switch",
+        "zr000600002": "SwitchTwo"
+      },
+      "pending": [],
+      "prefix": "minizHuyf",
+      "profile": "rpt-mhu",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "SONOFF",
+              "model": "MINI-ZB2GS-L"
+            }
+          ],
+          "origin": {
+            "line": 32,
+            "source": "contracts/families/zcl/switches/sonoff_mini_zb2gs_l.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.switches.sonoff_mini_zb2gs_l"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "switches-ts0003-three-gang",
+      "capabilities": [
+        "concertmirror08464.zclSwitchReportMin",
+        "concertmirror08464.zclSwitchReportMax",
+        "concertmirror08464.zclSwitchTwoReportMin",
+        "concertmirror08464.zclSwitchTwoReportMax",
+        "concertmirror08464.zclSwitchThreeReportMin",
+        "concertmirror08464.zclSwitchThreeReportMax"
+      ],
+      "contracts": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "function",
+          "control": "zr000600001",
+          "default_maximum": 300,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "maximum": 300,
+          "minimum": 0,
+          "name": "ts0003_observed_switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "function",
+          "control": "zr000600002",
+          "default_maximum": 300,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 2,
+          "index": 2,
+          "item": "Switch",
+          "maximum": 300,
+          "minimum": 0,
+          "name": "ts0003_observed_switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "function",
+          "control": "zr000600003",
+          "default_maximum": 300,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 3,
+          "index": 3,
+          "item": "Switch",
+          "maximum": 300,
+          "minimum": 0,
+          "name": "ts0003_observed_switch",
+          "type": 16
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "function",
+          "control": "zr000600001",
+          "default_maximum": 300,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "maximum": 300,
+          "minimum": 0,
+          "name": "ts0003_observed_switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "function",
+          "control": "zr000600002",
+          "default_maximum": 300,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 2,
+          "index": 2,
+          "item": "Switch",
+          "maximum": 300,
+          "minimum": 0,
+          "name": "ts0003_observed_switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "function",
+          "control": "zr000600003",
+          "default_maximum": 300,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 3,
+          "index": 3,
+          "item": "Switch",
+          "maximum": 300,
+          "minimum": 0,
+          "name": "ts0003_observed_switch",
+          "type": 16
+        }
+      ],
+      "identity": "contracts.families.zcl.switches.ts0003_three_gang:1",
+      "logicalItems": {
+        "zr000600001": "Switch",
+        "zr000600002": "SwitchTwo",
+        "zr000600003": "SwitchThree"
+      },
+      "pending": [],
+      "prefix": "ts000Fexf",
+      "profile": "rpt-tfex",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "_TZ3000_3hjasqun",
+              "model": "TS0003"
+            }
+          ],
+          "origin": {
+            "line": 179,
+            "source": "contracts/families/zcl/switches/ts0003_three_gang.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.switches.ts0003_three_gang"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "switches-ts0003-bseed",
+      "capabilities": [
+        "concertmirror08464.zclSwitchReportMin",
+        "concertmirror08464.zclSwitchReportMax",
+        "concertmirror08464.zclSwitchTwoReportMin",
+        "concertmirror08464.zclSwitchTwoReportMax",
+        "concertmirror08464.zclSwitchThreeReportMin",
+        "concertmirror08464.zclSwitchThreeReportMax"
+      ],
+      "contracts": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "function",
+          "control": "zr000600001",
+          "default_maximum": 300,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "maximum": 300,
+          "minimum": 0,
+          "name": "ts0003_observed_switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "function",
+          "control": "zr000600002",
+          "default_maximum": 300,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 2,
+          "index": 2,
+          "item": "Switch",
+          "maximum": 300,
+          "minimum": 0,
+          "name": "ts0003_observed_switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "function",
+          "control": "zr000600003",
+          "default_maximum": 300,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 3,
+          "index": 3,
+          "item": "Switch",
+          "maximum": 300,
+          "minimum": 0,
+          "name": "ts0003_observed_switch",
+          "type": 16
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "function",
+          "control": "zr000600001",
+          "default_maximum": 300,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 1,
+          "index": 1,
+          "item": "Switch",
+          "maximum": 300,
+          "minimum": 0,
+          "name": "ts0003_observed_switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "function",
+          "control": "zr000600002",
+          "default_maximum": 300,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 2,
+          "index": 2,
+          "item": "Switch",
+          "maximum": 300,
+          "minimum": 0,
+          "name": "ts0003_observed_switch",
+          "type": 16
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "OnOff",
+          "cluster": 6,
+          "component": "function",
+          "control": "zr000600003",
+          "default_maximum": 300,
+          "default_minimum": 0,
+          "discrete": true,
+          "endpoint": 3,
+          "index": 3,
+          "item": "Switch",
+          "maximum": 300,
+          "minimum": 0,
+          "name": "ts0003_observed_switch",
+          "type": 16
+        }
+      ],
+      "identity": "contracts.families.zcl.switches.ts0003_three_gang:2",
+      "logicalItems": {
+        "zr000600001": "Switch",
+        "zr000600002": "SwitchTwo",
+        "zr000600003": "SwitchThree"
+      },
+      "pending": [],
+      "prefix": "ts000Ivfr",
+      "profile": "rpt-tiv",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "_TZ3000_qkixdnon",
+              "model": "TS0003"
+            }
+          ],
+          "origin": {
+            "line": 182,
+            "source": "contracts/families/zcl/switches/ts0003_three_gang.lua"
+          },
+          "owner": {
+            "index": 2,
+            "module": "contracts.families.zcl.switches.ts0003_three_gang"
+          }
+        }
+      ]
+    },
+    {
       "baseProfile": "safety-motion-zigbeetlc-dual",
       "capabilities": [
         "concertmirror08464.zclBatteryReportMin",
@@ -101334,6 +102354,495 @@
           "owner": {
             "index": 3,
             "module": "contracts.families.zcl.sensors.passive_alarm_additions"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "sensors-thirdreality-filter",
+      "capabilities": [
+        "concertmirror08464.zclBatteryReportMin",
+        "concertmirror08464.zclBatteryReportMax",
+        "concertmirror08464.zclBatteryReportChange20",
+        "concertmirror08464.zclPressureReportMin",
+        "concertmirror08464.zclPressureReportMax",
+        "concertmirror08464.zclPressureReportChange29"
+      ],
+      "contracts": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "cluster": 1,
+          "component": "main",
+          "control": "zr00010021auto",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": "nil",
+          "index": 1,
+          "item": "Battery",
+          "name": "trf_battery_percent",
+          "type": 32
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "MeasuredValue",
+          "byte_length": 2,
+          "cluster": 1027,
+          "component": "main",
+          "control": "zr04030000auto",
+          "default_change": 5,
+          "default_maximum": 3600,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": "nil",
+          "index": 3,
+          "item": "Pressure",
+          "name": "trf_pressure",
+          "type": 41
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "cluster": 1,
+          "component": "main",
+          "control": "zr00010021auto",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": "nil",
+          "index": 1,
+          "item": "Battery",
+          "name": "trf_battery_percent",
+          "type": 32
+        },
+        {
+          "attribute": 0,
+          "attribute_name": "MeasuredValue",
+          "byte_length": 2,
+          "cluster": 1027,
+          "component": "main",
+          "control": "zr04030000auto",
+          "default_change": 5,
+          "default_maximum": 3600,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": "nil",
+          "index": 3,
+          "item": "Pressure",
+          "name": "trf_pressure",
+          "type": 41
+        }
+      ],
+      "identity": "contracts.families.zcl.sensors.thirdreality_filter:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "z3rapSvjr",
+      "profile": "rpt-zsv",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "Third Reality, Inc",
+              "model": "3RAP0149BZ"
+            }
+          ],
+          "origin": {
+            "line": 126,
+            "source": "contracts/families/zcl/sensors/thirdreality_filter.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.sensors.thirdreality_filter"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "sensors-third-reality-scale",
+      "capabilities": [
+        "concertmirror08464.zclBatteryReportMin",
+        "concertmirror08464.zclBatteryReportMax",
+        "concertmirror08464.zclBatteryReportChange20"
+      ],
+      "contracts": [
+        {
+          "attribute": 1,
+          "byte_length": 2,
+          "change": 1,
+          "cluster": 65292,
+          "component": "nil",
+          "discrete": false,
+          "endpoint": 1,
+          "index": 1,
+          "maximum": 3600,
+          "minimum": 0,
+          "name": "third_scale_weight",
+          "type": 41
+        },
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "change": 10,
+          "cluster": 1,
+          "component": "nil",
+          "control": "zr000100211",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 2,
+          "item": "Battery",
+          "maximum": 65000,
+          "minimum": 3600,
+          "name": "third_scale_battery",
+          "type": 32
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "change": 10,
+          "cluster": 1,
+          "component": "nil",
+          "control": "zr000100211",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": 1,
+          "index": 2,
+          "item": "Battery",
+          "maximum": 65000,
+          "minimum": 3600,
+          "name": "third_scale_battery",
+          "type": 32
+        }
+      ],
+      "identity": "contracts.families.zcl.sensors.third_reality_scale:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "z3rksEhml",
+      "profile": "rpt-zeh",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "Third Reality, Inc",
+              "model": "3RKS030Z"
+            }
+          ],
+          "origin": {
+            "line": 87,
+            "source": "contracts/families/zcl/sensors/third_reality_scale.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.sensors.third_reality_scale"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "sensors-easyiot-ds01",
+      "capabilities": [
+        "concertmirror08464.zclBatteryReportMin",
+        "concertmirror08464.zclBatteryReportMax",
+        "concertmirror08464.zclBatteryReportChange20"
+      ],
+      "contracts": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "cluster": 1,
+          "component": "main",
+          "control": "zr00010021auto",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": "nil",
+          "index": 1,
+          "item": "Battery",
+          "name": "easyiot_ds01_battery_percent",
+          "type": 32
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "cluster": 1,
+          "component": "main",
+          "control": "zr00010021auto",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": "nil",
+          "index": 1,
+          "item": "Battery",
+          "name": "easyiot_ds01_battery_percent",
+          "type": 32
+        }
+      ],
+      "identity": "contracts.families.zcl.sensors.easyiot_ds01:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "ds01Rexs",
+      "profile": "rpt-dre",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "easyiot",
+              "model": "DS01"
+            },
+            {
+              "manufacturer": "easyiot",
+              "model": "ZB-DS01"
+            }
+          ],
+          "origin": {
+            "line": 186,
+            "source": "contracts/families/zcl/sensors/easyiot_ds01.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.sensors.easyiot_ds01"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "sensors-easyiot-ms01",
+      "capabilities": [
+        "concertmirror08464.zclBatteryReportMin",
+        "concertmirror08464.zclBatteryReportMax",
+        "concertmirror08464.zclBatteryReportChange20"
+      ],
+      "contracts": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "cluster": 1,
+          "component": "main",
+          "control": "zr00010021auto",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": "nil",
+          "index": 1,
+          "item": "Battery",
+          "name": "easyiot_ms01_battery_percent",
+          "type": 32
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "cluster": 1,
+          "component": "main",
+          "control": "zr00010021auto",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": "nil",
+          "index": 1,
+          "item": "Battery",
+          "name": "easyiot_ms01_battery_percent",
+          "type": 32
+        }
+      ],
+      "identity": "contracts.families.zcl.sensors.easyiot_ms01:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "ms01Ftyl",
+      "profile": "rpt-mft",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "easyiot",
+              "model": "MS01"
+            },
+            {
+              "manufacturer": "easyiot",
+              "model": "ZB-MS01"
+            }
+          ],
+          "origin": {
+            "line": 186,
+            "source": "contracts/families/zcl/sensors/easyiot_ms01.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.sensors.easyiot_ms01"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "sensors-easyiot-ws01",
+      "capabilities": [
+        "concertmirror08464.zclBatteryReportMin",
+        "concertmirror08464.zclBatteryReportMax",
+        "concertmirror08464.zclBatteryReportChange20"
+      ],
+      "contracts": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "cluster": 1,
+          "component": "main",
+          "control": "zr00010021auto",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": "nil",
+          "index": 1,
+          "item": "Battery",
+          "name": "easyiot_ws01_battery_percent",
+          "type": 32
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 33,
+          "attribute_name": "BatteryPercentageRemaining",
+          "byte_length": 1,
+          "cluster": 1,
+          "component": "main",
+          "control": "zr00010021auto",
+          "default_change": 10,
+          "default_maximum": 65000,
+          "default_minimum": 3600,
+          "discrete": false,
+          "endpoint": "nil",
+          "index": 1,
+          "item": "Battery",
+          "name": "easyiot_ws01_battery_percent",
+          "type": 32
+        }
+      ],
+      "identity": "contracts.families.zcl.sensors.easyiot_ws01:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "ws01Lyti",
+      "profile": "rpt-wly",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "easyiot",
+              "model": "WS01"
+            },
+            {
+              "manufacturer": "easyiot",
+              "model": "ZB-WS01"
+            }
+          ],
+          "origin": {
+            "line": 186,
+            "source": "contracts/families/zcl/sensors/easyiot_ws01.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.sensors.easyiot_ws01"
+          }
+        }
+      ]
+    },
+    {
+      "baseProfile": "sensors-hysyiot-hs106z",
+      "capabilities": [
+        "concertmirror08464.zclLightReportMin",
+        "concertmirror08464.zclLightReportMax",
+        "concertmirror08464.zclLightReportChange21"
+      ],
+      "contracts": [
+        {
+          "attribute": 0,
+          "attribute_name": "MeasuredValue",
+          "byte_length": 2,
+          "change": 5,
+          "cluster": 1024,
+          "component": "nil",
+          "control": "zr04000000auto",
+          "default_change": 5,
+          "default_maximum": 3600,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": "nil",
+          "index": 2,
+          "item": "Light",
+          "maximum": 3600,
+          "minimum": 10,
+          "name": "hs106z_illuminance",
+          "type": 33
+        }
+      ],
+      "controls": [
+        {
+          "attribute": 0,
+          "attribute_name": "MeasuredValue",
+          "byte_length": 2,
+          "change": 5,
+          "cluster": 1024,
+          "component": "nil",
+          "control": "zr04000000auto",
+          "default_change": 5,
+          "default_maximum": 3600,
+          "default_minimum": 10,
+          "discrete": false,
+          "endpoint": "nil",
+          "index": 2,
+          "item": "Light",
+          "maximum": 3600,
+          "minimum": 10,
+          "name": "hs106z_illuminance",
+          "type": 33
+        }
+      ],
+      "identity": "contracts.families.zcl.sensors.hysyiot_hs106z:1",
+      "logicalItems": {},
+      "pending": [],
+      "prefix": "hs106Zmxe",
+      "profile": "rpt-hzm",
+      "registrations": [
+        {
+          "fingerprints": [
+            {
+              "manufacturer": "HYSYIOT",
+              "model": "HS106Z"
+            }
+          ],
+          "origin": {
+            "line": 195,
+            "source": "contracts/families/zcl/sensors/hysyiot_hs106z.lua"
+          },
+          "owner": {
+            "index": 1,
+            "module": "contracts.families.zcl.sensors.hysyiot_hs106z"
           }
         }
       ]
@@ -104738,6 +106247,30 @@
       },
       "oldProfile": "switches-switch-2",
       "profile": "rpt-lpm"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "HYSYIOT",
+        "model": "HS101ZD"
+      },
+      "oldProfile": "buttons-ts004f-knob",
+      "profile": "rpt-teb"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "HYSYIOT",
+        "model": "HS101Z_D_1"
+      },
+      "oldProfile": "buttons-ts004f-knob",
+      "profile": "rpt-teb"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "HYSYIOT",
+        "model": "HS106Z"
+      },
+      "oldProfile": "sensors-hysyiot-hs106z",
+      "profile": "rpt-hzm"
     },
     {
       "fingerprint": {
@@ -109846,6 +111379,22 @@
     {
       "fingerprint": {
         "manufacturer": "SONOFF",
+        "model": "MINI-ZB2GS"
+      },
+      "oldProfile": "switches-sonoff-mini-zb2gs-base",
+      "profile": "rpt-mom"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "SONOFF",
+        "model": "MINI-ZB2GS-L"
+      },
+      "oldProfile": "switches-sonoff-mini-zb2gs-l-base",
+      "profile": "rpt-mhu"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "SONOFF",
         "model": "MINI-ZBD"
       },
       "oldProfile": "switches-switch-1-sonoff-zbmini-r2",
@@ -109866,6 +111415,14 @@
       },
       "oldProfile": "safety-motion-battery-low-battery-voltage-ewelink-pending",
       "profile": "rpt-cep"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "SONOFF",
+        "model": "S60ZBTPF"
+      },
+      "oldProfile": "plugs-switch-power-energy-voltage-current",
+      "profile": "rpt-ssj"
     },
     {
       "fingerprint": {
@@ -110366,6 +111923,14 @@
     {
       "fingerprint": {
         "manufacturer": "Shelly",
+        "model": "1"
+      },
+      "oldProfile": "buttons-shelly-one-input",
+      "profile": "rpt-znw"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "Shelly",
         "model": "BLU Button Tough 1 ZB"
       },
       "oldProfile": "buttons-shelly-tough",
@@ -110434,6 +111999,14 @@
       },
       "oldProfile": "buttons-shelly-rc",
       "profile": "rpt-bii"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "Shelly",
+        "model": "BLU Wall Switch 4 ZB"
+      },
+      "oldProfile": "buttons-button-4-battery-remote-action",
+      "profile": "rpt-tom"
     },
     {
       "fingerprint": {
@@ -111502,6 +113075,14 @@
     {
       "fingerprint": {
         "manufacturer": "Third Reality, Inc",
+        "model": "3RAP0149BZ"
+      },
+      "oldProfile": "sensors-thirdreality-filter",
+      "profile": "rpt-zsv"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "Third Reality, Inc",
         "model": "3RAQ1096Z"
       },
       "oldProfile": "sensors-thirdreality-air-core",
@@ -111530,6 +113111,14 @@
       },
       "oldProfile": "safety-contact-battery-low-battery",
       "profile": "rpt-hqa"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "Third Reality, Inc",
+        "model": "3RKS030Z"
+      },
+      "oldProfile": "sensors-third-reality-scale",
+      "profile": "rpt-zeh"
     },
     {
       "fingerprint": {
@@ -112922,6 +114511,14 @@
       },
       "oldProfile": "switches-switch-1-countdown-switch-type",
       "profile": "rpt-tss"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "_TZ3000_3hjasqun",
+        "model": "TS0003"
+      },
+      "oldProfile": "switches-ts0003-three-gang",
+      "profile": "rpt-tfex"
     },
     {
       "fingerprint": {
@@ -116202,6 +117799,14 @@
       },
       "oldProfile": "buttons-button-1-battery-operation-mode-remote-action",
       "profile": "rpt-tnc"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "_TZ3000_qkixdnon",
+        "model": "TS0003"
+      },
+      "oldProfile": "switches-ts0003-bseed",
+      "profile": "rpt-tiv"
     },
     {
       "fingerprint": {
@@ -120190,10 +121795,74 @@
     {
       "fingerprint": {
         "manufacturer": "easyiot",
+        "model": "DS01"
+      },
+      "oldProfile": "sensors-easyiot-ds01",
+      "profile": "rpt-dre"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "easyiot",
+        "model": "MS01"
+      },
+      "oldProfile": "sensors-easyiot-ms01",
+      "profile": "rpt-mft"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "easyiot",
+        "model": "WS01"
+      },
+      "oldProfile": "sensors-easyiot-ws01",
+      "profile": "rpt-wly"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "easyiot",
+        "model": "ZB-DS01"
+      },
+      "oldProfile": "sensors-easyiot-ds01",
+      "profile": "rpt-dre"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "easyiot",
         "model": "ZB-LTH01"
       },
       "oldProfile": "sensors-illuminance-temp-humidity-battery",
       "profile": "rpt-tfe"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "easyiot",
+        "model": "ZB-MPL01"
+      },
+      "oldProfile": "plugs-easyiot-zb-mpl01",
+      "profile": "rpt-zcs"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "easyiot",
+        "model": "ZB-MS01"
+      },
+      "oldProfile": "sensors-easyiot-ms01",
+      "profile": "rpt-mft"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "easyiot",
+        "model": "ZB-WC02"
+      },
+      "oldProfile": "covers-easyiot-zb-wc02",
+      "profile": "rpt-zgw"
+    },
+    {
+      "fingerprint": {
+        "manufacturer": "easyiot",
+        "model": "ZB-WS01"
+      },
+      "oldProfile": "sensors-easyiot-ws01",
+      "profile": "rpt-wly"
     },
     {
       "fingerprint": {

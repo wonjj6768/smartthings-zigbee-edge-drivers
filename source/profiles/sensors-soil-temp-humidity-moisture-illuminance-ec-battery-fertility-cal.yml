@@ -40,7 +40,7 @@ components:
         version: 1
       - {id: signalStrength, version: 1}
     categories:
-      - name: SoilMoistureSensor
+      - name: EnvironmentSensor
 preferences:
   - preferenceId: tempOffset
     explicit: true

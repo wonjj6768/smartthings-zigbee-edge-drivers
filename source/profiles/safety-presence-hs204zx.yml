@@ -1,0 +1,138 @@
+name: safety-presence-hs204zx
+components:
+  - id: main
+    capabilities:
+      - id: presenceSensor
+        version: 1
+      - id: illuminanceMeasurement
+        version: 1
+      - id: temperatureMeasurement
+        version: 1
+      - id: relativeHumidityMeasurement
+        version: 1
+      - id: battery
+        version: 1
+      - id: concertmirror08464.hs204zxFadingTime
+        version: 1
+      - id: concertmirror08464.hs204zxAntiInterference
+        version: 1
+      - id: concertmirror08464.hs204zxDetectionDistance
+        version: 1
+      - id: concertmirror08464.hs204zxStaticDetectionSensitivity
+        version: 1
+      - id: concertmirror08464.hs204zxMotionDetectionSensitivity
+        version: 1
+      - id: concertmirror08464.hs204zxIndicator
+        version: 1
+      - id: concertmirror08464.hs204zxTemperatureUnit
+        version: 1
+      - id: concertmirror08464.hs204zxTemperatureCalibration
+        version: 1
+      - id: concertmirror08464.hs204zxHumidityCalibration
+        version: 1
+      - id: concertmirror08464.hs204zxIlluminanceInterval
+        version: 1
+      - id: refresh
+        version: 1
+      - id: signalStrength
+        version: 1
+    categories:
+      - name: PresenceSensor
+deviceConfig:
+  dashboard:
+    states:
+      - component: main
+        capability: presenceSensor
+        group: main
+    actions: []
+    basicPlus: []
+  detailView:
+    - component: main
+      capability: presenceSensor
+    - component: main
+      capability: illuminanceMeasurement
+    - component: main
+      capability: temperatureMeasurement
+    - component: main
+      capability: relativeHumidityMeasurement
+    - component: main
+      capability: battery
+    - component: main
+      capability: concertmirror08464.hs204zxFadingTime
+    - component: main
+      capability: concertmirror08464.hs204zxAntiInterference
+    - component: main
+      capability: concertmirror08464.hs204zxDetectionDistance
+    - component: main
+      capability: concertmirror08464.hs204zxStaticDetectionSensitivity
+    - component: main
+      capability: concertmirror08464.hs204zxMotionDetectionSensitivity
+    - component: main
+      capability: concertmirror08464.hs204zxIndicator
+    - component: main
+      capability: concertmirror08464.hs204zxTemperatureUnit
+    - component: main
+      capability: concertmirror08464.hs204zxTemperatureCalibration
+    - component: main
+      capability: concertmirror08464.hs204zxHumidityCalibration
+    - component: main
+      capability: concertmirror08464.hs204zxIlluminanceInterval
+    - component: main
+      capability: refresh
+    - component: main
+      capability: signalStrength
+  automation:
+    conditions:
+      - component: main
+        capability: presenceSensor
+      - component: main
+        capability: illuminanceMeasurement
+      - component: main
+        capability: temperatureMeasurement
+      - component: main
+        capability: relativeHumidityMeasurement
+      - component: main
+        capability: battery
+      - component: main
+        capability: concertmirror08464.hs204zxFadingTime
+      - component: main
+        capability: concertmirror08464.hs204zxAntiInterference
+      - component: main
+        capability: concertmirror08464.hs204zxDetectionDistance
+      - component: main
+        capability: concertmirror08464.hs204zxStaticDetectionSensitivity
+      - component: main
+        capability: concertmirror08464.hs204zxMotionDetectionSensitivity
+      - component: main
+        capability: concertmirror08464.hs204zxIndicator
+      - component: main
+        capability: concertmirror08464.hs204zxTemperatureUnit
+      - component: main
+        capability: concertmirror08464.hs204zxTemperatureCalibration
+      - component: main
+        capability: concertmirror08464.hs204zxHumidityCalibration
+      - component: main
+        capability: concertmirror08464.hs204zxIlluminanceInterval
+      - component: main
+        capability: signalStrength
+    actions:
+      - component: main
+        capability: concertmirror08464.hs204zxFadingTime
+      - component: main
+        capability: concertmirror08464.hs204zxAntiInterference
+      - component: main
+        capability: concertmirror08464.hs204zxDetectionDistance
+      - component: main
+        capability: concertmirror08464.hs204zxStaticDetectionSensitivity
+      - component: main
+        capability: concertmirror08464.hs204zxMotionDetectionSensitivity
+      - component: main
+        capability: concertmirror08464.hs204zxIndicator
+      - component: main
+        capability: concertmirror08464.hs204zxTemperatureUnit
+      - component: main
+        capability: concertmirror08464.hs204zxTemperatureCalibration
+      - component: main
+        capability: concertmirror08464.hs204zxHumidityCalibration
+      - component: main
+        capability: concertmirror08464.hs204zxIlluminanceInterval

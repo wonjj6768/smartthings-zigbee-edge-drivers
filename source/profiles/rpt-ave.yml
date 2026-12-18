@@ -19,7 +19,7 @@ components:
   - id: concertmirror08464.zclIasReportMax
     version: 1
   categories:
-  - name: CarbonMonoxideDetector
+  - name: SmokeDetector
 deviceConfig:
   dashboard:
     states:

@@ -1,0 +1,46 @@
+name: lights-philips-lcx049
+components:
+  - id: main
+    capabilities:
+      - id: switch
+        version: 1
+      - id: switchLevel
+        version: 1
+      - id: colorControl
+        version: 1
+      - id: colorTemperature
+        version: 1
+      - id: refresh
+        version: 1
+      - id: concertmirror08464.hueCurtainPowerOn
+        version: 1
+      - id: concertmirror08464.hueCurtainStartupMired
+        version: 1
+      - id: concertmirror08464.hueCurtainDimToWarm
+        version: 1
+      - id: concertmirror08464.hueCurtainEffect
+        version: 1
+      - id: concertmirror08464.hueCurtainEffectSpeed
+        version: 1
+      - id: concertmirror08464.hueCurtainEffectColor
+        version: 1
+      - id: concertmirror08464.hueCurtainGradient
+        version: 1
+      - id: concertmirror08464.hueCurtainGradientStyle
+        version: 1
+      - id: concertmirror08464.hueCurtainGradientScene
+        version: 1
+      - id: concertmirror08464.hueCurtainGradientScale
+        version: 1
+      - id: concertmirror08464.hueCurtainGradientOffset
+        version: 1
+      - id: concertmirror08464.hueCurtainColorXy
+        version: 1
+      - id: concertmirror08464.hueCurtainIdentify
+        version: 1
+    categories:
+      - name: Light
+metadata:
+  deviceType: Light
+  ocfDeviceType: oic.d.light
+  deviceTypeId: Light

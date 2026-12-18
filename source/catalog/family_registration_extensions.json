@@ -142,11 +142,13 @@
       "id": "ef00.safety.z2m_absorption",
       "requiredModules": [
         "protocol.tuya",
+        "protocol.zcl",
         "capabilities.events.all",
         "contracts.helpers.family"
       ],
       "externalDependencies": [
-        "protocol.tuya"
+        "protocol.tuya",
+        "protocol.zcl"
       ],
       "converterDeclarations": 1,
       "sourceRelativeToSrc": "contracts/families/ef00/safety/z2m_absorption.lua",
@@ -162,9 +164,12 @@
         ],
         "contracts.helpers.family": [
           "device_helpers"
+        ],
+        "protocol.zcl": [
+          "zcl"
         ]
       },
-      "dynamicEventMemberSha256": "27ea2f50fb174ba70d62439760f9081a96c887bbc74e336576cb9bbbf9569b08"
+      "dynamicEventMemberSha256": "02dcc5d630934831c8c9cb8dca5d37298ebbc10149b8ff5a5585a59e62b4062b"
     },
     "contracts.families.ef00.screen_switch_z2m_absorption": {
       "id": "ef00.screen_switch.z2m_absorption",
@@ -1800,14 +1805,19 @@
         "st.capabilities",
         "st.zigbee.data_types",
         "st.json",
-        "st.utils.safe_xy_to_hsv"
+        "st.utils.safe_xy_to_hsv",
+        "contracts.helpers.hue_flux_rx",
+        "log",
+        "st.zigbee.cluster_base"
       ],
       "externalDependencies": [
         "protocol.zcl",
         "st.capabilities",
         "st.zigbee.data_types",
         "st.json",
-        "st.utils.safe_xy_to_hsv"
+        "st.utils.safe_xy_to_hsv",
+        "log",
+        "st.zigbee.cluster_base"
       ],
       "aliasBindings": {
         "protocol.zcl": [
@@ -1830,13 +1840,23 @@
         ],
         "st.utils.safe_xy_to_hsv": [
           "safe_xy_to_hsv"
+        ],
+        "contracts.helpers.hue_flux_rx": [
+          "native_rx"
+        ],
+        "log": [
+          "log"
+        ],
+        "st.zigbee.cluster_base": [
+          "cluster_base"
         ]
       },
       "contractHelpers": [
-        "contracts/helpers/family.lua"
+        "contracts/helpers/family.lua",
+        "contracts/helpers/hue_flux_rx.lua"
       ],
       "converterDeclarations": 0,
-      "dynamicEventMemberSha256": "0afe8a171d1ee90918ac929e6852c19b93742d3a8459f0d8b92c876dca61b3fc"
+      "dynamicEventMemberSha256": "66080df2c873cd3f9a411ba48be79daa1c6e0b69a59703d930efc2480ba65f79"
     },
     "contracts.families.zcl.covers.md_gate": {
       "id": "zcl.covers.md_gate",
@@ -3176,6 +3196,1226 @@
       ],
       "converterDeclarations": 0,
       "dynamicEventMemberSha256": "7975c03f858e2d74ce29b2c9eabea6015742cfbf3f0830a2639272f6af372fde"
+    },
+    "contracts.families.ef00.switch_panel_t3e_mua6ucdj": {
+      "id": "ef00.switch.panel.t3e_mua6ucdj",
+      "sourceRelativeToSrc": "contracts/families/ef00/switch_panel_t3e_mua6ucdj.lua",
+      "requiredModules": [
+        "protocol.tuya",
+        "contracts.helpers.family",
+        "runtime.capability_binding",
+        "st.capabilities"
+      ],
+      "externalDependencies": [
+        "protocol.tuya",
+        "runtime.capability_binding",
+        "st.capabilities"
+      ],
+      "aliasBindings": {
+        "protocol.tuya": [
+          "tuya"
+        ],
+        "contracts.helpers.family": [
+          "helpers"
+        ],
+        "runtime.capability_binding": [
+          "binding"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "47dee5a405bb308702d48cfc149a1612749f165a1775bc65d7821e576e51e1eb"
+    },
+    "contracts.families.ef00.sensors.air_quality_vw5ufrvc": {
+      "id": "ef00.sensors.air_quality_vw5ufrvc",
+      "sourceRelativeToSrc": "contracts/families/ef00/sensors/air_quality_vw5ufrvc.lua",
+      "requiredModules": [
+        "protocol.tuya",
+        "protocol.zcl",
+        "capabilities.events.all",
+        "contracts.helpers.family",
+        "log"
+      ],
+      "externalDependencies": [
+        "protocol.tuya",
+        "protocol.zcl",
+        "log"
+      ],
+      "aliasBindings": {
+        "protocol.tuya": [
+          "tuya"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "log": [
+          "log"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 1,
+      "dynamicEventMemberSha256": "6244a1e93a4789a8e621e3f02450ef4bbe474088ed00f9c4c390c3bb0d6f8f30"
+    },
+    "contracts.families.ef00.thermostats.floor_jrtvxwvy": {
+      "id": "ef00.thermostats.floor_jrtvxwvy",
+      "sourceRelativeToSrc": "contracts/families/ef00/thermostats/floor_jrtvxwvy.lua",
+      "requiredModules": [
+        "protocol.tuya",
+        "protocol.zcl",
+        "capabilities.events.all",
+        "st.capabilities",
+        "contracts.helpers.family",
+        "contracts.helpers.ef00_thermostat_metadata",
+        "st.zigbee.messages",
+        "st.zigbee.zcl",
+        "st.zigbee.data_types",
+        "st.zigbee.generic_body",
+        "st.zigbee.constants"
+      ],
+      "externalDependencies": [
+        "protocol.tuya",
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.messages",
+        "st.zigbee.zcl",
+        "st.zigbee.data_types",
+        "st.zigbee.generic_body",
+        "st.zigbee.constants"
+      ],
+      "aliasBindings": {
+        "protocol.tuya": [
+          "tuya"
+        ],
+        "protocol.zcl": [
+          "zcl_contract"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "contracts.helpers.family": [
+          "helpers"
+        ],
+        "contracts.helpers.ef00_thermostat_metadata": [
+          "thermostat_metadata"
+        ],
+        "st.zigbee.messages": [
+          "messages"
+        ],
+        "st.zigbee.zcl": [
+          "sdk_zcl"
+        ],
+        "st.zigbee.data_types": [
+          "data_types"
+        ],
+        "st.zigbee.generic_body": [
+          "generic_body"
+        ],
+        "st.zigbee.constants": [
+          "constants"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/ef00_thermostat_metadata.lua"
+      ],
+      "converterDeclarations": 1,
+      "dynamicEventMemberSha256": "ff235653e49c81533fb879f2e33d1d9dffd13bc4794760f040143109fa000e92"
+    },
+    "contracts.families.zcl.lights.philips_lcx049": {
+      "id": "zcl.lights.philips_lcx049",
+      "sourceRelativeToSrc": "contracts/families/zcl/lights/philips_lcx049.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "contracts.helpers.hue_lcx049_codec",
+        "contracts.helpers.hue_lcx049_scenes",
+        "capabilities.events.all",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "st.json",
+        "log"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "st.json",
+        "log"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "contracts.helpers.family": [
+          "helpers"
+        ],
+        "contracts.helpers.hue_lcx049_codec": [
+          "codec"
+        ],
+        "contracts.helpers.hue_lcx049_scenes": [
+          "scenes"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "st.zigbee.cluster_base": [
+          "cluster_base"
+        ],
+        "st.json": [
+          "json"
+        ],
+        "log": [
+          "log"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/hue_lcx049_codec.lua",
+        "contracts/helpers/hue_lcx049_scenes.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "45f705eb71e7be0215ddc18f8adc2299a1626150e2d77560d744b5dbda269659"
+    },
+    "contracts.families.zcl.switches.sonoff_mini_zb2gs": {
+      "id": "zcl.switches.sonoff_mini_zb2gs",
+      "sourceRelativeToSrc": "contracts/families/zcl/switches/sonoff_mini_zb2gs.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "contracts.helpers.sonoff_duo_draft",
+        "contracts.helpers.sonoff_duo_pending_items"
+      ],
+      "externalDependencies": [
+        "protocol.zcl"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "helpers"
+        ],
+        "contracts.helpers.sonoff_duo_draft": [
+          "runtime"
+        ],
+        "contracts.helpers.sonoff_duo_pending_items": [
+          "pending_items"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/sonoff_duo_draft.lua",
+        "contracts/helpers/sonoff_duo_pending_items.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "34f6bda54714dd9826426592fa7245a05f2e92231b61087d94ae39bd5187bba2"
+    },
+    "contracts.families.zcl.switches.sonoff_mini_zb2gs_l": {
+      "id": "zcl.switches.sonoff_mini_zb2gs_l",
+      "sourceRelativeToSrc": "contracts/families/zcl/switches/sonoff_mini_zb2gs_l.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "contracts.helpers.sonoff_duo_draft"
+      ],
+      "externalDependencies": [
+        "protocol.zcl"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "helpers"
+        ],
+        "contracts.helpers.sonoff_duo_draft": [
+          "runtime"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/sonoff_duo_draft.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "f782d609d56a21ae2fff5f2ae5fe2a78b1f904099891e8ea9760722d9a030e8b"
+    },
+    "contracts.families.ef00.sensors.lincukoo_n02": {
+      "id": "ef00.sensors.lincukoo_n02",
+      "sourceRelativeToSrc": "contracts/families/ef00/sensors/lincukoo_n02.lua",
+      "requiredModules": [
+        "protocol.tuya",
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "st.capabilities"
+      ],
+      "externalDependencies": [
+        "protocol.tuya",
+        "protocol.zcl",
+        "st.capabilities"
+      ],
+      "aliasBindings": {
+        "protocol.tuya": [
+          "tuya"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "9b27872542f40a4c4ef32513ca06014aa8d0835243ddb21da467695f8946ab55"
+    },
+    "contracts.families.zcl.switches.engo_erel16zb": {
+      "id": "zcl.switches.engo_erel16zb",
+      "sourceRelativeToSrc": "contracts/families/zcl/switches/engo_erel16zb.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "contracts.helpers.engo_erel16zb",
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "st.zigbee.device_management",
+        "st.zigbee.zcl.global_commands.read_attribute"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "st.zigbee.device_management",
+        "st.zigbee.zcl.global_commands.read_attribute"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "helpers"
+        ],
+        "contracts.helpers.engo_erel16zb": [
+          "codec"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "st.zigbee.cluster_base": [
+          "cluster_base"
+        ],
+        "st.zigbee.device_management": [
+          "device_management"
+        ],
+        "st.zigbee.zcl.global_commands.read_attribute": [
+          "ReadAttribute"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/engo_erel16zb.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "ba04ebf8ba26b379a9fbffb1b6be7bada6b1d067c0c0d05e707f4adbcbdd4cb4"
+    },
+    "contracts.families.zcl.sensors.thirdreality_filter": {
+      "id": "zcl.sensors.thirdreality_filter",
+      "sourceRelativeToSrc": "contracts/families/zcl/sensors/thirdreality_filter.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.constants",
+        "log"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.constants",
+        "log"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "st.capabilities": [
+          "caps"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "st.zigbee.constants": [
+          "constants"
+        ],
+        "log": [
+          "log"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "8a2a55133d9ed774fd3ec81c71d50a7f77c78e969552f44c50b06d5114d43428"
+    },
+    "contracts.families.zcl.sensors.third_reality_scale": {
+      "id": "zcl.sensors.third_reality_scale",
+      "sourceRelativeToSrc": "contracts/families/zcl/sensors/third_reality_scale.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "log"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "log"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "log": [
+          "log"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "a02f74995a26b36d2f85c12051adf6985f878b81539cc6f61e4013cd0eef22f1"
+    },
+    "contracts.families.zcl.lights.ikea_kajplats_ws_clear": {
+      "id": "zcl.lights.ikea_kajplats_ws_clear",
+      "sourceRelativeToSrc": "contracts/families/zcl/lights/ikea_kajplats_ws_clear.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "contracts.helpers.kajplats_clear",
+        "protocol.zcl",
+        "capabilities.events.all",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "log"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "log"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "helpers"
+        ],
+        "contracts.helpers.kajplats_clear": [
+          "codec"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "st.zigbee.cluster_base": [
+          "cluster_base"
+        ],
+        "log": [
+          "log"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/kajplats_clear.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "8efb3be6af485b5d3427b489d74fbfd338353d6439191b3fb9f1ac95fe14f24d"
+    },
+    "contracts.families.ef00.switches.nova_swdz_1_b": {
+      "id": "ef00.switches.nova_swdz_1_b",
+      "sourceRelativeToSrc": "contracts/families/ef00/switches/nova_swdz_1_b.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "contracts.helpers.nova_swdz_1_b",
+        "protocol.tuya",
+        "st.capabilities"
+      ],
+      "externalDependencies": [
+        "protocol.tuya",
+        "st.capabilities"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "helpers"
+        ],
+        "contracts.helpers.nova_swdz_1_b": [
+          "codec"
+        ],
+        "protocol.tuya": [
+          "tuya"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/nova_swdz_1_b.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "4ddcd5c2ecfa635a54a28d581d5d655881fdbd42906e900013830811282a9ebb"
+    },
+    "contracts.families.ef00.presence.girier_ntqql63p": {
+      "id": "ef00.presence.girier_ntqql63p",
+      "sourceRelativeToSrc": "contracts/families/ef00/presence/girier_ntqql63p.lua",
+      "requiredModules": [
+        "protocol.tuya",
+        "capabilities.events.all",
+        "contracts.helpers.family",
+        "contracts.helpers.girier_ntqql63p_codec",
+        "log"
+      ],
+      "externalDependencies": [
+        "protocol.tuya",
+        "log"
+      ],
+      "aliasBindings": {
+        "protocol.tuya": [
+          "tuya"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "contracts.helpers.girier_ntqql63p_codec": [
+          "codec"
+        ],
+        "log": [
+          "log"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/girier_ntqql63p_codec.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "5f4856c1667330b7d1fef0bc5939efa14a312e67b07a05bdd002de3ca7f5b35b"
+    },
+    "contracts.families.ef00.sensors.jikaida_jkd839z": {
+      "id": "ef00.sensors.jikaida_jkd839z",
+      "sourceRelativeToSrc": "contracts/families/ef00/sensors/jikaida_jkd839z.lua",
+      "requiredModules": [
+        "protocol.tuya",
+        "protocol.zcl",
+        "contracts.helpers.family",
+        "st.capabilities"
+      ],
+      "externalDependencies": [
+        "protocol.tuya",
+        "protocol.zcl",
+        "st.capabilities"
+      ],
+      "aliasBindings": {
+        "protocol.tuya": [
+          "tuya"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "ab447dfc680850d84e69df4c681a8f1734a4deff99490daa4f643f09588f5541"
+    },
+    "contracts.families.zcl.sensors.easyiot_ds01": {
+      "id": "zcl.sensors.easyiot_ds01",
+      "sourceRelativeToSrc": "contracts/families/zcl/sensors/easyiot_ds01.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.constants",
+        "st.zigbee.messages",
+        "st.zigbee.zdo",
+        "st.zigbee.generic_body",
+        "st.zigbee.device_management",
+        "log"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.constants",
+        "st.zigbee.messages",
+        "st.zigbee.zdo",
+        "st.zigbee.generic_body",
+        "st.zigbee.device_management",
+        "log"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "st.zigbee.constants": [
+          "constants"
+        ],
+        "st.zigbee.messages": [
+          "messages"
+        ],
+        "st.zigbee.zdo": [
+          "zdo"
+        ],
+        "st.zigbee.generic_body": [
+          "generic"
+        ],
+        "st.zigbee.device_management": [
+          "management"
+        ],
+        "log": [
+          "log"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "7d46f8f95c1f551849ab7991aa87a420b082b75a632316893cdf92bde3f99ee2"
+    },
+    "contracts.families.zcl.sensors.easyiot_ms01": {
+      "id": "zcl.sensors.easyiot_ms01",
+      "sourceRelativeToSrc": "contracts/families/zcl/sensors/easyiot_ms01.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.constants",
+        "st.zigbee.messages",
+        "st.zigbee.zdo",
+        "st.zigbee.generic_body",
+        "st.zigbee.device_management",
+        "log"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.constants",
+        "st.zigbee.messages",
+        "st.zigbee.zdo",
+        "st.zigbee.generic_body",
+        "st.zigbee.device_management",
+        "log"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "st.zigbee.constants": [
+          "constants"
+        ],
+        "st.zigbee.messages": [
+          "messages"
+        ],
+        "st.zigbee.zdo": [
+          "zdo"
+        ],
+        "st.zigbee.generic_body": [
+          "generic"
+        ],
+        "st.zigbee.device_management": [
+          "management"
+        ],
+        "log": [
+          "log"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "d5378e91845e39d09e081cdb6ff8547d9cb11bc67e5a6d337cc017a0a10f6d8a"
+    },
+    "contracts.families.zcl.sensors.easyiot_ws01": {
+      "id": "zcl.sensors.easyiot_ws01",
+      "sourceRelativeToSrc": "contracts/families/zcl/sensors/easyiot_ws01.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.constants",
+        "st.zigbee.messages",
+        "st.zigbee.zdo",
+        "st.zigbee.generic_body",
+        "st.zigbee.device_management",
+        "log"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.constants",
+        "st.zigbee.messages",
+        "st.zigbee.zdo",
+        "st.zigbee.generic_body",
+        "st.zigbee.device_management",
+        "log"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "st.zigbee.constants": [
+          "constants"
+        ],
+        "st.zigbee.messages": [
+          "messages"
+        ],
+        "st.zigbee.zdo": [
+          "zdo"
+        ],
+        "st.zigbee.generic_body": [
+          "generic"
+        ],
+        "st.zigbee.device_management": [
+          "management"
+        ],
+        "log": [
+          "log"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "1925ba3a0927976545308eabc0d11e6ad300edc32bd0ad234691b3607fb68f56"
+    },
+    "contracts.families.zcl.plugs.easyiot_zb_mpl01": {
+      "id": "zcl.plugs.easyiot_zb_mpl01",
+      "sourceRelativeToSrc": "contracts/families/zcl/plugs/easyiot_zb_mpl01.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "protocol.zcl",
+        "capabilities.events.all",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "st.capabilities"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "st.capabilities"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "st.zigbee.cluster_base": [
+          "cluster_base"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "73f1973b65bf93dddb5bf2c24ff5ec4061338dfa8b812d42d4ec0332ec889f5c"
+    },
+    "contracts.families.ef00.covers.sygonix_sy6872860": {
+      "id": "ef00.covers.sygonix_sy6872860",
+      "sourceRelativeToSrc": "contracts/families/ef00/covers/sygonix_sy6872860.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "contracts.helpers.sygonix_sy6872860",
+        "protocol.tuya",
+        "st.capabilities"
+      ],
+      "externalDependencies": [
+        "protocol.tuya",
+        "st.capabilities"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "helpers"
+        ],
+        "contracts.helpers.sygonix_sy6872860": [
+          "codec"
+        ],
+        "protocol.tuya": [
+          "tuya"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/sygonix_sy6872860.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "5266dfa70eca6cb4d7fab84efb14e0e1b7c6f3f095d69b87852d9ae381fdda55"
+    },
+    "contracts.families.ef00.thermostats.homycloud_ept": {
+      "id": "ef00.thermostats.homycloud_ept",
+      "sourceRelativeToSrc": "contracts/families/ef00/thermostats/homycloud_ept.lua",
+      "requiredModules": [
+        "protocol.tuya",
+        "contracts.helpers.family",
+        "contracts.helpers.homycloud_ept_codec",
+        "capabilities.events.all",
+        "st.capabilities",
+        "st.zigbee.constants",
+        "st.zigbee.messages",
+        "st.zigbee.zcl",
+        "st.zigbee.data_types",
+        "st.zigbee.generic_body",
+        "log"
+      ],
+      "externalDependencies": [
+        "protocol.tuya",
+        "st.capabilities",
+        "st.zigbee.constants",
+        "st.zigbee.messages",
+        "st.zigbee.zcl",
+        "st.zigbee.data_types",
+        "st.zigbee.generic_body",
+        "log"
+      ],
+      "aliasBindings": {
+        "protocol.tuya": [
+          "tuya"
+        ],
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "contracts.helpers.homycloud_ept_codec": [
+          "codec"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.constants": [
+          "constants"
+        ],
+        "st.zigbee.messages": [
+          "messages"
+        ],
+        "st.zigbee.zcl": [
+          "sdk_zcl"
+        ],
+        "st.zigbee.data_types": [
+          "data_types"
+        ],
+        "st.zigbee.generic_body": [
+          "generic_body"
+        ],
+        "log": [
+          "log"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/homycloud_ept_codec.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "811ca38c485e415345942cacd0d7c3ba43e28f3d0ab2da5d3a684cb6e9167143"
+    },
+    "contracts.families.zcl.plugs.sonoff_s60zbtpf": {
+      "id": "zcl.plugs.sonoff_s60zbtpf",
+      "sourceRelativeToSrc": "contracts/families/zcl/plugs/sonoff_s60zbtpf.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "protocol.zcl",
+        "capabilities.events.all",
+        "st.zigbee.data_types",
+        "st.capabilities"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.zigbee.data_types",
+        "st.capabilities"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "st.capabilities": [
+          "caps"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "59db8c8b6dc354f90c2dd9f0d703da0e4914b62cd33f06ff3573703d3493d69a"
+    },
+    "contracts.families.zcl.covers.easyiot_zb_wc02": {
+      "id": "zcl.covers.easyiot_zb_wc02",
+      "sourceRelativeToSrc": "contracts/families/zcl/covers/easyiot_zb_wc02.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "contracts.helpers.easyiot_zb_wc02",
+        "protocol.zcl",
+        "st.zigbee.data_types",
+        "st.capabilities"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.zigbee.data_types",
+        "st.capabilities"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "contracts.helpers.easyiot_zb_wc02": [
+          "codec"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/easyiot_zb_wc02.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "13dd937d08fb947b63af385c5eb79873b03b978fb89808082454100dfe3c6457"
+    },
+    "contracts.families.ef00.lights.zemismart_zmd208_2": {
+      "id": "ef00.lights.zemismart_zmd208_2",
+      "sourceRelativeToSrc": "contracts/families/ef00/lights/zemismart_zmd208_2.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "protocol.tuya",
+        "capabilities.events.all",
+        "contracts.helpers.zemismart_zmd208_2_codec",
+        "log"
+      ],
+      "externalDependencies": [
+        "protocol.tuya",
+        "log"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "protocol.tuya": [
+          "tuya"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "contracts.helpers.zemismart_zmd208_2_codec": [
+          "codec"
+        ],
+        "log": [
+          "log"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua",
+        "contracts/helpers/zemismart_zmd208_2_codec.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "b8efeca6f27a38696921629664a0d72b616c0eda0a99374fc21e6e968e2259e7"
+    },
+    "contracts.families.zcl.switches.easyiot_zb_sw": {
+      "id": "zcl.switches.easyiot_zb_sw",
+      "sourceRelativeToSrc": "contracts/families/zcl/switches/easyiot_zb_sw.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "protocol.zcl",
+        "capabilities.events.all",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "st.zigbee.cluster_base": [
+          "cluster_base"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "d6a758d32efe5f8548da996e00fb5c889546378feb5870c75423fd8e917b42c6"
+    },
+    "contracts.families.zcl.sensors.hysyiot_hs106z": {
+      "id": "zcl.sensors.hysyiot_hs106z",
+      "sourceRelativeToSrc": "contracts/families/zcl/sensors/hysyiot_hs106z.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "protocol.zcl",
+        "capabilities.events.all",
+        "st.capabilities",
+        "st.zigbee.data_types"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "2a26d9ca4254cee21bca3670228e7de0cab321e213ec13dc11821fb705607149"
+    },
+    "contracts.families.zcl.plugs.eyzee_ts011f_gpo": {
+      "id": "zcl.plugs.eyzee_ts011f_gpo",
+      "sourceRelativeToSrc": "contracts/families/zcl/plugs/eyzee_ts011f_gpo.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "protocol.zcl",
+        "capabilities.events.all",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "st.zigbee.zcl.global_commands.read_attribute"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base",
+        "st.zigbee.zcl.global_commands.read_attribute"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "st.zigbee.cluster_base": [
+          "cluster_base"
+        ],
+        "st.zigbee.zcl.global_commands.read_attribute": [
+          "ReadAttribute"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "aff10fc71ef37175024c68e97a3c79bc28b23b2ae8db2d0b53c1d0413227ef76"
+    },
+    "contracts.families.zcl.switches.ts0003_three_gang": {
+      "id": "zcl.switches.ts0003_three_gang",
+      "sourceRelativeToSrc": "contracts/families/zcl/switches/ts0003_three_gang.lua",
+      "requiredModules": [
+        "contracts.helpers.family",
+        "protocol.zcl",
+        "capabilities.events.all",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base"
+      ],
+      "externalDependencies": [
+        "protocol.zcl",
+        "st.capabilities",
+        "st.zigbee.data_types",
+        "st.zigbee.cluster_base"
+      ],
+      "aliasBindings": {
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "st.zigbee.cluster_base": [
+          "cluster_base"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "69d23436f16dbc803b437f176c6c593e8ef7e4b171ca61efe163fae11987cfc2"
     }
   },
   "composers": {}

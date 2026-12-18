@@ -54,4 +54,34 @@ for _, entry in ipairs(registrations(catalog_8, "zcl.sensors.passive_alarm_addit
   entries[#entries + 1] = entry
 end
 
+local catalog_9 = require "contracts.families.zcl.sensors.thirdreality_filter"
+for _, entry in ipairs(registrations(catalog_9, "zcl.sensors.thirdreality_filter", "contracts.families.zcl.sensors.thirdreality_filter")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_10 = require "contracts.families.zcl.sensors.third_reality_scale"
+for _, entry in ipairs(registrations(catalog_10, "zcl.sensors.third_reality_scale", "contracts.families.zcl.sensors.third_reality_scale")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_11 = require "contracts.families.zcl.sensors.easyiot_ds01"
+for _, entry in ipairs(registrations(catalog_11, "zcl.sensors.easyiot_ds01", "contracts.families.zcl.sensors.easyiot_ds01")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_12 = require "contracts.families.zcl.sensors.easyiot_ms01"
+for _, entry in ipairs(registrations(catalog_12, "zcl.sensors.easyiot_ms01", "contracts.families.zcl.sensors.easyiot_ms01")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_13 = require "contracts.families.zcl.sensors.easyiot_ws01"
+for _, entry in ipairs(registrations(catalog_13, "zcl.sensors.easyiot_ws01", "contracts.families.zcl.sensors.easyiot_ws01")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_14 = require "contracts.families.zcl.sensors.hysyiot_hs106z"
+for _, entry in ipairs(registrations(catalog_14, "zcl.sensors.hysyiot_hs106z", "contracts.families.zcl.sensors.hysyiot_hs106z")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

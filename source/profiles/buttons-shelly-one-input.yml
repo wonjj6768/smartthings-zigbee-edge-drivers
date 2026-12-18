@@ -2,6 +2,8 @@ name: buttons-shelly-one-input
 components:
   - id: main
     capabilities:
+      - id: switch
+        version: 1
       - id: button
         version: 1
       - id: concertmirror08464.remoteAction
@@ -16,13 +18,23 @@ deviceConfig:
   dashboard:
     states:
       - component: main
-        capability: button
+        capability: switch
         version: 1
         group: main
         composite: true
-    actions: []
+    actions:
+      - component: main
+        capability: switch
+        version: 1
+        group: main
+        values:
+          - command: "on"
+          - command: "off"
     basicPlus: []
   detailView:
+    - component: main
+      capability: switch
+      version: 1
     - component: main
       capability: button
       version: 1
@@ -38,6 +50,9 @@ deviceConfig:
   automation:
     conditions:
       - component: main
+        capability: switch
+        version: 1
+      - component: main
         capability: button
         version: 1
       - component: main
@@ -47,6 +62,9 @@ deviceConfig:
         capability: concertmirror08464.shellyOneSwitchType
         version: 1
     actions:
+      - component: main
+        capability: switch
+        version: 1
       - component: main
         capability: concertmirror08464.shellyOneSwitchType
         version: 1

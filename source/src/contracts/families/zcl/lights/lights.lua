@@ -235,40 +235,52 @@ local lidl_livarno_rgbcct = {
   end,
 }
 
+local two = require "contracts.helpers.ts0505b_two"
 local tuya_ts0505b_two = {
   profile = "lights-tuya-ts0505b-two",
+  component_to_endpoint_map = {main = 1},
   auto_on_before_light_command = false,
+  initial_custom_state_query = false,
   color_temperature_range = { minimum = 2000, maximum = 6536 },
   zcl_clusters = {
-    zcl.switch({ endpoint = 1, configure_reporting = false }),
-    zcl.level({ endpoint = 1, configure_reporting = false }),
-    zcl.color_temperature({ endpoint = 1, configure_reporting = false }),
-    zcl.color_hue({ endpoint = 1, configure_reporting = false }),
-    zcl.color_saturation({ endpoint = 1, configure_reporting = false }),
-    zcl.color({ endpoint = 1 }),
+    zcl.switch({endpoint = 1, configure_reporting = false, suppress_optimistic_state = true,
+      sender = two.send, from_device = two.receive}),
+    zcl.level({endpoint = 1, configure_reporting = false, suppress_optimistic_state = true,
+      sender = two.send, from_device = two.receive}),
+    zcl.color_temperature({endpoint = 1, configure_reporting = false, suppress_optimistic_state = true,
+      sender = two.send, from_device = two.receive}),
+    zcl.color_hue({endpoint = 1, configure_reporting = false, suppress_optimistic_state = true,
+      sender = two.send, from_device = two.receive}),
+    zcl.color_saturation({endpoint = 1, configure_reporting = false, suppress_optimistic_state = true,
+      sender = two.send, from_device = two.receive}),
+    zcl.color({endpoint = 1, suppress_optimistic_state = true, sender = two.send}),
     zcl.cluster_attribute(0x0008, 0xF000, {
       name = "ts0505b_two_tuya_brightness", endpoint = 1, data_type = data_types.Uint16,
-      read_only = true, emit = emit.level(),
-      from_device = function(value) return math.floor(value / 10 + 0.5) end,
+      read_only = true, emit = emit.level(), from_device = two.receive,
+    }),
+    zcl.cluster_attribute(0x0300, 0x0008, {
+      name = "ts0505b_two_color_mode", endpoint = 1, data_type = data_types.Enum8,
+      read_only = true, from_device = two.receive,
+    }),
+    zcl.cluster_attribute(0x0008, 0x000F, {
+      name = "ts0505b_two_dim_to_warm", endpoint = 1, data_type = data_types.Bitmap8,
+      emit = emit.ts0505bTwoDimToWarm(), from_device = two.receive,
+      suppress_optimistic_state = true, sender = two.send,
     }),
     zcl.cluster_attribute(0x0003, 0xFFFF, {
       name = "ts0505b_two_effect", endpoint = 1, write_only = true,
-      emit = emit.ts0505bTwoEffect(), sender = ts0505b_setting_sender,
+      suppress_optimistic_state = true, sender = two.send,
     }),
     zcl.cluster_attribute(0x0300, 0xFFFE, {
       name = "ts0505b_two_do_not_disturb", endpoint = 1, write_only = true,
-      emit = emit.ts0505bTwoDoNotDisturb(), sender = ts0505b_setting_sender,
+      suppress_optimistic_state = true, sender = two.send,
     }),
     zcl.cluster_attribute(0x0300, 0xFFFD, {
       name = "ts0505b_two_color_power_on_behavior", endpoint = 1, write_only = true,
-      emit = emit.ts0505bTwoColorPowerBehavior(), sender = ts0505b_setting_sender,
+      suppress_optimistic_state = true, sender = two.send,
     }),
   },
-  configure = function(_, device)
-    zcl.read_mapping(device, zcl.cluster_attribute(0x0300, 0x400A, { endpoint = 1 }))
-    zcl.read_mapping(device, zcl.cluster_attribute(0x0300, 0x400B, { endpoint = 1 }))
-    zcl.read_mapping(device, zcl.cluster_attribute(0x0300, 0x400C, { endpoint = 1 }))
-  end,
+  configure = two.configure,
   runtime_start = function(device)
     device:emit_component_event({ id = "main" }, capabilities.colorTemperature.colorTemperatureRange({
       value = { minimum = 2000, maximum = 6536 }, unit = "K",
@@ -432,6 +444,7 @@ register_device_definition(lidl_livarno_rgbcct, {
 
 register_device_definition(tuya_ts0505b_two, {
   device_helpers.create_fingerprint("_TZ3210_it1u8ahz", "TS0505B"),
+  device_helpers.create_fingerprint("_TZB210_azjhlyvy", "TS0505B"),
 })
 
 register_device_definition(tuya_ts0505b_1_light, device_helpers.create_fingerprints("TS0505B", {

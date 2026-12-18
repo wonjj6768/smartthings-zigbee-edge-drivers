@@ -1,0 +1,68 @@
+name: switches-easyiot-zbsw-4
+components:
+- id: main
+  capabilities:
+  - id: switch
+    version: 1
+  - id: statelessPowerToggleButton
+    version: 1
+  - id: concertmirror08464.zbsw4L1Startup
+    version: 1
+  - id: concertmirror08464.zbsw4L1ChildLock
+    version: 1
+  - id: concertmirror08464.zbsw4L1SwitchMode
+    version: 1
+  - id: concertmirror08464.zbsw4L1TimedOn
+    version: 1
+  - id: refresh
+    version: 1
+  categories:
+  - name: Switch
+- id: switch2
+  capabilities:
+  - id: switch
+    version: 1
+  - id: statelessPowerToggleButton
+    version: 1
+  - id: concertmirror08464.zbsw4L2Startup
+    version: 1
+  - id: concertmirror08464.zbsw4L2ChildLock
+    version: 1
+  - id: concertmirror08464.zbsw4L2SwitchMode
+    version: 1
+  - id: concertmirror08464.zbsw4L2TimedOn
+    version: 1
+  categories:
+  - name: Switch
+- id: switch3
+  capabilities:
+  - id: switch
+    version: 1
+  - id: statelessPowerToggleButton
+    version: 1
+  - id: concertmirror08464.zbsw4L3Startup
+    version: 1
+  - id: concertmirror08464.zbsw4L3ChildLock
+    version: 1
+  - id: concertmirror08464.zbsw4L3SwitchMode
+    version: 1
+  - id: concertmirror08464.zbsw4L3TimedOn
+    version: 1
+  categories:
+  - name: Switch
+- id: switch4
+  capabilities:
+  - id: switch
+    version: 1
+  - id: statelessPowerToggleButton
+    version: 1
+  - id: concertmirror08464.zbsw4L4Startup
+    version: 1
+  - id: concertmirror08464.zbsw4L4ChildLock
+    version: 1
+  - id: concertmirror08464.zbsw4L4SwitchMode
+    version: 1
+  - id: concertmirror08464.zbsw4L4TimedOn
+    version: 1
+  categories:
+  - name: Switch

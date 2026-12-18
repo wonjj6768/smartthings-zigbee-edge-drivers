@@ -1,0 +1,17 @@
+name: sensors-thirdreality-filter
+components:
+  - id: main
+    capabilities:
+      - id: concertmirror08464.trfBatteryPercent
+        version: 1
+      - id: concertmirror08464.trfDirtyLevel
+        version: 1
+      - id: concertmirror08464.trfPressure
+        version: 1
+      - id: signalStrength
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: EnvironmentSensor
+preferences: []

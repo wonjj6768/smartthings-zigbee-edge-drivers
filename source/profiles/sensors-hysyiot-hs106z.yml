@@ -1,0 +1,44 @@
+name: sensors-hysyiot-hs106z
+components:
+  - id: main
+    capabilities:
+      - {id: concertmirror08464.hs106zIlluminance, version: 1}
+      - {id: concertmirror08464.hs106zRaw, version: 1}
+      - {id: concertmirror08464.hs106zRawDisplay, version: 1}
+      - {id: battery, version: 1}
+      - {id: voltageMeasurement, version: 1}
+      - {id: batteryLevel, version: 1}
+      - {id: refresh, version: 1}
+      - {id: signalStrength, version: 1}
+    categories:
+      - name: LightSensor
+deviceConfig:
+  dashboard:
+    states:
+      - component: main
+        capability: concertmirror08464.hs106zIlluminance
+        group: main
+        values:
+          - label: '{{illuminance.value}} {{illuminance.unit}}'
+    actions: []
+    basicPlus: []
+  detailView:
+    - {component: main, capability: concertmirror08464.hs106zIlluminance}
+    - {component: main, capability: battery}
+    - {component: main, capability: voltageMeasurement}
+    - {component: main, capability: batteryLevel}
+    - {component: main, capability: concertmirror08464.hs106zRawDisplay}
+    - {component: main, capability: concertmirror08464.hs106zRaw}
+    - {component: main, capability: refresh}
+    - {component: main, capability: signalStrength}
+  automation:
+    conditions:
+      - {component: main, capability: concertmirror08464.hs106zIlluminance}
+      - {component: main, capability: battery}
+      - {component: main, capability: voltageMeasurement}
+      - {component: main, capability: batteryLevel}
+      - {component: main, capability: concertmirror08464.hs106zRawDisplay}
+      - {component: main, capability: concertmirror08464.hs106zRaw}
+      - {component: main, capability: signalStrength}
+    actions:
+      - {component: main, capability: concertmirror08464.hs106zRawDisplay}

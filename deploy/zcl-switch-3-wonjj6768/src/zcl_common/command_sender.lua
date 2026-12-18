@@ -1,60 +1,60 @@
-local E,j,n,k="string","function","number","table"
-local function am(m)
-local v,w=require"zcl_common.attribute_reader"(m)local ao,r,aC,C,S,as,aJ,aB,ap,au,X,F=require"st.zigbee.cluster_base",require"st.zigbee.data_types",require"st.zigbee.messages",require"st.zigbee.constants",require"st.zigbee.zcl.clusters",require"st.zigbee.zcl",require"st.zigbee.zcl.frame_ctrl",require"st.zigbee.generic_body",require"log",require"zcl_common.on_off_ack","__default",{}
-local function o(
-b,g,z,J,f,I,A,u)local Q=aJ(0)Q:set_cluster_specific()if I=="client"then
-Q:set_direction_client()end
-if A~=nil then
-Q:set_mfg_specific()end
-if u then
-Q:set_disable_default_response()end
-local av={cmd=r.ZCLCommandId(z),frame_ctrl=Q}if A~=nil then
-av.mfg_code=r.Uint16(A)end
-return v(b,aC.ZigbeeMessageTx{address_header=aC.AddressHeader(C.HUB.ADDR,C.HUB.ENDPOINT,b:get_short_address(),b:get_endpoint(g),C.HA_PROFILE_ID,g),body=as.ZclMessageBody{zcl_header=as.ZclHeader(av),zcl_body=aB.GenericBody(J or"")}},f)
+local B,k,m,l="string","function","number","table"
+local function ap(j)
+local r,A=require"zcl_common.attribute_reader"(j)local as,t,aG,F,U,aw,aP,aF,ao,ax,Z,H=require"st.zigbee.cluster_base",require"st.zigbee.data_types",require"st.zigbee.messages",require"st.zigbee.constants",require"st.zigbee.zcl.clusters",require"st.zigbee.zcl",require"st.zigbee.zcl.frame_ctrl",require"st.zigbee.generic_body",require"log",require"zcl_common.on_off_ack","__default",{}
+local function v(
+b,h,s,L,f,K,E,z)local R=aP(0)R:set_cluster_specific()if K=="client"then
+R:set_direction_client()end
+if E~=nil then
+R:set_mfg_specific()end
+if z then
+R:set_disable_default_response()end
+local az={cmd=t.ZCLCommandId(s),frame_ctrl=R}if E~=nil then
+az.mfg_code=t.Uint16(E)end
+return r(b,aG.ZigbeeMessageTx{address_header=aG.AddressHeader(F.HUB.ADDR,F.HUB.ENDPOINT,b:get_short_address(),b:get_endpoint(h),F.HA_PROFILE_ID,h),body=aw.ZclMessageBody{zcl_header=aw.ZclHeader(az),zcl_body=aF.GenericBody(L or"")}},f)
 end
-local function B(b,g,z,J,f,I)
-return o(b,g,z,J,f,I,nil)
+local function p(b,h,s,L,f,K)
+return v(b,h,s,L,f,K,nil)
 end
-local function L(b,g,z,A,J,f,I)
-return o(b,g,z,J,f,I,A)
+local function N(b,h,s,E,L,f,K)
+return v(b,h,s,L,f,K,E)
 end
-local function R(b,g,p,value,h,f)
-return v(b,ao.write_attribute(b,r.ClusterId(g),r.AttributeId(p),h(value)),f)
+local function T(b,h,w,value,i,f)
+return r(b,as.write_attribute(b,t.ClusterId(h),t.AttributeId(w),i(value)),f)
 end
-local function G(b,g,p,A,value,h,f)
-return v(b,ao.write_manufacturer_specific_attribute(b,g,p,A,h,value),f)
+local function I(b,h,w,E,value,i,f)
+return r(b,as.write_manufacturer_specific_attribute(b,h,w,E,i,value),f)
 end
-local function t(b,l,value,f)
-return v(b,l:write(b,l(value)),f)
+local function y(b,n,value,f)
+return r(b,n:write(b,n(value)),f)
 end
-local function M(value,aL,aK)
-return math.max(aL,math.min(aK,math.floor(value)))
+local function u(value,aR,aQ)
+return math.max(aR,math.min(aQ,math.floor(value)))
 end
 local function encode_uint16_le(value)
 return string.char(value&255)..string.char((value&65280)>>8)
 end
-local function U(c,h,d)
-if type(c)~=n or type(h)~=k then
+local function W(c,i,d)
+if type(c)~=m or type(i)~=l then
 return c
 end
-local aQ={Uint8={0,255},Uint16={0,65535},Uint24={0,0xFFFFFF},Uint32={0,0xFFFFFFFF},Int8={-128,127},Int16={-32768,32767},Int24={-8388608,8388607},Int32={-0x80000000,0x7FFFFFFF},Enum8={0,255}}local aH=aQ[h.NAME]if aH==nil then
+local aW={Uint8={0,255},Uint16={0,65535},Uint24={0,0xFFFFFF},Uint32={0,0xFFFFFFFF},Int8={-128,127},Int16={-32768,32767},Int24={-8388608,8388607},Int32={-0x80000000,0x7FFFFFFF},Enum8={0,255}}local aN=aW[i.NAME]if aN==nil then
 return c
 end
-local aw=math.max(aH[1],math.min(aH[2],math.floor(c+0.5)))if aw~=c then
-ap.warn(string.format("ZCL write value clamped for cluster 0x%04X attribute 0x%04X name '%s': %s -> %s",d and d.cluster_id or 0,d and d.attribute_id or 0,tostring(d and d.name or"unknown"),tostring(c),tostring(aw)))end
-return aw
+local aA=math.max(aN[1],math.min(aN[2],math.floor(c+0.5)))if aA~=c then
+ao.warn(string.format("ZCL write value clamped for cluster 0x%04X attribute 0x%04X name '%s': %s -> %s",d and d.cluster_id or 0,d and d.attribute_id or 0,tostring(d and d.name or"unknown"),tostring(c),tostring(aA)))end
+return aA
 end
-local function ag(h)
-return type(h)==k and h.NAME or nil
+local function ai(i)
+return type(i)==l and i.NAME or nil
 end
-local function D(h)
-local aq=ag(h)if type(aq)~=E then
+local function G(i)
+local at=ai(i)if type(at)~=B then
 return false
 end
-return aq:match"^Uint"~=nil or aq:match"^Int"~=nil or aq:match"^Enum"~=nil
+return at:match"^Uint"~=nil or at:match"^Int"~=nil or at:match"^Enum"~=nil
 end
-local function K(d)
-if type(d)~=k then
+local function M(d)
+if type(d)~=l then
 return false
 end
 if d.prefer_plain_attribute_write==true then
@@ -66,82 +66,82 @@ end
 if d.mfg_code~=nil then
 return true
 end
-if type(d.attribute_id)==n and d.attribute_id>=32768 then
+if type(d.attribute_id)==m and d.attribute_id>=32768 then
 return true
 end
 return false
 end
-local function ar(d,aA)
+local function au(d,aE)
 if d.write_type~=nil then
 return d.write_type
 end
 if d.attribute_def~=nil and d.attribute_def.base_type~=nil then
 return d.attribute_def.base_type
 end
-if type(aA)=="boolean"then
-return r.Boolean
+if type(aE)=="boolean"then
+return t.Boolean
 end
 return nil
 end
-local function aj(b,e,value,a,d)
+local function al(b,e,value,a,d)
 local c=value
 if d.to_device~=nil then
 c=d.to_device(value,b,a,e)end
-if type(c)==E and type(e)==k then
-local q=type(e.converter)==k and e.converter or nil
-local Y=q and type(q.to)==j and q.to or nil
-if Y~=nil then
-local ab=Y(c,b,a,e)if ab~=nil then
-c=ab
+if type(c)==B and type(e)==l then
+local x=type(e.converter)==l and e.converter or nil
+local aa=x and type(x.to)==k and x.to or nil
+if aa~=nil then
+local ad=aa(c,b,a,e)if ad~=nil then
+c=ad
 end
 end
 end
 if c==nil then
 return nil
 end
-if type(c)==n and type(d.scale)==n and d.scale~=0 and d.scale~=1 then
+if type(c)==m and type(d.scale)==m and d.scale~=0 and d.scale~=1 then
 c=c*d.scale
 end
 return c
 end
-local function V(b,c,e,a,d)
-local h=d and d.write_type or nil
-local az=ag(h)if az==nil or not tostring(az):match"^Enum"then
+local function X(b,c,e,a,d)
+local i=d and d.write_type or nil
+local aD=ai(i)if aD==nil or not tostring(aD):match"^Enum"then
 return c
 end
-if type(c)==n then
+if type(c)==m then
 return c
 end
-local ae,q=type(a)==k and a.raw_value or c,type(e)==k and type(e.converter)==k and e.converter or nil
+local ag,x=type(a)==l and a.raw_value or c,type(e)==l and type(e.converter)==l and e.converter or nil
 
-local H=q and type(q.to)==j and q.to or nil
-if H~=nil then
-local ay=H(ae,b,a,e)if type(ay)==n then
-return ay
+local J=x and type(x.to)==k and x.to or nil
+if J~=nil then
+local aC=J(ag,b,a,e)if type(aC)==m then
+return aC
 end
 end
-local aF=tonumber(c)if type(aF)==n then
-return aF
+local aL=tonumber(c)if type(aL)==m then
+return aL
 end
-ap.warn(string.format("ZCL enum write conversion failed for cluster 0x%04X attribute 0x%04X name '%s': raw=%s encoded=%s",d and d.cluster_id or 0,d and d.attribute_id or 0,tostring(d and d.name or"unknown"),tostring(ae),tostring(c)))return nil
+ao.warn(string.format("ZCL enum write conversion failed for cluster 0x%04X attribute 0x%04X name '%s': raw=%s encoded=%s",d and d.cluster_id or 0,d and d.attribute_id or 0,tostring(d and d.name or"unknown"),tostring(ag),tostring(c)))return nil
 end
-local function W(b,e,a,d,c)
-if type(e)~=k then
+local function Y(b,e,a,d,c)
+if type(e)~=l then
 return c
 end
-local q=type(e.converter)==k and e.converter or nil
-local H=q and type(q.to)==j and q.to or nil
-if H==nil then
+local x=type(e.converter)==l and e.converter or nil
+local J=x and type(x.to)==k and x.to or nil
+if J==nil then
 return c
 end
-local ae=type(a)==k and a.raw_value or c
-local aG=H(ae,b,a,e)if aG~=nil then
-return aG
+local ag=type(a)==l and a.raw_value or c
+local aM=J(ag,b,a,e)if aM~=nil then
+return aM
 end
 return c
 end
-local function s(b,e,value,a)
-local d=m.mapping_meta(e)if d==nil then
+local function o(b,e,value,a)
+local d=j.mapping_meta(e)if d==nil then
 return nil
 end
 local c=value
@@ -149,191 +149,227 @@ if d.to_device~=nil then
 c=d.to_device(value,b,a,e)end
 return c
 end
-local function ah(c)
+local function aj(c)
 if c==nil then
 return{}end
-if type(c)==k and c[1]~=nil then
+if type(c)==l and c[1]~=nil then
 return c
 end
 return{c}
 end
-local function ak(b,e,value,aa)
-local d=m.mapping_meta(e)if d==nil or d.tx_command_id==nil or d.cluster_id==nil then
+local function am(b,e,value,ac)
+local d=j.mapping_meta(e)if d==nil or d.tx_command_id==nil or d.cluster_id==nil then
 return false
 end
-local a=w(b,e,aa,value)local c=s(b,e,value,a)if d.to_device~=nil and c==nil then
+local a=A(b,e,ac,value)local c=o(b,e,value,a)if d.to_device~=nil and c==nil then
 return false
 end
-local x
+local C
 if d.tx_command_direction=="client"then
-x=m.get_generated_client_command and
-m.get_generated_client_command(d.cluster_id,d.tx_command_id)or nil
+C=j.get_generated_client_command and
+j.get_generated_client_command(d.cluster_id,d.tx_command_id)or nil
 else
-x=m.get_generated_server_command and
-m.get_generated_server_command(d.cluster_id,d.tx_command_id)or nil
+C=j.get_generated_server_command and
+j.get_generated_server_command(d.cluster_id,d.tx_command_id)or nil
 end
-if x~=nil and type(c)~=E then
-return v(b,x(b,table.unpack(ah(c))),a.endpoint)end
-if type(c)~=E and c~=nil then
-ap.warn(string.format("ZCL generic command fallback requires string payload for cluster 0x%04X command 0x%02X name '%s'",d.cluster_id,d.tx_command_id,tostring(d.name)))return false
+if C~=nil and type(c)~=B then
+return r(b,C(b,table.unpack(aj(c))),a.endpoint)end
+if type(c)~=B and c~=nil then
+ao.warn(string.format("ZCL generic command fallback requires string payload for cluster 0x%04X command 0x%02X name '%s'",d.cluster_id,d.tx_command_id,tostring(d.name)))return false
 end
 if d.mfg_code~=nil then
-return L(b,d.cluster_id,d.tx_command_id,d.mfg_code,c or"",a.endpoint,d.tx_command_direction)end
-return B(b,d.cluster_id,d.tx_command_id,c or"",a.endpoint,d.tx_command_direction)
+return N(b,d.cluster_id,d.tx_command_id,d.mfg_code,c or"",a.endpoint,d.tx_command_direction)end
+return p(b,d.cluster_id,d.tx_command_id,c or"",a.endpoint,d.tx_command_direction)
 end
-local function an(b,e,value,aa)
-local d=m.mapping_meta(e)if d==nil then
+local function ar(b,e,value,ac)
+local d=j.mapping_meta(e)if d==nil then
 return false
 end
-local a=w(b,e,aa,value)a.raw_value=value
-local c=aj(b,e,value,a,d)if c==nil then
+local a=A(b,e,ac,value)a.raw_value=value
+local c=al(b,e,value,a,d)if c==nil then
 return false
 end
-local h=ar(d,c)if h==nil then
-ap.warn(string.format("ZCL write requires explicit write_type/data_type for cluster 0x%04X attribute 0x%04X name '%s'",d.cluster_id or 0,d.attribute_id or 0,tostring(d.name)))return false
+local i=au(d,c)if i==nil then
+ao.warn(string.format("ZCL write requires explicit write_type/data_type for cluster 0x%04X attribute 0x%04X name '%s'",d.cluster_id or 0,d.attribute_id or 0,tostring(d.name)))return false
 end
-if type(c)~=n then
-c=W(b,e,a,d,c)end
-c=V(b,c,e,a,d)if c==nil then
+if type(c)~=m then
+c=Y(b,e,a,d,c)end
+c=X(b,c,e,a,d)if c==nil then
 return false
 end
-if type(c)==n and D(h)then
+if type(c)==m and G(i)then
 c=math.floor(c+0.5)end
-if type(c)==E and D(h)then
-ap.warn(string.format("ZCL write aborted because encoded value is still non-numeric for cluster 0x%04X attribute 0x%04X name '%s': %s",d.cluster_id or 0,d.attribute_id or 0,tostring(d.name),tostring(c)))return false
+if type(c)==B and G(i)then
+ao.warn(string.format("ZCL write aborted because encoded value is still non-numeric for cluster 0x%04X attribute 0x%04X name '%s': %s",d.cluster_id or 0,d.attribute_id or 0,tostring(d.name),tostring(c)))return false
 end
-c=U(c,h,d)a.encoded_value=c
+c=W(c,i,d)a.encoded_value=c
 if d.mfg_code~=nil then
-local ok,Z=pcall(G,b,d.cluster_id,d.attribute_id,d.mfg_code,c,h,a.endpoint)if ok then
-return Z
+local ok,ab=pcall(I,b,d.cluster_id,d.attribute_id,d.mfg_code,c,i,a.endpoint)if ok then
+return ab
 end
-ap.error(string.format("ZCL manufacturer write failed for cluster 0x%04X attribute 0x%04X name '%s': %s",d.cluster_id or 0,d.attribute_id or 0,tostring(d.name),tostring(Z)))return false
+ao.error(string.format("ZCL manufacturer write failed for cluster 0x%04X attribute 0x%04X name '%s': %s",d.cluster_id or 0,d.attribute_id or 0,tostring(d.name),tostring(ab)))return false
 end
-if not K(d)and d.attribute_def~=nil and type(d.attribute_def.write)==j then
-local ok,Z=pcall(t,b,d.attribute_def,c,a.endpoint)if ok then
-return Z
+if not M(d)and d.attribute_def~=nil and type(d.attribute_def.write)==k then
+local ok,ab=pcall(y,b,d.attribute_def,c,a.endpoint)if ok then
+return ab
 end
-ap.error(string.format("ZCL generated write failed for cluster 0x%04X attribute 0x%04X name '%s': %s",d.cluster_id or 0,d.attribute_id or 0,tostring(d.name),tostring(Z)))return false
+ao.error(string.format("ZCL generated write failed for cluster 0x%04X attribute 0x%04X name '%s': %s",d.cluster_id or 0,d.attribute_id or 0,tostring(d.name),tostring(ab)))return false
 end
-local ok,Z=pcall(R,b,d.cluster_id,d.attribute_id,c,h,a.endpoint)if ok then
-return Z
+local ok,ab=pcall(T,b,d.cluster_id,d.attribute_id,c,i,a.endpoint)if ok then
+return ab
 end
-ap.error(string.format("ZCL write failed for cluster 0x%04X attribute 0x%04X name '%s': %s",d.cluster_id or 0,d.attribute_id or 0,tostring(d.name),tostring(Z)))return false
+ao.error(string.format("ZCL write failed for cluster 0x%04X attribute 0x%04X name '%s': %s",d.cluster_id or 0,d.attribute_id or 0,tostring(d.name),tostring(ab)))return false
 end
-local function y(b,aR)
-if type(b)~=k or
-type(b.get_profile_id)~=j or
-b:get_profile_id()~=C.ZLL_PROFILE_ID or
-type(b.thread)~=k or
-type(b.thread.call_with_delay)~=j or
-type(b.refresh)~=j then
+local function D(b,aX)
+if type(b)~=l or
+type(b.get_profile_id)~=k or
+b:get_profile_id()~=F.ZLL_PROFILE_ID or
+type(b.thread)~=l or
+type(b.thread.call_with_delay)~=k or
+type(b.refresh)~=k then
 return
 end
 b.thread:call_with_delay(2,function()
 b:refresh()
-end,aR)
+end,aX)
 end
-local function aE(b,ai,a)
-local P=type(a)==k and a.component_id or nil
-local f=type(a)==k and a.endpoint or nil
-local N=ai and
-S.OnOff.server.commands.On(b)or
-S.OnOff.server.commands.Off(b)if type(P)==E and P~=""and type(b.send_to_component)==j then
-local aD=type(N.to_component)==j and N:to_component(b,P)or N
-au.remember(b,ai,a,aD)b:send_to_component(P,N)y(b,ai and"on delayed read"or"off delayed read")return true
+local function aJ(b,ak,a)
+local Q=type(a)==l and a.component_id or nil
+local f=type(a)==l and a.endpoint or nil
+local O=ak and
+U.OnOff.server.commands.On(b)or
+U.OnOff.server.commands.Off(b)if type(Q)==B and Q~=""and type(b.send_to_component)==k then
+local aH=type(O.to_component)==k and O:to_component(b,Q)or O
+ax.remember(b,ak,a,aH)b:send_to_component(Q,O)D(b,ak and"on delayed read"or"off delayed read")return true
 end
-local aD=f~=nil and type(N.to_endpoint)==j and N:to_endpoint(f)or N
-au.remember(b,ai,a,aD)if v(b,N,f)then
-y(b,ai and"on delayed read"or"off delayed read")return true
+local aH=f~=nil and type(O.to_endpoint)==k and O:to_endpoint(f)or O
+ax.remember(b,ak,a,aH)if r(b,O,f)then
+D(b,ak and"on delayed read"or"off delayed read")return true
 end
-return B(b,m.CLUSTER_ON_OFF,ai and 1 or 0,"",f)
+return p(b,j.CLUSTER_ON_OFF,ak and 1 or 0,"",f)
 end
-local function aI(b,aN,af,f)
-local at=m.get_generated_server_command and
-m.get_generated_server_command(m.CLUSTER_LEVEL_CONTROL,4)or nil
-if at~=nil then
-return v(b,at(b,r.Uint8(M(aN,0,254)),r.Uint16(M(af or 0,0,65535)),0,0),f)end
-local J=string.char(M(aN,0,254))..encode_uint16_le(M(af or 0,0,65535))return B(b,m.CLUSTER_LEVEL_CONTROL,4,J,f)
+local function aO(b,aT,ah,f)
+local q=j.get_generated_server_command and
+j.get_generated_server_command(j.CLUSTER_LEVEL_CONTROL,4)or nil
+if q~=nil then
+return r(b,q(b,t.Uint8(u(aT,0,254)),t.Uint16(u(ah or 0,0,65535)),0,0),f)end
+local L=string.char(u(aT,0,254))..encode_uint16_le(u(ah or 0,0,65535))return p(b,j.CLUSTER_LEVEL_CONTROL,4,L,f)
 end
-function m.send_raw_cluster_command(
-b,g,z,J,f,I,A,u)return o(b,g,z,J,f,I,A,u)
+local function aq(b,S,f)
+local q=j.get_generated_server_command and
+j.get_generated_server_command(j.CLUSTER_WINDOW_COVERING,5)or nil
+if q~=nil then
+return r(b,q(b,t.Uint8(u(S,0,100))),f)end
+return p(b,j.CLUSTER_WINDOW_COVERING,5,string.char(u(S,0,100)),f)
 end
-local function ac(b,T,f)
-local l=m.get_generated_attribute and
-m.get_generated_attribute(m.CLUSTER_THERMOSTAT,m.ATTR_OCCUPIED_HEATING_SETPOINT)or nil
-if l~=nil and type(l.write)==j then
-return t(b,l,math.floor(T*100),f)end
-return R(b,m.CLUSTER_THERMOSTAT,m.ATTR_OCCUPIED_HEATING_SETPOINT,math.floor(T*100),r.Int16,f)
+local function ay(b,S,f)
+local q=j.get_generated_server_command and
+j.get_generated_server_command(j.CLUSTER_WINDOW_COVERING,8)or nil
+if q~=nil then
+return r(b,q(b,t.Uint8(u(S,0,100))),f)end
+return p(b,j.CLUSTER_WINDOW_COVERING,8,string.char(u(S,0,100)),f)
 end
-local function al(b,aO,f)
-local l=m.get_generated_attribute and
-m.get_generated_attribute(m.CLUSTER_THERMOSTAT,m.ATTR_SYSTEM_MODE)or nil
-if l~=nil and type(l.write)==j then
-return t(b,l,aO,f)end
-return R(b,m.CLUSTER_THERMOSTAT,m.ATTR_SYSTEM_MODE,aO,r.Enum8,f)
+local function av(b,aK,f)
+local aI={open=0,close=1,stop=2}local s=aI[aK]if s==nil then
+ao.warn(string.format("ZCL unknown cover command: %s",tostring(aK)))return false
 end
-function m.register_sender(g,p,ad)
-if g==nil or type(ad)~=j then
-ap.warn(string.format("skip invalid zcl sender registration cluster=%s attribute=%s sender=%s",tostring(g),tostring(p),type(ad)))return nil
+local q=j.get_generated_server_command and
+j.get_generated_server_command(j.CLUSTER_WINDOW_COVERING,s)or nil
+if q~=nil then
+return r(b,q(b),f)end
+return p(b,j.CLUSTER_WINDOW_COVERING,s,"",f)
 end
-F[g]=F[g]or{}F[g][p or X]=ad
-return ad
+function j.send_raw_cluster_command(
+b,h,s,L,f,K,E,z)return v(b,h,s,L,f,K,E,z)
 end
-function m.get_sender(g,p)
-local O=F[g]if O==nil then
+local function ae(b,V,f)
+local n=j.get_generated_attribute and
+j.get_generated_attribute(j.CLUSTER_THERMOSTAT,j.ATTR_OCCUPIED_HEATING_SETPOINT)or nil
+if n~=nil and type(n.write)==k then
+return y(b,n,math.floor(V*100),f)end
+return T(b,j.CLUSTER_THERMOSTAT,j.ATTR_OCCUPIED_HEATING_SETPOINT,math.floor(V*100),t.Int16,f)
+end
+local function an(b,aU,f)
+local n=j.get_generated_attribute and
+j.get_generated_attribute(j.CLUSTER_THERMOSTAT,j.ATTR_SYSTEM_MODE)or nil
+if n~=nil and type(n.write)==k then
+return y(b,n,aU,f)end
+return T(b,j.CLUSTER_THERMOSTAT,j.ATTR_SYSTEM_MODE,aU,t.Enum8,f)
+end
+function j.register_sender(h,w,af)
+if h==nil or type(af)~=k then
+ao.warn(string.format("skip invalid zcl sender registration cluster=%s attribute=%s sender=%s",tostring(h),tostring(w),type(af)))return nil
+end
+H[h]=H[h]or{}H[h][w or Z]=af
+return af
+end
+function j.get_sender(h,w)
+local P=H[h]if P==nil then
 return nil
 end
-return O[p]or O[X]
+return P[w]or P[Z]
 end
-local function ax(e)
-return m.get_sender(e.cluster_id,e.attribute_id)
+local function aB(e)
+return j.get_sender(e.cluster_id,e.attribute_id)
 end
-m.register_sender(m.CLUSTER_ON_OFF,m.ATTR_ON_OFF,function(b,e,value,a)
-return aE(b,value==true or value=="on"or value=="open",a)
+j.register_sender(j.CLUSTER_ON_OFF,j.ATTR_ON_OFF,function(b,e,value,a)
+return aJ(b,value==true or value=="on"or value=="open",a)
 end)
-m.register_sender(m.CLUSTER_LEVEL_CONTROL,m.ATTR_LEVEL_CURRENT_LEVEL,function(b,e,value,a)
-local c=s(b,e,value,a)if type(c)~=n then
+j.register_sender(j.CLUSTER_LEVEL_CONTROL,j.ATTR_LEVEL_CURRENT_LEVEL,function(b,e,value,a)
+local c=o(b,e,value,a)if type(c)~=m then
 return false
 end
-return aI(b,c,a.transition_time,a.endpoint)
+return aO(b,c,a.transition_time,a.endpoint)
 end)
-m.register_sender(m.CLUSTER_THERMOSTAT,m.ATTR_OCCUPIED_HEATING_SETPOINT,function(b,e,value,a)
-local c=s(b,e,value,a)if type(c)~=n then
+j.register_sender(j.CLUSTER_WINDOW_COVERING,nil,function(b,e,value,a)
+if type(value)==B then
+return av(b,value,a.endpoint)end
+local c=o(b,e,value,a)if type(c)==m then
+return aq(b,c,a.endpoint)end
+return false
+end)
+j.register_sender(j.CLUSTER_WINDOW_COVERING,j.ATTR_CURRENT_POSITION_TILT_PERCENTAGE,function(b,e,value,a)
+local c=o(b,e,value,a)if type(c)==m then
+return ay(b,c,a.endpoint)end
+return false
+end)
+j.register_sender(j.CLUSTER_THERMOSTAT,j.ATTR_OCCUPIED_HEATING_SETPOINT,function(b,e,value,a)
+local c=o(b,e,value,a)if type(c)~=m then
 return false
 end
-return ac(b,c,a.endpoint)
+return ae(b,c,a.endpoint)
 end)
-m.register_sender(m.CLUSTER_THERMOSTAT,m.ATTR_SYSTEM_MODE,function(b,e,value,a)
-local c=s(b,e,value,a)if c==nil then
+j.register_sender(j.CLUSTER_THERMOSTAT,j.ATTR_SYSTEM_MODE,function(b,e,value,a)
+local c=o(b,e,value,a)if c==nil then
 return false
 end
-return al(b,c,a.endpoint)
+return an(b,c,a.endpoint)
 end)
-function m.send_named_command(b,S,aq,value,aa)
-local e=m.find_mapping_by_name(S,aq,b,aa)if e==nil then
+function j.send_named_command(b,U,at,value,ac)
+local e=j.find_mapping_by_name(U,at,b,ac)if e==nil then
 return false
 end
-local d=m.mapping_meta(e)if d==nil then
+local d=j.mapping_meta(e)if d==nil then
 return false
 end
 if d.read_only then
-ap.warn(string.format("ZCL send_named_command: mapping '%s' is read-only",tostring(aq)))return false
+ao.warn(string.format("ZCL send_named_command: mapping '%s' is read-only",tostring(at)))return false
 end
-local a=m.build_mapping_context(b,e,aa,value)a.raw_value=value
+local a=j.build_mapping_context(b,e,ac,value)a.raw_value=value
 if d.sender~=nil then
 return d.sender(b,e,value,a)~=false
 end
-local ad=ax(e)if ad~=nil then
-return ad(b,e,value,a)end
+local af=aB(e)if af~=nil then
+return af(b,e,value,a)end
 if d.tx_command_id~=nil then
-return ak(b,e,value,a)end
+return am(b,e,value,a)end
 if d.cluster_id==nil or d.attribute_id==nil then
 return false
 end
-if an(b,e,value,a)then
+if ar(b,e,value,a)then
 return true
 end
-ap.warn(string.format("ZCL send_named_command: no sender for cluster 0x%04X attribute 0x%04X name '%s'",d.cluster_id,d.attribute_id,tostring(aq)))return false
+ao.warn(string.format("ZCL send_named_command: no sender for cluster 0x%04X attribute 0x%04X name '%s'",d.cluster_id,d.attribute_id,tostring(at)))return false
 end
 end
-return am
+return ap

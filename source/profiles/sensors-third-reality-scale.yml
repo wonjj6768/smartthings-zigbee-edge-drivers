@@ -1,0 +1,16 @@
+name: sensors-third-reality-scale
+components:
+  - id: main
+    capabilities:
+      - {id: concertmirror08464.thirdScaleGrams, version: 1}
+      - {id: concertmirror08464.thirdScaleImperial, version: 1}
+      - {id: concertmirror08464.thirdScaleBattery, version: 1}
+      - {id: concertmirror08464.thirdScaleTare, version: 1}
+      - {id: concertmirror08464.thirdScaleStartReports, version: 1}
+      - {id: concertmirror08464.thirdScaleStopReports, version: 1}
+      - {id: concertmirror08464.thirdScaleSetWeight, version: 1}
+      - {id: concertmirror08464.thirdScaleConvert, version: 1}
+      - {id: refresh, version: 1}
+      - {id: signalStrength, version: 1}
+    categories:
+      - {name: GenericSensor}

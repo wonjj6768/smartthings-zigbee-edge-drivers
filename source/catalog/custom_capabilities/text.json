@@ -2302,5 +2302,59 @@
     false,
     "fp4_native_zones",
     null
+  ],
+  [
+    "hueCurtainGradient",
+    true,
+    "lcx049_gradient",
+    2048
+  ],
+  [
+    "sdnSequenceFour",
+    false,
+    "sdn_stepper_report",
+    512
+  ],
+  [
+    "sdnSequenceOne",
+    false,
+    "sdn_stepper_report",
+    512
+  ],
+  [
+    "sdnSequenceThree",
+    false,
+    "sdn_stepper_report",
+    512
+  ],
+  [
+    "sdnSequenceTwo",
+    false,
+    "sdn_stepper_report",
+    512
+  ],
+  [
+    "thirdScaleImperial",
+    false,
+    "third_scale_weight",
+    32
+  ],
+  [
+    "wc02LastReceivedCommand",
+    false,
+    "wc02_last_received_command",
+    2048
+  ],
+  [
+    "zmd208ScreenNameOne",
+    true,
+    "zmd208_screen_name_one",
+    null
+  ],
+  [
+    "zmd208ScreenNameTwo",
+    true,
+    "zmd208_screen_name_two",
+    null
   ]
 ]

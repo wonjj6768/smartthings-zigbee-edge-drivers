@@ -169,8 +169,167 @@ register_device_definition(pir_no_battery, ts0601_fingerprints({
 
 
 
--- Z2M: _TZE200_3towulqd (ZG-204ZL)
+-- HOBEIAN ZG-204ZL / HYSYIOT HS204ZL, hobeian.ts:1703-1771 (3602110).
 
+
+-- ZHC 3602110 hobeian.ts:1703-1771. Both TS0601 registrations share
+-- three setters. Keep the existing DP12/DP101 illuminance split.
+local function prepare_zg204zl(sensor, lux_dp)
+  sensor.capability_commands = {
+    { capability_id = "concertmirror08464.zg204zlSensitivity", command_name = "setSensitivity",
+      argument_name = "sensitivity", mapping_name = "sensitivity" },
+    { capability_id = "concertmirror08464.zg204zlKeepTime", command_name = "setKeepTime",
+      argument_name = "keepTime", mapping_name = "keep_time" },
+    { capability_id = "concertmirror08464.zg204zlIlluminanceInterval", command_name = "setIlluminanceInterval",
+      argument_name = "illuminanceInterval", mapping_name = "illuminance_interval" },
+  }
+
+  -- Validate original command arguments before generic numeric adjustment.
+  -- "Only while active" does not specify a wake window or a retry policy.
+  local function skip(device, value, item, context)
+    if context.component_id and context.component_id ~= "main" then return true end
+    if not device:get_endpoint(0xEF00) then return true end
+    if item.dp == 9 then return value ~= "low" and value ~= "medium" and value ~= "high" end
+    if item.dp == 10 then return value ~= "10" and value ~= "30" and value ~= "60" and value ~= "120" end
+    if item.dp == 102 then
+      return type(value) ~= "number" or value < 1 or value > 720 or value % 1 ~= 0
+    end
+    return true
+  end
+  for _, mapping in ipairs(sensor.datapoints) do
+    mapping.component = "main"
+    if not mapping.read_only then
+      -- tuya_common writes >I2. ZHC dataRequest seq=1 has wire bytes 01 00.
+      mapping.command_id, mapping.transaction = 0x00, 0x0100
+      mapping.skip, mapping.suppress_optimistic_state = skip, true
+    end
+  end
+
+  -- Validate records before shared emitters (in particular battery clamping).
+  -- trueFalse0 compares a number to 0. Keep the pre-existing BOOL path
+  -- distinct from numeric polarity. No interviewed HS204ZL type is implied.
+  local function valid(info)
+    local dp, value = info.dp, info.value
+    if info.datatype == 1 then
+      return dp == 1 and info.length == 1 and type(value) == "boolean"
+    end
+    if type(value) ~= "number" or value < 0 then return false end
+    local number = info.datatype == 2 and info.length == 4
+    local enum = info.datatype == 4 and info.length == 1
+    if dp == 1 then return (enum or number) and value <= 1 end
+    if dp == 9 then return (enum or number) and value <= 2 end
+    if dp == 10 then return (enum or number) and value <= 3 end
+    if dp == 4 then return number and value <= 100 end
+    if dp == lux_dp then return number and value <= 100000 end -- event schema
+    return dp == 102 and number and value >= 1 and value <= 720
+  end
+
+  local function duplicate(device, ep, tsn)
+    if tsn == nil then return false end
+    local key = "zg204zl_rx_" .. ep
+    local now, recent = os.time(), device:get_field(key) or {}
+    for i = #recent, 1, -1 do
+      if recent[i].expires <= now then table.remove(recent, i)
+      elseif recent[i].tsn == tsn then return true end
+    end
+    if #recent >= 5 then table.remove(recent, 1) end
+    recent[#recent + 1] = { tsn = tsn, expires = now + 10 }
+    device:set_field(key, recent, {persist = false})
+    return false
+  end
+
+  local function native_build(device)
+    local v = device:get_field("zg204zl_sw_build") or (device.data and device.data.firmwareFullVersion)
+    if type(v) == "string" and v ~= "" then return v end
+  end
+  local function version(v)
+    return string.format("%d.%d.%d", v >> 6, (v >> 4) & 3, v & 15)
+  end
+  local function update_firmware(device)
+    local text = native_build(device)
+    if not text then
+      local app, mcu = device:get_field("zg204zl_app"), device:get_field("zg204zl_mcu")
+      if not app or not mcu then return end
+      text = "Zigbee module: " .. version(app) .. ", MCU module: " .. version(mcu)
+    end
+    if text ~= device:get_field("zg204zl_firmware") then
+      device:set_field("zg204zl_firmware", text, {persist = true})
+    end
+  end
+  local function basic(device, body)
+    for _, row in ipairs(body.attr_records or {}) do
+      if (not row.status or row.status.value == 0) and row.attr_id and row.data_type and row.data then
+        local id, kind, v = row.attr_id.value, row.data_type.value, row.data.value
+        if id == 1 and kind == 0x20 and type(v) == "number" and v > 0 and v <= 255 then
+          device:set_field("zg204zl_app", v, {persist = false})
+        elseif id == 0x4000 and kind == 0x42 and type(v) == "string" and v ~= ""
+            and v ~= device:get_field("zg204zl_sw_build") then
+          device:set_field("zg204zl_sw_build", v, {persist = true})
+        end
+      end
+    end
+    update_firmware(device)
+  end
+
+  -- app.configure_preset also calls start_configuration. Own both frames
+  -- here in order, without a duplicate handshake or an automatic dataQuery.
+  sensor.magic_packet, sensor.bind_basic_on_configure = false, false
+  sensor.mcu_version_request_on_configure, sensor.respond_to_mcu_version_response = false, false
+  sensor.query_on_configure, sensor.query_on_announce, sensor.initial_custom_state_query = false, false, false
+  sensor.time_start, sensor.auto_time, sensor.force_time_updates = "off", false, false
+  sensor.refresh_state_query = true -- explicit SmartThings refresh only
+  sensor.configure = function(_, device)
+    tuya.send_magic_packet(device)
+    if native_build(device) then
+      update_firmware(device)
+    elseif device:get_endpoint(0xEF00) then
+      tuya.send_mcu_version_request(device, 0x0200) -- >I2 02 00 = UINT16LE seq 2
+    end
+  end
+
+  -- The dispatcher calls this hook before the common four-carrier handler.
+  -- Do not apply the same report or respond to the gateway a second time.
+  sensor.message = {datapoints = false}
+  sensor.auto_connection_status = false
+  local reports = {[0x01]=true, [0x02]=true, [0x05]=true, [0x06]=true, [0x0A]=true}
+  sensor.zigbee_message_handler = function(device, msg)
+    local address = msg and msg.address_header
+    local header = msg and msg.body and msg.body.zcl_header
+    local body = msg and msg.body and msg.body.zcl_body
+    if not address or not header or not body or not address.profile or address.profile.value ~= 0x0104
+        or not address.src_addr or not address.cluster or not address.src_endpoint then return end
+    local peer = device:get_short_address()
+    if type(peer) == "string" then peer = tonumber(peer, 16) end
+    local cluster, ep = address.cluster.value, address.src_endpoint.value
+    if not peer or address.src_addr.value ~= peer or not ep or ep < 1 or ep > 240 then return end
+    local frame = header.frame_ctrl and header.frame_ctrl.value
+    local cmd = header.cmd and header.cmd.value
+    if cluster == 0 and ep == device:get_endpoint(0) and (frame == 8 or frame == 24) and (cmd == 1 or cmd == 10) then
+      basic(device, body)
+      return
+    end
+    if cluster ~= 0xEF00 or ep ~= device:get_endpoint(0xEF00) or (frame ~= 9 and frame ~= 25) then return end
+    local payload = body.body_bytes
+    if type(payload) ~= "string" then return end
+    if cmd == 0x25 and #payload == 2 then
+      tuya.send_connection_status(device)
+    elseif cmd == 0x11 and #payload == 3 and not native_build(device) and payload:byte(3) > 0 then
+      device:set_field("zg204zl_mcu", payload:byte(3), {persist = false})
+      update_firmware(device)
+    elseif reports[cmd] then
+      local packet = tuya.parse_datapoint_report(msg)
+      if not packet or packet.endpoint ~= ep or #packet.datapoints == 0 then return end
+      if duplicate(device, ep, header.seqno and header.seqno.value) then return end
+      local last = {}
+      for _, info in ipairs(packet.datapoints) do last[info.dp] = info end
+      for _, info in ipairs(packet.datapoints) do
+        if last[info.dp] == info and valid(info) then
+          tuya.apply_datapoint_mapping(device, info, sensor.datapoints, {frame=packet, endpoint=ep, component_id="main"})
+        end
+      end
+    end
+  end
+end
 
 local pir_model_zg_204zl = {
   profile = "safety-motion-zg204zl-keep-illuminance-battery",
@@ -196,6 +355,7 @@ local pir_model_zg_204zl = {
   query_on_configure = false,
 }
 
+prepare_zg204zl(pir_model_zg_204zl, 12)
 register_device_definition(pir_model_zg_204zl, ts0601_fingerprints({
 
   "_TZE200_3towulqd",
@@ -213,6 +373,8 @@ register_device_definition(pir_model_zg_204zl, ts0601_fingerprints({
   "_TZE200_qxyh4r7g",
 
   "_TZE200_na5qlzow",
+
+  "_TZD200_gfng0whq",
 
 }))
 
@@ -247,6 +409,7 @@ local pir_model_zg_204zl_illuminance_dp101 = {
   query_on_configure = false,
 }
 
+prepare_zg204zl(pir_model_zg_204zl_illuminance_dp101, 101)
 register_device_definition(pir_model_zg_204zl_illuminance_dp101, ts0601_fingerprints({
 
   "_TZE200_s6hzw8g2",

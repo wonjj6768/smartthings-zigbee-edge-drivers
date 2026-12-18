@@ -2,10 +2,10 @@
   "format_version": 1,
   "namespace": "concertmirror08464.",
   "expected_counts": {
-    "numeric": 2386,
-    "enum": 2203,
-    "text": 384,
-    "attribute_overrides": 4652,
-    "rows": 4973
+    "numeric": 2443,
+    "enum": 2407,
+    "text": 393,
+    "attribute_overrides": 4922,
+    "rows": 5243
   }
 }

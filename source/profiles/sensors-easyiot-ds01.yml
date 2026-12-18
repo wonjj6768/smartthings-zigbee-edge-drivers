@@ -1,0 +1,11 @@
+name: sensors-easyiot-ds01
+components:
+  - id: main
+    capabilities:
+      - {id: contactSensor, version: 1}
+      - {id: concertmirror08464.easyDs01Battery, version: 1}
+      - {id: concertmirror08464.easyDs01BatteryLow, version: 1}
+      - {id: refresh, version: 1}
+      - {id: signalStrength, version: 1}
+    categories:
+      - {name: ContactSensor}

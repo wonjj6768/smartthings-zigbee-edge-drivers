@@ -33,7 +33,7 @@ components:
   - id: concertmirror08464.zclBattVoltReportChange20
     version: 1
   categories:
-  - name: IlluminanceSensor
+  - name: LightSensor
 deviceConfig:
   dashboard:
     states:

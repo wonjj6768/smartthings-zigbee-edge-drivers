@@ -1,0 +1,1085 @@
+{
+  "name": "switches-t3e-mua6ucdj",
+  "components": [
+    {
+      "id": "main",
+      "label": "Panel scene actions",
+      "capabilities": [
+        {
+          "id": "concertmirror08464.t3eMuaDp5Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp6Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp7Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp8Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp9Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp10Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "relay1",
+      "label": "Relay 1",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "relay2",
+      "label": "Relay 2",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "relay3",
+      "label": "Relay 3",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "coverActions",
+      "label": "Panel cover actions",
+      "capabilities": [
+        {
+          "id": "concertmirror08464.t3eMuaDp104Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp105Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp106Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp107Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp108Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp109Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp110Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp111Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp112Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp115Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp116Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp117Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp118Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp119Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp120Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp121Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp122Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp123Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "climateActions",
+      "label": "Panel climate actions",
+      "capabilities": [
+        {
+          "id": "concertmirror08464.t3eMuaDp124Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp125Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp126Action",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp127Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "scene11",
+      "label": "scene_switch_1_1",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp130Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "scene12",
+      "label": "scene_switch_1_2",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp131Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "scene13",
+      "label": "scene_switch_1_3",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp132Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "scene14",
+      "label": "scene_switch_1_4",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp133Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "scene21",
+      "label": "scene_switch_2_1",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp134Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "scene22",
+      "label": "scene_switch_2_2",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp135Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "scene23",
+      "label": "scene_switch_2_3",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp136Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "scene24",
+      "label": "scene_switch_2_4",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp137Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "scene31",
+      "label": "scene_switch_3_1",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp138Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "scene32",
+      "label": "scene_switch_3_2",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp139Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "scene33",
+      "label": "scene_switch_3_3",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp140Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    },
+    {
+      "id": "scene34",
+      "label": "scene_switch_3_4",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.t3eMuaDp141Action",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "Switch"
+        }
+      ]
+    }
+  ],
+  "deviceConfig": {
+    "dashboard": {
+      "states": [
+        {
+          "component": "relay1",
+          "capability": "switch",
+          "version": 1,
+          "group": "main"
+        }
+      ],
+      "actions": [
+        {
+          "component": "relay1",
+          "capability": "switch",
+          "version": 1,
+          "group": "main",
+          "values": [
+            {
+              "command": "on"
+            },
+            {
+              "command": "off"
+            }
+          ]
+        }
+      ],
+      "basicPlus": []
+    },
+    "detailView": [
+      {
+        "component": "main",
+        "capability": "concertmirror08464.t3eMuaDp5Action",
+        "version": 1
+      },
+      {
+        "component": "main",
+        "capability": "concertmirror08464.t3eMuaDp6Action",
+        "version": 1
+      },
+      {
+        "component": "main",
+        "capability": "concertmirror08464.t3eMuaDp7Action",
+        "version": 1
+      },
+      {
+        "component": "main",
+        "capability": "concertmirror08464.t3eMuaDp8Action",
+        "version": 1
+      },
+      {
+        "component": "main",
+        "capability": "concertmirror08464.t3eMuaDp9Action",
+        "version": 1
+      },
+      {
+        "component": "main",
+        "capability": "concertmirror08464.t3eMuaDp10Action",
+        "version": 1
+      },
+      {
+        "component": "relay1",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "relay2",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "relay3",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp104Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp105Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp106Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp107Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp108Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp109Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp110Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp111Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp112Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp115Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp116Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp117Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp118Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp119Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp120Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp121Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp122Action",
+        "version": 1
+      },
+      {
+        "component": "coverActions",
+        "capability": "concertmirror08464.t3eMuaDp123Action",
+        "version": 1
+      },
+      {
+        "component": "climateActions",
+        "capability": "concertmirror08464.t3eMuaDp124Action",
+        "version": 1
+      },
+      {
+        "component": "climateActions",
+        "capability": "concertmirror08464.t3eMuaDp125Action",
+        "version": 1
+      },
+      {
+        "component": "climateActions",
+        "capability": "concertmirror08464.t3eMuaDp126Action",
+        "version": 1
+      },
+      {
+        "component": "climateActions",
+        "capability": "concertmirror08464.t3eMuaDp127Action",
+        "version": 1
+      },
+      {
+        "component": "scene11",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "scene11",
+        "capability": "concertmirror08464.t3eMuaDp130Action",
+        "version": 1
+      },
+      {
+        "component": "scene12",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "scene12",
+        "capability": "concertmirror08464.t3eMuaDp131Action",
+        "version": 1
+      },
+      {
+        "component": "scene13",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "scene13",
+        "capability": "concertmirror08464.t3eMuaDp132Action",
+        "version": 1
+      },
+      {
+        "component": "scene14",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "scene14",
+        "capability": "concertmirror08464.t3eMuaDp133Action",
+        "version": 1
+      },
+      {
+        "component": "scene21",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "scene21",
+        "capability": "concertmirror08464.t3eMuaDp134Action",
+        "version": 1
+      },
+      {
+        "component": "scene22",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "scene22",
+        "capability": "concertmirror08464.t3eMuaDp135Action",
+        "version": 1
+      },
+      {
+        "component": "scene23",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "scene23",
+        "capability": "concertmirror08464.t3eMuaDp136Action",
+        "version": 1
+      },
+      {
+        "component": "scene24",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "scene24",
+        "capability": "concertmirror08464.t3eMuaDp137Action",
+        "version": 1
+      },
+      {
+        "component": "scene31",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "scene31",
+        "capability": "concertmirror08464.t3eMuaDp138Action",
+        "version": 1
+      },
+      {
+        "component": "scene32",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "scene32",
+        "capability": "concertmirror08464.t3eMuaDp139Action",
+        "version": 1
+      },
+      {
+        "component": "scene33",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "scene33",
+        "capability": "concertmirror08464.t3eMuaDp140Action",
+        "version": 1
+      },
+      {
+        "component": "scene34",
+        "capability": "switch",
+        "version": 1
+      },
+      {
+        "component": "scene34",
+        "capability": "concertmirror08464.t3eMuaDp141Action",
+        "version": 1
+      }
+    ],
+    "automation": {
+      "conditions": [
+        {
+          "component": "main",
+          "capability": "concertmirror08464.t3eMuaDp5Action",
+          "version": 1
+        },
+        {
+          "component": "main",
+          "capability": "concertmirror08464.t3eMuaDp6Action",
+          "version": 1
+        },
+        {
+          "component": "main",
+          "capability": "concertmirror08464.t3eMuaDp7Action",
+          "version": 1
+        },
+        {
+          "component": "main",
+          "capability": "concertmirror08464.t3eMuaDp8Action",
+          "version": 1
+        },
+        {
+          "component": "main",
+          "capability": "concertmirror08464.t3eMuaDp9Action",
+          "version": 1
+        },
+        {
+          "component": "main",
+          "capability": "concertmirror08464.t3eMuaDp10Action",
+          "version": 1
+        },
+        {
+          "component": "relay1",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "relay2",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "relay3",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp104Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp105Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp106Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp107Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp108Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp109Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp110Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp111Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp112Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp115Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp116Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp117Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp118Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp119Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp120Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp121Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp122Action",
+          "version": 1
+        },
+        {
+          "component": "coverActions",
+          "capability": "concertmirror08464.t3eMuaDp123Action",
+          "version": 1
+        },
+        {
+          "component": "climateActions",
+          "capability": "concertmirror08464.t3eMuaDp124Action",
+          "version": 1
+        },
+        {
+          "component": "climateActions",
+          "capability": "concertmirror08464.t3eMuaDp125Action",
+          "version": 1
+        },
+        {
+          "component": "climateActions",
+          "capability": "concertmirror08464.t3eMuaDp126Action",
+          "version": 1
+        },
+        {
+          "component": "climateActions",
+          "capability": "concertmirror08464.t3eMuaDp127Action",
+          "version": 1
+        },
+        {
+          "component": "scene11",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene11",
+          "capability": "concertmirror08464.t3eMuaDp130Action",
+          "version": 1
+        },
+        {
+          "component": "scene12",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene12",
+          "capability": "concertmirror08464.t3eMuaDp131Action",
+          "version": 1
+        },
+        {
+          "component": "scene13",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene13",
+          "capability": "concertmirror08464.t3eMuaDp132Action",
+          "version": 1
+        },
+        {
+          "component": "scene14",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene14",
+          "capability": "concertmirror08464.t3eMuaDp133Action",
+          "version": 1
+        },
+        {
+          "component": "scene21",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene21",
+          "capability": "concertmirror08464.t3eMuaDp134Action",
+          "version": 1
+        },
+        {
+          "component": "scene22",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene22",
+          "capability": "concertmirror08464.t3eMuaDp135Action",
+          "version": 1
+        },
+        {
+          "component": "scene23",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene23",
+          "capability": "concertmirror08464.t3eMuaDp136Action",
+          "version": 1
+        },
+        {
+          "component": "scene24",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene24",
+          "capability": "concertmirror08464.t3eMuaDp137Action",
+          "version": 1
+        },
+        {
+          "component": "scene31",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene31",
+          "capability": "concertmirror08464.t3eMuaDp138Action",
+          "version": 1
+        },
+        {
+          "component": "scene32",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene32",
+          "capability": "concertmirror08464.t3eMuaDp139Action",
+          "version": 1
+        },
+        {
+          "component": "scene33",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene33",
+          "capability": "concertmirror08464.t3eMuaDp140Action",
+          "version": 1
+        },
+        {
+          "component": "scene34",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene34",
+          "capability": "concertmirror08464.t3eMuaDp141Action",
+          "version": 1
+        }
+      ],
+      "actions": [
+        {
+          "component": "relay1",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "relay2",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "relay3",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene11",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene12",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene13",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene14",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene21",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene22",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene23",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene24",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene31",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene32",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene33",
+          "capability": "switch",
+          "version": 1
+        },
+        {
+          "component": "scene34",
+          "capability": "switch",
+          "version": 1
+        }
+      ]
+    }
+  }
+}

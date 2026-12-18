@@ -14,7 +14,7 @@ components:
         version: 1
       - {id: signalStrength, version: 1}
     categories:
-      - name: IlluminanceSensor
+      - name: LightSensor
 deviceConfig:
   dashboard:
     states:

@@ -1,0 +1,8 @@
+name: switches-wave13-manhot-mh03-6-child
+components:
+  - id: main
+    capabilities:
+      - {id: switch, version: 1}
+      - {id: refresh, version: 1}
+    categories:
+      - name: Switch

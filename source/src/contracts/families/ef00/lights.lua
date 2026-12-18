@@ -999,6 +999,172 @@ local function load_lights()
     tuya.dp_power_on_behavior(14, { name = "zdms162_power_on_behavior", emit = emit.zdmsTwoPowerOnBehavior() }),
   }
 
+  -- Same seven selectors, one EP and one DP table (avatto.ts:457-502).
+  do
+    local dimmer = avatto_zdms16_2
+    local reports = { [1] = true, [2] = true, [5] = true, [6] = true, [0x0a] = true }
+    local by_dp = {}
+    local recent_key = "zdms162_rx_sequences"
+    local build_key, app_key, mcu_key = "zdms162_sw_build", "zdms162_app", "zdms162_mcu"
+    local function native(device)
+      local version = device:get_field(build_key) or (device.data and device.data.firmwareFullVersion)
+      return type(version) == "string" and version ~= "" and version or nil
+    end
+
+    local function update_version(device)
+      local function decode(value)
+        return string.format("%d.%d.%d", value >> 6, (value >> 4) & 3, value & 15)
+      end
+      local version = native(device)
+      local app, mcu = device:get_field(app_key), device:get_field(mcu_key)
+      if not version and app and app > 0 and mcu and mcu > 0 then
+        version = "Zigbee module: " .. decode(app) .. ", MCU module: " .. decode(mcu)
+      end
+      if version and version ~= device:get_field("zdms162_firmware") then
+        device:set_field("zdms162_firmware", version, { persist = true })
+      end
+    end
+
+    local function observe_basic(device, body)
+      for _, row in ipairs(body.attr_records or {}) do
+        if (not row.status or row.status.value == 0) and row.attr_id and row.data_type and row.data then
+          local id, kind, value = row.attr_id.value, row.data_type.value, row.data.value
+          if id == 0x4000 and kind == 0x42 and type(value) == "string" and value ~= "" then
+            device:set_field(build_key, value, { persist = true })
+          elseif id == 1 and kind == 0x20 and type(value) == "number" and value > 0 and value <= 255 then
+            device:set_field(app_key, value, { persist = false })
+          end
+        end
+      end
+      update_version(device)
+    end
+
+    -- Never flatten duplicate mapping names into a single-channel writer.
+    dimmer.named_datapoints = true
+    dimmer.component_to_endpoint_map = { main = 1, switch2 = 1 }
+    dimmer.endpoint_to_component_map = { [1] = "main" }
+    dimmer.auto_on_before_light_command = false
+    dimmer.initial_custom_state_query = false
+    dimmer.post_switch_state_query = false
+    dimmer.query_on_configure = false
+    dimmer.query_on_announce = false
+    dimmer.bind_basic_on_configure = false
+    dimmer.time_start, dimmer.auto_time, dimmer.force_time_updates = "off", false, false
+    -- Keep the existing explicit SmartThings refresh. No polling or ZHC per-DP GET.
+    dimmer.refresh_state_query = true
+    dimmer.magic_packet, dimmer.mcu_version_request_on_configure = false, false
+    dimmer.auto_connection_status, dimmer.respond_to_mcu_version_response = false, false
+    dimmer.configure = function(_, device)
+      tuya.send_magic_packet(device)
+      device.thread:call_with_delay(1, function()
+        if not native(device) then
+          tuya.send_mcu_version_request(device, 0x0200) -- UINT16_LE seq=2 through BE sender
+        end
+      end)
+    end
+
+    -- Pass raw arguments to the checked writers instead of snapping invalid
+    -- numeric requests to another threshold or sending a synthetic state.
+    dimmer.capability_commands = {
+      { capability_id = "concertmirror08464.zdmsTwoMinimumBrightness", command_name = "setMinimumBrightness",
+        argument_name = "minimumBrightness", mapping_name = "zdms162_minimum_brightness" },
+      { capability_id = "concertmirror08464.zdmsTwoMaximumBrightness", command_name = "setMaximumBrightness",
+        argument_name = "maximumBrightness", mapping_name = "zdms162_maximum_brightness" },
+      { capability_id = "concertmirror08464.zdmsTwoCountdown", command_name = "setCountdown",
+        argument_name = "countdown", mapping_name = "zdms162_countdown" },
+      { capability_id = "concertmirror08464.zdmsTwoSwitchType", command_name = "setSwitchType",
+        argument_name = "switchType", mapping_name = "zdms162_switch_type" },
+      { capability_id = "concertmirror08464.zdmsTwoPowerOnBehavior", command_name = "setPowerOnBehavior",
+        argument_name = "powerOnBehavior", mapping_name = "zdms162_power_on_behavior" },
+    }
+    local function countdown(dp) return dp == 6 or dp == 12 end
+    local function reject(device, value, item)
+      if device:get_endpoint(0xEF00) ~= 1 then return true end
+      if item.datatype == 1 then return type(value) ~= "boolean" end
+      if item.datatype == 4 then
+        if item.dp == 14 then return value ~= "off" and value ~= "on" and value ~= "previous" end
+        return value ~= "toggle" and value ~= "state" and value ~= "momentary"
+      end
+      return type(value) ~= "number" or value % 1 ~= 0 or value < 0
+        or value > (countdown(item.dp) and 43200 or 100)
+    end
+    for _, mapping in ipairs(dimmer) do
+      by_dp[mapping.dp] = mapping
+      mapping.component = mapping.component or "main"
+      mapping.endpoint, mapping.field = 1, nil
+      mapping.command_id, mapping.transaction = 0, 0x0100 -- dataRequest seq=1, bytes 01 00
+      mapping.suppress_optimistic_state = true
+      mapping.skip = reject
+    end
+
+    local function valid(info)
+      local mapping = by_dp[info.dp]
+      if not mapping or info.datatype ~= mapping.datatype then return false end
+      if info.datatype == 1 then return info.length == 1 and type(info.value) == "boolean" end
+      if info.datatype == 4 then return info.length == 1 and info.value <= 2 end
+      return info.length == 4 and info.value >= 0 and info.value <= (countdown(info.dp) and 43200 or 1000)
+    end
+
+    -- utils.ts:109-159, five ZCL sequences per device/EP for ten seconds.
+    local function repeated(device, header)
+      local seq = header.seqno and header.seqno.value
+      if seq == nil then return false end
+      local now, recent = os.time(), device:get_field(recent_key) or {}
+      for i = #recent, 1, -1 do
+        if recent[i].expires <= now then table.remove(recent, i)
+        elseif recent[i].seq == seq then return true end
+      end
+      if #recent >= 5 then table.remove(recent, 1) end
+      recent[#recent + 1] = { seq = seq, expires = now + 10 }
+      device:set_field(recent_key, recent, { persist = false })
+      return false
+    end
+
+    -- The common table omits dataReportAlt. Handle all five carriers once,
+    -- with APS address, endpoint, direction and sequence available together.
+    dimmer.message = { datapoints = false }
+    dimmer.zigbee_message_handler = function(device, message)
+      local a, h = message.address_header, message.body and message.body.zcl_header
+      if not a or not h or a.profile.value ~= 0x0104 or a.src_endpoint.value ~= 1
+        or a.dest_endpoint.value ~= 1 then return end
+      local peer = device:get_short_address()
+      if type(peer) == "string" then peer = tonumber(peer, 16) end
+      if not peer or a.src_addr.value ~= peer then return end
+      local fc, cmd = h.frame_ctrl.value, h.cmd.value
+      local body = message.body.zcl_body
+      if not body then return end
+      if a.cluster.value == 0 and (fc == 0x08 or fc == 0x18) and (cmd == 1 or cmd == 10) then
+        observe_basic(device, body)
+        return
+      end
+      if a.cluster.value ~= 0xEF00 or (fc ~= 0x09 and fc ~= 0x19) then return end
+      if cmd == 0x25 then
+        if type(body.body_bytes) == "string" and #body.body_bytes == 2 and device:get_endpoint(0xEF00) == 1 then
+          tuya.send_connection_status(device, nil, "\1")
+        end
+        return
+      end
+      if cmd == 0x11 then
+        local bytes = body.body_bytes
+        if not native(device) and type(bytes) == "string" and #bytes == 3 and bytes:byte(3) > 0 then
+          device:set_field(mcu_key, bytes:byte(3), { persist = false })
+          update_version(device)
+        end
+        return
+      end
+      if not reports[cmd] then return end
+      local frame = tuya.parse_datapoint_report(message)
+      if not frame or frame.endpoint ~= 1 or #frame.datapoints == 0 or repeated(device, h) then return end
+      local last = {}
+      for _, info in ipairs(frame.datapoints) do last[info.dp] = info end
+      for _, info in ipairs(frame.datapoints) do
+        if info == last[info.dp] and valid(info) then
+          tuya.apply_datapoint_mapping(device, info, dimmer, { frame = frame, endpoint = 1 })
+        end
+      end
+    end
+  end
+
   register_device_definition(avatto_zdms16_2, device_helpers.create_fingerprints("TS0601", {
     "_TZE204_fjms2pi9",
     "_TZE204_jtbgusdc",
@@ -1006,6 +1172,7 @@ local function load_lights()
     "_TZE284_fjms2pi9",
     "_TZE284_jtbgusdc",
     "_TZE28C1000000_jtbgusdc",
+    "_TZE28C1000000_fjms2pi9",
   }))
 
   -- Z2M TS0601_dimmer_1_gang_2 (tuya.ts:5033)

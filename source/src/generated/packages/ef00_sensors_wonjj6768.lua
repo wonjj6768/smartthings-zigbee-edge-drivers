@@ -19,4 +19,14 @@ for _, entry in ipairs(registrations(catalog_1, "ef00.sensors", "contracts.famil
   entries[#entries + 1] = entry
 end
 
+local catalog_2 = require "contracts.families.ef00.sensors.air_quality_vw5ufrvc"
+for _, entry in ipairs(registrations(catalog_2, "ef00.sensors.air_quality_vw5ufrvc", "contracts.families.ef00.sensors.air_quality_vw5ufrvc")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_3 = require "contracts.families.ef00.sensors.lincukoo_n02"
+for _, entry in ipairs(registrations(catalog_3, "ef00.sensors.lincukoo_n02", "contracts.families.ef00.sensors.lincukoo_n02")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

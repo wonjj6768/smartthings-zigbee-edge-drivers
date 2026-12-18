@@ -1,4 +1,5 @@
 local tuya = require "protocol.tuya"
+local zcl = require "protocol.zcl"
 local emit = require "capabilities.events.all"
 local device_helpers = require "contracts.helpers.family"
 
@@ -122,55 +123,222 @@ register_device_definition(co_model_moes_zc_hm, device_helpers.create_fingerprin
   "JM720ES-EF-3.0",
 }))
 
--- Z2M v26.99.0: Nous E13.
-local water_model_nous_e13 = {
-  profile = "safety-water-nous-e13",
-  query_on_configure = false,
-  time_start = "off",
-  initial_custom_state_query = false,
-  refresh_state_query = false,
+-- Nous E13 and Sygonix W08-Z10T, ZHC 3602110 src/devices/nous.ts:69-114.
+-- The white label shares one registration, profile and five independent DP routes.
+local e13_active = setmetatable({}, {__mode="k"})
+local e13_recent = setmetatable({}, {__mode="k"})
+local e13_receivers = {[1]=true,[2]=true,[5]=true,[6]=true,[10]=true}
+local e13_modes = {[0]="water_presence", [1]="water_absence"}
+local e13_tones = {[0]="muted", [1]="tone_1", [2]="tone_2", [3]="tone_3"}
+local e13_build = "nous_e13_native_build"
+local e13_app = "nous_e13_app_version"
+local e13_modules = "nous_e13_firmware"
+local e13_persist = {persist=true}
+
+local function e13_scalar(v)
+  if type(v)=="table" then return v.value end
+  return v
+end
+
+local function e13_peer(device)
+  if not device or type(device.get_manufacturer)~="function" or type(device.get_model)~="function" then return false end
+  local m = device:get_manufacturer()
+  return device:get_model()=="TS0601" and (m=="_TZE284_1di7ujzp" or m=="_TZE284_pfbtmgo1")
+end
+
+local function e13_version(v)
+  return string.format("%d.%d.%d", v >> 6, (v >> 4) & 3, v & 15)
+end
+
+-- ZHC 3602110 tuya.ts:4238 and utils.ts:105-159 key all five DP commands
+-- by device, source endpoint and ZCL TSN. This registration accepts EP1 only.
+-- Check record framing before admitting a transaction, so a truncated packet
+-- does not suppress a later complete report. The two Tuya sequence bytes are
+-- not the ZCL TSN. Keep the last five new IDs in arrival order for ten seconds.
+local function e13_admit(device, tsn, payload)
+  local cursor, size = 3, #payload
+  while cursor <= size do
+    if cursor + 3 > size then return false end
+    cursor = cursor + 4 + string.unpack(">I2", payload, cursor + 2)
+  end
+  if cursor ~= size + 1 then return false end
+  if tsn == nil then return true end
+  local now = os.time()
+  local recent = e13_recent[device]
+  if not recent then recent = {}; e13_recent[device] = recent end
+  for i = #recent, 1, -1 do
+    local item = recent[i]
+    if item.expires <= now then
+      table.remove(recent, i)
+    elseif item.id == tsn then
+      return false
+    end
+  end
+  if #recent == 5 then table.remove(recent, 1) end
+  recent[#recent+1] = {id=tsn, expires=now+10}
+  return true
+end
+
+local function e13_observe(device, rx)
+  e13_active[device] = nil
+  if not e13_peer(device) or not rx or not rx.body then return end
+  local a, h, body = rx.address_header, rx.body.zcl_header, rx.body.zcl_body
+  if not a or not h or not h.frame_ctrl or not body then return end
+  local peer = device:get_short_address()
+  if type(peer)=="string" then peer=tonumber(peer,16) end
+  if not peer or e13_scalar(a.src_addr)~=peer or e13_scalar(a.dest_addr)~=0 or
+      e13_scalar(a.profile)~=0x0104 or e13_scalar(a.src_endpoint)~=1 or e13_scalar(a.dest_endpoint)~=1 then return end
+  local fc, cmd, cluster = h.frame_ctrl, e13_scalar(h.cmd), e13_scalar(a.cluster)
+  if not fc:is_direction_set() or fc:is_mfg_specific_set() then return end
+  if cluster==0 and fc:get_frame_type()==0 and (cmd==1 or cmd==10) then
+    for _, record in ipairs(body.attr_records or {}) do
+      if record.status==nil or e13_scalar(record.status)==0 then
+        local id, kind, value = e13_scalar(record.attr_id), e13_scalar(record.data_type), e13_scalar(record.data)
+        if id==0x4000 and kind==0x42 and type(value)=="string" then
+          device:set_field(e13_build, value~="" and value or nil, e13_persist)
+          if value~="" and device:get_field(e13_modules) then
+            device:set_field(e13_modules, nil, e13_persist)
+          end
+        elseif id==1 and kind==0x20 and type(value)=="number" and value%1==0 and value>=0 and value<256 then
+          if device:get_field(e13_app)~=value and device:get_field(e13_modules) then
+            device:set_field(e13_modules, nil, e13_persist)
+          end
+          device:set_field(e13_app, value, e13_persist)
+        end
+      end
+    end
+    return
+  end
+  if cluster~=0xEF00 or fc:get_frame_type()~=1 or type(body.body_bytes)~="string" then return end
+  local bytes = body.body_bytes
+  if e13_receivers[cmd] and #bytes>=6 and e13_admit(device, e13_scalar(h.seqno), bytes) then
+    e13_active[device] = {command=cmd, bytes=bytes}
+  elseif cmd==0x25 and #bytes==2 then
+    tuya.send_connection_status(device)
+  elseif cmd==0x11 and #bytes==3 and not device:get_field(e13_build) then
+    local app, mcu = device:get_field(e13_app), bytes:byte(3)
+    if app and app>0 and mcu>0 then
+      device:set_field(e13_modules, {zigbee=e13_version(app), mcu=e13_version(mcu)}, e13_persist)
+    end
+  end
+end
+
+-- getDataValue returns numbers for VALUE, ENUM and BITMAP. A Tuya BOOL
+-- decodes to a boolean and cannot prove the numeric trueFalse1 contract.
+local function e13_number(info)
+  local t, n = info.datatype, info.length
+  if t==2 and n==4 then return info.signed_value end
+  if t==4 and n==1 then return info.int_value end
+  if t==5 and (n==1 or n==2 or n==4) then return info.int_value end
+end
+
+local function e13_read(decode)
+  return function(_, device, info, context)
+    local accepted = e13_active[device]
+    local frame = context and context.frame
+    if not accepted or not frame or not info or frame.endpoint~=1 or
+        accepted.command~=frame.command_id or accepted.bytes~=frame.payload or not e13_peer(device) then return nil end
+    -- Build the final-occurrence index once per packet. A repeated callback
+    -- or re-parsed frame must not emit a second copy of the same observation.
+    if not accepted.last then
+      accepted.last = {}
+      for _, item in ipairs(frame.datapoints) do accepted.last[item.dp] = item end
+    end
+    if accepted.last[info.dp]==info then
+      accepted.last[info.dp] = nil
+      return decode(info)
+    end
+  end
+end
+
+-- The generic mapper stores a field before testing for nil. Preserve the original
+-- device fields for valid reports only, even after a rejected peer or duplicate.
+local function e13_cache(name)
+  return function(device, value) device:set_field(name, value) end
+end
+
+local function e13_enum(dp, name, choices, output)
+  local values = {}
+  for value, label in pairs(choices) do values[label]=value end
+  return tuya.dp_enum(dp, {
+    name=name, field=false, handler=e13_cache(name), endpoint=1, command_id=0, transaction=0x0100, -- ZHC seq 1 LE via the common BE word writer
+    suppress_optimistic_state=true, emit=output,
+    from_device=e13_read(function(info)
+      if info.datatype==4 and info.length==1 then return choices[info.int_value] end
+    end),
+    skip=function(device, value) return not e13_peer(device) or values[value]==nil end,
+    to_device=function(value) return values[value] end,
+  })
+end
+
+local e13_battery = emit.battery()
+local e13_points = {
   tuya.dp_numeric(1, {
-    name = "water",
-    emit = emit.water(),
-    read_only = true,
-    converter = converter.from_only(function(value)
-      return type(value) == "number" and value == 1
+    name="water", field=false, handler=e13_cache("water"), endpoint=1, read_only=true, emit=emit.water(),
+    from_device=e13_read(function(info)
+      local v=e13_number(info)
+      if v~=nil then return v==1 end
     end),
   }),
   tuya.dp_battery(4, {
-    emit = emit.battery(),
-    read_only = true,
-  }),
-  tuya.dp_enum(101, {
-    name = "nous_e13_alarm_mode",
-    emit = emit.nousE13AlarmMode(),
-    converter = converter.lookup_from_to({
-      water_presence = 0,
-      water_absence = 1,
-    }),
-  }),
-  tuya.dp_numeric(102, {
-    name = "nous_e13_water_leak_alarm",
-    emit = emit.nousE13WaterLeakAlarm(),
-    read_only = true,
-    converter = converter.from_only(function(value)
-      return type(value) == "number" and value == 1 and "detected" or "clear"
+    field=false, handler=e13_cache("battery"), endpoint=1, read_only=true,
+    emit=function(device, value)
+      local event = e13_battery(device, value)
+      -- API 16 copies the event unit without applying the IntegerPercent default.
+      if event then event.value.unit = "%" end
+      return event
+    end,
+    from_device=e13_read(function(info)
+      local v=e13_number(info)
+      if v and v>=0 and v<=100 then return v end
     end),
   }),
-  tuya.dp_enum(103, {
-    name = "nous_e13_ringtone",
-    emit = emit.nousE13Ringtone(),
-    converter = converter.lookup_from_to({
-      muted = 0,
-      tone_1 = 1,
-      tone_2 = 2,
-      tone_3 = 3,
-    }),
+  e13_enum(101,"nous_e13_alarm_mode",e13_modes,emit.nousE13AlarmMode()),
+  tuya.dp_numeric(102, {
+    name="nous_e13_water_leak_alarm", field=false, handler=e13_cache("nous_e13_water_leak_alarm"),
+    endpoint=1, read_only=true, emit=emit.nousE13WaterLeakAlarm(),
+    from_device=e13_read(function(info)
+      local v=e13_number(info)
+      if v~=nil then return v==1 and "detected" or "clear" end
+    end),
   }),
+  e13_enum(103,"nous_e13_ringtone",e13_tones,emit.nousE13Ringtone()),
+}
+
+-- 01/02/05/06 use the native dispatcher. 0A is local to this registration.
+local function e13_alt(rx, device)
+  local accepted=e13_active[device]
+  if not accepted or accepted.command~=0x0A then return end
+  local frame=tuya.parse_datapoint_report(rx)
+  if not frame or frame.payload~=accepted.bytes or frame.command_id~=0x0A then return end
+  for _, info in ipairs(frame.datapoints) do
+    tuya.apply_datapoint_mapping(device, info, e13_points, {frame=frame,endpoint=frame.endpoint})
+  end
+end
+
+local water_model_nous_e13 = {
+  profile="safety-water-nous-e13",
+  query_on_configure=false, query_on_announce=false, time_start="off", auto_time=false,
+  initial_custom_state_query=false, refresh_state_query=false,
+  magic_packet=false, mcu_version_request_on_configure=false, auto_connection_status=false,
+  configure=function(_, device)
+    if not e13_peer(device) then return end
+    tuya.send_magic_packet(device)
+    if not device:get_field(e13_build) then tuya.send_mcu_version_request(device,0x0200) end
+  end,
+  zigbee_message_handler=e13_observe, zcl_configure=false,
+  zcl_clusters={
+    zcl.cluster_attribute(0xEF00,nil,{
+      name="nous_e13_alt_report",endpoint=1,command_id=0x0A,read_only=true,
+      configure_reporting=false,read_on_configure=false,read_on_refresh=false,command_extractor=e13_alt,
+    }),
+  },
+  datapoints=e13_points,
 }
 
 register_device_definition(water_model_nous_e13, device_helpers.create_fingerprints("TS0601", {
   "_TZE284_1di7ujzp",
+  "_TZE284_pfbtmgo1",
 }))
 
 -- Z2M v26.99.0: Lincukoo SZW08.

@@ -1,4 +1,4 @@
-local a,H={},{"lastPowerResponseTime"}
+local a,H={},{"wc02InvertCover","off","on","lastPowerResponseTime","wc02LastReceivedCommand"}
 local function b(g)
 if type(g)=="number"then return H[g]end
 return g
@@ -47,7 +47,7 @@ local function z(L,F)
 local n={}for _,f in ipairs(L)do n[#n+1]=F(f)end
 return n
 end
-a.numeric=z({},G)a.enum=z({},K)a.text=z({{"last_power_response_time",1,1,0,0,nil,"Last power response time",64}},M)a.driver_message={attribute_name="driverMessage",capability_id="concertmirror08464.driverMessage",emit_name="driver_message",label="Driver message",maximum_length=512}a.by_range_key={}a.by_emit_name={}a.by_capability_id={}
+a.numeric=z({},G)a.enum=z({{1,nil,1,"invertCover",nil,nil,nil,"wc02_invert_cover","Wc02Invert Cover",{2,3},{2,3},1,2,1}},K)a.text=z({{"last_power_response_time",4,4,0,0,nil,"Last power response time",64},{5,5,"lastReceivedCommand",0,0,"wc02_last_received_command","Wc02Last Received Command",2048}},M)a.driver_message={attribute_name="driverMessage",capability_id="concertmirror08464.driverMessage",emit_name="driver_message",label="Driver message",maximum_length=512}a.by_range_key={}a.by_emit_name={}a.by_capability_id={}
 local function o(y)
 for _,e in ipairs(y)do
 a.by_emit_name[e.emit_name]=e

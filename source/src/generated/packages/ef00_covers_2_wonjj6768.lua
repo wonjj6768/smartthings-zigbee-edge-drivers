@@ -34,4 +34,9 @@ for _, entry in ipairs(registrations(catalog_4, "ef00.covers.wave19_legacy", "co
   entries[#entries + 1] = entry
 end
 
+local catalog_5 = require "contracts.families.ef00.covers.sygonix_sy6872860"
+for _, entry in ipairs(registrations(catalog_5, "ef00.covers.sygonix_sy6872860", "contracts.families.ef00.covers.sygonix_sy6872860")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

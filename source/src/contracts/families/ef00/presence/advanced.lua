@@ -892,6 +892,130 @@ local presence_model_zg_205za = {
 
 
 
+-- hobeian.ts:2150-2268. All ZG-205Z/A and HS205Z/A exacts share one contract.
+do
+  local sensor = presence_model_zg_205za
+  -- tuyaBase({dp:true}) uses the Basic magic packet, no automatic dataQuery,
+  -- time sync or TS0601 MCU request. Keep the explicit SmartThings refresh.
+  sensor.initial_custom_state_query = false
+  sensor.query_on_configure, sensor.query_on_announce = false, false
+  sensor.refresh_state_query = true
+  sensor.time_start, sensor.auto_time, sensor.force_time_updates = "off", false, false
+  sensor.mcu_version_request_on_configure, sensor.respond_to_mcu_version_response = false, false
+  sensor.auto_connection_status = false
+
+  -- The default custom handler normalizes user input and can emit before RX.
+  -- Route the original argument to the corresponding named writer.
+  sensor.capability_commands = {
+    { capability_id = "concertmirror08464.zg205zaLargeSensitivity", command_name = "setLargeMotionSensitivity",
+      argument_name = "largeMotionSensitivity", mapping_name = "large_motion_sensitivity" },
+    { capability_id = "concertmirror08464.zg205zaLargeDistance", command_name = "setLargeMotionDistance",
+      argument_name = "largeMotionDistance", mapping_name = "large_motion_distance" },
+    { capability_id = "concertmirror08464.zg205zaFadingTime", command_name = "setFadingTime",
+      argument_name = "fadingTime", mapping_name = "fading_time" },
+    { capability_id = "concertmirror08464.zg205zaMediumDistance", command_name = "setMediumMotionDistance",
+      argument_name = "mediumMotionDistance", mapping_name = "medium_motion_distance" },
+    { capability_id = "concertmirror08464.zg205zaMediumSensitivity", command_name = "setMediumMotionSensitivity",
+      argument_name = "mediumMotionSensitivity", mapping_name = "medium_motion_sensitivity" },
+    { capability_id = "concertmirror08464.zg205zaIndicator", command_name = "setIndicator",
+      argument_name = "indicator", mapping_name = "indicator" },
+    { capability_id = "concertmirror08464.zg205zaSmallDistance", command_name = "setSmallDetectionDistance",
+      argument_name = "smallDetectionDistance", mapping_name = "small_detection_distance" },
+    { capability_id = "concertmirror08464.zg205zaSmallSensitivity", command_name = "setSmallDetectionSensitivity",
+      argument_name = "smallDetectionSensitivity", mapping_name = "small_detection_sensitivity" },
+    { capability_id = "concertmirror08464.zg205zaMinimumRange", command_name = "setMinimumRange",
+      argument_name = "minimumRange", mapping_name = "minimum_range" },
+  }
+
+  -- Raw maxima. 106 and 122 are display limits of the current capabilities.
+  local maximum = { [2] = 10, [4] = 1000, [102] = 28800, [104] = 600, [105] = 10,
+    [106] = 100000, [108] = 600, [109] = 10, [122] = 1000, [123] = 600 }
+  local scale = { [4] = 100, [104] = 100, [108] = 100, [123] = 100 }
+  local function endpoint(device)
+    local ep = device:get_endpoint(0xEF00)
+    if type(ep) == "number" and ep >= 1 and ep <= 240 and ep % 1 == 0 then
+      -- The common sender caches the selected endpoint for this session.
+      local cached = device:get_field("tuya_cluster_endpoint")
+      if not cached or cached == ep then return ep end
+    end
+  end
+  local function reject(device, value, item)
+    if not endpoint(device) then return true end
+    if item.dp == 107 then return value ~= "ON" and value ~= "OFF" end
+    local factor = scale[item.dp] or 1
+    return type(value) ~= "number" or value ~= value or value < 0
+      or value > maximum[item.dp] / factor or math.floor(value * factor + 0.5) / factor ~= value
+  end
+  for _, mapping in ipairs(sensor.datapoints) do
+    mapping.component = "main"
+    if mapping.dp == 1 or mapping.dp == 106 then mapping.read_only = true end
+    if not mapping.read_only then
+      mapping.command_id, mapping.transaction = 0x00, 0x0100 -- dataRequest, seq 1 LE through BE sender
+      mapping.skip, mapping.suppress_optimistic_state = reject, true
+    end
+  end
+
+  local function valid(info)
+    local dp, kind, size, value = info.dp, info.datatype, info.length, info.value
+    if dp == 1 then
+      -- Keep the legacy BOOL form. ZHC trueFalse1 also consumes numeric 0/1.
+      if kind == 1 then return size == 1 and type(value) == "boolean" end
+      return ((kind == 4 and size == 1) or (kind == 2 and size == 4)) and (value == 0 or value == 1)
+    end
+    if dp == 107 then return kind == 1 and size == 1 and type(value) == "boolean" end
+    if dp == 101 then return kind == 4 and size == 1 and value <= 5 end
+    return maximum[dp] ~= nil and kind == 2 and size == 4 and value >= 0 and value <= maximum[dp]
+  end
+
+  -- ZHC utils.ts:109-156. Per device/endpoint, last five ZCL sequences for ten seconds.
+  local function duplicate(device, ep, sequence)
+    if not sequence then return false end
+    local key = "zg205za_recent_" .. ep
+    local recent, now = device:get_field(key) or {}, os.time()
+    for i = #recent, 1, -1 do
+      if recent[i].expires <= now then table.remove(recent, i)
+      elseif recent[i].sequence == sequence then return true end
+    end
+    if #recent >= 5 then table.remove(recent, 1) end
+    recent[#recent + 1] = { sequence = sequence, expires = now + 10 }
+    device:set_field(key, recent, { persist = false })
+    return false
+  end
+
+  local reports = { [1] = true, [2] = true, [5] = true, [6] = true, [0x0A] = true }
+  sensor.message = { datapoints = false }
+  sensor.zigbee_message_handler = function(device, message)
+    local a, h = message.address_header, message.body and message.body.zcl_header
+    if not a or not h or a.cluster.value ~= 0xEF00 or a.profile.value ~= 0x0104
+      or a.dest_endpoint.value ~= 1 then return end
+    local ep = endpoint(device)
+    if not ep or a.src_endpoint.value ~= ep then return end
+    local peer = device:get_short_address()
+    if type(peer) == "string" then peer = tonumber(peer, 16) end
+    local fc, cmd = h.frame_ctrl.value, h.cmd.value
+    if not peer or a.src_addr.value ~= peer or (fc ~= 0x09 and fc ~= 0x19) then return end
+    local body = message.body.zcl_body
+    if not body or type(body.body_bytes) ~= "string" then return end
+    if cmd == 0x25 then
+      if #body.body_bytes == 2 then tuya.send_connection_status(device, nil, "\1") end
+      return
+    end
+    if not reports[cmd] then return end
+    local frame = tuya.parse_datapoint_report(message)
+    if not frame or frame.endpoint ~= ep then return end
+    local last = {}
+    for _, info in ipairs(frame.datapoints) do last[info.dp] = info end
+    local accepted = false
+    for _, info in ipairs(frame.datapoints) do
+      if last[info.dp] == info and valid(info) then
+        if not accepted and duplicate(device, ep, h.seqno and h.seqno.value) then return end
+        accepted = true
+        tuya.apply_datapoint_mapping(device, info, sensor.datapoints, { frame = frame, endpoint = ep })
+      end
+    end
+  end
+end
+
 register_presence_definition(presence_model_zg_205za, {
 
   device_helpers.create_fingerprint("_TZE200_2aaelwxk", "TS0225"),
@@ -901,21 +1025,24 @@ register_presence_definition(presence_model_zg_205za, {
   device_helpers.create_fingerprint("HOBEIAN", "CK-BL702-MWS-01(7016)"),
 
   device_helpers.create_fingerprint("_TZE200_crq3r3la", "CK-BL702-MWS-01(7016)"),
+  device_helpers.create_fingerprint("_TZD200_sjq0qok6", "TS0225"),
+  device_helpers.create_fingerprint("_TZD200_1a9lu9iy", "TS0225"),
+  device_helpers.create_fingerprint("HYSYIOT", "HS205Z/A"),
+  device_helpers.create_fingerprint("HYSYIOT", "HS205Z"),
 
 })
 
 
 
--- Z2M: _TZE200_hl0ss9oa / ZGAF-205L / _TZE200_y4mdop0b
-
-
--- Z2M Tuya ZG-205ZL (tuya.ts:13985)
+-- HOBEIAN ZG-205ZL / HYSYIOT HS205ZL, hobeian.ts:2026-2149 (3602110).
+-- The model-only selectors do not establish any additional manufacturer.
 -- DP1 presence trueFalse1, DP11 motion state, DP12 fading time 0..3600 s,
 -- DP13/DP15 large distance /100 0..10 m and sensitivity 0..10, DP14/DP16 small
 -- distance /100 0..6 m and sensitivity 0..10, DP20 illuminance, DP24 LED mode,
 -- DP101 alarm time 1..60 min, DP102 alarm volume, DP103/DP104 static distance
 -- /100 0..6 m and sensitivity 0..10, DP105 working mode.  DP24 light mode and
--- the motion state were previously unexposed.
+-- the motion state were previously unexposed. DP11 codes 4 and 5 are
+-- converter-defined RX values beyond the four states listed by exposes.
 local presence_model_zg_205zl = {
 
   profile = "safety-presence-zg205zl-illuminance",
@@ -925,7 +1052,7 @@ local presence_model_zg_205zl = {
 
   datapoints = {
 
-    tuya.dp_presence(1, { emit = emit.presence(), converter = converter.true_false1() }),
+    tuya.dp_presence(1, { read_only = true, emit = emit.presence(), converter = converter.true_false1() }),
 
     tuya.dp_enum(11, {
       name = "motion_state",
@@ -965,7 +1092,7 @@ local presence_model_zg_205zl = {
       emit = emit.zg205zlSmallSensitivity(),
     }),
 
-    tuya.dp_illuminance(20, { emit = emit.illuminance() }),
+    tuya.dp_illuminance(20, { read_only = true, emit = emit.illuminance() }),
 
     tuya.dp_binary(24, {
       name = "light_mode",
@@ -1012,7 +1139,166 @@ local presence_model_zg_205zl = {
 
 }
 
+-- hobeian.ts:2026-2149 uses the same contract for all four exact pairs.
+-- Keep state on reports only. Raw SET arguments reach the family before the
+-- generic numeric handler can snap a bad value to a different setting.
+do
+  local sensor = presence_model_zg_205zl
+  sensor.capability_commands = {
+    { capability_id = "concertmirror08464.zg205zlFadingTime", command_name = "setFadingTime",
+      argument_name = "fadingTime", mapping_name = "fading_time" },
+    { capability_id = "concertmirror08464.zg205zlLargeDistance", command_name = "setLargeMotionDistance",
+      argument_name = "largeMotionDistance", mapping_name = "large_motion_distance" },
+    { capability_id = "concertmirror08464.zg205zlSmallDistance", command_name = "setSmallMotionDistance",
+      argument_name = "smallMotionDistance", mapping_name = "small_motion_distance" },
+    { capability_id = "concertmirror08464.zg205zlLargeSensitivity", command_name = "setLargeMotionSensitivity",
+      argument_name = "largeMotionSensitivity", mapping_name = "large_motion_sensitivity" },
+    { capability_id = "concertmirror08464.zg205zlSmallSensitivity", command_name = "setSmallMotionSensitivity",
+      argument_name = "smallMotionSensitivity", mapping_name = "small_motion_sensitivity" },
+    { capability_id = "concertmirror08464.zg205zlLightMode", command_name = "setLightMode",
+      argument_name = "lightMode", mapping_name = "light_mode" },
+    { capability_id = "concertmirror08464.zg205zlAlarmTime", command_name = "setAlarmTime",
+      argument_name = "alarmTime", mapping_name = "alarm_time" },
+    { capability_id = "concertmirror08464.zg205zlAlarmVolume", command_name = "setAlarmVolume",
+      argument_name = "alarmVolume", mapping_name = "alarm_volume" },
+    { capability_id = "concertmirror08464.zg205zlStaticDistance", command_name = "setStaticDistance",
+      argument_name = "staticDistance", mapping_name = "static_distance" },
+    { capability_id = "concertmirror08464.zg205zlStaticSensitivity", command_name = "setStaticSensitivity",
+      argument_name = "staticSensitivity", mapping_name = "static_sensitivity" },
+    { capability_id = "concertmirror08464.zg205zlMode", command_name = "setWorkingMode",
+      argument_name = "workingMode", mapping_name = "working_mode" },
+  }
 
+  -- Values in payload units. The illuminance ceiling belongs to the
+  -- SmartThings event schema, not to the sensor's measuring range.
+  local limits = {
+    [12] = {0, 3600}, [13] = {0, 1000, 100}, [14] = {0, 600, 100},
+    [15] = {0, 10}, [16] = {0, 10}, [20] = {0, 100000},
+    [101] = {1, 60}, [103] = {0, 600, 100}, [104] = {0, 10},
+  }
+  local by_dp = {}
+  local function invalid_setting(_, value, item, context)
+    if context.component_id and context.component_id ~= "main" then return true end
+    local range = limits[item.dp]
+    if range then
+      if type(value) ~= "number" or value ~= value then return true end
+      local scaled = value * (range[3] or 1)
+      return scaled < range[1] or scaled > range[2] or math.abs(scaled - math.floor(scaled + 0.5)) > 1e-8
+    end
+    if item.dp == 24 then return value ~= "ON" and value ~= "OFF" end
+    if item.dp == 102 then return value ~= "low" and value ~= "medium" and value ~= "high" and value ~= "mute" end
+    if item.dp == 105 then return value ~= "arm" and value ~= "off" and value ~= "alarm" and value ~= "doorbell" end
+    return true
+  end
+  for _, mapping in ipairs(sensor.datapoints) do
+    by_dp[mapping.dp] = mapping
+    mapping.component = "main"
+    if not mapping.read_only then
+      mapping.command_id, mapping.transaction = 0, 0x0100 -- ZHC dataRequest sequence 1, wire 01 00
+      mapping.suppress_optimistic_state = true
+      mapping.skip = invalid_setting
+    end
+  end
+
+  -- trueFalse1 compares with numeric 1. Retain the existing BOOL carrier
+  -- as well. A model-only alias does not establish the interviewed wire type.
+  local function valid(info)
+    local dp, value = info.dp, info.value
+    if not by_dp[dp] then return false end
+    if info.datatype == 1 then
+      return (dp == 1 or dp == 24) and info.length == 1 and type(value) == "boolean"
+    end
+    if type(value) ~= "number" or value < 0 then return false end
+    local numeric = info.datatype == 2 and info.length == 4
+    local enum = info.datatype == 4 and info.length == 1
+    if dp == 1 then return (numeric or enum) and value <= 1 end
+    if dp == 11 then return (numeric or enum) and value <= 5 end
+    if dp == 102 or dp == 105 then return (numeric or enum) and value <= 3 end
+    local range = limits[dp]
+    return range and numeric and value >= range[1] and value <= range[2]
+  end
+
+  -- ZHC tuyaBase({dp:true}) performs one Basic read. All four model IDs
+  -- differ from TS0601, so tuyaFirmwareId never requests an MCU version.
+  sensor.magic_packet, sensor.query_on_configure, sensor.query_on_announce = true, false, false
+  sensor.bind_basic_on_configure, sensor.initial_custom_state_query = false, false
+  sensor.mcu_version_request_on_configure, sensor.respond_to_mcu_version_response = false, false
+  sensor.time_start, sensor.auto_time, sensor.force_time_updates = "off", false, false
+  sensor.refresh_state_query = true -- preserve explicit SmartThings refresh
+  local function basic(device, body)
+    local version, app
+    for _, row in ipairs(body.attr_records or {}) do
+      if (not row.status or row.status.value == 0) and row.attr_id and row.data_type and row.data then
+        local id, kind, v = row.attr_id.value, row.data_type.value, row.data.value
+        if id == 0x4000 and kind == 0x42 and type(v) == "string" and v ~= "" then version = v end
+        if id == 1 and kind == 0x20 and type(v) == "number" and v > 0 and v <= 255 then app = v end
+      end
+    end
+    if version and version ~= device:get_field("zg205zl_sw_build") then
+      device:set_field("zg205zl_sw_build", version, { persist = true })
+    end
+    local native = device:get_field("zg205zl_sw_build") or (device.data and device.data.firmwareFullVersion)
+    if type(native) == "string" and native ~= "" then version = native
+    elseif app then version = string.format("%d.%d.%d", app >> 6, (app >> 4) & 3, app & 15) end
+    if version and version ~= device:get_field("zg205zl_firmware") then
+      device:set_field("zg205zl_firmware", version, { persist = true })
+    end
+  end
+  local function duplicate(device, ep, seq)
+    if seq == nil then return false end
+    local key = "zg205zl_rx_" .. ep
+    local now, recent = os.time(), device:get_field(key) or {}
+    for i = #recent, 1, -1 do
+      if recent[i].expires <= now then table.remove(recent, i)
+      elseif recent[i].seq == seq then return true end
+    end
+    if #recent >= 5 then table.remove(recent, 1) end
+    recent[#recent + 1] = { seq = seq, expires = now + 10 }
+    device:set_field(key, recent, { persist = false })
+    return false
+  end
+
+  -- Route all five report carriers, including dataReportAlt (0x0A),
+  -- through a single filter before any field or capability is updated.
+  sensor.message = { datapoints = false }
+  sensor.auto_connection_status = false
+  local reports = { [1] = true, [2] = true, [5] = true, [6] = true, [10] = true }
+  sensor.zigbee_message_handler = function(device, msg)
+    local address = msg and msg.address_header
+    local header = msg and msg.body and msg.body.zcl_header
+    local body = msg and msg.body and msg.body.zcl_body
+    if not address or not header or not body or not address.profile or address.profile.value ~= 0x0104
+        or not address.src_addr or not address.cluster or not address.src_endpoint then return end
+    local peer = device:get_short_address()
+    if type(peer) == "string" then peer = tonumber(peer, 16) end
+    local cluster, ep = address.cluster.value, address.src_endpoint.value
+    if not peer or address.src_addr.value ~= peer or not ep or ep < 1 or ep > 240 then return end
+    local frame = header.frame_ctrl and header.frame_ctrl.value
+    local cmd = header.cmd and header.cmd.value
+    if cluster == 0 and ep == device:get_endpoint(0) and (frame == 8 or frame == 24) and (cmd == 1 or cmd == 10) then
+      basic(device, body)
+      return
+    end
+    if cluster ~= 0xEF00 or ep ~= device:get_endpoint(0xEF00) or (frame ~= 9 and frame ~= 25) then return end
+    if cmd == 0x25 then
+      if type(body.body_bytes) == "string" and #body.body_bytes == 2 then
+        tuya.send_connection_status(device, nil, "\1")
+      end
+      return
+    end
+    if not reports[cmd] then return end
+    local packet = tuya.parse_datapoint_report(msg)
+    if not packet or packet.endpoint ~= ep or #packet.datapoints == 0 then return end
+    if duplicate(device, ep, header.seqno and header.seqno.value) then return end
+    local last = {}
+    for _, info in ipairs(packet.datapoints) do last[info.dp] = info end
+    for _, info in ipairs(packet.datapoints) do
+      if last[info.dp] == info and valid(info) then
+        tuya.apply_datapoint_mapping(device, info, sensor.datapoints, {frame = packet, endpoint = ep})
+      end
+    end
+  end
+end
 
 register_presence_definition(presence_model_zg_205zl, {
 
@@ -1021,6 +1307,8 @@ register_presence_definition(presence_model_zg_205zl, {
   device_helpers.create_fingerprint("ZGAF-205L", "CK-BL702-MWS-01(7016)"),
 
   device_helpers.create_fingerprint("_TZE200_y4mdop0b", "TS0225"),
+
+  device_helpers.create_fingerprint("HYSYIOT", "HS205ZL"),
 
 })
 

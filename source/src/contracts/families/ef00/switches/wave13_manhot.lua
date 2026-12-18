@@ -175,6 +175,151 @@ local definitions = {
   },
 }
 
+-- Issue 60. The original six parent switches remain the authority for routines.
+-- Child keys are logical relay numbers, not endpoint numbers or DALI hex keys.
+local six, six_manufacturers = definitions[5][1], definitions[5][2]
+local CARD = "concertmirror08464.mhSixAddCard"
+local CHILD_PROFILE = "switches-wave13-manhot-mh03-6-child"
+local PREFIX = "mh03-6z:"
+local PENDING = "_mh_six_pending_"
+local QUERY = "_mh_six_query"
+local event = emit.switch()
+
+local function six_parent(parent)
+  if type(parent) ~= "table" or not parent.id or parent.parent_device_id or
+      parent.parent_assigned_child_key or type(parent.get_model) ~= "function" or
+      type(parent.get_manufacturer) ~= "function" or parent:get_model() ~= "TS0601" or
+      type(parent.get_child_by_parent_assigned_key) ~= "function" then return false end
+  local manufacturer = parent:get_manufacturer()
+  for _, exact in ipairs(six_manufacturers) do
+    if manufacturer == exact then return true end
+  end
+  return false
+end
+
+local function card_channel(parent, child)
+  if not six_parent(parent) or type(child) ~= "table" or not child.id or child.id == parent.id or
+      child.parent_device_id ~= parent.id then return nil end
+  local key = child.parent_assigned_child_key
+  local channel = type(key) == "string" and key:match("^mh03%-6z:([2-6])$")
+  if not channel then return nil end
+  local bound = parent:get_child_by_parent_assigned_key(key)
+  if not bound or bound.id ~= child.id then return nil end
+  local components = child.profile and child.profile.components
+  if type(components) ~= "table" or not components.main or
+      type(child.supports_capability_by_id) ~= "function" then return nil end
+  for id in pairs(components) do if id ~= "main" then return nil end end
+  if not child:supports_capability_by_id("switch", "main") or
+      not child:supports_capability_by_id("refresh", "main") or
+      child:supports_capability_by_id("switchLevel", "main") then return nil end
+  return tonumber(channel)
+end
+
+local function card_target(child)
+  if type(child.get_parent_device) ~= "function" then return nil end
+  local parent = child:get_parent_device()
+  local channel = card_channel(parent, child)
+  if channel then return parent, channel end
+end
+
+local function physical_parent(parent)
+  if not six_parent(parent) or type(parent.get_endpoint) ~= "function" or
+      type(parent.get_field) ~= "function" or parent:get_endpoint(0xEF00) ~= 1 then return false end
+  local cached = parent:get_field("tuya_cluster_endpoint")
+  return cached == nil or cached == 1
+end
+
+local function query_once(parent)
+  if parent:get_field(QUERY) then return end
+  local function query()
+    parent:set_field(QUERY, nil)
+    if physical_parent(parent) then tuya.send_state_request(parent) end
+  end
+  if parent.thread and type(parent.thread.call_with_delay) == "function" then
+    parent:set_field(QUERY, true, {persist = false})
+    parent.thread:call_with_delay(1, query, "MH03-6Z read relays")
+  else
+    query()
+  end
+end
+
+local function request_card(parent, index, command, driver)
+  if type(driver) ~= "table" or type(driver.try_create_device) ~= "function" or
+      not six_parent(parent) or type(command) ~= "table" or command.component ~= "main" or
+      (command.args ~= nil and (type(command.args) ~= "table" or next(command.args) ~= nil)) or
+      type(index) ~= "number" or index < 2 or index > 6 or index % 1 ~= 0 or
+      type(parent.supports_capability_by_id) ~= "function" or
+      not parent:supports_capability_by_id(CARD, "main") or
+      not parent:supports_capability_by_id("switch", component(index)) then return false end
+  local key = PREFIX .. index
+  local existing = parent:get_child_by_parent_assigned_key(key)
+  if existing then return card_channel(parent, existing) == index end
+  local field = PENDING .. index
+  local now, last = os.time(), parent:get_field(field)
+  if last and now >= last and now - last < 30 then return false end
+  parent:set_field(field, now, {persist = false})
+  local ok, accepted = pcall(driver.try_create_device, driver, {
+    type = "EDGE_CHILD", parent_device_id = parent.id, parent_assigned_child_key = key,
+    profile = CHILD_PROFILE, label = (parent.label or "MH03-6Z") .. " " .. index,
+  })
+  if not ok or accepted == false then
+    parent:set_field(field, nil)
+    return false
+  end
+  return true
+end
+
+six.allow_child_devices = true
+six.auxiliary_profiles = {CHILD_PROFILE}
+six.manual_child_prefix = PREFIX
+six.manual_child_keys = {}
+six.is_expected_child = function(parent, child)
+  return card_channel(parent, child) ~= nil
+end
+six.child_runtime_start = function(child, _, parent)
+  local index = card_channel(parent, child)
+  if not index then return end
+  parent:set_field(PENDING .. index, nil)
+  query_once(parent)
+end
+six.child_refresh = function(child)
+  local parent = card_target(child)
+  if physical_parent(parent) then return tuya.send_state_request(parent) end
+  return false
+end
+-- Do not run the parent switch router or its optimistic feedback on a child.
+six.child_switch_command = function(child, command, on)
+  if type(command) ~= "table" or command.component ~= "main" or type(on) ~= "boolean" or
+      (command.args ~= nil and (type(command.args) ~= "table" or next(command.args) ~= nil)) then return false end
+  local parent, index = card_target(child)
+  if not physical_parent(parent) then return false end
+  if not tuya.send_datapoint(parent, index, tuya.DP_TYPE_BOOL, on) then return false end
+  query_once(parent)
+  return true
+end
+six.protocol_writers = { mh_six_add_card = request_card }
+six.capability_commands = {}
+for index = 2, 6 do
+  local key = PREFIX .. index
+  six.manual_child_keys[#six.manual_child_keys + 1] = key
+  six.capability_commands[#six.capability_commands + 1] = {
+    capability_id = CARD, command_name = "addSwitch" .. WORDS[index],
+    mapping_name = "mh_six_add_card", value = index, manual_child = true,
+  }
+  -- dp_on_off retains the original parent emitter. Only mirror real EP1 BOOL RX.
+  six.datapoints[index].handler = function(parent, value, info)
+    if type(info) ~= "table" or info.dp ~= index or info.endpoint ~= 1 or
+        info.datatype ~= tuya.DP_TYPE_BOOL or info.length ~= 1 or type(value) ~= "boolean" or
+        info.value ~= value or info.value_bytes ~= (value and "\1" or "\0") or
+        not six_parent(parent) then return end
+    local child = parent:get_child_by_parent_assigned_key(key)
+    if child and card_channel(parent, child) == index then
+      -- A concurrently removed card must not interrupt the original parent emitter.
+      pcall(child.emit_event, child, event(child, value))
+    end
+  end
+end
+
 for _, item in ipairs(definitions) do
   register_device_definition(item[1], device_helpers.create_fingerprints("TS0601", item[2]))
 end

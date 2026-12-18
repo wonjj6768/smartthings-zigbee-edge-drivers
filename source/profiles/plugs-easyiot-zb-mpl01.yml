@@ -1,0 +1,55 @@
+{
+  "name": "plugs-easyiot-zb-mpl01",
+  "components": [
+    {
+      "id": "main",
+      "capabilities": [
+        {
+          "id": "switch",
+          "version": 1
+        },
+        {
+          "id": "powerMeter",
+          "version": 1
+        },
+        {
+          "id": "currentMeasurement",
+          "version": 1
+        },
+        {
+          "id": "voltageMeasurement",
+          "version": 1
+        },
+        {
+          "id": "energyMeter",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.mplPowerOnBehavior",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.mplChildLock",
+          "version": 1
+        },
+        {
+          "id": "statelessPowerToggleButton",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.mplTimedOn",
+          "version": 1
+        },
+        {
+          "id": "refresh",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "SmartPlug"
+        }
+      ]
+    }
+  ]
+}

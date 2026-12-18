@@ -390,6 +390,12 @@ end
 return g{value=Q}end
 end
 end
+function j.thermostat_operating_state()
+return function(_,a)
+if a~=nil then
+return b.thermostatOperatingState.thermostatOperatingState(a)end
+end
+end
 function j.fan_mode()
 return function(_,a)
 if a~=nil then

@@ -1,0 +1,1 @@
+{name: switch-engo-erel16zb,components:[{id: main,capabilities:[{id: switch,version: 1},{id: refresh,version: 1},{id: concertmirror08464.erelSwitchType,version: 1},{id: concertmirror08464.erelPowerOn,version: 1},{id: concertmirror08464.erelIndicatorMode,version: 1},{id: concertmirror08464.erelCountdown,version: 1}],categories:[{name: Switch}]}]}

@@ -8,6 +8,7 @@ local capabilities = require "st.capabilities"
 local is_callable = require("runtime.capability_support").is_callable
 local device_management = require "st.zigbee.device_management"
 local data_types = require "st.zigbee.data_types"
+local cluster_base = require "st.zigbee.cluster_base"
 
 local device_definitions, register_device_definition = device_helpers.definition_registry()
 local CLUSTER_SCENES = 0x0005
@@ -414,10 +415,8 @@ local function shelly_remote_control_action(rx, cluster_id, command_id, _, devic
 end
 
 
-local function shelly_four_button_action(zb_rx, cluster_id, command_id, source_endpoint)
-  local button_number = nil
-  local action_suffix = nil
-
+local function shelly_four_button_action(zb_rx, cluster_id, command_id, source_endpoint, device)
+  local button_number, action_suffix
   if cluster_id == zcl.CLUSTER_ON_OFF then
     if command_id == 0x01 then
       button_number = source_endpoint == 1 and 1 or source_endpoint == 2 and 3 or nil
@@ -448,11 +447,13 @@ local function shelly_four_button_action(zb_rx, cluster_id, command_id, source_e
       [13] = "triple_long",
     })[scene_id]
   end
-
-  if button_number == nil or action_suffix == nil then
-    return nil, nil, true
+  if button_number == nil or action_suffix == nil then return nil, nil, true end
+  local header = zb_rx and zb_rx.body and zb_rx.body.zcl_header
+  local sequence = header and header.seqno and header.seqno.value
+  if device and zcl_device_helpers.duplicate_transaction(device, source_endpoint, sequence, "__shelly_four_button_transactions") then
+    return "", component_for_button(button_number), true -- Keep default response handling, skip both events.
   end
-
+  if device then device:set_field("__zcl_last_remote_action", nil, { persist = false }) end
   return tostring(button_number) .. "_" .. action_suffix, component_for_button(button_number), true
 end
 
@@ -557,6 +558,10 @@ local function ts004f_knob_rotation(device, component_id, action, zb_rx)
     end
   elseif action == "color_temperature_step_up" or action == "color_temperature_step_down" then
     if type(step) == "number" then
+      -- The shared action_step_size is uint8. Preserve larger colour steps only in the signed mired field.
+      if step >= 0 and step <= 255 then
+        device:emit_component_event(component, capabilities["concertmirror08464.tsfKnobStep"].stepSize(step, repeated))
+      end
       device:emit_component_event(component, capabilities["concertmirror08464.tsfKnobColorDelta"].colorDelta(
         { value = action == "color_temperature_step_up" and step or -step, unit = "mired" }, repeated
       ))
@@ -602,10 +607,7 @@ local function ts004f_knob_rotation(device, component_id, action, zb_rx)
 end
 
 
-local function ts004f_knob_mode(value, device)
-  local mode = ({ [0] = "command", [1] = "event", command = "command", event = "event" })[value]
-  if mode == nil then return nil end
-  device:set_field("__ts004f_knob_mode", mode, { persist = true })
+local function ts004f_knob_support(device, mode)
   local event_mode = mode == "event"
   device:emit_event(capabilities.button.supportedButtonValues(event_mode and { "pushed", "double", "held" } or { "pushed", "held" }))
   device:emit_event(capabilities.knob.supportedAttributes(event_mode and { "rotateAmount" } or { "rotateAmount", "heldRotateAmount" }))
@@ -615,6 +617,38 @@ local function ts004f_knob_mode(value, device)
     "toggle", "brightness_step_up", "brightness_step_down", "color_temperature_step_up",
     "color_temperature_step_down", "hue_move", "hue_down", "hue_stop",
   }))
+end
+
+local function knob_report(device, context, cluster, attribute, kind)
+  local rx = context and context.zb_rx
+  local address, body = rx and rx.address_header, rx and rx.body
+  local header = body and body.zcl_header
+  local cmd = header and header.cmd and header.cmd.value
+  local fc = header and header.frame_ctrl and header.frame_ctrl.value
+  if not address or (cmd ~= 1 and cmd ~= 10) or (fc ~= 8 and fc ~= 24)
+      or header.mfg_code ~= nil or context.mfg_code ~= nil
+      or not address.src_endpoint or address.src_endpoint.value ~= 1
+      or not address.cluster or address.cluster.value ~= cluster
+      or not address.profile or address.profile.value ~= 0x0104
+      or not address.src_addr or address.src_addr.value ~= device:get_short_address() then return end
+  local found
+  for _, record in ipairs(body.zcl_body and body.zcl_body.attr_records or {}) do
+    if record.attr_id and record.attr_id.value == attribute then
+      local status = record.status and record.status.value
+      if found ~= nil or (cmd == 1 and status ~= 0) or (status ~= nil and status ~= 0)
+          or not record.data_type or record.data_type.value ~= kind
+          or not record.data or type(record.data.value) ~= "number" then return end
+      found = record.data.value
+    end
+  end
+  return found
+end
+
+local function ts004f_knob_mode(value, device, context)
+  local mode = ({ [0] = "command", [1] = "event" })[value]
+  if not mode or knob_report(device, context, 6, 0x8004, 0x30) ~= value then return end
+  device:set_field("__ts004f_observed_mode", mode, { persist = true })
+  ts004f_knob_support(device, mode)
   return mode
 end
 
@@ -623,30 +657,50 @@ local ts004f_knob = build_advanced_remote("buttons-ts004f-knob", 1, {
   remote_action_handler = ts004f_knob_rotation,
   remote_action_emit_name = "tsfKnobAction",
   standard_action_button_events = { toggle = "pushed", hue_move = "held", hue_down = "held" },
-  standard_command_action_resolver = function(_, cluster_id, command_id)
+  standard_command_action_resolver = function(rx, cluster_id, command_id, endpoint, device)
+    local address = rx.address_header
+    if endpoint ~= 1 or not address.src_addr or address.src_addr.value ~= device:get_short_address()
+        or not address.profile or address.profile.value ~= 0x0104 then return nil, nil, true end
     local commands = {
       [zcl.CLUSTER_ON_OFF] = { [0x02] = true },
-      [zcl.CLUSTER_LEVEL_CONTROL] = { [0x02] = true },
+      [zcl.CLUSTER_LEVEL_CONTROL] = { [0x02] = true, [0x06] = true },
       [zcl.CLUSTER_COLOR_CONTROL] = { [0x01] = true, [0x47] = true, [0x4C] = true },
     }
     return nil, nil, not (commands[cluster_id] and commands[cluster_id][command_id])
   end,
   runtime_start = function(device)
-    ts004f_knob_mode(device:get_field("__ts004f_knob_mode") or "event", device)
-    if device:get_latest_state("main", capabilities.knob.ID, "rotateAmount") == nil then
-      device:emit_event(capabilities.knob.rotateAmount({ value = 0, unit = "%" }, { state_change = false }))
-    end
-    if device:get_latest_state("main", capabilities.knob.ID, "heldRotateAmount") == nil then
-      device:emit_event(capabilities.knob.heldRotateAmount({ value = 0, unit = "%" }, { state_change = false }))
+    -- Prior firmware cached requests. Only restore metadata from an observed mode.
+    local mode = device:get_field("__ts004f_observed_mode")
+    if mode == "command" or mode == "event" then
+      ts004f_knob_support(device, mode)
+    else
+      device:emit_event(capabilities.knob.supportedAttributes({ "rotateAmount", "heldRotateAmount" }))
     end
   end,
 })
+-- Keep the existing reporting control on mapping 2. Voltage cannot give a percentage
+-- for these selectors without a known voltage-to-percentage curve.
+ts004f_knob.zcl_clusters[2] = zcl.battery({
+  from_device = function(percent, device, context)
+    local raw = knob_report(device, context, 1, 0x0021, 0x20)
+    if raw and raw >= 0 and raw <= 200 and percent == raw / 2 then return percent end
+  end,
+})
+ts004f_knob.zcl_clusters[3] = zcl.cluster_attribute(1, 0x0020, {
+  name = "battery_voltage", endpoint = 1, read_only = true, read_on_configure = true,
+})
 ts004f_knob.zcl_clusters[4] = zcl.operation_mode({
+  endpoint = 1, read_on_configure = false, suppress_optimistic_state = true,
   emit = emit.tsfKnobMode(),
   from_device = ts004f_knob_mode,
-  to_device = function(value, device)
-    ts004f_knob_mode(value, device)
-    return ({ command = 0, event = 1 })[value]
+  sender = function(device, _, value, context)
+    local raw = ({ command = 0, event = 1 })[value]
+    if raw == nil or (context.component_id or "main") ~= "main" then return false end
+    local write = cluster_base.write_attribute(device, data_types.ClusterId(6),
+      data_types.AttributeId(0x8004), data_types.Enum8(raw))
+    if device:send(write:to_endpoint(1)) == false then return false end
+    zcl.read_attribute(device, 6, 0x8004, 1)
+    return true
   end,
 })
 local standard_action_remote_1 = build_standard_action_remote("buttons-button-1-battery-remote-action", 1, {
@@ -806,8 +860,7 @@ local shelly_four_button = build_standard_action_remote("buttons-button-4-batter
 })
 local shelly_one_input = {
   profile = "buttons-shelly-one-input",
-  advanced_remote = true,
-  button_count = 1,
+  advanced_remote = true, button_count = 1,
   button_actions = { "pushed", "double", "pushed_3x", "held" },
   unprefixed_remote_actions = true,
   standard_command_action_resolver = shelly_one_input_action,
@@ -834,6 +887,7 @@ local shelly_one_input = {
           '{"id":1,"method":"Input.SetConfig","params":{"id":0,"config":{"type":"' .. input_type .. '"}}}')
       end,
     }),
+    zcl.switch({ endpoint = 1, component = "main", minimum_interval = 0, maximum_interval = 65000, read_on_configure = true }),
   },
 }
 shelly_one_input.configure = function(driver, device)
@@ -860,7 +914,16 @@ remote_4.configure = bind_on_off_endpoints(4)
 remote_6.configure = bind_on_off_endpoints(6)
 ysr_mini_z.configure = bind_on_off_endpoints(1)
 knob_remote.configure = bind_on_off_endpoints(1)
-ts004f_knob.configure = bind_on_off_endpoints(1)
+-- One configuration pass. The normal battery path owns binding and approved reporting.
+ts004f_knob.zcl_initial_writes = nil
+ts004f_knob.zcl_configure = false
+local bind_knob = bind_on_off_endpoints(1)
+ts004f_knob.configure = function(driver, device)
+  zcl.start_configuration(device, ts004f_knob.zcl_clusters)
+  zcl.send_named_command(device, ts004f_knob.zcl_clusters, "operation_mode", "event", { endpoint = 1, component_id = "main" })
+  zcl.read_attribute(device, 0xE001, 0xD011, 1)
+  bind_knob(driver, device)
+end
 standard_action_remote_1.configure = bind_on_off_endpoints(1)
 local slacky_command_clusters = {
   CLUSTER_MULTI_STATE_INPUT,
@@ -1181,8 +1244,8 @@ register_device_definition(shelly_button_tough, {
 
 register_device_definition(shelly_four_button, {
   device_helpers.create_fingerprint("Shelly", "BLU RC Button 4 ZB"),
+  device_helpers.create_fingerprint("Shelly", "BLU Wall Switch 4 ZB"),
 })
-
 register_device_definition(shelly_one_input, {
   device_helpers.create_fingerprint("Shelly", "1"),
 })
@@ -1221,10 +1284,13 @@ register_device_definition(knob_remote, device_helpers.create_fingerprints("TS00
   "_TZ3000_ugi8ky6u",
 }))
 
-register_device_definition(ts004f_knob, device_helpers.create_fingerprints("TS004F", {
-  "_TZ3000_1fqpj6qz",
-  "_TZ3000_gwkzibhs",
-}))
+-- HOBEIAN ZG-101ZD (hobeian.ts:1914-2002). Preserve the TS004F-only legacy group above.
+register_device_definition(ts004f_knob, {
+  device_helpers.create_fingerprint("_TZ3000_1fqpj6qz", "TS004F"),
+  device_helpers.create_fingerprint("_TZ3000_gwkzibhs", "TS004F"),
+  device_helpers.create_fingerprint("HYSYIOT", "HS101Z_D_1"),
+  device_helpers.create_fingerprint("HYSYIOT", "HS101ZD"),
+})
 
 register_device_definition(ysia_one, {
   device_helpers.create_fingerprint("SOMFY", "Ysia 1 Zigbee Europe"),
@@ -1247,6 +1313,7 @@ zcl.attach_reporting_capabilities(device_definitions, {
   {9, "rpt-bii"},
   {10, "rpt-biz"},
   {11, "rpt-tom"},
+  {12, "rpt-znw"},
   {13, "rpt-chu"},
   {16, "rpt-tnc"},
   {17, "rpt-teb"},

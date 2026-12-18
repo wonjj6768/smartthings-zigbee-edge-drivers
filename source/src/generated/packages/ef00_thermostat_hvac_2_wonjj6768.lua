@@ -34,4 +34,9 @@ for _, entry in ipairs(registrations(catalog_4, "ef00.thermostats.z2m_absorption
   entries[#entries + 1] = entry
 end
 
+local catalog_5 = require "contracts.families.ef00.thermostats.homycloud_ept"
+for _, entry in ipairs(registrations(catalog_5, "ef00.thermostats.homycloud_ept", "contracts.families.ef00.thermostats.homycloud_ept")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

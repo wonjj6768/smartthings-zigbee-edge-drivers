@@ -2,7 +2,6 @@
 
 [![Channel invitations accepted — 2,632](https://img.shields.io/badge/Channel_invitations_accepted-2%2C632-0969DA?style=for-the-badge&labelColor=26364B)](https://bestow-regional.api.smartthings.com/invite/d4297OmXrQjo)
 
-
 SmartThings Edge drivers are Lua programs that run locally on a compatible SmartThings hub and translate Zigbee messages into SmartThings controls and states.
 This project ports selected Zigbee2MQTT device support into native SmartThings Edge drivers; it does not cover the full Zigbee2MQTT catalog.
 

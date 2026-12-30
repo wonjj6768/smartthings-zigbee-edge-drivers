@@ -1,0 +1,161 @@
+{
+  "name": "meters-moes-zm7lt3",
+  "components": [
+    {
+      "id": "main",
+      "capabilities": [
+        {
+          "id": "powerMeter",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3ForwardEnergy",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3ReverseEnergy",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3CombinedEnergy",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3ReactivePower",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3ApparentPower",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3AcFrequency",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3PowerFactor",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3AlarmStatus",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3OverCurrentThreshold",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3OverVoltageThreshold",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3UnderVoltageThreshold",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3ClearEnergy",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3RefreshMeasurements",
+          "version": 1
+        }
+      ],
+      "categories": [
+        {
+          "name": "CurbPowerMeter"
+        }
+      ]
+    },
+    {
+      "id": "phase1",
+      "label": "Phase L1",
+      "capabilities": [
+        {
+          "id": "voltageMeasurement",
+          "version": 1
+        },
+        {
+          "id": "currentMeasurement",
+          "version": 1
+        },
+        {
+          "id": "powerMeter",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3Phase1ReactivePower",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3Phase1ApparentPower",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3Phase1PowerFactor",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "phase2",
+      "label": "Phase L2",
+      "capabilities": [
+        {
+          "id": "voltageMeasurement",
+          "version": 1
+        },
+        {
+          "id": "currentMeasurement",
+          "version": 1
+        },
+        {
+          "id": "powerMeter",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3Phase2ReactivePower",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3Phase2ApparentPower",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3Phase2PowerFactor",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "phase3",
+      "label": "Phase L3",
+      "capabilities": [
+        {
+          "id": "voltageMeasurement",
+          "version": 1
+        },
+        {
+          "id": "currentMeasurement",
+          "version": 1
+        },
+        {
+          "id": "powerMeter",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3Phase3ReactivePower",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3Phase3ApparentPower",
+          "version": 1
+        },
+        {
+          "id": "concertmirror08464.zm7lt3Phase3PowerFactor",
+          "version": 1
+        }
+      ]
+    }
+  ]
+}

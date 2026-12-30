@@ -10,6 +10,8 @@ components:
         version: 1
       - id: battery
         version: 1
+      - id: concertmirror08464.tuyaSoilScaledTemperatureUnit
+        version: 1
       - id: concertmirror08464.soilMoisture
         version: 1
       - id: concertmirror08464.zs300tfSoilFertility

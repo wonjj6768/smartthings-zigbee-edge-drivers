@@ -1,31 +1,31 @@
-local p,K,X="table","function","number"
-local function v(q)
-local B,l,U,W=require"capabilities.events.all",require"st.zigbee.data_types",require"st.zigbee.constants",require"st.utils.safe_xy_to_hsv"
-local function u(i,R)
-if type(i)~=p then
+local r,L,Y="table","function","number"
+local function w(q)
+local C,n,V,X=require"capabilities.events.all",require"st.zigbee.data_types",require"st.zigbee.constants",require"st.utils.safe_xy_to_hsv"
+local function u(i,S)
+if type(i)~=r then
 i={}end
-if type(R)~=p then
+if type(S)~=r then
 return i
 end
-for N,c in pairs(R)do
-i[N]=c
+for O,c in pairs(S)do
+i[O]=c
 end
 return i
 end
 local function g(i,d)
-if type(i)~=p or type(d)~=p then
+if type(i)~=r or type(d)~=r then
 return i
 end
-for N,c in pairs(d)do
-if i[N]==nil then
-i[N]=c
+for O,c in pairs(d)do
+if i[O]==nil then
+i[O]=c
 end
 end
 return i
 end
-local function n(T,...)
-local y=B[T]if type(y)==K then
-return y(...)end
+local function l(U,...)
+local z=C[U]if type(z)==L then
+return z(...)end
 return nil
 end
 local function e(a,f)
@@ -35,126 +35,129 @@ else
 u(b,a)end
 u(b,f)return b
 end
-local function r(Z,w,F,M)
-local t={}for N,c in pairs(Z)do
-t[c]=N
+local function p(aa,x,G,N)
+local t={}for O,c in pairs(aa)do
+t[c]=O
 end
-if type(M)==p then
-for Y,i in pairs(M)do
+if type(N)==r then
+for Z,i in pairs(N)do
 if t[i]~=nil then
-t[Y]=t[i]end
+t[Z]=t[i]end
 end
 end
 return{
 from=function(c)
-local x=Z[c]if x~=nil then
-return x
+local y=aa[c]if y~=nil then
+return y
 end
-if w~=nil then
-return w
+if x~=nil then
+return x
 end
 return c
 end,
 to=function(c)
-local x=t[c]if x~=nil then
-return x
+local y=t[c]if y~=nil then
+return y
 end
-if F~=nil then
-return F
+if G~=nil then
+return G
 end
 return c
 end
 }
 end
-local function V(c,J,I)
-if c<J then
-return J
+local function W(c,K,J)
+if c<K then
+return K
 end
-if c>I then
-return I
+if c>J then
+return J
 end
 return c
 end
-local function s()
-return r({[0]="off",[1]="on",[2]="previous"},nil,nil,{restore="previous"})
+local function v()
+return p({[0]="off",[1]="off/on",[2]="on/off",[3]="on"},nil,nil,{off_on="off/on",on_off="on/off",normal="off/on",inverted="on/off"})
 end
-local function E()
-return r{[0]="toggle",[1]="state",[2]="momentary"}
+local function s()
+return p({[0]="off",[1]="on",[2]="previous"},nil,nil,{restore="previous"})
+end
+local function F()
+return p{[0]="toggle",[1]="state",[2]="momentary"}
 end
 local function encode_uint16_le(c)
-local O=math.floor(V(tonumber(c)or 0,0,65535)+0.5)return string.char(O&255,(O>>8)&255)
+local P=math.floor(W(tonumber(c)or 0,0,65535)+0.5)return string.char(P&255,(P>>8)&255)
 end
-local function o(P,L,d)
+local function j(Q,M,d)
 return function(a,f)
-local b,G=e(a,f),d.converter_factory()g(b,{name=d.name,emit=d.emit,converter=G,
+local b,H=e(a,f),d.converter_factory()g(b,{name=d.name,emit=d.emit,converter=H,
 to_device=function(c)
-return G.to(c)
+return H.to(c)
 end,
-data_type=l.Enum8,write_type=l.Enum8,attribute_name=d.attribute_name,mfg_code=d.mfg_code,read_on_configure=true})return q.cluster_attribute(P,L,b)
+data_type=n.Enum8,write_type=n.Enum8,attribute_name=d.attribute_name,mfg_code=d.mfg_code,read_on_configure=true})return q.cluster_attribute(Q,M,b)
 end
 end
-local function h(D,C,z)
-return{minimum_interval=D,maximum_interval=C,reportable_change=z,read_on_configure=true}
+local function h(E,D,A)
+return{minimum_interval=E,maximum_interval=D,reportable_change=A,read_on_configure=true}
 end
-local function m(...)
-local Q={}for _,d in ipairs{...}do
-g(Q,d)end
-return Q
+local function o(...)
+local R={}for _,d in ipairs{...}do
+g(R,d)end
+return R
 end
-local function j(T,y,A)
-q[T]=function(a,f)
-local b=e(a,f)local k,d=b.configure_reporting,A(b)
+local function k(U,z,B)
+q[U]=function(a,f)
+local b=e(a,f)local m,d=b.configure_reporting,B(b)
 b.configure_reporting=nil
-if k==false then
+if m==false then
 d.minimum_interval=nil
 d.maximum_interval=nil
 d.reportable_change=nil
 d.physical_reportable_change=nil
 d.reporting_defaults=nil
 end
-g(b,d)return y(b)
+g(b,d)return z(b)
 end
 end
-j("switch",q.on_off,function(f)
-local k=f.configure_reporting
+k("switch",q.on_off,function(f)
+local m=f.configure_reporting
 f.configure_reporting=nil
-if k==false then
-return{emit=B.switch()}end
-return m({emit=B.switch()},h(0,300,nil))
+if m==false then
+return{emit=C.switch()}end
+return o({emit=C.switch()},h(0,300,nil))
 end)
-q.power_on_behavior=o(q.CLUSTER_ON_OFF,32770,{name="power_on_behavior",emit=n"power_on_behavior",attribute_name="tuyaPowerOnBehavior",converter_factory=s})
+q.indicator_mode=j(q.CLUSTER_ON_OFF,32769,{name="indicator_mode",emit=l"indicator_mode",attribute_name="tuyaBacklightMode",converter_factory=v})q.power_on_behavior=j(q.CLUSTER_ON_OFF,32770,{name="power_on_behavior",emit=l"power_on_behavior",attribute_name="tuyaPowerOnBehavior",converter_factory=s})
 q.child_lock=function(a,f)
-local b=e(a,f)g(b,{name="child_lock",emit=n"childLock",
+local b=e(a,f)g(b,{name="child_lock",emit=l"childLock",
 from_device=function(c)
 return c and"on"or"off"
 end,
 to_device=function(c)
 return c==true or c=="on"or c=="lock"or c=="LOCK"
 end,
-data_type=l.Boolean,write_type=l.Boolean,attribute_name="tuyaChildLock",read_on_configure=true})return q.cluster_attribute(q.CLUSTER_ON_OFF,32768,b)
+data_type=n.Boolean,write_type=n.Boolean,attribute_name="tuyaChildLock",read_on_configure=true})return q.cluster_attribute(q.CLUSTER_ON_OFF,32768,b)
 end
 q.tuya_magic_packet=function(a,f)
 local b=e(a,f)g(b,{name="tuya_magic_packet",read_only=true,read_on_configure=true})return q.cluster_attribute(0,65534,b)
 end
-q.switch_type=o(57345,53296,{name="switch_type",emit=n"switch_type",attribute_name="tuyaExternalSwitchType",mfg_code=4417,converter_factory=E})
+q.switch_type=j(57345,53296,{name="switch_type",emit=l"switch_type",attribute_name="tuyaExternalSwitchType",mfg_code=4417,converter_factory=F})
 q.countdown_timer=function(a,f)
-local b=e(a,f)g(b,{name="countdown_timer",emit=n("countdownTimerZclTwelveHours","s"),data_type=l.Uint16,write_type=l.Uint16,tx_command_id=66,
+local b=e(a,f)g(b,{name="countdown_timer",emit=l("countdownTimerZclTwelveHours","s"),data_type=n.Uint16,write_type=n.Uint16,tx_command_id=66,
 to_device=function(c)
-local H=V(tonumber(c)or 0,0,43200)return string.char(0)..encode_uint16_le(H)..encode_uint16_le(H)
+local I=W(tonumber(c)or 0,0,43200)return string.char(0)..encode_uint16_le(I)..encode_uint16_le(I)
 end,
 numeric_range={minimum=0,maximum=43200,step=1,unit="s"},attribute_name="onTime",read_on_configure=true})return q.cluster_attribute(q.CLUSTER_ON_OFF,16385,b)
 end
-j("power",q.electrical_measurement_power,function()
-return m({emit=B.power(),metering_kind="power",poll_interval=300},h(5,300,1))
+k("power",q.electrical_measurement_power,function()
+return o({emit=C.power(),metering_kind="power",poll_interval=300},h(5,300,1))
 end)
-j("current",q.electrical_measurement_current,function()
-return m({emit=B.current(),scale=1000,metering_kind="current",poll_interval=300},h(5,300,1))
+k("current",q.electrical_measurement_current,function()
+return o({emit=C.current(),scale=1000,metering_kind="current",poll_interval=300},h(5,300,1))
 end)
-j("voltage",q.electrical_measurement_voltage,function()
-return m({emit=B.voltage(),metering_kind="voltage",poll_interval=300},h(5,300,1))
+k("voltage",q.electrical_measurement_voltage,function()
+return o({emit=C.voltage(),metering_kind="voltage",poll_interval=300},h(5,300,1))
 end)
-j("energy",q.simple_metering,function()
-return{emit=B.energy(),read_on_configure=true,metering_kind="energy",poll_interval=900}
+k("energy",q.simple_metering,function()
+return{emit=C.energy(),read_on_configure=true,metering_kind="energy",poll_interval=900}
 end)
 end
-return v
+return w

@@ -15,6 +15,7 @@ local function load_datapoint_factory(tuya, shared)
     "handler",
     "endpoint",
     "component",
+    "send_dp",
     "persist",
     "read_only",
     "write_only",

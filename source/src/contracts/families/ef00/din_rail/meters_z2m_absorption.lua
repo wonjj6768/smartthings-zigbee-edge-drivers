@@ -51,6 +51,7 @@ local power_meter_model_zwpm16 = {
 register_device_definition(power_meter_model_zwpm16, device_helpers.create_fingerprints("TS0601", {
   "_TZE204_goecjd1t",
   "_TZE284_goecjd1t",
+  "_TZE28C1000000_goecjd1t",
 }))
 
 -- Z2M v26.99.0: AVATTO ZWPM16 two-line energy meter.

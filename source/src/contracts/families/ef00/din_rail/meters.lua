@@ -659,8 +659,8 @@ register_device_definition(power_meter_model_ts0601_3_phase_clamp_meter_relay, d
 local power_meter_model_ts0601_bidirectional_energy_meter = {
   profile = "meters-power-energy-voltage-current-bidirectional",
   package_group = "meters",
-  tuya.dp_energy(1, { emit = emit.energy(), scale = 100 }),
-  tuya.dp_energy(2, { name = "produced_energy", scale = 100, emit = emit.producedEnergyBidirectionalMeter() }),
+  tuya.dp_energy(1, { emit = emit.energy(), scale = 100, read_only = true }),
+  tuya.dp_energy(2, { name = "produced_energy", scale = 100, read_only = true, emit = emit.producedEnergyBidirectionalMeter() }),
   tuya.dp_phase_variant3(6, {
     emit = emit_metric_bundle({
       voltage = true,
@@ -668,12 +668,13 @@ local power_meter_model_ts0601_bidirectional_energy_meter = {
       power = true,
     }),
   }),
-  tuya.dp_enum(102, { name = "energy_flow" }),
+  tuya.dp_enum(102, { name = "energy_flow", read_only = true }),
 }
 
 register_device_definition(power_meter_model_ts0601_bidirectional_energy_meter, device_helpers.create_fingerprints("TS0601", {
   "_TZE204_ac0fhfiq",
   "_TZE284_ac0fhfiq",
+  "_TZE28C1000000_ac0fhfiq",
 }))
 
 -- Z2M: SPM01 (tuya.ts:16034)
@@ -1052,6 +1053,7 @@ local power_meter_model_atms10013z3 = {
 
 register_device_definition(power_meter_model_atms10013z3, {
   device_helpers.create_fingerprint("_TZE284_a14rjslz", "TS0601"),
+  device_helpers.create_fingerprint("_TZE284_73llxjvf", "TS0601"),
   device_helpers.create_fingerprint("Ourtop", "ATMS100133Z"),
 })
 
@@ -1246,6 +1248,7 @@ local power_meter_model_pj_mgw1203 = {
 register_device_definition(power_meter_model_pj_mgw1203, device_helpers.create_fingerprints("TS0601", {
   "_TZE204_cjbofhxw",
   "_TZE284_cjbofhxw",
+  "_TZE28C1000000_cjbofhxw",
 }))
 
 register_device_definition(power_meter_model_pj_mgw1203, {

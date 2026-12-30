@@ -19,7 +19,7 @@ if type(W[ag])==l then
 return W[ag]end
 return nil
 end
-local function T(e,z)
+local function U(e,z)
 if type(e)~=h or type(z)~=r then
 return false
 end
@@ -44,7 +44,7 @@ return os.date("!%Y-%m-%d %H:%M:%S UTC",X)
 end
 local function I(e)
 local c=y
-if type(c)~=h or not T(e,c.capability_id)then
+if type(c)~=h or not U(e,c.capability_id)then
 return nil
 end
 local _,o=i(c.capability_id,c.attribute_name)if not s(o)then
@@ -275,7 +275,7 @@ if a~=nil then
 local k=a<0 and 0 or(a>100 and 100 or a)return b["concertmirror08464.soilMoisture"].soilMoisture{value=k,unit="%"}end
 end
 end
-local function S(c)
+local function T(c)
 return function(e,a)
 if a==nil then
 return
@@ -365,7 +365,7 @@ end
 end
 for _,c in ipairs(m.numeric)do
 j[c.emit_name]=function()
-return S(c)
+return T(c)
 end
 end
 for _,c in ipairs(m.enum)do
@@ -393,6 +393,12 @@ local R=V.truncate(a,D)if R==nil then
 return
 end
 return g{value=R}end
+end
+end
+function j.thermostat_operating_state()
+return function(_,a)
+if a~=nil then
+return b.thermostatOperatingState.thermostatOperatingState(a)end
 end
 end
 function j.fan_mode()

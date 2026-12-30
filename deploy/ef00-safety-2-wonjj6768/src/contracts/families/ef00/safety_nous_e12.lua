@@ -26,4 +26,4 @@ end)
 converter=b.from_only(function(c)
 return c==false and"on"or"off"
 end)
-}),g.dp_numeric(14,{name="nous_e_twelve_battery_state",read_only=true,emit=i.nousETwelveBatteryState(),converter=e})}d(o,{{manufacturer="_TZE284_sonkaxrd",model="TS0601"}})return{id="nous.e12",registrations=h}
+}),g.dp_numeric(14,{name="nous_e_twelve_battery_state",read_only=true,emit=i.nousETwelveBatteryState(),converter=e})}d(o,{{manufacturer="_TZE284_sonkaxrd",model="TS0601"},{manufacturer="_TZE2841000000_sonkaxrd",model="TS0601"}})return{id="nous.e12",registrations=h}

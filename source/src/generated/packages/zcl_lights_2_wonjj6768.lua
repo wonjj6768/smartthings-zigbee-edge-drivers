@@ -59,4 +59,14 @@ for _, entry in ipairs(registrations(catalog_9, "zcl.lights.ikea_kajplats_ws_cle
   entries[#entries + 1] = entry
 end
 
+local catalog_10 = require "contracts.families.zcl.lights.awox_eglo_zmb_tw"
+for _, entry in ipairs(registrations(catalog_10, "zcl.lights.awox_eglo_zmb_tw", "contracts.families.zcl.lights.awox_eglo_zmb_tw")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_11 = require "contracts.families.zcl.lights.philips_tento_wca"
+for _, entry in ipairs(registrations(catalog_11, "zcl.lights.philips_tento_wca", "contracts.families.zcl.lights.philips_tento_wca")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

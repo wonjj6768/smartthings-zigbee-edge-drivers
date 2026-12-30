@@ -228,6 +228,52 @@ local cover_core = {
   }),
 }
 
+local function zm25tq_is_inverted(device)
+  local default_inverted = device:get_manufacturer() == "_TZE284_fzo2pocs"
+  return default_inverted ~= (device.preferences.reverse == true)
+end
+
+local function zm25tq_position(value, device)
+  local number_value = tonumber(value)
+  if number_value == nil then
+    return nil
+  end
+  return zm25tq_is_inverted(device) and 100 - number_value or number_value
+end
+
+local zm25tq_position_converter = converter.from_to(zm25tq_position, zm25tq_position)
+local zm25tq_state_converter = converter.from_only(function(value, device)
+  local position = zm25tq_position(value, device)
+  if position == nil then
+    return nil
+  end
+  if position <= 0 then
+    return "closed"
+  end
+  if position >= 100 then
+    return "open"
+  end
+  return "partially open"
+end)
+
+local cover_core_zm25tq = {
+  tuya.dp_enum(1, {
+    name = "cover_state",
+    converter = cover_state_standard,
+    write_only = true,
+  }),
+  tuya.dp_cover_position(2, {
+    emit = emit.shade_level(),
+    converter = zm25tq_position_converter,
+  }),
+  tuya.dp_numeric(2, {
+    name = "window_shade_state",
+    emit = emit.shade_state(),
+    converter = zm25tq_state_converter,
+    read_only = true,
+  }),
+}
+
 local cover_core_position_reversed = {
   tuya.dp_enum(1, {
     name = "cover_state",
@@ -1523,7 +1569,7 @@ local ts0301_cover_dual_rail = {
   }),
   tuya.dp_cover_position_inverted(101, {
     component = "main",
-    emit = emit.shade_level(),
+    write_only = true,
   }),
   tuya.dp_numeric(102, {
     name = "cover_position_state",
@@ -1547,7 +1593,7 @@ local ts0301_cover_dual_rail = {
   }),
   tuya.dp_cover_position(2, {
     component = "shade2",
-    emit = emit.shade_level(),
+    write_only = true,
   }),
   tuya.dp_numeric(3, {
     name = "cover_position_state",
@@ -1698,7 +1744,7 @@ register_device_definition(cover_core, device_helpers.create_fingerprints("TS060
   "_TZE200_5sbebbzs",
   "_TZE200_hsgrhjpf",
   "_TZE200_ergbiejo",
-  
+
   "_TZE200_fctwhugx",
   "_TZE200_p6vz3wzt",
   "_TZE204_p6vz3wzt",
@@ -1719,13 +1765,16 @@ register_device_definition(cover_core, device_helpers.create_fingerprints("TS060
   "_TZE200_zvo63cmo",
 }))
 
+register_device_definition(cover_core_zm25tq, device_helpers.create_fingerprints("TS0601", {
+  "_TZE200_fzo2pocs",
+  "_TZE284_fzo2pocs",
+}))
+
 register_device_definition(cover_core_position_reversed, device_helpers.create_fingerprints("TS0601", {
   "_TZE204_r0jdjrvi",
   "_TZE200_r0jdjrvi",
   "_TZE200_g5xqosu7",
   "_TZE204_g5xqosu7",
-  "_TZE200_fzo2pocs",
-  "_TZE284_fzo2pocs",
   "_TZE200_9vpe3fl1",
   "_TZE28C1000000_alh14edn",
 }))
@@ -1749,7 +1798,7 @@ register_device_definition( cover_core , device_helpers.create_fingerprints("TS0
   "_TZE200_xu4a5rhj",
    }))
 
-register_device_definition(cover_core_alt_position_8, device_helpers.create_fingerprints("TS0601", { "_TZE204_q9xty0ad" ,
+register_device_definition(cover_core_alt_position_8, device_helpers.create_fingerprints("TS0601", { "_TZE204_q9xty0ad", "_TZE284_q9xty0ad" ,
 }))
 
 register_device_definition(cover_core_position_reversed, device_helpers.create_fingerprints("TS0601", {
@@ -1782,6 +1831,7 @@ register_device_definition(cover_core, device_helpers.create_fingerprints("TS060
   "_TZE200_yenbr4om",
   "_TZE204_bdblidq3",
   "_TZE200_bdblidq3",
+  "_TZE28C1000000_uqfph8ah",
 }))
 
 register_device_definition(cover_core, device_helpers.create_fingerprints("TS0601", {
@@ -1842,7 +1892,7 @@ register_device_definition(cover_core_position_reversed, device_helpers.create_f
   "_TZE200_wmcdj3aq",
   "_TZE200_xuzcvlku",
   "_TZE200_xaabybja",
-  
+
   "_TZE200_nogaemzt",
   "_TZE200_dng9fn0k",
 }))
@@ -1916,6 +1966,7 @@ register_device_definition(ts0301_cover_single, {
 register_device_definition(ts0301_cover_dual_rail, device_helpers.create_fingerprints("TS0301", {
   "_TZE210_inpjmc0h",
   "_TZE210_yqwse3h5",
+  "Yooksmart:YKV24SAED",
 }))
 
 register_device_definition(dream_blinds_tilt, {
@@ -1936,7 +1987,7 @@ cover_arrival.apply(device_definitions)
 
 -- ZCL REPORTING CAPABILITIES BEGIN
 zcl.attach_reporting_capabilities(device_definitions, {
-  {51, "rpt-trw"},
+  {52, "rpt-trw"},
 })
 -- ZCL REPORTING CAPABILITIES END
 

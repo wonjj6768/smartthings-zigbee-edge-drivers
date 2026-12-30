@@ -19,4 +19,19 @@ for _, entry in ipairs(registrations(catalog_1, "ef00.presence.general.2", "cont
   entries[#entries + 1] = entry
 end
 
+local catalog_2 = require "contracts.families.ef00.presence.hs206z"
+for _, entry in ipairs(registrations(catalog_2, "ef00.presence.hs206z", "contracts.families.ef00.presence.hs206z")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_3 = require "contracts.families.ef00.presence.hs209z"
+for _, entry in ipairs(registrations(catalog_3, "ef00.presence.hs209z", "contracts.families.ef00.presence.hs209z")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_4 = require "contracts.families.ef00.presence.hs207z"
+for _, entry in ipairs(registrations(catalog_4, "ef00.presence.hs207z", "contracts.families.ef00.presence.hs207z")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

@@ -865,9 +865,180 @@
       "catalogModule": "contracts.families.zcl.switches.ts0003_three_gang",
       "oldOwner": "zcl-switch-3-wonjj6768",
       "newOwner": "zcl-switch-3-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.lights.hzc_d726_zg",
+      "catalogModule": "contracts.families.zcl.lights.hzc_d726_zg",
+      "oldOwner": "zcl-lights-4-wonjj6768",
+      "newOwner": "zcl-lights-4-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.sensors.ekaza_ts0225_girier",
+      "catalogModule": "contracts.families.zcl.sensors.ekaza_ts0225_girier",
+      "oldOwner": "zcl-sensors-3-wonjj6768",
+      "newOwner": "zcl-sensors-3-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.lights.freelux_frx104",
+      "catalogModule": "contracts.families.zcl.lights.freelux_frx104",
+      "oldOwner": "zcl-lights-4-wonjj6768",
+      "newOwner": "zcl-lights-4-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.thermostats.namron_touch",
+      "catalogModule": "contracts.families.zcl.thermostats.namron_touch",
+      "oldOwner": "zcl-thermostat-wonjj6768",
+      "newOwner": "zcl-thermostat-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.sensors.lightpro_227a",
+      "catalogModule": "contracts.families.zcl.sensors.lightpro_227a",
+      "oldOwner": "zcl-sensors-7-wonjj6768",
+      "newOwner": "zcl-sensors-7-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.lights.awox_eglo_zmb_tw",
+      "catalogModule": "contracts.families.zcl.lights.awox_eglo_zmb_tw",
+      "oldOwner": "zcl-lights-2-wonjj6768",
+      "newOwner": "zcl-lights-2-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.switches.ts0004_module3",
+      "catalogModule": "contracts.families.zcl.switches.ts0004_module3",
+      "oldOwner": "zcl-switch-3-wonjj6768",
+      "newOwner": "zcl-switch-3-wonjj6768"
+    },
+    {
+      "catalogId": "ef00.covers.moes_zc301",
+      "catalogModule": "contracts.families.ef00.covers.moes_zc301",
+      "oldOwner": "ef00-covers-2-wonjj6768",
+      "newOwner": "ef00-covers-2-wonjj6768"
+    },
+    {
+      "catalogId": "ef00.valves.hs308z",
+      "catalogModule": "contracts.families.ef00.valves.hs308z",
+      "oldOwner": "ef00-valves-2-wonjj6768",
+      "newOwner": "ef00-valves-2-wonjj6768"
+    },
+    {
+      "catalogId": "ef00.safety.xenon_x7633",
+      "catalogModule": "contracts.families.ef00.safety.xenon_x7633",
+      "oldOwner": "ef00-safety-2-wonjj6768",
+      "newOwner": "ef00-safety-2-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.covers.bubendorff_mono_id4",
+      "catalogModule": "contracts.families.zcl.covers.bubendorff_mono_id4",
+      "oldOwner": "zcl-covers-2-wonjj6768",
+      "newOwner": "zcl-covers-2-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.switches.aurora_au_a1zbr16a",
+      "catalogModule": "contracts.families.zcl.switches.aurora_au_a1zbr16a",
+      "oldOwner": "zcl-switch-2-wonjj6768",
+      "newOwner": "zcl-switch-2-wonjj6768"
+    },
+    {
+      "catalogId": "ef00.switches.nova_nd_4gang",
+      "catalogModule": "contracts.families.ef00.switches.nova_nd_4gang",
+      "oldOwner": "ef00-switch-2-wonjj6768",
+      "newOwner": "ef00-switch-2-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.switches.zbeacon_ts0721",
+      "catalogModule": "contracts.families.zcl.switches.zbeacon_ts0721",
+      "oldOwner": "zcl-switch-2-wonjj6768",
+      "newOwner": "zcl-switch-2-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.controls.vimar_remote",
+      "catalogModule": "contracts.families.zcl.controls.vimar_remote",
+      "oldOwner": "zcl-controls-2-wonjj6768",
+      "newOwner": "zcl-controls-2-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.lights.adeo_zbek_30",
+      "catalogModule": "contracts.families.zcl.lights.adeo_zbek_30",
+      "oldOwner": "zcl-lights-4-wonjj6768",
+      "newOwner": "zcl-lights-4-wonjj6768"
+    },
+    {
+      "catalogId": "ef00.safety.lincukoo_g08a_z20t",
+      "catalogModule": "contracts.families.ef00.safety.lincukoo_g08a_z20t",
+      "oldOwner": "ef00-safety-2-wonjj6768",
+      "newOwner": "ef00-safety-2-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.controls.halemeier_ha_zgmw2_s",
+      "catalogModule": "contracts.families.zcl.controls.halemeier_ha_zgmw2_s",
+      "oldOwner": "zcl-controls-2-wonjj6768",
+      "newOwner": "zcl-controls-2-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.sensors.zp01",
+      "catalogModule": "contracts.families.zcl.sensors.zp01",
+      "oldOwner": "zcl-sensors-4-wonjj6768",
+      "newOwner": "zcl-sensors-4-wonjj6768"
+    },
+    {
+      "catalogId": "ef00.din_rail.moes_zm7lt3",
+      "catalogModule": "contracts.families.ef00.din_rail.moes_zm7lt3",
+      "oldOwner": "ef00-meters-2-wonjj6768",
+      "newOwner": "ef00-meters-2-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.sensors.owon_fds315_ah",
+      "catalogModule": "contracts.families.zcl.sensors.owon_fds315_ah",
+      "oldOwner": "zcl-sensors-4-wonjj6768",
+      "newOwner": "zcl-sensors-4-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.sensors.tcl_p2_wt",
+      "catalogModule": "contracts.families.zcl.sensors.tcl_p2_wt",
+      "oldOwner": "zcl-sensors-4-wonjj6768",
+      "newOwner": "zcl-sensors-4-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.lights.philips_tento_wca",
+      "catalogModule": "contracts.families.zcl.lights.philips_tento_wca",
+      "oldOwner": "zcl-lights-2-wonjj6768",
+      "newOwner": "zcl-lights-2-wonjj6768"
     }
   ],
   "approvedFingerprintOnlyAliases": [
+    {
+      "manufacturer": "AOYAN",
+      "manufacturerUtf8Hex": "414f59414e",
+      "model": "AY-223Z",
+      "modelUtf8Hex": "41592d3232335a",
+      "owner": "ef00-safety-wonjj6768",
+      "catalogId": "ef00.safety",
+      "catalogModule": "contracts.families.ef00.safety",
+      "profile": "safety-water-leak-illuminance-battery-zg223z",
+      "auditEvidence": "analysis/recent_2026_2025_wave5_plan_20261226.md#aoyan-ay-223z"
+    },
+    {
+      "manufacturer": "HYSYIOT",
+      "manufacturerUtf8Hex": "48595359494f54",
+      "model": "HS222Z",
+      "modelUtf8Hex": "48533232325a",
+      "owner": "zcl-sensors-wonjj6768",
+      "catalogId": "zcl.sensors",
+      "catalogModule": "contracts.families.zcl.sensors",
+      "profile": "rpt-tej",
+      "auditEvidence": "analysis/hobeian_hysyiot_z2m261410_candidate_audit_20261226.md#hs222z-ts0207"
+    },
+    {
+      "manufacturer": "HYSYIOT",
+      "manufacturerUtf8Hex": "48595359494f54",
+      "model": "TS0207",
+      "modelUtf8Hex": "545330323037",
+      "owner": "zcl-sensors-wonjj6768",
+      "catalogId": "zcl.sensors",
+      "catalogModule": "contracts.families.zcl.sensors",
+      "profile": "rpt-tej",
+      "auditEvidence": "analysis/hobeian_hysyiot_z2m261410_candidate_audit_20261226.md#hs222z-ts0207"
+    },
     {
       "manufacturer": "SONOFF",
       "manufacturerUtf8Hex": "534f4e4f4646",
@@ -957,6 +1128,61 @@
       "auditEvidence": "analysis/z2m_absorption_internal_audit/sonoff_easy_sensors_internal_audit.md#fingerprint-only-exact-aliases"
     },
     {
+      "manufacturer": "Xiaoyan",
+      "manufacturerUtf8Hex": "5869616f79616e",
+      "model": "DIM002",
+      "modelUtf8Hex": "44494d303032",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.wave19.exact",
+      "catalogModule": "contracts.families.zcl.lights.wave19_exact",
+      "profile": "lights-wave19-terncy-dim003",
+      "auditEvidence": "analysis/recent_2026_2025_wave5_plan_20261226.md#terncy-dim002"
+    },
+    {
+      "manufacturer": "Yooksmart",
+      "manufacturerUtf8Hex": "596f6f6b736d617274",
+      "model": "YKV24SAED",
+      "modelUtf8Hex": "594b56323453414544",
+      "owner": "ef00-covers-wonjj6768",
+      "catalogId": "ef00.covers",
+      "catalogModule": "contracts.families.ef00.covers",
+      "profile": "covers-ts0301-dual-rail",
+      "auditEvidence": "analysis/recent_2026_2025_wave5_cover_valve_blind_audit_20261226.md#yooksmart"
+    },
+    {
+      "manufacturer": "_TZ3000_g5pzotdr",
+      "manufacturerUtf8Hex": "5f545a333030305f6735707a6f746472",
+      "model": "TS0001",
+      "modelUtf8Hex": "545330303031",
+      "owner": "zcl-switch-wonjj6768",
+      "catalogId": "zcl.switches",
+      "catalogModule": "contracts.families.zcl.switches",
+      "profile": "switches-switch-1-power-options",
+      "auditEvidence": "analysis/recent_2026_2025_wave5_plan_20261226.md#c1-c5"
+    },
+    {
+      "manufacturer": "_TZ3002_wowrpxxu",
+      "manufacturerUtf8Hex": "5f545a333030325f776f777270787875",
+      "model": "TS0726",
+      "modelUtf8Hex": "545330373236",
+      "owner": "zcl-controls-wonjj6768",
+      "catalogId": "zcl.controls",
+      "catalogModule": "contracts.families.zcl.controls",
+      "profile": "scene-switches-1",
+      "auditEvidence": "analysis/recent_2026_2025_wave5_plan_20261226.md#c1-c5"
+    },
+    {
+      "manufacturer": "_TZE204_0hhou4yj",
+      "manufacturerUtf8Hex": "5f545a453230345f3068686f7534796a",
+      "model": "TS0601",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-thermostat-wall-wonjj6768",
+      "catalogId": "ef00.thermostats.wall",
+      "catalogModule": "contracts.families.ef00.thermostats.wall",
+      "profile": "thermostats-thermostat-floor-006",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_covers_switches_thermostats_20261226.md#floor-thermostat-006"
+    },
+    {
       "manufacturer": "_TZE2841000000_6ycgarab",
       "manufacturerUtf8Hex": "5f545a45323834313030303030305f3679636761726162",
       "model": "TS0601",
@@ -966,6 +1192,72 @@
       "catalogModule": "contracts.families.ef00.safety",
       "profile": "safety-smoke-co-battery-state-volume-silence-alarm-smokeco",
       "auditEvidence": "analysis/z2m_absorption_internal_audit/issue11_issue12_internal_audit.md#issue-11"
+    },
+    {
+      "manufacturer": "_TZE2841000000_zm8zpwas",
+      "manufacturerUtf8Hex": "5f545a45323834313030303030305f7a6d387a70776173",
+      "model": "TS0601",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-valves-wonjj6768",
+      "catalogId": "ef00.valves",
+      "catalogModule": "contracts.families.ef00.valves",
+      "profile": "valves-valve-battery-state-zpv01",
+      "auditEvidence": "analysis/recent_2026_2025_wave5_cover_valve_blind_audit_20261226.md#novato-zpv01"
+    },
+    {
+      "manufacturer": "_TZE284_1iii6x0y",
+      "manufacturerUtf8Hex": "5f545a453238345f3169696936783079",
+      "model": "TS0601",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-switch-wonjj6768",
+      "catalogId": "ef00.switch.basic",
+      "catalogModule": "contracts.families.ef00.switch_basic",
+      "profile": "switches-switch-6-tuya-options",
+      "auditEvidence": "analysis/recent_2026_2025_wave5_plan_20261226.md#c1-c5"
+    },
+    {
+      "manufacturer": "_TZE284_o82bxgpq",
+      "manufacturerUtf8Hex": "5f545a453238345f6f38326278677071",
+      "model": "TS0601",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-switch-wonjj6768",
+      "catalogId": "ef00.switch.basic",
+      "catalogModule": "contracts.families.ef00.switch_basic",
+      "profile": "switches-switch-4",
+      "auditEvidence": "analysis/recent_2026_2025_wave5_plan_20261226.md#c1-c5"
+    },
+    {
+      "manufacturer": "_TZE284_q9xty0ad",
+      "manufacturerUtf8Hex": "5f545a453238345f7139787479306164",
+      "model": "TS0601",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-covers-wonjj6768",
+      "catalogId": "ef00.covers",
+      "catalogModule": "contracts.families.ef00.covers",
+      "profile": "covers-cover",
+      "auditEvidence": "analysis/recent_2026_2025_wave5_cover_valve_blind_audit_20261226.md#ayvolt"
+    },
+    {
+      "manufacturer": "_TZE28C1000000_lbhh5o6z",
+      "manufacturerUtf8Hex": "5f545a45323843313030303030305f6c626868356f367a",
+      "model": "TS0601",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-switch-wonjj6768",
+      "catalogId": "ef00.switch.basic",
+      "catalogModule": "contracts.families.ef00.switch_basic",
+      "profile": "switches-switch-4",
+      "auditEvidence": "analysis/recent_2026_2025_wave5_plan_20261226.md#c1-c5"
+    },
+    {
+      "manufacturer": "_TZE28C1000000_uqfph8ah",
+      "manufacturerUtf8Hex": "5f545a45323843313030303030305f7571667068386168",
+      "model": "TS0601",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-covers-wonjj6768",
+      "catalogId": "ef00.covers",
+      "catalogModule": "contracts.families.ef00.covers",
+      "profile": "covers-cover",
+      "auditEvidence": "analysis/recent_2026_2025_wave5_cover_valve_blind_audit_20261226.md#bseed"
     },
     {
       "manufacturer": "eWeLink",
@@ -2288,6 +2580,83 @@
       "auditEvidence": "analysis/recent_2026_2025_wave4_coding_20261212.md#flux-exact-aliases"
     },
     {
+      "manufacturer": "Signify Netherlands B.V.",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "model": "929004610601",
+      "modelUtf8Hex": "393239303034363130363031",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_flux",
+      "catalogModule": "contracts.families.zcl.lights.philips_flux",
+      "profile": "lights-philips-flux",
+      "auditEvidence": "analysis/recent_2026_2025_philips_flux_exacts_20261227.md#exact-fingerprints"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "model": "LCX025",
+      "modelUtf8Hex": "4c4358303235",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_flux",
+      "catalogModule": "contracts.families.zcl.lights.philips_flux",
+      "profile": "lights-philips-flux",
+      "auditEvidence": "analysis/recent_2026_2025_philips_flux_exacts_20261227.md#exact-fingerprints"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "model": "929004611102",
+      "modelUtf8Hex": "393239303034363131313032",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_flux",
+      "catalogModule": "contracts.families.zcl.lights.philips_flux",
+      "profile": "lights-philips-flux",
+      "auditEvidence": "analysis/recent_2026_2025_philips_flux_exacts_20261227.md#exact-fingerprints"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "model": "929004608003",
+      "modelUtf8Hex": "393239303034363038303033",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_flux",
+      "catalogModule": "contracts.families.zcl.lights.philips_flux",
+      "profile": "lights-philips-flux",
+      "auditEvidence": "analysis/recent_2026_2025_philips_flux_exacts_20261227.md#exact-fingerprints"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "model": "929004276702",
+      "modelUtf8Hex": "393239303034323736373032",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_flux",
+      "catalogModule": "contracts.families.zcl.lights.philips_flux",
+      "profile": "lights-philips-flux",
+      "auditEvidence": "analysis/recent_2026_2025_philips_flux_exacts_20261227.md#exact-fingerprints"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "model": "929004610602",
+      "modelUtf8Hex": "393239303034363130363032",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_flux",
+      "catalogModule": "contracts.families.zcl.lights.philips_flux",
+      "profile": "lights-philips-flux",
+      "auditEvidence": "analysis/recent_2026_2025_philips_flux_exacts_20261227.md#exact-fingerprints"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "model": "LCX028",
+      "modelUtf8Hex": "4c4358303238",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_flux",
+      "catalogModule": "contracts.families.zcl.lights.philips_flux",
+      "profile": "lights-philips-flux",
+      "auditEvidence": "analysis/recent_2026_2025_philips_flux_exacts_20261227.md#exact-fingerprints"
+    },
+    {
       "manufacturer": "Shelly",
       "manufacturerUtf8Hex": "5368656c6c79",
       "model": "BLU Wall Switch 4 ZB",
@@ -2429,6 +2798,677 @@
       "catalogModule": "contracts.families.ef00.sensors",
       "profile": "sensors-soil-temp-humidity-moisture-battery-warning",
       "auditEvidence": "analysis/recent_2026_2025_wave4_coding_20261212.md#hysyiot-hs303z"
+    },
+    {
+      "manufacturer": "_TZE28C1000000_goecjd1t",
+      "model": "TS0601",
+      "owner": "ef00-meters-2-wonjj6768",
+      "catalogId": "ef00.din_rail.meters.z2m_absorption",
+      "catalogModule": "contracts.families.ef00.din_rail.meters_z2m_absorption",
+      "profile": "meters-zwpm16",
+      "manufacturerUtf8Hex": "5f545a45323843313030303030305f676f65636a643174",
+      "modelUtf8Hex": "545330363031",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6"
+    },
+    {
+      "manufacturer": "_TZE28C1000000_2fnssffc",
+      "model": "TS0601",
+      "owner": "ef00-meters-2-wonjj6768",
+      "catalogId": "ef00.din_rail.wave19_energy",
+      "catalogModule": "contracts.families.ef00.din_rail.wave19_energy",
+      "profile": "meters-wave19-moes-zm6lt1",
+      "manufacturerUtf8Hex": "5f545a45323843313030303030305f32666e7373666663",
+      "modelUtf8Hex": "545330363031",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6"
+    },
+    {
+      "manufacturer": "_TZE28C1000000_cjbofhxw",
+      "model": "TS0601",
+      "owner": "ef00-meters-wonjj6768",
+      "catalogId": "ef00.din_rail.meters",
+      "catalogModule": "contracts.families.ef00.din_rail.meters",
+      "profile": "meters-power-energy-voltage-current",
+      "manufacturerUtf8Hex": "5f545a45323843313030303030305f636a626f66687877",
+      "modelUtf8Hex": "545330363031",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6"
+    },
+    {
+      "manufacturer": "_TZE28C1000000_cvub6xbb",
+      "model": "TS0601",
+      "owner": "ef00-thermostat-trv-1-wonjj6768",
+      "catalogId": "ef00.thermostats.trv_1",
+      "catalogModule": "contracts.families.ef00.thermostats.trv_1",
+      "profile": "thermostats-thermostat-tgm50",
+      "manufacturerUtf8Hex": "5f545a45323843313030303030305f6376756236786262",
+      "modelUtf8Hex": "545330363031",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6"
+    },
+    {
+      "manufacturer": "_TZE28C1000000_ac0fhfiq",
+      "model": "TS0601",
+      "owner": "ef00-meters-wonjj6768",
+      "catalogId": "ef00.din_rail.meters",
+      "catalogModule": "contracts.families.ef00.din_rail.meters",
+      "profile": "meters-power-energy-voltage-current-bidirectional",
+      "manufacturerUtf8Hex": "5f545a45323843313030303030305f6163306668666971",
+      "modelUtf8Hex": "545330363031",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6"
+    },
+    {
+      "manufacturer": "_TZE284_zgisddrg",
+      "model": "TS0601",
+      "owner": "ef00-thermostat-fcu-wonjj6768",
+      "catalogId": "ef00.thermostats.fcu",
+      "catalogModule": "contracts.families.ef00.thermostats.fcu",
+      "profile": "thermostats-fcu-thermostat-hhst001",
+      "manufacturerUtf8Hex": "5f545a453238345f7a67697364647267",
+      "modelUtf8Hex": "545330363031",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6"
+    },
+    {
+      "manufacturer": "_TZE284_ksqviprv",
+      "model": "TS0601",
+      "owner": "ef00-thermostat-fcu-wonjj6768",
+      "catalogId": "ef00.thermostats.fcu",
+      "catalogModule": "contracts.families.ef00.thermostats.fcu",
+      "profile": "thermostats-fcu-thermostat-hhst001",
+      "manufacturerUtf8Hex": "5f545a453238345f6b73717669707276",
+      "modelUtf8Hex": "545330363031",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6"
+    },
+    {
+      "manufacturer": "_TZE284_73llxjvf",
+      "model": "TS0601",
+      "owner": "ef00-meters-wonjj6768",
+      "catalogId": "ef00.din_rail.meters",
+      "catalogModule": "contracts.families.ef00.din_rail.meters",
+      "profile": "meters-energy-3phase-atms10013z3",
+      "manufacturerUtf8Hex": "5f545a453238345f37336c6c786a7666",
+      "modelUtf8Hex": "545330363031",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6"
+    },
+    {
+      "manufacturer": "_TZE2841000000_nlrfgpny",
+      "model": "TS0601",
+      "owner": "ef00-safety-2-wonjj6768",
+      "catalogId": "neo.nas_ab06b2",
+      "catalogModule": "contracts.families.ef00.safety_neo_nas_ab06b2",
+      "profile": "safety-alarm-neo-nas-ab06b2",
+      "manufacturerUtf8Hex": "5f545a45323834313030303030305f6e6c726667706e79",
+      "modelUtf8Hex": "545330363031",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6"
+    },
+    {
+      "manufacturer": "_TZE28C1000000_fwondbzy",
+      "model": "TS0601",
+      "owner": "ef00-presence-general-2-wonjj6768",
+      "catalogId": "ef00.presence.general.2",
+      "catalogModule": "contracts.families.ef00.presence.general_2",
+      "profile": "safety-presence-zym100l-fixed-illuminance",
+      "manufacturerUtf8Hex": "5f545a45323843313030303030305f66776f6e64627a79",
+      "modelUtf8Hex": "545330363031",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6"
+    },
+    {
+      "manufacturer": "_TZE28C1000000_z4octmnr",
+      "model": "TS0601",
+      "owner": "ef00-safety-wonjj6768",
+      "catalogId": "ef00.safety",
+      "catalogModule": "contracts.families.ef00.safety",
+      "profile": "safety-gas-detector-alarm-time-ringtone",
+      "manufacturerUtf8Hex": "5f545a45323843313030303030305f7a346f63746d6e72",
+      "modelUtf8Hex": "545330363031",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6"
+    },
+    {
+      "manufacturer": "_TZE2841000000_hodyryli",
+      "model": "TS0601",
+      "owner": "ef00-sensors-wonjj6768",
+      "catalogId": "ef00.sensors",
+      "catalogModule": "contracts.families.ef00.sensors",
+      "profile": "sensors-temp-humidity-probe-battery-state-clock-zt08",
+      "manufacturerUtf8Hex": "5f545a45323834313030303030305f686f647972796c69",
+      "modelUtf8Hex": "545330363031",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6"
+    },
+    {
+      "manufacturer": "Zbeacon",
+      "model": "ZG-303Z",
+      "owner": "ef00-sensors-wonjj6768",
+      "catalogId": "ef00.sensors",
+      "catalogModule": "contracts.families.ef00.sensors",
+      "profile": "sensors-soil-temp-humidity-moisture-battery-warning-legacy",
+      "manufacturerUtf8Hex": "5a626561636f6e",
+      "modelUtf8Hex": "5a472d3330335a",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6"
+    },
+    {
+      "manufacturer": "SONOFF",
+      "model": "NSPanelP-Router",
+      "owner": "zcl-sensors-wonjj6768",
+      "catalogId": "zcl.sensors",
+      "catalogModule": "contracts.families.zcl.sensors",
+      "profile": "network-repeater",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6",
+      "manufacturerUtf8Hex": "534f4e4f4646",
+      "modelUtf8Hex": "4e5350616e656c502d526f75746572"
+    },
+    {
+      "manufacturer": "SILICON_LABORATORIES",
+      "model": "Cuber ZLI Router",
+      "owner": "zcl-sensors-wonjj6768",
+      "catalogId": "zcl.sensors",
+      "catalogModule": "contracts.families.zcl.sensors",
+      "profile": "network-repeater",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-6",
+      "manufacturerUtf8Hex": "53494c49434f4e5f4c41424f5241544f52494553",
+      "modelUtf8Hex": "4375626572205a4c4920526f75746572"
+    },
+    {
+      "manufacturer": "_TZ3000_9il3ag1z",
+      "model": "TS0001",
+      "owner": "zcl-switch-wonjj6768",
+      "catalogId": "zcl.switches",
+      "catalogModule": "contracts.families.zcl.switches",
+      "profile": "switches-switch-1-module-options",
+      "manufacturerUtf8Hex": "5f545a333030305f39696c336167317a",
+      "modelUtf8Hex": "545330303031",
+      "auditEvidence": "analysis/recent_2026_2025_wave7_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-7"
+    },
+    {
+      "manufacturer": "_TZ3290_mayan6ep",
+      "model": "TS1201",
+      "owner": "zcl-controls-wonjj6768",
+      "catalogId": "zcl.controls",
+      "catalogModule": "contracts.families.zcl.controls",
+      "profile": "controllers-ir-transceiver",
+      "manufacturerUtf8Hex": "5f545a333239305f6d6179616e366570",
+      "modelUtf8Hex": "545331323031",
+      "auditEvidence": "analysis/recent_2026_2025_wave7_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-7"
+    },
+    {
+      "manufacturer": "_TZ3290_au0ygnao",
+      "model": "TS1201",
+      "owner": "zcl-controls-wonjj6768",
+      "catalogId": "zcl.controls",
+      "catalogModule": "contracts.families.zcl.controls",
+      "profile": "controllers-ir-transceiver",
+      "manufacturerUtf8Hex": "5f545a333239305f61753079676e616f",
+      "modelUtf8Hex": "545331323031",
+      "auditEvidence": "analysis/recent_2026_2025_wave7_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-7"
+    },
+    {
+      "manufacturer": "_TZD200_gt1gge3x",
+      "model": "TS0601",
+      "owner": "ef00-safety-wonjj6768",
+      "catalogId": "ef00.safety",
+      "catalogModule": "contracts.families.ef00.safety",
+      "profile": "safety-water-leak-illuminance-battery-zg223z",
+      "manufacturerUtf8Hex": "5f545a443230305f6774316767653378",
+      "modelUtf8Hex": "545330363031",
+      "auditEvidence": "analysis/recent_2026_2025_wave8_exact_aliases_20261226.md#2026-2025-z2m-exact-alias-wave-8"
+    },
+    {
+      "manufacturer": "_TZE2841000000_sonkaxrd",
+      "model": "TS0601",
+      "owner": "ef00-safety-2-wonjj6768",
+      "catalogId": "nous.e12",
+      "catalogModule": "contracts.families.ef00.safety_nous_e12",
+      "profile": "safety-co-nous-e12",
+      "auditEvidence": "analysis/recent_2026_2025_wave9_exact_aliases_20261226.md#nous-e12",
+      "manufacturerUtf8Hex": "5f545a45323834313030303030305f736f6e6b61787264",
+      "modelUtf8Hex": "545330363031"
+    },
+    {
+      "manufacturer": "_TZE2841000000_8se38w3c",
+      "model": "TS0601",
+      "owner": "ef00-sensors-wonjj6768",
+      "catalogId": "ef00.sensors",
+      "catalogModule": "contracts.families.ef00.sensors",
+      "profile": "sensors-temp-humidity-probe-battery-state-tzzt01",
+      "auditEvidence": "analysis/recent_2026_2025_wave9_exact_aliases_20261226.md#tuya-tz-zt01_ga4",
+      "manufacturerUtf8Hex": "5f545a45323834313030303030305f3873653338773363",
+      "modelUtf8Hex": "545330363031"
+    },
+    {
+      "manufacturer": "_TZD200_7sa1ogeny",
+      "model": "TS0601",
+      "owner": "ef00-sensors-wonjj6768",
+      "catalogId": "ef00.sensors",
+      "catalogModule": "contracts.families.ef00.sensors",
+      "profile": "sensors-soil-temp-humidity-moisture-illuminance-ec-battery-fertility-cal",
+      "auditEvidence": "analysis/hs300tf_implementation_path_20261226.md#계약-대조",
+      "manufacturerUtf8Hex": "5f545a443230305f377361316f67656e79",
+      "modelUtf8Hex": "545330363031"
+    },
+    {
+      "manufacturer": "_TZE200_7sa1ogeny",
+      "model": "TS0601",
+      "owner": "ef00-sensors-wonjj6768",
+      "catalogId": "ef00.sensors",
+      "catalogModule": "contracts.families.ef00.sensors",
+      "profile": "sensors-soil-temp-humidity-moisture-illuminance-ec-battery-fertility-cal",
+      "auditEvidence": "analysis/hs300tf_implementation_path_20261226.md#계약-대조",
+      "manufacturerUtf8Hex": "5f545a453230305f377361316f67656e79",
+      "modelUtf8Hex": "545330363031"
+    },
+    {
+      "manufacturer": "_TZD200_sa1ogeny",
+      "model": "TS0601",
+      "owner": "ef00-sensors-wonjj6768",
+      "catalogId": "ef00.sensors",
+      "catalogModule": "contracts.families.ef00.sensors",
+      "profile": "sensors-soil-temp-humidity-moisture-illuminance-ec-battery-fertility-cal",
+      "auditEvidence": "analysis/hs300tf_implementation_path_20261226.md#계약-대조",
+      "manufacturerUtf8Hex": "5f545a443230305f7361316f67656e79",
+      "modelUtf8Hex": "545330363031"
+    },
+    {
+      "manufacturer": "_TZE200_sa1ogeny",
+      "model": "TS0601",
+      "owner": "ef00-sensors-wonjj6768",
+      "catalogId": "ef00.sensors",
+      "catalogModule": "contracts.families.ef00.sensors",
+      "profile": "sensors-soil-temp-humidity-moisture-illuminance-ec-battery-fertility-cal",
+      "auditEvidence": "analysis/hs300tf_implementation_path_20261226.md#계약-대조",
+      "manufacturerUtf8Hex": "5f545a453230305f7361316f67656e79",
+      "modelUtf8Hex": "545330363031"
+    },
+    {
+      "manufacturer": "_TZE608_pnthwqsg",
+      "model": "TS0603",
+      "owner": "ef00-garage-door-wonjj6768",
+      "catalogId": "ef00.garage_doors",
+      "catalogModule": "contracts.families.ef00.garage_doors",
+      "profile": "doors-garage-contact",
+      "auditEvidence": "analysis/recent_2026_2025_ts011f_ts0603_nul_20261226.md#_tze608_pnthwqsg-ts0603-차고문-개폐기",
+      "manufacturerUtf8Hex": "5f545a453630385f706e746877717367",
+      "modelUtf8Hex": "545330363033"
+    },
+    {
+      "manufacturer": "_TZD200_rdbronta",
+      "model": "TS0202",
+      "owner": "ef00-presence-general-2-wonjj6768",
+      "catalogId": "ef00.presence.hs206z",
+      "catalogModule": "contracts.families.ef00.presence.hs206z",
+      "profile": "safety-presence-hs206z",
+      "auditEvidence": "analysis/recent_2026_hs206z_bounded_candidate_20261226.md#exact-identity",
+      "manufacturerUtf8Hex": "5f545a443230305f726462726f6e7461",
+      "modelUtf8Hex": "545330323032"
+    },
+    {
+      "manufacturer": "_TZE2841000000_kyyu8rbj",
+      "model": "TS0601",
+      "owner": "ef00-sensors-wonjj6768",
+      "catalogId": "ef00.sensors",
+      "catalogModule": "contracts.families.ef00.sensors",
+      "profile": "sensors-liquid-level-me201wz",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-zhc-exact-alias-wave-6",
+      "manufacturerUtf8Hex": "5f545a45323834313030303030305f6b7979753872626a",
+      "modelUtf8Hex": "545330363031"
+    },
+    {
+      "manufacturer": "_TZE2841000000_7uqwvoua",
+      "model": "TS0601",
+      "owner": "ef00-sensors-wonjj6768",
+      "catalogId": "ef00.sensors",
+      "catalogModule": "contracts.families.ef00.sensors",
+      "profile": "sensors-liquid-level-me201wz",
+      "auditEvidence": "analysis/recent_2026_2025_wave6_exact_aliases_20261226.md#2026-2025-zhc-exact-alias-wave-6",
+      "manufacturerUtf8Hex": "5f545a45323834313030303030305f37757177766f7561",
+      "modelUtf8Hex": "545330363031"
+    },
+    {
+      "manufacturer": "_TZ3210_ekjc2rzh",
+      "model": "TS0225",
+      "owner": "zcl-sensors-3-wonjj6768",
+      "catalogId": "zcl.sensors.ekaza_ts0225_girier",
+      "catalogModule": "contracts.families.zcl.sensors.ekaza_ts0225_girier",
+      "profile": "safety-presence-ekaza-ts0225-girier",
+      "auditEvidence": "analysis/recent_2026_2025_ekaza_ts0225_girier_integrated_20261226.md#ekaza-ts0225--girier-integration",
+      "manufacturerUtf8Hex": "5f545a333231305f656b6a6332727a68",
+      "modelUtf8Hex": "545330323235"
+    },
+    {
+      "manufacturer": "_TZD200_bgjlfsuy",
+      "model": "TS0601",
+      "owner": "ef00-presence-general-2-wonjj6768",
+      "catalogId": "ef00.presence.hs209z",
+      "catalogModule": "contracts.families.ef00.presence.hs209z",
+      "profile": "safety-presence-hs209z",
+      "auditEvidence": "analysis/recent_2026_hs209z_integrated_20261226.md#hs209z-dedicated-integration",
+      "manufacturerUtf8Hex": "5f545a443230305f62676a6c66737579",
+      "modelUtf8Hex": "545330363031"
+    },
+    {
+      "manufacturer": "_TZE200_bgjlfsuy",
+      "model": "TS0601",
+      "owner": "ef00-presence-general-2-wonjj6768",
+      "catalogId": "ef00.presence.hs209z",
+      "catalogModule": "contracts.families.ef00.presence.hs209z",
+      "profile": "safety-presence-hs209z",
+      "auditEvidence": "analysis/recent_2026_hs209z_integrated_20261226.md#hs209z-dedicated-integration",
+      "manufacturerUtf8Hex": "5f545a453230305f62676a6c66737579",
+      "modelUtf8Hex": "545330363031"
+    },
+    {
+      "manufacturer": "_TZD200_bgjlfsuy",
+      "model": "TS0202",
+      "owner": "ef00-presence-general-2-wonjj6768",
+      "catalogId": "ef00.presence.hs209z",
+      "catalogModule": "contracts.families.ef00.presence.hs209z",
+      "profile": "safety-presence-hs209z",
+      "auditEvidence": "analysis/recent_2026_hs209z_integrated_20261226.md#hs209z-dedicated-integration",
+      "manufacturerUtf8Hex": "5f545a443230305f62676a6c66737579",
+      "modelUtf8Hex": "545330323032"
+    },
+    {
+      "manufacturer": "_TZE200_bgjlfsuy",
+      "model": "TS0202",
+      "owner": "ef00-presence-general-2-wonjj6768",
+      "catalogId": "ef00.presence.hs209z",
+      "catalogModule": "contracts.families.ef00.presence.hs209z",
+      "profile": "safety-presence-hs209z",
+      "auditEvidence": "analysis/recent_2026_hs209z_integrated_20261226.md#hs209z-dedicated-integration",
+      "manufacturerUtf8Hex": "5f545a453230305f62676a6c66737579",
+      "modelUtf8Hex": "545330323032"
+    },
+    {
+      "manufacturer": "_TZD200_8sql5jcj",
+      "model": "TS0601",
+      "owner": "ef00-presence-general-2-wonjj6768",
+      "catalogId": "ef00.presence.hs207z",
+      "catalogModule": "contracts.families.ef00.presence.hs207z",
+      "profile": "safety-presence-hs207z",
+      "auditEvidence": "analysis/recent_2026_hs207z_integrated_20261226.md#exact-identities",
+      "manufacturerUtf8Hex": "5f545a443230305f3873716c356a636a",
+      "modelUtf8Hex": "545330363031"
+    },
+    {
+      "manufacturer": "_TZE200_8sql5jcj",
+      "model": "TS0601",
+      "owner": "ef00-presence-general-2-wonjj6768",
+      "catalogId": "ef00.presence.hs207z",
+      "catalogModule": "contracts.families.ef00.presence.hs207z",
+      "profile": "safety-presence-hs207z",
+      "auditEvidence": "analysis/recent_2026_hs207z_integrated_20261226.md#exact-identities",
+      "manufacturerUtf8Hex": "5f545a453230305f3873716c356a636a",
+      "modelUtf8Hex": "545330363031"
+    },
+    {
+      "manufacturer": "_TZE204_8sql5jcj",
+      "model": "TS0601",
+      "owner": "ef00-presence-general-2-wonjj6768",
+      "catalogId": "ef00.presence.hs207z",
+      "catalogModule": "contracts.families.ef00.presence.hs207z",
+      "profile": "safety-presence-hs207z",
+      "auditEvidence": "analysis/recent_2026_hs207z_integrated_20261226.md#exact-identities",
+      "manufacturerUtf8Hex": "5f545a453230345f3873716c356a636a",
+      "modelUtf8Hex": "545330363031"
+    },
+    {
+      "manufacturer": "_TZD200_8sql5jcj",
+      "model": "TS0202",
+      "owner": "ef00-presence-general-2-wonjj6768",
+      "catalogId": "ef00.presence.hs207z",
+      "catalogModule": "contracts.families.ef00.presence.hs207z",
+      "profile": "safety-presence-hs207z",
+      "auditEvidence": "analysis/recent_2026_hs207z_integrated_20261226.md#exact-identities",
+      "manufacturerUtf8Hex": "5f545a443230305f3873716c356a636a",
+      "modelUtf8Hex": "545330323032"
+    },
+    {
+      "manufacturer": "_TZE200_8sql5jcj",
+      "model": "TS0202",
+      "owner": "ef00-presence-general-2-wonjj6768",
+      "catalogId": "ef00.presence.hs207z",
+      "catalogModule": "contracts.families.ef00.presence.hs207z",
+      "profile": "safety-presence-hs207z",
+      "auditEvidence": "analysis/recent_2026_hs207z_integrated_20261226.md#exact-identities",
+      "manufacturerUtf8Hex": "5f545a453230305f3873716c356a636a",
+      "modelUtf8Hex": "545330323032"
+    },
+    {
+      "manufacturer": "_TZE204_8sql5jcj",
+      "model": "TS0202",
+      "owner": "ef00-presence-general-2-wonjj6768",
+      "catalogId": "ef00.presence.hs207z",
+      "catalogModule": "contracts.families.ef00.presence.hs207z",
+      "profile": "safety-presence-hs207z",
+      "auditEvidence": "analysis/recent_2026_hs207z_integrated_20261226.md#exact-identities",
+      "manufacturerUtf8Hex": "5f545a453230345f3873716c356a636a",
+      "modelUtf8Hex": "545330323032"
+    },
+    {
+      "manufacturer": "_TZ3000_hk5bqzvk",
+      "model": "TS0001",
+      "owner": "zcl-switch-wonjj6768",
+      "catalogId": "zcl.switches",
+      "catalogModule": "contracts.families.zcl.switches",
+      "profile": "rpt-tete",
+      "auditEvidence": "analysis/recent_2026_ts0001_hk5bqzvk_20261226.md#contract",
+      "manufacturerUtf8Hex": "5f545a333030305f686b3562717a766b",
+      "modelUtf8Hex": "545330303031"
+    },
+    {
+      "manufacturer": "_TZ3210_jqg2a5yn",
+      "model": "TS0002",
+      "owner": "zcl-switch-2-wonjj6768",
+      "catalogId": "zcl.switches.z2m_absorption",
+      "catalogModule": "contracts.families.zcl.switches.z2m_absorption",
+      "profile": "switches-switch-2-ts0002-basic",
+      "auditEvidence": "analysis/recent_2026_ts0002_basic_jqg2a5yn_20261226.md#contract-boundary",
+      "manufacturerUtf8Hex": "5f545a333231305f6a7167326135796e",
+      "modelUtf8Hex": "545330303032"
+    },
+    {
+      "manufacturer": "_TZ3000_sjb7pafq",
+      "model": "TS0002",
+      "owner": "zcl-switch-2-wonjj6768",
+      "catalogId": "zcl.switches.z2m_absorption",
+      "catalogModule": "contracts.families.zcl.switches.z2m_absorption",
+      "profile": "switches-switch-2-ts0002-limited",
+      "auditEvidence": "analysis/recent_2026_ts0002_limited_20261226.md#published-owner-restoration",
+      "manufacturerUtf8Hex": "5f545a333030305f736a623770616671",
+      "modelUtf8Hex": "545330303032"
+    },
+    {
+      "manufacturer": "_TZ3000_npg02xft",
+      "model": "TS011F",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs",
+      "catalogModule": "contracts.families.zcl.plugs",
+      "profile": "plugs-switch-power-energy-voltage-current-ts011f-plug1",
+      "auditEvidence": "analysis/recent_2026_emos_ip3010s_exact_alias_20261226.md#emos-ip-3010s-exact-alias",
+      "manufacturerUtf8Hex": "5f545a333030305f6e70673032786674",
+      "modelUtf8Hex": "545330313146"
+    },
+    {
+      "manufacturer": "Philips",
+      "model": "929004320201",
+      "owner": "zcl-lights-wonjj6768",
+      "catalogId": "zcl.lights",
+      "catalogModule": "contracts.families.zcl.lights",
+      "profile": "lights-color-temperature-color",
+      "auditEvidence": "analysis/recent_2026_philips_tento_929004320201_exact_alias_20261226.md#philips-hue-tento-929004320201-exact-alias",
+      "manufacturerUtf8Hex": "5068696c697073",
+      "modelUtf8Hex": "393239303034333230323031"
+    },
+    {
+      "manufacturer": "Philips",
+      "model": "9290038535A",
+      "owner": "zcl-lights-wonjj6768",
+      "catalogId": "zcl.lights",
+      "catalogModule": "contracts.families.zcl.lights",
+      "profile": "lights-color-temperature-color",
+      "auditEvidence": "analysis/recent_2026_philips_9290038535A_exact_alias_20261226.md#philips-hue-white-and-color-9290038535a-exact-alias",
+      "manufacturerUtf8Hex": "5068696c697073",
+      "modelUtf8Hex": "3932393030333835333541"
+    },
+    {
+      "manufacturer": "Philips",
+      "model": "929003855201",
+      "owner": "zcl-lights-wonjj6768",
+      "catalogId": "zcl.lights",
+      "catalogModule": "contracts.families.zcl.lights",
+      "profile": "lights-color-temperature",
+      "auditEvidence": "analysis/recent_2026_philips_additional_cct_aliases_20261226.md#additional-philips-2026-exact-aliases",
+      "manufacturerUtf8Hex": "5068696c697073",
+      "modelUtf8Hex": "393239303033383535323031"
+    },
+    {
+      "manufacturer": "Philips",
+      "model": "929004291001",
+      "owner": "zcl-lights-wonjj6768",
+      "catalogId": "zcl.lights",
+      "catalogModule": "contracts.families.zcl.lights",
+      "profile": "lights-color-temperature-color",
+      "auditEvidence": "analysis/recent_2026_philips_additional_cct_aliases_20261226.md#additional-philips-2026-exact-aliases",
+      "manufacturerUtf8Hex": "5068696c697073",
+      "modelUtf8Hex": "393239303034323931303031"
+    },
+    {
+      "manufacturer": "_TZ3210_pz9zmxjj",
+      "model": "TS0503B",
+      "owner": "zcl-lights-wonjj6768",
+      "catalogId": "zcl.lights",
+      "catalogModule": "contracts.families.zcl.lights",
+      "profile": "lights-color-temperature",
+      "auditEvidence": "analysis/recent_2026_e_gbm004_exact_alias_20261226.md#e-gbm-004-exact-alias",
+      "manufacturerUtf8Hex": "5f545a333231305f707a397a6d786a6a",
+      "modelUtf8Hex": "54533035303342"
+    },
+    {
+      "manufacturer": "_TZ3210_rnj5wxxg",
+      "model": "TS0502B",
+      "owner": "zcl-lights-wonjj6768",
+      "catalogId": "zcl.lights",
+      "catalogModule": "contracts.families.zcl.lights",
+      "profile": "lights-color-temperature",
+      "auditEvidence": "analysis/recent_2026_e_gbm004_exact_alias_20261226.md#e-gbm-004-exact-alias",
+      "manufacturerUtf8Hex": "5f545a333231305f726e6a3577787867",
+      "modelUtf8Hex": "54533035303242"
+    },
+    {
+      "manufacturer": "_TZ3210_3632cjza",
+      "model": "TS0502B",
+      "owner": "zcl-lights-wonjj6768",
+      "catalogId": "zcl.lights",
+      "catalogModule": "contracts.families.zcl.lights",
+      "profile": "lights-color-temperature",
+      "auditEvidence": "analysis/recent_2026_e_gbm004_exact_alias_20261226.md#e-gbm-004-exact-alias",
+      "manufacturerUtf8Hex": "5f545a333231305f33363332636a7a61",
+      "modelUtf8Hex": "54533035303242"
+    },
+    {
+      "manufacturer": "Philips",
+      "model": "9290042959",
+      "owner": "zcl-lights-wonjj6768",
+      "catalogId": "zcl.lights",
+      "catalogModule": "contracts.families.zcl.lights",
+      "profile": "lights-dimmer",
+      "auditEvidence": "analysis/recent_2026_philips_lwe009_candidate_20261226.md#고정-원문과-exact-identity",
+      "manufacturerUtf8Hex": "5068696c697073",
+      "modelUtf8Hex": "39323930303432393539"
+    },
+    {
+      "manufacturer": "Philips",
+      "model": "929003853601",
+      "owner": "zcl-lights-wonjj6768",
+      "catalogId": "zcl.lights",
+      "catalogModule": "contracts.families.zcl.lights",
+      "profile": "lights-color-temperature-color",
+      "auditEvidence": "analysis/recent_2026_philips_additional_cct_aliases_20261226.md#additional-philips-2026-exact-aliases",
+      "manufacturerUtf8Hex": "5068696c697073",
+      "modelUtf8Hex": "393239303033383533363031"
+    },
+    {
+      "manufacturer": "Philips",
+      "model": "9290038538A",
+      "owner": "zcl-lights-wonjj6768",
+      "catalogId": "zcl.lights",
+      "catalogModule": "contracts.families.zcl.lights",
+      "profile": "lights-color-temperature-color",
+      "auditEvidence": "analysis/recent_2026_philips_additional_cct_aliases_20261226.md#additional-philips-2026-exact-aliases",
+      "manufacturerUtf8Hex": "5068696c697073",
+      "modelUtf8Hex": "3932393030333835333841"
+    },
+    {
+      "manufacturer": "Philips",
+      "model": "929003823501",
+      "owner": "zcl-lights-wonjj6768",
+      "catalogId": "zcl.lights",
+      "catalogModule": "contracts.families.zcl.lights",
+      "profile": "lights-color-temperature-color",
+      "auditEvidence": "analysis/recent_2026_philips_additional_cct_aliases_20261226.md#additional-philips-2026-exact-aliases",
+      "manufacturerUtf8Hex": "5068696c697073",
+      "modelUtf8Hex": "393239303033383233353031"
+    },
+    {
+      "manufacturer": "_TZ3000_djhsq2ff",
+      "model": "TS0001",
+      "owner": "zcl-switch-wonjj6768",
+      "catalogId": "zcl.switches",
+      "catalogModule": "contracts.families.zcl.switches",
+      "profile": "switches-switch-1-poweron",
+      "auditEvidence": "analysis/recent_2026_tuya_switch_plug_exacts_20261227.md#ts0001",
+      "manufacturerUtf8Hex": "5f545a333030305f646a687371326666",
+      "modelUtf8Hex": "545330303031"
+    },
+    {
+      "manufacturer": "_TZ3000_bd5rxyna",
+      "model": "TS011F",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs",
+      "catalogModule": "contracts.families.zcl.plugs",
+      "profile": "plugs-switch-tuya-options",
+      "auditEvidence": "analysis/recent_2026_tuya_switch_plug_exacts_20261227.md#ts011f",
+      "manufacturerUtf8Hex": "5f545a333030305f6264357278796e61",
+      "modelUtf8Hex": "545330313146"
+    },
+    {
+      "manufacturer": "Feibit,co.ltd   ",
+      "model": "FB56-COS02HM1.4",
+      "owner": "zcl-sensors-3-wonjj6768",
+      "catalogId": "zcl.sensors.simple_sensors",
+      "catalogModule": "contracts.families.zcl.sensors.simple_sensors",
+      "profile": "safety-feibit-sca01zb-core",
+      "auditEvidence": "analysis/recent_2026_feibit_sca01zb_exact_20261227.md#exact-fingerprints",
+      "manufacturerUtf8Hex": "4665696269742c636f2e6c7464202020",
+      "modelUtf8Hex": "464235362d434f533032484d312e34"
+    },
+    {
+      "manufacturer": "zbeacon",
+      "model": "DS01",
+      "manufacturerUtf8Hex": "7a626561636f6e",
+      "modelUtf8Hex": "44533031",
+      "owner": "zcl-sensors-2-wonjj6768",
+      "catalogId": "zcl.sensors.sonoff",
+      "catalogModule": "contracts.families.zcl.sensors.sonoff",
+      "profile": "sonoff-snzb04-classic-contact",
+      "auditEvidence": "analysis/recent_2026_zbeacon_ds01_20261227.md#exact-fingerprints"
+    },
+    {
+      "manufacturer": "Zbeacon",
+      "model": "DS01",
+      "manufacturerUtf8Hex": "5a626561636f6e",
+      "modelUtf8Hex": "44533031",
+      "owner": "zcl-sensors-2-wonjj6768",
+      "catalogId": "zcl.sensors.sonoff",
+      "catalogModule": "contracts.families.zcl.sensors.sonoff",
+      "profile": "sonoff-snzb04-classic-contact",
+      "auditEvidence": "analysis/recent_2026_zbeacon_ds01_20261227.md#exact-fingerprints"
+    },
+    {
+      "manufacturer": "LED's LIGHT",
+      "manufacturerUtf8Hex": "4c45442773204c49474854",
+      "model": "0190015",
+      "modelUtf8Hex": "30313930303135",
+      "owner": "zcl-lights-wonjj6768",
+      "catalogId": "zcl.lights",
+      "catalogModule": "contracts.families.zcl.lights",
+      "profile": "lights-shada-0190015",
+      "auditEvidence": "source/tools/test_shada_0190015_api16.lua#source-sdk"
     }
   ],
   "approvedNewFamilyExacts": [
@@ -3283,6 +4323,522 @@
       "baseProfile": "switches-ts0003-bseed",
       "auditEvidence": "analysis/recent_2026_2025_wave4_coding_20261212.md",
       "profile": "rpt-tiv"
+    },
+    {
+      "manufacturer": "HZC",
+      "model": "D726-ZG",
+      "manufacturerUtf8Hex": "485a43",
+      "modelUtf8Hex": "443732362d5a47",
+      "owner": "zcl-lights-4-wonjj6768",
+      "catalogId": "zcl.lights.hzc_d726_zg",
+      "catalogModule": "contracts.families.zcl.lights.hzc_d726_zg",
+      "baseProfile": "lights-hzc-d726-zg",
+      "auditEvidence": "analysis/recent_2026_2025_hzc_d726_zg_20261226.md",
+      "profile": "rpt-dro"
+    },
+    {
+      "manufacturer": "_TZE284_n4ekmbve",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a453238345f6e34656b6d627665",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-covers-2-wonjj6768",
+      "catalogId": "ef00.covers.wave10",
+      "catalogModule": "contracts.families.ef00.covers.wave10",
+      "baseProfile": "covers-lm35e",
+      "auditEvidence": "analysis/lm35e_candidate_audit_20261226.md",
+      "profile": "covers-lm35e"
+    },
+    {
+      "manufacturer": "Freelux",
+      "model": "Smart Dimmer",
+      "manufacturerUtf8Hex": "467265656c7578",
+      "modelUtf8Hex": "536d6172742044696d6d6572",
+      "owner": "zcl-lights-4-wonjj6768",
+      "catalogId": "zcl.lights.freelux_frx104",
+      "catalogModule": "contracts.families.zcl.lights.freelux_frx104",
+      "baseProfile": "lights-freelux-frx104",
+      "auditEvidence": "analysis/z2m_wave10_freelux_frx104_20261226.md",
+      "profile": "lights-freelux-frx104"
+    },
+    {
+      "manufacturer": "Freelux",
+      "model": "Smart Dimmer\u0000\u0000",
+      "manufacturerUtf8Hex": "467265656c7578",
+      "modelUtf8Hex": "536d6172742044696d6d65720000",
+      "owner": "zcl-lights-4-wonjj6768",
+      "catalogId": "zcl.lights.freelux_frx104",
+      "catalogModule": "contracts.families.zcl.lights.freelux_frx104",
+      "baseProfile": "lights-freelux-frx104",
+      "auditEvidence": "analysis/z2m_wave10_freelux_frx104_20261226.md",
+      "profile": "lights-freelux-frx104"
+    },
+    {
+      "manufacturer": "NAMRON AS",
+      "model": "4512737",
+      "manufacturerUtf8Hex": "4e414d524f4e204153",
+      "modelUtf8Hex": "34353132373337",
+      "owner": "zcl-thermostat-wonjj6768",
+      "catalogId": "zcl.thermostats.namron_touch",
+      "catalogModule": "contracts.families.zcl.thermostats.namron_touch",
+      "baseProfile": "thermostats-namron-touch-core",
+      "auditEvidence": "analysis/recent_2026_2025_zcl_exact_integrations_20261226.md",
+      "profile": "rpt-zld"
+    },
+    {
+      "manufacturer": "NAMRON AS",
+      "model": "4512738",
+      "manufacturerUtf8Hex": "4e414d524f4e204153",
+      "modelUtf8Hex": "34353132373338",
+      "owner": "zcl-thermostat-wonjj6768",
+      "catalogId": "zcl.thermostats.namron_touch",
+      "catalogModule": "contracts.families.zcl.thermostats.namron_touch",
+      "baseProfile": "thermostats-namron-touch-core",
+      "auditEvidence": "analysis/recent_2026_2025_zcl_exact_integrations_20261226.md",
+      "profile": "rpt-zld"
+    },
+    {
+      "manufacturer": "_TZ3210_tlwlmwm6",
+      "model": "TS0502B",
+      "manufacturerUtf8Hex": "5f545a333231305f746c776c6d776d36",
+      "modelUtf8Hex": "54533035303242",
+      "owner": "zcl-lights-wonjj6768",
+      "catalogId": "zcl.lights",
+      "catalogModule": "contracts.families.zcl.lights",
+      "baseProfile": "lights-luumr-g9",
+      "auditEvidence": "analysis/recent_2026_2025_central_fingerprint_integration_20261226.md",
+      "profile": "rpt-tcn"
+    },
+    {
+      "manufacturer": "_TZE284_lqhqj73n",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a453238345f6c7168716a37336e",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-covers-wonjj6768",
+      "catalogId": "ef00.covers.lqhqj73n",
+      "catalogModule": "contracts.families.ef00.covers.lqhqj73n",
+      "baseProfile": "covers-tuya-lqhqj73n",
+      "auditEvidence": "analysis/recent_2026_2025_lqhqj73n_central_owner_20261226.md",
+      "profile": "covers-tuya-lqhqj73n"
+    },
+    {
+      "manufacturer": "_TZ3000_qdnrzbd3",
+      "model": "TS0202",
+      "manufacturerUtf8Hex": "5f545a333030305f71646e727a626433",
+      "modelUtf8Hex": "545330323032",
+      "owner": "zcl-sensors-7-wonjj6768",
+      "catalogId": "zcl.sensors.lightpro_227a",
+      "catalogModule": "contracts.families.zcl.sensors.lightpro_227a",
+      "baseProfile": "safety-motion-tamper-battery-low-battery-voltage-ih012-pending",
+      "auditEvidence": "source/tools/test_lightpro_227a_contract.lua",
+      "profile": "rpt-thv"
+    },
+    {
+      "manufacturer": "Sunricher",
+      "model": "ZG2858A",
+      "manufacturerUtf8Hex": "53756e726963686572",
+      "modelUtf8Hex": "5a473238353841",
+      "owner": "zcl-controls-wonjj6768",
+      "catalogId": "zcl.controls",
+      "catalogModule": "contracts.families.zcl.controls",
+      "baseProfile": "controllers-dimming-battery-voltage-remote-action",
+      "auditEvidence": "analysis/recent_2026_2025_zcl_exact_integrations_20261226.md",
+      "profile": "rpt-zmr"
+    },
+    {
+      "manufacturer": "AwoX",
+      "model": "EGLO-ZMB-TW",
+      "manufacturerUtf8Hex": "41776f58",
+      "modelUtf8Hex": "45474c4f2d5a4d422d5457",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.awox_eglo_zmb_tw",
+      "catalogModule": "contracts.families.zcl.lights.awox_eglo_zmb_tw",
+      "baseProfile": "lights-awox-eglo-zmb-tw",
+      "auditEvidence": "analysis/recent_2026_awox_eglo_zmb_tw_contract_audit_20261226.md",
+      "profile": "lights-awox-eglo-zmb-tw"
+    },
+    {
+      "manufacturer": "_TZ3000_uz6ibhib",
+      "model": "TS0004",
+      "manufacturerUtf8Hex": "5f545a333030305f757a366962686962",
+      "modelUtf8Hex": "545330303034",
+      "owner": "zcl-switch-3-wonjj6768",
+      "catalogId": "zcl.switches.ts0004_module3",
+      "catalogModule": "contracts.families.zcl.switches.ts0004_module3",
+      "baseProfile": "switches-ts0004-module3",
+      "auditEvidence": "analysis/recent_2026_2025_ts0004_module3_pending_20261226.md",
+      "profile": "switches-ts0004-module3"
+    },
+    {
+      "manufacturer": "_TZ3210_hs01bacp",
+      "model": "TS030F",
+      "manufacturerUtf8Hex": "5f545a333231305f6873303162616370",
+      "modelUtf8Hex": "545330333046",
+      "owner": "ef00-covers-2-wonjj6768",
+      "catalogId": "ef00.covers.moes_zc301",
+      "catalogModule": "contracts.families.ef00.covers.moes_zc301",
+      "baseProfile": "covers-moes-zc301",
+      "auditEvidence": "analysis/moes_zc301_cover_20261227.md",
+      "profile": "covers-moes-zc301"
+    },
+    {
+      "manufacturer": "HYSYIOT",
+      "model": "HS308Z",
+      "manufacturerUtf8Hex": "48595359494f54",
+      "modelUtf8Hex": "48533330385a",
+      "owner": "ef00-valves-2-wonjj6768",
+      "catalogId": "ef00.valves.hs308z",
+      "catalogModule": "contracts.families.ef00.valves.hs308z",
+      "baseProfile": "valves-hs308z",
+      "auditEvidence": "analysis/hs308z_leaf_contract_20261227.md",
+      "profile": "valves-hs308z"
+    },
+    {
+      "manufacturer": "_TZD200_y0rvjm11",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a443230305f793072766a6d3131",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-valves-2-wonjj6768",
+      "catalogId": "ef00.valves.hs308z",
+      "catalogModule": "contracts.families.ef00.valves.hs308z",
+      "baseProfile": "valves-hs308z",
+      "auditEvidence": "analysis/hs308z_leaf_contract_20261227.md",
+      "profile": "valves-hs308z"
+    },
+    {
+      "manufacturer": "_TZE204_wo2axd51",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a453230345f776f326178643531",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-thermostat-trv-2-wonjj6768",
+      "catalogId": "ef00.thermostats.sv60_tvr",
+      "catalogModule": "contracts.families.ef00.thermostats.sv60_tvr",
+      "baseProfile": "thermostats-sv60-tvr",
+      "auditEvidence": "analysis/sv60_tvr_diagnostic_rows_20261227.md",
+      "profile": "thermostats-sv60-tvr"
+    },
+    {
+      "manufacturer": "_TZE204_0corc0ph",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a453230345f30636f7263307068",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-safety-2-wonjj6768",
+      "catalogId": "ef00.safety.xenon_x7633",
+      "catalogModule": "contracts.families.ef00.safety.xenon_x7633",
+      "baseProfile": "safety-xenon-x7633",
+      "auditEvidence": "source/tools/test_xenon_x7633_contract.lua",
+      "profile": "safety-xenon-x7633"
+    },
+    {
+      "manufacturer": "_TZ3000_9dm33lp8",
+      "model": "TS011F",
+      "manufacturerUtf8Hex": "5f545a333030305f39646d33336c7038",
+      "modelUtf8Hex": "545330313146",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs.lupus_ls12136",
+      "catalogModule": "contracts.families.zcl.plugs.lupus_ls12136",
+      "baseProfile": "plugs-lupus-ls12136",
+      "auditEvidence": "analysis/lupus_ls12136_exact_leaf_20261227.md",
+      "profile": "plugs-lupus-ls12136"
+    },
+    {
+      "manufacturer": "Bubendorff",
+      "model": "Roller Shutter with RU motor",
+      "manufacturerUtf8Hex": "427562656e646f726666",
+      "modelUtf8Hex": "526f6c6c657220536875747465722077697468205255206d6f746f72",
+      "owner": "zcl-covers-2-wonjj6768",
+      "catalogId": "zcl.covers.bubendorff_mono_id4",
+      "catalogModule": "contracts.families.zcl.covers.bubendorff_mono_id4",
+      "baseProfile": "covers-bubendorff-mono-id4",
+      "auditEvidence": "source/tools/test_bubendorff_mono_id4.lua",
+      "profile": "rpt-rvx"
+    },
+    {
+      "manufacturer": "Aurora",
+      "model": "Smart16ARelay51AU",
+      "manufacturerUtf8Hex": "4175726f7261",
+      "modelUtf8Hex": "536d61727431364152656c617935314155",
+      "owner": "zcl-switch-2-wonjj6768",
+      "catalogId": "zcl.switches.aurora_au_a1zbr16a",
+      "catalogModule": "contracts.families.zcl.switches.aurora_au_a1zbr16a",
+      "baseProfile": "switches-aurora-au-a1zbr16a",
+      "auditEvidence": "source/tools/test_aurora_au_a1zbr16a.lua",
+      "profile": "rpt-sez"
+    },
+    {
+      "manufacturer": "_TZE204_tayx2ud6",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a453230345f7461797832756436",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-switch-2-wonjj6768",
+      "catalogId": "ef00.switches.nova_nd_4gang",
+      "catalogModule": "contracts.families.ef00.switches.nova_nd_4gang",
+      "baseProfile": "switches-nova-nd-4gang",
+      "auditEvidence": "source/tools/test_nova_nd_4gang_contract.lua",
+      "profile": "switches-nova-nd-4gang"
+    },
+    {
+      "manufacturer": "Zbeacon",
+      "model": "TS0721",
+      "manufacturerUtf8Hex": "5a626561636f6e",
+      "modelUtf8Hex": "545330373231",
+      "owner": "zcl-switch-2-wonjj6768",
+      "catalogId": "zcl.switches.zbeacon_ts0721",
+      "catalogModule": "contracts.families.zcl.switches.zbeacon_ts0721",
+      "baseProfile": "switches-zbeacon-ts0721",
+      "auditEvidence": "source/tools/test_zbeacon_ts0721.lua",
+      "profile": "rpt-tvy"
+    },
+    {
+      "manufacturer": "Sercomm Corp.",
+      "model": "SZ-ESW02N-CZ3",
+      "manufacturerUtf8Hex": "536572636f6d6d20436f72702e",
+      "modelUtf8Hex": "535a2d45535730324e2d435a33",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs.sercomm_telstra",
+      "catalogModule": "contracts.families.zcl.plugs.sercomm_telstra",
+      "baseProfile": "plugs-sercomm-telstra",
+      "auditEvidence": "source/tools/test_sercomm_telstra.lua",
+      "profile": "plugs-sercomm-telstra"
+    },
+    {
+      "manufacturer": "Vimar",
+      "model": "RemoteControl_v1.0",
+      "manufacturerUtf8Hex": "56696d6172",
+      "modelUtf8Hex": "52656d6f7465436f6e74726f6c5f76312e30",
+      "owner": "zcl-controls-2-wonjj6768",
+      "catalogId": "zcl.controls.vimar_remote",
+      "catalogModule": "contracts.families.zcl.controls.vimar_remote",
+      "baseProfile": "controls-vimar-remote",
+      "auditEvidence": "source/tools/test_vimar_remote_sdk_rx.lua",
+      "profile": "controls-vimar-remote"
+    },
+    {
+      "manufacturer": "Adeo",
+      "model": "ZBEK-30",
+      "manufacturerUtf8Hex": "4164656f",
+      "modelUtf8Hex": "5a42454b2d3330",
+      "owner": "zcl-lights-4-wonjj6768",
+      "catalogId": "zcl.lights.adeo_zbek_30",
+      "catalogModule": "contracts.families.zcl.lights.adeo_zbek_30",
+      "baseProfile": "lights-adeo-zbek-30",
+      "auditEvidence": "analysis/recent_2025_adeo_zbek_30_20261227.md",
+      "profile": "lights-adeo-zbek-30"
+    },
+    {
+      "manufacturer": "innr",
+      "model": "OSP 240",
+      "manufacturerUtf8Hex": "696e6e72",
+      "modelUtf8Hex": "4f535020323430",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs.innr_osp240",
+      "catalogModule": "contracts.families.zcl.plugs.innr_osp240",
+      "baseProfile": "plugs-innr-osp240",
+      "auditEvidence": "analysis/recent_2025_innr_osp240_20261227.md",
+      "profile": "rpt-oov"
+    },
+    {
+      "manufacturer": "_TZE200_kafooqvr",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a453230305f6b61666f6f717672",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-thermostat-wall-wonjj6768",
+      "catalogId": "ef00.thermostats.knockautx_wtfha025",
+      "catalogModule": "contracts.families.ef00.thermostats.knockautx_wtfha025",
+      "baseProfile": "thermostats-knockautx-wtfha025",
+      "auditEvidence": "analysis/recent_2026_knockautx_wtfha025_20261227.md",
+      "profile": "thermostats-knockautx-wtfha025"
+    },
+    {
+      "manufacturer": "_TZE204_euszleja",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a453230345f6575737a6c656a61",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-safety-2-wonjj6768",
+      "catalogId": "ef00.safety.lincukoo_g08a_z20t",
+      "catalogModule": "contracts.families.ef00.safety.lincukoo_g08a_z20t",
+      "baseProfile": "safety-lincukoo-g08a-z20t",
+      "auditEvidence": "analysis/recent_2026_lincukoo_g08a_z20t_20261227.md",
+      "profile": "safety-lincukoo-g08a-z20t"
+    },
+    {
+      "manufacturer": "_TZE200_euszleja",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a453230305f6575737a6c656a61",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-safety-2-wonjj6768",
+      "catalogId": "ef00.safety.lincukoo_g08a_z20t",
+      "catalogModule": "contracts.families.ef00.safety.lincukoo_g08a_z20t",
+      "baseProfile": "safety-lincukoo-g08a-z20t",
+      "auditEvidence": "analysis/recent_2026_lincukoo_g08a_z20t_20261227.md",
+      "profile": "safety-lincukoo-g08a-z20t"
+    },
+    {
+      "manufacturer": "_TZE28C1000000_euszleja",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a45323843313030303030305f6575737a6c656a61",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-safety-2-wonjj6768",
+      "catalogId": "ef00.safety.lincukoo_g08a_z20t",
+      "catalogModule": "contracts.families.ef00.safety.lincukoo_g08a_z20t",
+      "baseProfile": "safety-lincukoo-g08a-z20t",
+      "auditEvidence": "analysis/recent_2026_lincukoo_g08a_z20t_20261227.md",
+      "profile": "safety-lincukoo-g08a-z20t"
+    },
+    {
+      "manufacturer": "Halemeier GmbH",
+      "model": "HA-ZGMW2-S",
+      "manufacturerUtf8Hex": "48616c656d6569657220476d6248",
+      "modelUtf8Hex": "48412d5a474d57322d53",
+      "owner": "zcl-controls-2-wonjj6768",
+      "catalogId": "zcl.controls.halemeier_ha_zgmw2_s",
+      "catalogModule": "contracts.families.zcl.controls.halemeier_ha_zgmw2_s",
+      "baseProfile": "controls-halemeier-ha-zgmw2-s",
+      "auditEvidence": "analysis/recent_2026_ha_zgmw2_s_pending_20261226.md",
+      "profile": "controls-halemeier-ha-zgmw2-s"
+    },
+    {
+      "manufacturer": "_TZ3040_o4mkahkc",
+      "model": "TS0202",
+      "manufacturerUtf8Hex": "5f545a333034305f6f346d6b61686b63",
+      "modelUtf8Hex": "545330323032",
+      "owner": "zcl-sensors-4-wonjj6768",
+      "catalogId": "zcl.sensors.zp01",
+      "catalogModule": "contracts.families.zcl.sensors.zp01",
+      "baseProfile": "sensors-tuya-zp01",
+      "auditEvidence": "analysis/recent_2026_zp01_exact_20261227.md",
+      "profile": "rpt-tlm"
+    },
+    {
+      "manufacturer": "_TZE284_cf4b5ktf",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a453238345f63663462356b7466",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-meters-2-wonjj6768",
+      "catalogId": "ef00.din_rail.moes_zm7lt3",
+      "catalogModule": "contracts.families.ef00.din_rail.moes_zm7lt3",
+      "baseProfile": "meters-moes-zm7lt3",
+      "auditEvidence": "analysis/moes_zm7lt3_candidate_20261227.md",
+      "profile": "meters-moes-zm7lt3"
+    },
+    {
+      "manufacturer": "_TZE28C1000000_cf4b5ktf",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a45323843313030303030305f63663462356b7466",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-meters-2-wonjj6768",
+      "catalogId": "ef00.din_rail.moes_zm7lt3",
+      "catalogModule": "contracts.families.ef00.din_rail.moes_zm7lt3",
+      "baseProfile": "meters-moes-zm7lt3",
+      "auditEvidence": "analysis/moes_zm7lt3_candidate_20261227.md",
+      "profile": "meters-moes-zm7lt3"
+    },
+    {
+      "manufacturer": "_TZE28C1000000_gxbdnfrh",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a45323843313030303030305f677862646e667268",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-switch-wonjj6768",
+      "catalogId": "ef00.switches.nova_sa6",
+      "catalogModule": "contracts.families.ef00.switches.nova_sa6",
+      "baseProfile": "switches-nova-sa-6",
+      "auditEvidence": "analysis/recent_2026_nova_sa6_20261227.md",
+      "profile": "switches-nova-sa-6"
+    },
+    {
+      "manufacturer": "OWON",
+      "model": "FDS315-AH",
+      "manufacturerUtf8Hex": "4f574f4e",
+      "modelUtf8Hex": "4644533331352d4148",
+      "owner": "zcl-sensors-4-wonjj6768",
+      "catalogId": "zcl.sensors.owon_fds315_ah",
+      "catalogModule": "contracts.families.zcl.sensors.owon_fds315_ah",
+      "baseProfile": "sensors-owon-fds315-ah",
+      "auditEvidence": "source/tools/test_owon_fds315_ah_sdk.lua",
+      "profile": "sensors-owon-fds315-ah"
+    },
+    {
+      "manufacturer": "TCL",
+      "model": "P2-WT",
+      "manufacturerUtf8Hex": "54434c",
+      "modelUtf8Hex": "50322d5754",
+      "owner": "zcl-sensors-4-wonjj6768",
+      "catalogId": "zcl.sensors.tcl_p2_wt",
+      "catalogModule": "contracts.families.zcl.sensors.tcl_p2_wt",
+      "baseProfile": "safety-water-tcl-p2-wt",
+      "auditEvidence": "source/tools/test_tcl_p2_wt_sdk.lua",
+      "profile": "safety-water-tcl-p2-wt"
+    },
+    {
+      "manufacturer": "Sunricher",
+      "model": "HK-LN-SOCKET-EU-5",
+      "manufacturerUtf8Hex": "53756e726963686572",
+      "modelUtf8Hex": "484b2d4c4e2d534f434b45542d45552d35",
+      "owner": "zcl-plugs-wonjj6768",
+      "catalogId": "zcl.plugs.led_trading_9134",
+      "catalogModule": "contracts.families.zcl.plugs.led_trading_9134",
+      "baseProfile": "plugs-led-trading-9134",
+      "auditEvidence": "analysis/native_zcl_alias_handoff_20261228.md",
+      "profile": "rpt-hml"
+    },
+    {
+      "manufacturer": "_TZE284_6l44ypoc",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a453238345f366c343479706f63",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-thermostat-fcu-wonjj6768",
+      "catalogId": "ef00.thermostats.hhst001_tenths",
+      "catalogModule": "contracts.families.ef00.thermostats.hhst001_tenths",
+      "baseProfile": "thermostats-fcu-thermostat-hhst001-tenths",
+      "auditEvidence": "source/tools/standalone/test_hhst001_tenths_sdk.lua",
+      "profile": "thermostats-fcu-thermostat-hhst001-tenths"
+    },
+    {
+      "manufacturer": "_TZE284_qvmmpbye",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a453238345f71766d6d70627965",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-thermostat-fcu-wonjj6768",
+      "catalogId": "ef00.thermostats.hhst001_tenths",
+      "catalogModule": "contracts.families.ef00.thermostats.hhst001_tenths",
+      "baseProfile": "thermostats-fcu-thermostat-hhst001-tenths",
+      "auditEvidence": "source/tools/standalone/test_hhst001_tenths_sdk.lua",
+      "profile": "thermostats-fcu-thermostat-hhst001-tenths"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "model": "929003823501",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "modelUtf8Hex": "393239303033383233353031",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_tento_wca",
+      "catalogModule": "contracts.families.zcl.lights.philips_tento_wca",
+      "baseProfile": "lights-color-temperature-color",
+      "auditEvidence": "analysis/recent_2026_hue_tento_wca_implementation_20261228.md",
+      "profile": "lights-color-temperature-color"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "model": "929003823901",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "modelUtf8Hex": "393239303033383233393031",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_tento_wca",
+      "catalogModule": "contracts.families.zcl.lights.philips_tento_wca",
+      "baseProfile": "lights-color-temperature-color",
+      "auditEvidence": "analysis/recent_2026_hue_tento_wca_implementation_20261228.md",
+      "profile": "lights-color-temperature-color"
+    },
+    {
+      "manufacturer": "Signify Netherlands B.V.",
+      "model": "929003846301",
+      "manufacturerUtf8Hex": "5369676e696679204e65746865726c616e647320422e562e",
+      "modelUtf8Hex": "393239303033383436333031",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.philips_tento_wca",
+      "catalogModule": "contracts.families.zcl.lights.philips_tento_wca",
+      "baseProfile": "lights-color-temperature-color",
+      "auditEvidence": "analysis/recent_2026_hue_tento_wca_implementation_20261228.md",
+      "profile": "lights-color-temperature-color"
     }
   ],
   "approvedFailClosedExacts": [],
@@ -3779,6 +5335,14 @@
         {
           "module": "contracts.families.zcl.switches.emizb132",
           "id": "zcl.switches.emizb132"
+        },
+        {
+          "module": "contracts.families.zcl.switches.aurora_au_a1zbr16a",
+          "id": "zcl.switches.aurora_au_a1zbr16a"
+        },
+        {
+          "module": "contracts.families.zcl.switches.zbeacon_ts0721",
+          "id": "zcl.switches.zbeacon_ts0721"
         }
       ],
       "exactCount": 26,
@@ -4118,6 +5682,24 @@
               "catalogModule": "contracts.families.zcl.switches.emizb132"
             }
           ]
+        },
+        {
+          "catalogId": "zcl.switches.aurora_au_a1zbr16a",
+          "catalogModule": "contracts.families.zcl.switches.aurora_au_a1zbr16a",
+          "oldOwner": "zcl-switch-2-wonjj6768",
+          "newOwner": "zcl-switch-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "zcl.switches.zbeacon_ts0721",
+          "catalogModule": "contracts.families.zcl.switches.zbeacon_ts0721",
+          "oldOwner": "zcl-switch-2-wonjj6768",
+          "newOwner": "zcl-switch-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
         }
       ]
     },
@@ -4159,6 +5741,14 @@
         {
           "module": "contracts.families.zcl.lights.ikea_kajplats_ws_clear",
           "id": "zcl.lights.ikea_kajplats_ws_clear"
+        },
+        {
+          "module": "contracts.families.zcl.lights.awox_eglo_zmb_tw",
+          "id": "zcl.lights.awox_eglo_zmb_tw"
+        },
+        {
+          "module": "contracts.families.zcl.lights.philips_tento_wca",
+          "id": "zcl.lights.philips_tento_wca"
         }
       ],
       "exactCount": 42,
@@ -4705,6 +6295,24 @@
         {
           "catalogId": "zcl.lights.ikea_kajplats_ws_clear",
           "catalogModule": "contracts.families.zcl.lights.ikea_kajplats_ws_clear",
+          "oldOwner": "zcl-lights-2-wonjj6768",
+          "newOwner": "zcl-lights-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "zcl.lights.awox_eglo_zmb_tw",
+          "catalogModule": "contracts.families.zcl.lights.awox_eglo_zmb_tw",
+          "oldOwner": "zcl-lights-2-wonjj6768",
+          "newOwner": "zcl-lights-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "zcl.lights.philips_tento_wca",
+          "catalogModule": "contracts.families.zcl.lights.philips_tento_wca",
           "oldOwner": "zcl-lights-2-wonjj6768",
           "newOwner": "zcl-lights-2-wonjj6768",
           "moved": false,
@@ -8591,6 +10199,14 @@
         {
           "module": "contracts.families.zcl.controls.ikea_bilresa_e2490",
           "id": "zcl.controls.ikea_bilresa_e2490"
+        },
+        {
+          "module": "contracts.families.zcl.controls.vimar_remote",
+          "id": "zcl.controls.vimar_remote"
+        },
+        {
+          "module": "contracts.families.zcl.controls.halemeier_ha_zgmw2_s",
+          "id": "zcl.controls.halemeier_ha_zgmw2_s"
         }
       ],
       "exactCount": 34,
@@ -9026,6 +10642,24 @@
           "moved": false,
           "exactCount": 0,
           "exacts": []
+        },
+        {
+          "catalogId": "zcl.controls.vimar_remote",
+          "catalogModule": "contracts.families.zcl.controls.vimar_remote",
+          "oldOwner": "zcl-controls-2-wonjj6768",
+          "newOwner": "zcl-controls-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "zcl.controls.halemeier_ha_zgmw2_s",
+          "catalogModule": "contracts.families.zcl.controls.halemeier_ha_zgmw2_s",
+          "oldOwner": "zcl-controls-2-wonjj6768",
+          "newOwner": "zcl-controls-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
         }
       ]
     },
@@ -9217,6 +10851,10 @@
           "id": "zcl.thermostats.namron_edge"
         },
         {
+          "module": "contracts.families.zcl.thermostats.namron_touch",
+          "id": "zcl.thermostats.namron_touch"
+        },
+        {
           "module": "contracts.families.zcl.thermostats.meg5779",
           "id": "zcl.thermostats.meg5779"
         },
@@ -9344,6 +10982,15 @@
               "catalogModule": "contracts.families.zcl.thermostats.namron_edge"
             }
           ]
+        },
+        {
+          "catalogId": "zcl.thermostats.namron_touch",
+          "catalogModule": "contracts.families.zcl.thermostats.namron_touch",
+          "oldOwner": "zcl-thermostat-wonjj6768",
+          "newOwner": "zcl-thermostat-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
         },
         {
           "catalogId": "zcl.thermostats.meg5779",
@@ -9495,6 +11142,10 @@
         {
           "module": "contracts.families.ef00.covers.sygonix_sy6872860",
           "id": "ef00.covers.sygonix_sy6872860"
+        },
+        {
+          "module": "contracts.families.ef00.covers.moes_zc301",
+          "id": "ef00.covers.moes_zc301"
         }
       ],
       "exactCount": 25,
@@ -9817,6 +11468,15 @@
         {
           "catalogId": "ef00.covers.sygonix_sy6872860",
           "catalogModule": "contracts.families.ef00.covers.sygonix_sy6872860",
+          "oldOwner": "ef00-covers-2-wonjj6768",
+          "newOwner": "ef00-covers-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "ef00.covers.moes_zc301",
+          "catalogModule": "contracts.families.ef00.covers.moes_zc301",
           "oldOwner": "ef00-covers-2-wonjj6768",
           "newOwner": "ef00-covers-2-wonjj6768",
           "moved": false,
@@ -10332,6 +11992,10 @@
         {
           "module": "contracts.families.ef00.switches.nova_swdz_1_b",
           "id": "ef00.switches.nova_swdz_1_b"
+        },
+        {
+          "module": "contracts.families.ef00.switches.nova_nd_4gang",
+          "id": "ef00.switches.nova_nd_4gang"
         }
       ],
       "exactCount": 61,
@@ -11125,6 +12789,15 @@
           "moved": false,
           "exactCount": 0,
           "exacts": []
+        },
+        {
+          "catalogId": "ef00.switches.nova_nd_4gang",
+          "catalogModule": "contracts.families.ef00.switches.nova_nd_4gang",
+          "oldOwner": "ef00-switch-2-wonjj6768",
+          "newOwner": "ef00-switch-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
         }
       ]
     },
@@ -11138,6 +12811,10 @@
         {
           "module": "contracts.families.ef00.din_rail.wave19_energy",
           "id": "ef00.din_rail.wave19_energy"
+        },
+        {
+          "module": "contracts.families.ef00.din_rail.moes_zm7lt3",
+          "id": "ef00.din_rail.moes_zm7lt3"
         }
       ],
       "exactCount": 13,
@@ -11304,6 +12981,15 @@
               "catalogModule": "contracts.families.ef00.din_rail.wave19_energy"
             }
           ]
+        },
+        {
+          "catalogId": "ef00.din_rail.moes_zm7lt3",
+          "catalogModule": "contracts.families.ef00.din_rail.moes_zm7lt3",
+          "oldOwner": "ef00-meters-2-wonjj6768",
+          "newOwner": "ef00-meters-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
         }
       ]
     },
@@ -11459,7 +13145,7 @@
               "manufacturerUtf8Hex": "5f545a453238345f7166356d7a657769",
               "model": "TS0601",
               "modelUtf8Hex": "545330363031",
-              "profile": "sensors-onenuo-th05-core",
+              "profile": "sensors-temp-humidity-battery-alarm-onenuo-th05z",
               "oldOwner": "z2m-ef00-sensors-wonjj6768",
               "newOwner": "ef00-sensors-2-wonjj6768",
               "catalogId": "ef00.sensors.z2m_absorption",
@@ -12152,6 +13838,14 @@
         {
           "module": "contracts.families.ef00.sensors.jikaida_jkd839z",
           "id": "ef00.sensors.jikaida_jkd839z"
+        },
+        {
+          "module": "contracts.families.ef00.safety.xenon_x7633",
+          "id": "ef00.safety.xenon_x7633"
+        },
+        {
+          "module": "contracts.families.ef00.safety.lincukoo_g08a_z20t",
+          "id": "ef00.safety.lincukoo_g08a_z20t"
         }
       ],
       "exactCount": 29,
@@ -12563,6 +14257,24 @@
           "moved": false,
           "exactCount": 0,
           "exacts": []
+        },
+        {
+          "catalogId": "ef00.safety.xenon_x7633",
+          "catalogModule": "contracts.families.ef00.safety.xenon_x7633",
+          "oldOwner": "ef00-safety-2-wonjj6768",
+          "newOwner": "ef00-safety-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "ef00.safety.lincukoo_g08a_z20t",
+          "catalogModule": "contracts.families.ef00.safety.lincukoo_g08a_z20t",
+          "oldOwner": "ef00-safety-2-wonjj6768",
+          "newOwner": "ef00-safety-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
         }
       ]
     },
@@ -12584,6 +14296,10 @@
         {
           "module": "contracts.families.ef00.valves.wave19",
           "id": "ef00.valves.wave19"
+        },
+        {
+          "module": "contracts.families.ef00.valves.hs308z",
+          "id": "ef00.valves.hs308z"
         }
       ],
       "exactCount": 19,
@@ -12836,6 +14552,15 @@
               "catalogModule": "contracts.families.ef00.valves.wave19"
             }
           ]
+        },
+        {
+          "catalogId": "ef00.valves.hs308z",
+          "catalogModule": "contracts.families.ef00.valves.hs308z",
+          "oldOwner": "ef00-valves-2-wonjj6768",
+          "newOwner": "ef00-valves-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
         }
       ]
     },
@@ -14038,6 +15763,10 @@
         {
           "module": "contracts.families.zcl.covers.somfy_tilt_lift",
           "id": "zcl.covers.somfy_tilt_lift"
+        },
+        {
+          "module": "contracts.families.zcl.covers.bubendorff_mono_id4",
+          "id": "zcl.covers.bubendorff_mono_id4"
         }
       ],
       "exactCount": 17,
@@ -14258,6 +15987,15 @@
               "catalogModule": "contracts.families.zcl.covers.somfy_tilt_lift"
             }
           ]
+        },
+        {
+          "catalogId": "zcl.covers.bubendorff_mono_id4",
+          "catalogModule": "contracts.families.zcl.covers.bubendorff_mono_id4",
+          "oldOwner": "zcl-covers-2-wonjj6768",
+          "newOwner": "zcl-covers-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
         }
       ]
     },
@@ -14267,6 +16005,10 @@
         {
           "module": "contracts.families.zcl.sensors.simple_sensors",
           "id": "zcl.sensors.simple_sensors"
+        },
+        {
+          "module": "contracts.families.zcl.sensors.ekaza_ts0225_girier",
+          "id": "zcl.sensors.ekaza_ts0225_girier"
         },
         {
           "module": "contracts.families.zcl.sensors.shelly_environment",
@@ -14285,7 +16027,7 @@
           "oldOwner": "zcl-sensors-3-wonjj6768",
           "newOwner": "zcl-sensors-3-wonjj6768",
           "moved": false,
-          "exactCount": 143,
+          "exactCount": 142,
           "exacts": [
             {
               "manufacturer": "ADEO",
@@ -14666,7 +16408,7 @@
               "manufacturerUtf8Hex": "4566656b74614c6162",
               "model": "EFEKTA_iAQ_S_II",
               "modelUtf8Hex": "4546454b54415f6941515f535f4949",
-              "profile": "rpt-edu",
+              "profile": "rpt-enf",
               "oldOwner": "zcl-sensors-3-wonjj6768",
               "newOwner": "zcl-sensors-3-wonjj6768",
               "catalogId": "zcl.sensors.simple_sensors",
@@ -15707,17 +17449,6 @@
               "catalogModule": "contracts.families.zcl.sensors.simple_sensors"
             },
             {
-              "manufacturer": "_TZ3210_eep3fewj",
-              "manufacturerUtf8Hex": "5f545a333231305f656570336665776a",
-              "model": "TS0225",
-              "modelUtf8Hex": "545330323235",
-              "profile": "safety-presence-ekaza-ts0225-core",
-              "oldOwner": "zcl-sensors-3-wonjj6768",
-              "newOwner": "zcl-sensors-3-wonjj6768",
-              "catalogId": "zcl.sensors.simple_sensors",
-              "catalogModule": "contracts.families.zcl.sensors.simple_sensors"
-            },
-            {
               "manufacturer": "efektalab.com",
               "manufacturerUtf8Hex": "6566656b74616c61622e636f6d",
               "model": "EFEKTA_eON213z",
@@ -15859,6 +17590,27 @@
               "newOwner": "zcl-sensors-3-wonjj6768",
               "catalogId": "zcl.sensors.simple_sensors",
               "catalogModule": "contracts.families.zcl.sensors.simple_sensors"
+            }
+          ]
+        },
+        {
+          "catalogId": "zcl.sensors.ekaza_ts0225_girier",
+          "catalogModule": "contracts.families.zcl.sensors.ekaza_ts0225_girier",
+          "oldOwner": "zcl-sensors-3-wonjj6768",
+          "newOwner": "zcl-sensors-3-wonjj6768",
+          "moved": false,
+          "exactCount": 1,
+          "exacts": [
+            {
+              "manufacturer": "_TZ3210_eep3fewj",
+              "manufacturerUtf8Hex": "5f545a333231305f656570336665776a",
+              "model": "TS0225",
+              "modelUtf8Hex": "545330323235",
+              "profile": "safety-presence-ekaza-ts0225-girier",
+              "oldOwner": "zcl-sensors-3-wonjj6768",
+              "newOwner": "zcl-sensors-3-wonjj6768",
+              "catalogId": "zcl.sensors.ekaza_ts0225_girier",
+              "catalogModule": "contracts.families.zcl.sensors.ekaza_ts0225_girier"
             }
           ]
         },
@@ -16075,6 +17827,10 @@
         {
           "module": "contracts.families.zcl.switches.ts0003_three_gang",
           "id": "zcl.switches.ts0003_three_gang"
+        },
+        {
+          "module": "contracts.families.zcl.switches.ts0004_module3",
+          "id": "zcl.switches.ts0004_module3"
         }
       ],
       "exactCount": 4,
@@ -16177,6 +17933,15 @@
           "moved": false,
           "exactCount": 0,
           "exacts": []
+        },
+        {
+          "catalogId": "zcl.switches.ts0004_module3",
+          "catalogModule": "contracts.families.zcl.switches.ts0004_module3",
+          "oldOwner": "zcl-switch-3-wonjj6768",
+          "newOwner": "zcl-switch-3-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
         }
       ]
     },
@@ -16238,6 +18003,18 @@
         {
           "module": "contracts.families.zcl.sensors.hysyiot_hs106z",
           "id": "zcl.sensors.hysyiot_hs106z"
+        },
+        {
+          "module": "contracts.families.zcl.sensors.owon_fds315_ah",
+          "id": "zcl.sensors.owon_fds315_ah"
+        },
+        {
+          "module": "contracts.families.zcl.sensors.tcl_p2_wt",
+          "id": "zcl.sensors.tcl_p2_wt"
+        },
+        {
+          "module": "contracts.families.zcl.sensors.zp01",
+          "id": "zcl.sensors.zp01"
         }
       ],
       "exactCount": 30,
@@ -16705,6 +18482,33 @@
           "moved": false,
           "exactCount": 0,
           "exacts": []
+        },
+        {
+          "catalogId": "zcl.sensors.owon_fds315_ah",
+          "catalogModule": "contracts.families.zcl.sensors.owon_fds315_ah",
+          "oldOwner": "zcl-sensors-4-wonjj6768",
+          "newOwner": "zcl-sensors-4-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "zcl.sensors.tcl_p2_wt",
+          "catalogModule": "contracts.families.zcl.sensors.tcl_p2_wt",
+          "oldOwner": "zcl-sensors-4-wonjj6768",
+          "newOwner": "zcl-sensors-4-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "zcl.sensors.zp01",
+          "catalogModule": "contracts.families.zcl.sensors.zp01",
+          "oldOwner": "zcl-sensors-4-wonjj6768",
+          "newOwner": "zcl-sensors-4-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
         }
       ]
     },
@@ -16808,20 +18612,88 @@
           "exacts": []
         }
       ]
+    },
+    {
+      "package": "zcl-sensors-7-wonjj6768",
+      "catalogs": [
+        {
+          "module": "contracts.families.zcl.sensors.lightpro_227a",
+          "id": "zcl.sensors.lightpro_227a"
+        }
+      ],
+      "exactCount": 0,
+      "catalogMigrations": [
+        {
+          "catalogId": "zcl.sensors.lightpro_227a",
+          "catalogModule": "contracts.families.zcl.sensors.lightpro_227a",
+          "oldOwner": "zcl-sensors-7-wonjj6768",
+          "newOwner": "zcl-sensors-7-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        }
+      ]
+    },
+    {
+      "package": "zcl-lights-4-wonjj6768",
+      "catalogs": [
+        {
+          "module": "contracts.families.zcl.lights.hzc_d726_zg",
+          "id": "zcl.lights.hzc_d726_zg"
+        },
+        {
+          "module": "contracts.families.zcl.lights.freelux_frx104",
+          "id": "zcl.lights.freelux_frx104"
+        },
+        {
+          "module": "contracts.families.zcl.lights.adeo_zbek_30",
+          "id": "zcl.lights.adeo_zbek_30"
+        }
+      ],
+      "exactCount": 0,
+      "catalogMigrations": [
+        {
+          "catalogId": "zcl.lights.hzc_d726_zg",
+          "catalogModule": "contracts.families.zcl.lights.hzc_d726_zg",
+          "oldOwner": "zcl-lights-4-wonjj6768",
+          "newOwner": "zcl-lights-4-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "zcl.lights.freelux_frx104",
+          "catalogModule": "contracts.families.zcl.lights.freelux_frx104",
+          "oldOwner": "zcl-lights-4-wonjj6768",
+          "newOwner": "zcl-lights-4-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "zcl.lights.adeo_zbek_30",
+          "catalogModule": "contracts.families.zcl.lights.adeo_zbek_30",
+          "oldOwner": "zcl-lights-4-wonjj6768",
+          "newOwner": "zcl-lights-4-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        }
+      ]
     }
   ],
   "summary": {
     "legacyPackageCount": 27,
     "legacyExactCount": 3280,
     "legacyOwnerChangeCount": 0,
-    "newPackageCount": 30,
-    "newCatalogCount": 144,
+    "newPackageCount": 32,
+    "newCatalogCount": 167,
     "newExactCount": 992,
-    "fingerprintOnlyAliasCount": 142,
-    "newFamilyExactCount": 71,
+    "fingerprintOnlyAliasCount": 224,
+    "newFamilyExactCount": 114,
     "failClosedExactCount": 0,
     "restoredLegacyExactCount": 5,
-    "runtimeExactCount": 4480,
+    "runtimeExactCount": 4605,
     "movedCatalogCount": 62,
     "movedExactCount": 540,
     "historicalPartitionCount": 17

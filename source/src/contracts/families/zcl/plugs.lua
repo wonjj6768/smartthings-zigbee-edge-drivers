@@ -541,6 +541,7 @@ register_device_definition(tuya_option_plug, device_helpers.create_fingerprints(
   "_TZ3000_rtcrrvia",
   "_TZ3000_ysiog9xi",
   "_TZ3000_o1jzcxou",
+  "_TZ3000_bd5rxyna",
   "_TZ3210_nhqka112",
   "_TZ3000_uyrhiafs",
 }))
@@ -606,6 +607,7 @@ register_device_definition(ts011f_plug1, device_helpers.create_fingerprints("TS0
   "_TZ3008_xvfd3nkp",
   "_TZ3008_qziabvzj",
   "_TZ3210_w0qqde0g",
+  "_TZ3000_npg02xft",
 }))
 
 register_device_definition(ts011f_plug1_no_button, device_helpers.create_fingerprints("TS011F", {

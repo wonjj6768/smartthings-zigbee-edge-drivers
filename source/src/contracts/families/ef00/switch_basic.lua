@@ -416,6 +416,7 @@ local switch_6gang_tuya_option_fingerprints = device_helpers.create_fingerprints
   "_TZE284_g1enhdsi",
   "_TZE284_r731zlxk",
   "_TZE284_znkkcauq",
+  "_TZE284_1iii6x0y",
 })
 
 for _, fingerprint in ipairs({
@@ -680,7 +681,7 @@ register_device_definition(switch_four_tuya_base, device_helpers.create_fingerpr
   "_TZE200_aqnazj70", "_TZE200_di3tfv5b", "_TZE200_mexisfik", "_TZE204_mexisfik",
   "_TZE204_6wi2mope", "_TZE200_6wi2mope", "_TZE204_iik0pquw", "_TZE204_aagrxlbd",
   "_TZE204_f5efvtbv", "_TZE284_f5efvtbv", "_TZE204_lbhh5o6z", "_TZE284_lbhh5o6z",
-  "_TZE204_58of2pfn",
+  "_TZE204_58of2pfn", "_TZE284_o82bxgpq", "_TZE28C1000000_lbhh5o6z",
 }))
 
 -- ZCL REPORTING CAPABILITIES BEGIN

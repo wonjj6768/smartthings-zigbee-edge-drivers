@@ -37,6 +37,8 @@ register_device_definition(ir_controller, device_helpers.create_fingerprints("TS
   "_TZ3290_gnl5a6a5xvql7c2a",
   "_TZ3290_xjpbcxn92aaxvmlz",
   "_TZ3290_yyax9ajf",
+  "_TZ3290_mayan6ep",
+  "_TZ3290_au0ygnao",
 }))
 
 register_device_definition(ir_controller_battery, device_helpers.create_fingerprints("TS1201", {

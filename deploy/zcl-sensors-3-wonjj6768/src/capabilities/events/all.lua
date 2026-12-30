@@ -1,7 +1,7 @@
-local r,k,h,b,m,aa,ae,U,an,j="string","number","table",require"st.capabilities",require"runtime.capability_metadata",require"runtime.battery_refresh",require"runtime.energy_reset",require"runtime.utf8_text",require"log",{}local x,t,z,s=m.by_emit_name.last_power_response_time,"_tuya_last_power_response_at","waiting",require"runtime.capability_support".is_callable
+local r,l,h,b,m,aa,ae,U,an,j="string","number","table",require"st.capabilities",require"runtime.capability_metadata",require"runtime.battery_refresh",require"runtime.energy_reset",require"runtime.utf8_text",require"log",{}local y,t,A,s=m.by_emit_name.last_power_response_time,"_tuya_last_power_response_at","waiting",require"runtime.capability_support".is_callable
 
-local function i(y,P)
-local f=b[y]local o=f and f[P]or nil
+local function i(z,P)
+local f=b[z]local o=f and f[P]or nil
 if not s(o)and f and type(f.attributes)==h then
 o=f.attributes[P]end
 return f,o
@@ -15,12 +15,12 @@ if type(af.properties)~=h or type(af.properties.value)~=h then
 return nil
 end
 local V,ad=af.properties.value,ak or"maximum"
-if type(V[ad])==k then
+if type(V[ad])==l then
 return V[ad]end
 return nil
 end
-local function S(e,y)
-if type(e)~=h or type(y)~=r then
+local function T(e,z)
+if type(e)~=h or type(z)~=r then
 return false
 end
 local ab=e.profile and e.profile.components or nil
@@ -30,27 +30,27 @@ if type(M)~=h then
 return false
 end
 for _,f in ipairs(M)do
-if type(f)==h and f.id==y then
+if type(f)==h and f.id==z then
 return true
 end
 end
 return false
 end
 local function H(W)
-if type(W)~=k or W<=0 then
-return z
+if type(W)~=l or W<=0 then
+return A
 end
 return os.date("!%Y-%m-%d %H:%M:%S UTC",W)
 end
 local function I(e)
-local c=x
-if type(c)~=h or not S(e,c.capability_id)then
+local c=y
+if type(c)~=h or not T(e,c.capability_id)then
 return nil
 end
 local _,o=i(c.capability_id,c.attribute_name)if not s(o)then
 return nil
 end
-local W=os.time()if type(W)==k then
+local W=os.time()if type(W)==l then
 e:set_field(t,W,{persist=false})end
 return o{value=H(e:get_field(t))}
 end
@@ -158,23 +158,23 @@ return b.alarm.alarm.siren()else
 return b.alarm.alarm.off()end
 end
 end
-function j.temperature(G)
-G=G or"C"
+function j.temperature(x)
+x=x or"C"
 return function(_,a)
 if a~=nil then
-return b.temperatureMeasurement.temperature{value=a,unit=G}end
+return b.temperatureMeasurement.temperature{value=a,unit=x}end
 end
 end
 function j.humidity()
 return function(_,a)
-if type(a)==k and a>=0 and a<=100 then
+if type(a)==l and a>=0 and a<=100 then
 return b.relativeHumidityMeasurement.humidity{value=a}end
 end
 end
 function j.battery()
 return function(e,a)
 if a~=nil then
-aa.note_report(e)local l=a<0 and 0 or(a>100 and 100 or a)local al=math.floor(l+0.5)return b.battery.battery(al)end
+aa.note_report(e)local k=a<0 and 0 or(a>100 and 100 or a)local al=math.floor(k+0.5)return b.battery.battery(al)end
 end
 end
 function j.illuminance()
@@ -195,11 +195,18 @@ if a~=nil then
 return b.carbonDioxideMeasurement.carbonDioxide{value=a,unit="ppm"}end
 end
 end
-function j.voc(G)
-G=G or"ppb"
+function j.voc(x)
+x=x or"ppb"
 return function(_,a)
 if a~=nil then
-return b.tvocMeasurement.tvocLevel{value=a,unit=G}end
+return b.tvocMeasurement.tvocLevel{value=a,unit=x}end
+end
+end
+function j.formaldehyde(x)
+x=x or"mg/m^3"
+return function(_,a)
+if a~=nil then
+return b.formaldehydeMeasurement.formaldehydeLevel{value=a,unit=x}end
 end
 end
 function j.pm25()
@@ -231,11 +238,11 @@ end
 function j.power()
 return function(e,a,w,u)
 if a~=nil then
-local O,D=b.powerMeter.power{value=a,unit="W"},I(e)if D~=nil then
-local A=n(u)or n(w)or q(u)or q(w)if A~=nil and A~="main"then
-e:emit_event(D)return O
+local O,E=b.powerMeter.power{value=a,unit="W"},I(e)if E~=nil then
+local B=n(u)or n(w)or q(u)or q(w)if B~=nil and B~="main"then
+e:emit_event(E)return O
 end
-return{O,D}end
+return{O,E}end
 return O
 end
 end
@@ -243,7 +250,7 @@ end
 function j.energy()
 return function(e,a,w,u)
 if a~=nil then
-local A=n(u)or n(w)or q(u)or q(w)return b.energyMeter.energy{value=ae.apply_report(e,a,A),unit="kWh"}end
+local B=n(u)or n(w)or q(u)or q(w)return b.energyMeter.energy{value=ae.apply_report(e,a,B),unit="kWh"}end
 end
 end
 function j.voltage()
@@ -261,30 +268,36 @@ end
 function j.level()
 return function(_,a)
 if a~=nil then
-local l=a<0 and 0 or(a>100 and 100 or a)return b.switchLevel.level(math.floor(l+0.5))end
+local k=a<0 and 0 or(a>100 and 100 or a)return b.switchLevel.level(math.floor(k+0.5))end
 end
 end
-local function R(c)
+function j.soil_moisture()
+return function(_,a)
+if a~=nil then
+local k=a<0 and 0 or(a>100 and 100 or a)return b["concertmirror08464.soilMoisture"].soilMoisture{value=k,unit="%"}end
+end
+end
+local function S(c)
 return function(e,a)
 if a==nil then
 return
 end
-local l,K,J=a,c.event_minimum or(c.default_range and c.default_range.minimum or nil),c.event_maximum or(c.default_range and c.default_range.maximum or nil)
-local _,g=i(c.capability_id,c.attribute_name)local F,E=v(g,"minimum"),v(g)if type(F)==k then
-if type(K)~=k or F>K then
-K=F
+local k,K,J=a,c.event_minimum or(c.default_range and c.default_range.minimum or nil),c.event_maximum or(c.default_range and c.default_range.maximum or nil)
+local _,g=i(c.capability_id,c.attribute_name)local G,F=v(g,"minimum"),v(g)if type(G)==l then
+if type(K)~=l or G>K then
+K=G
 end
 end
-if type(E)==k then
-if type(J)~=k or E<J then
-J=E
+if type(F)==l then
+if type(J)~=l or F<J then
+J=F
 end
 end
-if type(K)==k and l<K then
-l=K
+if type(K)==l and k<K then
+k=K
 end
-if type(J)==k and l>J then
-l=J
+if type(J)==l and k>J then
+k=J
 end
 local f=b[c.capability_id]if not s(g)and f and type(f.attributes)==h then
 g=f.attributes[c.attribute_name]end
@@ -294,21 +307,21 @@ d(e,c,"capability")else
 d(e,c,"attribute")end
 return
 end
-local G=c.event_unit or(c.default_range and c.default_range.unit or nil)if G~=nil then
-return g{value=l,unit=G}end
-return g{value=l}
+local x=c.event_unit or(c.default_range and c.default_range.unit or nil)if x~=nil then
+return g{value=k,unit=x}end
+return g{value=k}
 end
 end
 local function Y(c)
 return function(e,a)
 if type(a)=="boolean"and type(c.supported_values)==h then
-local ai,ah,ac,ag,B=false,false,false,false,0
+local ai,ah,ac,ag,C=false,false,false,false,0
 
 
 
 
 for _,N in ipairs(c.supported_values)do
-B=B+1
+C=C+1
 if N=="on"then
 ai=true
 elseif N=="off"then
@@ -320,7 +333,7 @@ ag=true
 end
 end
 if ai and ah then
-a=a and"on"or"off"elseif B==2 and ac and ag then
+a=a and"on"or"off"elseif C==2 and ac and ag then
 a=a and"low"or"normal"end
 end
 if type(a)~=r or a==""then
@@ -346,7 +359,7 @@ d(e,c,"capability")else
 d(e,c,"attribute")end
 return
 end
-local C=c.maximum_length or U.length(a)local Q=U.truncate(a,C)if Q==nil then
+local D=c.maximum_length or U.length(a)local Q=U.truncate(a,D)if Q==nil then
 return
 end
 return g{value=Q}
@@ -354,7 +367,7 @@ end
 end
 for _,c in ipairs(m.numeric)do
 j[c.emit_name]=function()
-return R(c)
+return S(c)
 end
 end
 for _,c in ipairs(m.enum)do
@@ -377,8 +390,8 @@ d(e,c,"capability")else
 d(e,c,"attribute")end
 return
 end
-local C=c.maximum_length or 512
-local Q=U.truncate(a,C)if Q==nil then
+local D=c.maximum_length or 512
+local Q=U.truncate(a,D)if Q==nil then
 return
 end
 return g{value=Q}end
@@ -399,26 +412,26 @@ end
 function j.color_temperature()
 return function(_,a)
 if a~=nil then
-local l=a<1 and 1 or(a>30000 and 30000 or a)return b.colorTemperature.colorTemperature(l)end
+local k=a<1 and 1 or(a>30000 and 30000 or a)return b.colorTemperature.colorTemperature(k)end
 end
 end
 function j.color_hue()
 return function(_,a)
 if a~=nil then
-local l=a<0 and 0 or(a>100 and 100 or a)return b.colorControl.hue(l)end
+local k=a<0 and 0 or(a>100 and 100 or a)return b.colorControl.hue(k)end
 end
 end
 function j.color_saturation()
 return function(_,a)
 if a~=nil then
-local l=a<0 and 0 or(a>100 and 100 or a)return b.colorControl.saturation(l)end
+local k=a<0 and 0 or(a>100 and 100 or a)return b.colorControl.saturation(k)end
 end
 end
-function j.value(L,G)
+function j.value(L,x)
 return function(_,a)
 if a~=nil then
-if G then
-return L{value=a,unit=G}else
+if x then
+return L{value=a,unit=x}else
 return L(a)end
 end
 end

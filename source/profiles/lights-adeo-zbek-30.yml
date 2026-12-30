@@ -1,0 +1,28 @@
+name: lights-adeo-zbek-30
+components:
+  - id: main
+    capabilities:
+      - id: switch
+        version: 1
+      - id: statelessPowerToggleButton
+        version: 1
+      - id: switchLevel
+        version: 1
+      - id: colorTemperature
+        version: 1
+      - id: colorControl
+        version: 1
+      - id: concertmirror08464.adeoZbek30ColorXy
+        version: 1
+      - id: concertmirror08464.adeoZbek30StartupCct
+        version: 1
+      - id: concertmirror08464.adeoZbek30DimToWarm
+        version: 1
+      - id: concertmirror08464.adeoZbek30PowerOnBehavior
+        version: 1
+      - id: concertmirror08464.adeoZbek30Effect
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: Light

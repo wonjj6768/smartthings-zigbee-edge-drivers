@@ -111,6 +111,7 @@ register_device_definition(battery_valve, device_helpers.create_fingerprints("TS
   "_TZE204_dsagrkvg",
   "_TZE284_zm8zpwas",
   "_TZE284_sdvbnmj5",
+  "_TZE2841000000_zm8zpwas",
 }))
 
 local frankever_valve = {

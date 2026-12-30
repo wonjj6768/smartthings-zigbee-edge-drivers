@@ -54,4 +54,24 @@ for _, entry in ipairs(registrations(catalog_8, "zcl.plugs.eyzee_ts011f_gpo", "c
   entries[#entries + 1] = entry
 end
 
+local catalog_9 = require "contracts.families.zcl.plugs.lupus_ls12136"
+for _, entry in ipairs(registrations(catalog_9, "zcl.plugs.lupus_ls12136", "contracts.families.zcl.plugs.lupus_ls12136")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_10 = require "contracts.families.zcl.plugs.sercomm_telstra"
+for _, entry in ipairs(registrations(catalog_10, "zcl.plugs.sercomm_telstra", "contracts.families.zcl.plugs.sercomm_telstra")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_11 = require "contracts.families.zcl.plugs.innr_osp240"
+for _, entry in ipairs(registrations(catalog_11, "zcl.plugs.innr_osp240", "contracts.families.zcl.plugs.innr_osp240")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_12 = require "contracts.families.zcl.plugs.led_trading_9134"
+for _, entry in ipairs(registrations(catalog_12, "zcl.plugs.led_trading_9134", "contracts.families.zcl.plugs.led_trading_9134")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

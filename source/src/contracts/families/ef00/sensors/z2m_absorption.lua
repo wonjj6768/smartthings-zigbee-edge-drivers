@@ -2,6 +2,7 @@ local tuya = require "protocol.tuya"
 local emit = require "capabilities.events.all"
 local device_helpers = require "contracts.helpers.family"
 local ef00_helpers = require "contracts.helpers.ef00"
+local capabilities = require "st.capabilities"
 
 local converter = tuya.converter
 local device_definitions, register_device_definition = device_helpers.definition_registry()
@@ -111,100 +112,145 @@ register_sensor_definition(aq_co2_temperature_humidity_pkpfn9hc, ef00_helpers.ts
   "_TZE204_pkpfn9hc",
 }))
 
--- ONENUO short manufacturer variant keeps announce queries (ZHC26.108.1).
-local onenuo_qf5mzewi_core = {
-  profile = "sensors-onenuo-th05-core",
+-- ZHC 26.141.0: the short fingerprint exposes the full TH05Z contract.
+-- It keeps its announce query, which upstream disabled for the long fingerprint.
+local th_alarm_onenuo_th05z_short = {
+  profile = th_alarm_onenuo_th05z.profile,
   query_on_configure = true,
   query_on_announce = true,
   time_start = "1970",
-  datapoints = {
-    tuya.dp_temperature(1, {read_only=true, emit=emit.temperature("C")}),
-    tuya.dp_humidity(2, {read_only=true, scale=1, emit=emit.humidity()}),
-    tuya.dp_battery(4, {read_only=true, emit=emit.battery()}),
-  },
+  datapoints = th_alarm_onenuo_th05z.datapoints,
 }
-register_device_definition(onenuo_qf5mzewi_core,
+register_device_definition(th_alarm_onenuo_th05z_short,
   ef00_helpers.ts0601_fingerprints({"_TZE284_qf5mzewi"}))
 
 local lincukoo_szt04_long_core = {
-  profile="sensors-lincukoo-szt04-long-core",
-  query_on_configure=false,
-  time_start="1970",
-  force_time_updates=true,
-  datapoints={
-    tuya.dp_temperature(1,{read_only=true,scale=10,emit=emit.temperature("C")}),
-    tuya.dp_humidity(2,{read_only=true,scale=1,emit=emit.humidity()}),
-    tuya.dp_battery(4,{read_only=true,emit=emit.battery()}),
+  profile = "sensors-lincukoo-szt04-long-core",
+  query_on_configure = false,
+  time_start = "1970",
+  force_time_updates = true,
+  datapoints = {
+    tuya.dp_temperature(1, {
+      read_only = true,
+      scale = 10,
+      emit = emit.temperature("C"),
+    }),
+    tuya.dp_humidity(2, {
+      read_only = true,
+      scale = 1,
+      emit = emit.humidity(),
+    }),
+    tuya.dp_battery(4, {
+      read_only = true,
+      emit = emit.battery(),
+    }),
   },
 }
-register_device_definition(lincukoo_szt04_long_core,ef00_helpers.ts0601_fingerprints({
+register_device_definition(lincukoo_szt04_long_core, ef00_helpers.ts0601_fingerprints({
   "_TZE2841000000_rs62zxk8",
   "_TZE2841000000_4dosadbh",
   "_TZE2841000000_mpzuabwk",
 }))
 
 local hobeian_zg227_core = {
-  profile="sensors-hobeian-zg227-core",
-  query_on_configure=false,
-  query_on_announce=false,
-  time_start="off",
-  datapoints={
-    tuya.dp_temperature(1,{read_only=true,signed=true,
-      converter=converter.signed_number_pair(10),emit=emit.temperature("C")}),
-    tuya.dp_humidity(2,{read_only=true,scale=1,emit=emit.humidity()}),
-    tuya.dp_battery(4,{read_only=true,emit=emit.battery()}),
+  profile = "sensors-hobeian-zg227-core",
+  query_on_configure = false,
+  query_on_announce = false,
+  time_start = "off",
+  datapoints = {
+    tuya.dp_temperature(1, {
+      read_only = true,
+      signed = true,
+      converter = converter.signed_number_pair(10),
+      emit = emit.temperature("C"),
+    }),
+    tuya.dp_humidity(2, {
+      read_only = true,
+      scale = 1,
+      emit = emit.humidity(),
+    }),
+    tuya.dp_battery(4, {
+      read_only = true,
+      emit = emit.battery(),
+    }),
   },
 }
-register_device_definition(hobeian_zg227_core,{
-  device_helpers.create_fingerprint("HOBEIAN","ZG-227Z"),
-  device_helpers.create_fingerprint("HOBEIAN","ZG-227ZL"),
+register_device_definition(hobeian_zg227_core, {
+  device_helpers.create_fingerprint("HOBEIAN", "ZG-227Z"),
+  device_helpers.create_fingerprint("HOBEIAN", "ZG-227ZL"),
 })
 
+-- Keep the published dataReport path and the pinned ZHC dataResponse path.
+local bw_is3_motion = emit.motion()
 local blitzwolf_bw_is3_core = {
-  profile="safety-motion-blitzwolf-bwis3-core",magic_packet=false,query_on_configure=false,
-  datapoints={
-    tuya.dp_enum(3,{
-      name="motion",read_only=true,receive_datatypes={0,1,2,3,5},
-      from_device=function(_,device,dp,context)
-        local frame=context.frame
-        if frame.command_id~=2 or frame.datapoints[1]~=dp then return nil end
-        return true
+  profile = "safety-motion-blitzwolf-bwis3-core",
+  magic_packet = false,
+  query_on_configure = false,
+  datapoints = {
+    tuya.dp_enum(3, {
+      name = "motion",
+      read_only = true,
+      receive_datatypes = { 0, 1, 2, 3, 5 },
+      from_device = function(_, _, dp, context)
+        local frame = context.frame
+        if (frame.command_id == 1 or frame.command_id == 2) and frame.datapoints[1] == dp then
+          return true
+        end
       end,
-      emit=function(device,value)
-        local previous=device:get_field("__bwis3_core_timer")
+      emit = function(device, value)
+        local previous = device:get_field("__bwis3_core_timer")
         if previous then device.thread:cancel_timer(previous) end
-        device:set_field("__bwis3_core_timer",device.thread:call_with_delay(90,function()
-          device:set_field("__bwis3_core_timer",nil)
-          device:emit_event(emit.motion()(device,false))
-        end,"Motion reset"))
-        return emit.motion()(device,value)
+        device:set_field("__bwis3_core_timer", device.thread:call_with_delay(90, function()
+          device:set_field("__bwis3_core_timer", nil)
+          device:emit_event(bw_is3_motion(device, false))
+        end, "Motion reset"))
+        return bw_is3_motion(device, value)
       end,
     }),
   },
 }
-register_device_definition(blitzwolf_bw_is3_core,{
-  device_helpers.create_fingerprint("_TYST11_i5j6ifxj","5j6ifxj"),
-  device_helpers.create_fingerprint("_TYST11_i5j6ifxj","5j6ifxj\0"),
+register_device_definition(blitzwolf_bw_is3_core, {
+  device_helpers.create_fingerprint("_TYST11_i5j6ifxj", "5j6ifxj"),
+  device_helpers.create_fingerprint("_TYST11_i5j6ifxj", "5j6ifxj\0"),
 })
 
 -- ZHC 1d549d8 PR13168: complete public measurement surface.
 local dak2k10o_air_core = {
-  profile="sensors-dak2k10o-air-core",magic_packet=true,query_on_configure=false,
-  datapoints={
-    tuya.dp_co2(2,{emit=emit.co2(),read_only=true}),
-    tuya.dp_temperature(18,{emit=emit.temperature("C"),scale=10,read_only=true}),
-    tuya.dp_humidity(19,{emit=emit.humidity(),scale=10,read_only=true}),
-    tuya.dp_voc(21,{emit=emit.voc("ppb"),read_only=true}),
-    -- Z2M exposes the raw value as ug/m3; SmartThings formaldehydeMeasurement
+  profile = "sensors-dak2k10o-air-core",
+  magic_packet = true,
+  query_on_configure = false,
+  datapoints = {
+    tuya.dp_co2(2, {
+      emit = emit.co2(),
+      read_only = true,
+    }),
+    tuya.dp_temperature(18, {
+      emit = emit.temperature("C"),
+      scale = 10,
+      read_only = true,
+    }),
+    tuya.dp_humidity(19, {
+      emit = emit.humidity(),
+      scale = 10,
+      read_only = true,
+    }),
+    tuya.dp_voc(21, {
+      emit = emit.voc("ppb"),
+      read_only = true,
+    }),
+    -- Z2M exposes the raw value as ug/m3. SmartThings formaldehydeMeasurement
     -- accepts mg/m^3, so preserve the physical value with a /1000 conversion.
-    tuya.dp_formaldehyde(22,{emit=emit.formaldehyde("mg/m^3"),scale=1000,read_only=true}),
+    tuya.dp_formaldehyde(22, {
+      emit = emit.formaldehyde("mg/m^3"),
+      scale = 1000,
+      read_only = true,
+    }),
   },
 }
-register_device_definition(dak2k10o_air_core,{
-  device_helpers.create_fingerprint("_TZE204_dak2k10o","TS0601"),
+register_device_definition(dak2k10o_air_core, {
+  device_helpers.create_fingerprint("_TZE204_dak2k10o", "TS0601"),
 })
 
-local capabilities = require "st.capabilities"
 local zy_n1_noise_states = {
   "noise", "no_noise", "noise_2min", "noise_5min", "no_noise_2min",
   "no_noise_5min", "no_noise_10min", "noise_normal", "noise_normal_2min", "noise_normal_5min",
@@ -218,43 +264,77 @@ local zy_n1 = {
   time_start = "off",
   datapoints = {
     tuya.dp_numeric(1, {
-      name="zy_n1_noise_level",read_only=true,emit=emit.zyN1NoiseLevel(),
-      from_device=function(value,_,datapoint) return datapoint and datapoint.int_value or value end,
+      name = "zy_n1_noise_level",
+      read_only = true,
+      emit = emit.zyN1NoiseLevel(),
+      from_device = function(value, _, datapoint)
+        return datapoint and datapoint.int_value or value
+      end,
     }),
     tuya.dp_enum(8, {
-      name="zy_n1_noise_status",read_only=true,emit=emit.zyN1NoiseStatus(),
-      converter=converter.lookup_from_to({no_noise=0,noise_normal=1,noise=2}),
+      name = "zy_n1_noise_status",
+      read_only = true,
+      emit = emit.zyN1NoiseStatus(),
+      converter = converter.lookup_from_to({ no_noise = 0, noise_normal = 1, noise = 2 }),
     }),
     tuya.dp_enum(13, {
-      name="zy_n1_report_mode",emit=emit.zyN1ReportMode(),
-      converter=converter.lookup_from_to({collect_noise_floor=0,realtime=1,threshold=2}),
+      name = "zy_n1_report_mode",
+      emit = emit.zyN1ReportMode(),
+      converter = converter.lookup_from_to({ collect_noise_floor = 0, realtime = 1, threshold = 2 }),
     }),
-    tuya.dp_numeric(16, {name="zy_n1_noise_lower_limit",emit=emit.zyN1NoiseLowerLimit()}),
-    tuya.dp_numeric(18, {name="zy_n1_collect_time",emit=emit.zyN1CollectTime()}),
-    tuya.dp_numeric(20, {name="zy_n1_noise_upper_limit",emit=emit.zyN1NoiseUpperLimit()}),
-    tuya.dp_numeric(22, {name="zy_n1_noise_hold_time",emit=emit.zyN1NoiseHoldTime()}),
+    tuya.dp_numeric(16, {
+      name = "zy_n1_noise_lower_limit",
+      emit = emit.zyN1NoiseLowerLimit(),
+    }),
+    tuya.dp_numeric(18, {
+      name = "zy_n1_collect_time",
+      emit = emit.zyN1CollectTime(),
+    }),
+    tuya.dp_numeric(20, {
+      name = "zy_n1_noise_upper_limit",
+      emit = emit.zyN1NoiseUpperLimit(),
+    }),
+    tuya.dp_numeric(22, {
+      name = "zy_n1_noise_hold_time",
+      emit = emit.zyN1NoiseHoldTime(),
+    }),
     tuya.dp_binary(23, {
-      name="zy_n1_indicator",emit=emit.zyN1Indicator(),
-      converter=converter.lookup_from_to({ON=true,OFF=false}),
+      name = "zy_n1_indicator",
+      emit = emit.zyN1Indicator(),
+      converter = converter.lookup_from_to({ ON = true, OFF = false }),
     }),
     tuya.dp_enum(101, {
-      name="zy_n1_noise_state",read_only=true,
-      emit=function(device,value)
+      name = "zy_n1_noise_state",
+      read_only = true,
+      emit = function(device, value)
         return {
-          capabilities.soundSensor.sound((value==0 or value==2 or value==3) and "detected" or "not detected"),
-          emit.zyN1NoiseState()(device,zy_n1_noise_states[value+1]),
+          capabilities.soundSensor.sound(
+            (value == 0 or value == 2 or value == 3) and "detected" or "not detected"
+          ),
+          emit.zyN1NoiseState()(device, zy_n1_noise_states[value + 1]),
         }
       end,
     }),
     tuya.dp_enum(102, {
-      name="zy_n1_report_threshold",emit=emit.zyN1ReportThreshold(),
-      converter=converter.lookup_from_to({["1_db"]=0,["3_db"]=1,["5_db"]=2,["10_db"]=3,["20_db"]=4,no_report=5}),
+      name = "zy_n1_report_threshold",
+      emit = emit.zyN1ReportThreshold(),
+      converter = converter.lookup_from_to({
+        ["1_db"] = 0,
+        ["3_db"] = 1,
+        ["5_db"] = 2,
+        ["10_db"] = 3,
+        ["20_db"] = 4,
+        no_report = 5,
+      }),
     }),
-    tuya.dp_numeric(103, {name="zy_n1_noise_delay",emit=emit.zyN1NoiseDelay()}),
+    tuya.dp_numeric(103, {
+      name = "zy_n1_noise_delay",
+      emit = emit.zyN1NoiseDelay(),
+    }),
   },
 }
-register_device_definition(zy_n1,{
-  device_helpers.create_fingerprint("_TZE204_r6kfl9ta","TS0601"),
+register_device_definition(zy_n1, {
+  device_helpers.create_fingerprint("_TZE204_r6kfl9ta", "TS0601"),
 })
 
 return {

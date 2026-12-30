@@ -1,5 +1,5 @@
 local function bB(H,aW)
-local bT,by,ax,aL,bP,a,u,aT,bF,ae,ay,as,an,aA=aW.log,require"st.capabilities",require"runtime.capability_metadata",require"runtime.battery_refresh",require"runtime.utf8_text",aW.type_check,aW.table_insert,aW.normalize_transaction,aW.persist_opt,setmetatable({},{__mode="k"}),setmetatable({},{__mode="k"}),setmetatable({},{__mode="k"}),setmetatable({},{__mode="k"}),"__tuya_mapping_bucket"
+local bU,by,ax,aL,bQ,a,u,aT,bF,ae,ay,as,an,aA=aW.log,require"st.capabilities",require"runtime.capability_metadata",require"runtime.battery_refresh",require"runtime.utf8_text",aW.type_check,aW.table_insert,aW.normalize_transaction,aW.persist_opt,setmetatable({},{__mode="k"}),setmetatable({},{__mode="k"}),setmetatable({},{__mode="k"}),setmetatable({},{__mode="k"}),"__tuya_mapping_bucket"
 
 
 
@@ -13,10 +13,10 @@ end
 if aJ=="number"or aJ=="boolean"then
 return tostring(h)end
 if aJ=="table"then
-local bs,bK={},0
+local bs,bL={},0
 for ap,e in pairs(h)do
-bK=bK+1
-if bK>4 then
+bL=bL+1
+if bL>4 then
 bs[#bs+1]="..."break
 end
 bs[#bs+1]=tostring(ap).."="..tostring(e)end
@@ -32,16 +32,16 @@ return
 end
 local bp=by[p.capability_id]local ba=bp and bp[p.attribute_name]or nil
 if a(ba)~="function"then
-bT.error(string.format("[%s] Debug driver message binding missing: %s.%s",b.label or b.id or"device",p.capability_id or"unknown",p.attribute_name or"unknown"))return
+bU.error(string.format("[%s] Debug driver message binding missing: %s.%s",b.label or b.id or"device",p.capability_id or"unknown",p.attribute_name or"unknown"))return
 end
-local N,bQ=aY.label or aY.emit_name or"custom state",a(t)=="table"and a(t.dp)=="number"and string.format("dp=%d",t.dp)or"dp=?"local bi,bx=string.format("RX %s (%s): %s",N,bQ,aR(h)),p.maximum_length or 512
-bi=bP.truncate(bi,bx)if bi==nil then
+local N,bR=aY.label or aY.emit_name or"custom state",a(t)=="table"and a(t.dp)=="number"and string.format("dp=%d",t.dp)or"dp=?"local bi,bx=string.format("RX %s (%s): %s",N,bR,aR(h)),p.maximum_length or 512
+bi=bQ.truncate(bi,bx)if bi==nil then
 return
 end
 b:emit_event(ba{value=bi})
 end
 local function k(N)
-bT.warn(string.format("Tuya %s ignored",N))
+bU.warn(string.format("Tuya %s ignored",N))
 end
 local function am(h)
 return a(h)=="table"and h[aA]==true
@@ -244,8 +244,8 @@ return o
 end
 return nil
 end
-local function bg(bS,b,d)
-local o=bS
+local function bg(bT,b,d)
+local o=bT
 if a(o)=="function"then
 o=o(b,d)end
 if a(o)=="table"then
@@ -337,16 +337,17 @@ local bz=e.datatype
 local function aS(h)
 return a(h)=="number"and h>=0 and h<=255 and h%1==0
 end
-local function bR(h)
+local function bS(h)
 return a(h)=="number"and h>=0 and h<=65535 and h%1==0
 end
-if not aS(e.dp)or not aS(bz)then
+local bK=e.send_dp or e.dp
+if not aS(bK)or not aS(bz)then
 k(N)return nil
 end
 if e.command_id~=nil and not aS(e.command_id)then
 k(N)return nil
 end
-if e.transaction~=nil and not bR(e.transaction)then
+if e.transaction~=nil and not bS(e.transaction)then
 k(N)return nil
 end
 if e.to_device~=nil and a(e.to_device)~="function"then
@@ -386,15 +387,15 @@ local v,au=af(e),e.response_dps
 if au~=nil and next(au)==nil then
 au=nil
 end
-return{dp=e.dp,datatype=bz,value=e.value,command_id=e.command_id,transaction=aT(e.transaction),signed=e.signed==true,to_device=v and v.to_device or nil,skip=e.skip,batch_key=e.batch_key,match_transaction=e.match_transaction~=false,response_dp=e.response_dp,response_dps=au,match_response=e.match_response}
+return{dp=bK,datatype=bz,value=e.value,command_id=e.command_id,transaction=aT(e.transaction),signed=e.signed==true,to_device=v and v.to_device or nil,skip=e.skip,batch_key=e.batch_key,match_transaction=e.match_transaction~=false,response_dp=e.response_dp,response_dps=au,match_response=e.match_response}
 end
 local function bl(A)
 if a(A)~="table"then
 return nil
 end
-local bN={}for _,h in ipairs(A)do
-u(bN,h)end
-return bN
+local bO={}for _,h in ipairs(A)do
+u(bO,h)end
+return bO
 end
 M=function(g)
 if a(g)~="table"then
@@ -402,8 +403,8 @@ return false
 end
 local aD=an[g]==true
 if aD then
-local bM=ae[g]if bM~=nil then
-return bM
+local bN=ae[g]if bN~=nil then
+return bN
 end
 end
 local bJ=a(g[1])=="table"and g[1].dp~=nil
@@ -617,8 +618,8 @@ s.response_dps=bl(e.response_dps)end
 u(P,s)
 end
 local function av(b,ad,j,r)
-local aP=b.preferences or{}local D=T(nil,aP,ad)local c,h,bO=ac(j,ad,b,D),aP[ad],r and r[ad]or nil
-if c==nil or h==nil or h==bO then
+local aP=b.preferences or{}local D=T(nil,aP,ad)local c,h,bP=ac(j,ad,b,D),aP[ad],r and r[ad]or nil
+if c==nil or h==nil or h==bP then
 return false
 end
 return H.send_mapping(b,c,h,D)~=nil
@@ -712,11 +713,11 @@ function H.start_named_mapping_config_queue(b,g,A,aO,d)
 local P=H.build_named_mapping_config_queue(b,g,A,aO,d)return H.start_config_queue(b,P)
 end
 function H.send_preferences(b,j,r,n)
-local bL=false
+local bM=false
 if a(n)=="table"then
 for _,l in ipairs(n)do
 if av(b,l,j,r)then
-bL=true
+bM=true
 end
 end
 elseif a(j)=="table"then
@@ -724,18 +725,18 @@ if M(j)then
 for _,c in ipairs(j)do
 local l=c.preference or c.key or c.name
 if a(l)=="string"and av(b,l,j,r)then
-bL=true
+bM=true
 end
 end
 else
 for l,_ in pairs(j or{})do
 if av(b,l,j,r)then
-bL=true
+bM=true
 end
 end
 end
 end
-return bL
+return bM
 end
 function H.apply_preferences_changed(b,j,r,aU)
 aU=aU or{}local n=a(aU.preference_names)=="table"and aU.preference_names or nil

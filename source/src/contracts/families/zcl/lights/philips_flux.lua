@@ -460,6 +460,13 @@ register_device_definition(philips_flux, {
   device_helpers.create_fingerprint("Signify Netherlands B.V.", "LCX024"),
   device_helpers.create_fingerprint("Signify Netherlands B.V.", "LCX029"),
   device_helpers.create_fingerprint("Signify Netherlands B.V.", "929004610401"),
+  device_helpers.create_fingerprint("Signify Netherlands B.V.", "929004610601"),
+  device_helpers.create_fingerprint("Signify Netherlands B.V.", "LCX025"),
+  device_helpers.create_fingerprint("Signify Netherlands B.V.", "929004611102"),
+  device_helpers.create_fingerprint("Signify Netherlands B.V.", "929004608003"),
+  device_helpers.create_fingerprint("Signify Netherlands B.V.", "929004276702"),
+  device_helpers.create_fingerprint("Signify Netherlands B.V.", "929004610602"),
+  device_helpers.create_fingerprint("Signify Netherlands B.V.", "LCX028"),
 })
 
 return {

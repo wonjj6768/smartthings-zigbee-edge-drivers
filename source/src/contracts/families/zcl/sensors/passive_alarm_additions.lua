@@ -46,6 +46,29 @@ local function low_battery_event(_,value)
   return value and caps.batteryLevel.battery.critical() or caps.batteryLevel.battery.normal()
 end
 
+-- Waxman exposes the alert, power, and temperature clusters on the
+-- interviewed endpoints.  Refresh must issue each request independently so a
+-- device that rejects the proprietary alert query cannot prevent the ordinary
+-- measurements from being refreshed.
+local function waxman_refresh(device)
+  local alert_endpoint = device:get_endpoint(0x0B02)
+  if alert_endpoint ~= nil then
+    pcall(zcl.send_raw_cluster_command, device, 0x0B02, 0, "", alert_endpoint)
+  end
+
+  local power_endpoint = device:get_endpoint(0x0001)
+  if power_endpoint ~= nil then
+    for _,attribute in ipairs({0x21,0x20}) do
+      pcall(zcl.read_attribute, device, 0x0001, attribute, power_endpoint)
+    end
+  end
+
+  local temperature_endpoint = device:get_endpoint(0x0402)
+  if temperature_endpoint ~= nil then
+    pcall(zcl.read_attribute, device, 0x0402, 0, temperature_endpoint)
+  end
+end
+
 local function notification(mapping,emitter)
     mapping.minimum_interval=nil
     mapping.maximum_interval=nil
@@ -160,14 +183,13 @@ local function waxman_alerts(zb_rx,device)
 end
 local waxman_8840100h={
   profile="safety-water-waxman-8840100h",magic_packet=false,
-  parent_refresh=function(device)
-    pcall(zcl.send_raw_cluster_command,device,0x0B02,0,"",1)
-    read_power_battery(device)
-    pcall(zcl.read_attribute,device,0x0402,0,device:get_endpoint(0x0402))
-  end,
+  parent_refresh=waxman_refresh,
   configure=function(driver,device)
     if device:supports_server_cluster(0x0500) then device_management.configure_ias_zone(device,1,driver.environment_info.hub_zigbee_eui) end
-    zcl.bind_cluster(device,0x0B02,driver.environment_info.hub_zigbee_eui,1)
+    local alert_endpoint = device:get_endpoint(0x0B02)
+    if alert_endpoint ~= nil then
+      zcl.bind_cluster(device,0x0B02,driver.environment_info.hub_zigbee_eui,alert_endpoint)
+    end
     configure_power_battery(driver,device)
     configure_temperatures(driver,device)
   end,

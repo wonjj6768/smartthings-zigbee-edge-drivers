@@ -1,0 +1,16 @@
+name: covers-bubendorff-mono-id4
+components:
+  - id: main
+    capabilities:
+      - id: windowShade
+        version: 1
+      - id: windowShadeLevel
+        version: 1
+      - id: windowShadeTiltLevel
+        version: 1
+      - id: refresh
+        version: 1
+      - id: signalStrength
+        version: 1
+    categories:
+      - name: Blind

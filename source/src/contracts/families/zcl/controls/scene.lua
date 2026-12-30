@@ -4,6 +4,7 @@ local emit = require "capabilities.events.all"
 local capabilities = require "st.capabilities"
 local is_callable = require("runtime.capability_support").is_callable
 local device_management = require "st.zigbee.device_management"
+local data_types = require "st.zigbee.data_types"
 
 local device_definitions, register_device_definition = device_helpers.definition_registry()
 local CANDEO_ROTARY_CLUSTER = 0xFF03
@@ -377,6 +378,68 @@ local heiman_scene_remote = {
   end,
 }
 
+local function sunricher_zg2858a_scene_action(value, _, context)
+  if type(value) ~= "number" or value < 1 or value > 6 then
+    return nil
+  end
+
+  local endpoint = context and (context.endpoint or context.src_endpoint) or 1
+  return "scene_" .. tostring(value) .. "_" .. tostring(endpoint)
+end
+
+local function sunricher_zg2858a_scene_mapping(endpoint)
+  return zcl.cluster_attribute(0x0000, 0x4005, {
+    name = "sunricher_zg2858a_scene",
+    endpoint = endpoint,
+    emit = emit.remote_action(),
+    data_type = data_types.Uint8,
+    read_only = true,
+    read_on_configure = false,
+    read_on_refresh = false,
+    from_device = sunricher_zg2858a_scene_action,
+  })
+end
+
+local sunricher_zg2858a = {
+  profile = "controllers-dimming-battery-voltage-remote-action",
+  advanced_remote = true,
+  unprefixed_remote_actions = true,
+  accept_basic_write_attributes = true,
+  button_count = 1,
+  zcl_clusters = {
+    zcl.battery({
+      endpoint = 1,
+      minimum_interval = 3600,
+      maximum_interval = 65000,
+      reportable_change = 10,
+    }),
+    zcl.cluster_attribute(zcl.CLUSTER_POWER_CONFIGURATION, zcl.ATTR_BATTERY_VOLTAGE, {
+      name = "battery_voltage",
+      endpoint = 1,
+      emit = emit.voltage(),
+      scale = 10,
+      minimum_interval = 3600,
+      maximum_interval = 65000,
+      reportable_change = 10,
+    }),
+  },
+  configure = function(driver, device)
+    for endpoint = 1, 3 do
+      device:send(device_management.build_bind_request(
+        device,
+        0x0000,
+        driver.environment_info.hub_zigbee_eui,
+        endpoint
+      ))
+    end
+  end,
+}
+
+for endpoint = 1, 3 do
+  sunricher_zg2858a.zcl_clusters[#sunricher_zg2858a.zcl_clusters + 1] =
+    sunricher_zg2858a_scene_mapping(endpoint)
+end
+
 register_device_definition(scene_remote_4, device_helpers.create_fingerprints("TS1002", {
   "_TZ3000_etufnltx",
 }))
@@ -399,12 +462,17 @@ register_device_definition(heiman_scene_remote, {
   device_helpers.create_fingerprint("HEIMAN", "SceneSwitch-EF-3.0"),
 })
 
+register_device_definition(sunricher_zg2858a, {
+  device_helpers.create_fingerprint("Sunricher", "ZG2858A"),
+})
+
 -- ZCL REPORTING CAPABILITIES BEGIN
 zcl.attach_reporting_capabilities(device_definitions, {
   {1, "rpt-tyu"},
   {2, "rpt-cyz"},
   {4, "rpt-tsz"},
   {5, "rpt-tfs"},
+  {6, "rpt-zmr"},
 })
 -- ZCL REPORTING CAPABILITIES END
 

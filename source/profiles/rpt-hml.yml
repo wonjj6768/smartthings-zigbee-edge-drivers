@@ -1,0 +1,69 @@
+name: rpt-hml
+components:
+- id: main
+  label: Socket 1
+  capabilities:
+  - id: switch
+    version: 1
+  - id: statelessPowerToggleButton
+    version: 1
+  - id: refresh
+    version: 1
+  - id: concertmirror08464.zclSwitchReportMin
+    version: 1
+  - id: concertmirror08464.zclSwitchReportMax
+    version: 1
+  - id: concertmirror08464.zclSwitchTwoReportMin
+    version: 1
+  - id: concertmirror08464.zclSwitchTwoReportMax
+    version: 1
+  - id: concertmirror08464.zclSwitchThreeReportMin
+    version: 1
+  - id: concertmirror08464.zclSwitchThreeReportMax
+    version: 1
+  - id: concertmirror08464.zclSwitchFourReportMin
+    version: 1
+  - id: concertmirror08464.zclSwitchFourReportMax
+    version: 1
+  - id: concertmirror08464.zclSwitchFiveReportMin
+    version: 1
+  - id: concertmirror08464.zclSwitchFiveReportMax
+    version: 1
+  categories:
+  - name: SmartPlug
+- id: switch2
+  label: Socket 2
+  capabilities:
+  - id: switch
+    version: 1
+  - id: statelessPowerToggleButton
+    version: 1
+  categories:
+  - name: SmartPlug
+- id: switch3
+  label: Socket 3
+  capabilities:
+  - id: switch
+    version: 1
+  - id: statelessPowerToggleButton
+    version: 1
+  categories:
+  - name: SmartPlug
+- id: switch4
+  label: Socket 4
+  capabilities:
+  - id: switch
+    version: 1
+  - id: statelessPowerToggleButton
+    version: 1
+  categories:
+  - name: SmartPlug
+- id: usb
+  label: USB
+  capabilities:
+  - id: switch
+    version: 1
+  - id: statelessPowerToggleButton
+    version: 1
+  categories:
+  - name: SmartPlug

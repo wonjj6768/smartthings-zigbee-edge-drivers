@@ -750,6 +750,8 @@ register(snzb04_classic, {
   fp("SONOFF", "SNZB-04"),
   fp("SONOFF", "DS01"),
   fp("SONOFF", "CK-TLSR8656-SS5-01(7003)"),
+  fp("zbeacon", "DS01"),
+  fp("Zbeacon", "DS01"),
 })
 
 -- ZCL REPORTING CAPABILITIES BEGIN

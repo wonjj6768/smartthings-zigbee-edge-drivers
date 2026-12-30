@@ -175,6 +175,7 @@ moes_three_gang.scene_component_map = qa_three_gang.scene_component_map
 register_device_definition(one_gang, device_helpers.create_fingerprints("TS0726", {
   "_TZ3002_l8bfzlcd",
   "_TZ3000_ovbvmhiq",
+  "_TZ3002_wowrpxxu",
 }))
 
 register_device_definition(two_gang, device_helpers.create_fingerprints("TS0726", {

@@ -84,4 +84,19 @@ for _, entry in ipairs(registrations(catalog_14, "zcl.sensors.hysyiot_hs106z", "
   entries[#entries + 1] = entry
 end
 
+local catalog_15 = require "contracts.families.zcl.sensors.owon_fds315_ah"
+for _, entry in ipairs(registrations(catalog_15, "zcl.sensors.owon_fds315_ah", "contracts.families.zcl.sensors.owon_fds315_ah")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_16 = require "contracts.families.zcl.sensors.tcl_p2_wt"
+for _, entry in ipairs(registrations(catalog_16, "zcl.sensors.tcl_p2_wt", "contracts.families.zcl.sensors.tcl_p2_wt")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_17 = require "contracts.families.zcl.sensors.zp01"
+for _, entry in ipairs(registrations(catalog_17, "zcl.sensors.zp01", "contracts.families.zcl.sensors.zp01")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

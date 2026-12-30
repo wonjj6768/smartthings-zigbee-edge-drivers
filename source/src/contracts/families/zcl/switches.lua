@@ -3,6 +3,7 @@ local din_rail = require "contracts.families.zcl.switches.din_rail"
 local valves = require "contracts.families.zcl.switches.valves"
 local retail_switches = require "contracts.families.zcl.switches.retail_switches"
 local easyiot = require "contracts.families.zcl.switches.easyiot"
+local ekaza = require "contracts.families.zcl.switches.ekaza_ts0002"
 
 
 local catalogs = {
@@ -11,6 +12,7 @@ local catalogs = {
   valves,
   retail_switches,
   easyiot,
+  ekaza,
 
 }
 

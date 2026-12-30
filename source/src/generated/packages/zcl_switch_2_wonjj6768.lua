@@ -39,4 +39,14 @@ for _, entry in ipairs(registrations(catalog_5, "zcl.switches.emizb132", "contra
   entries[#entries + 1] = entry
 end
 
+local catalog_6 = require "contracts.families.zcl.switches.aurora_au_a1zbr16a"
+for _, entry in ipairs(registrations(catalog_6, "zcl.switches.aurora_au_a1zbr16a", "contracts.families.zcl.switches.aurora_au_a1zbr16a")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_7 = require "contracts.families.zcl.switches.zbeacon_ts0721"
+for _, entry in ipairs(registrations(catalog_7, "zcl.switches.zbeacon_ts0721", "contracts.families.zcl.switches.zbeacon_ts0721")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

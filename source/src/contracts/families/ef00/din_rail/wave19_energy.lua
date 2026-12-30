@@ -148,6 +148,7 @@ local moes_zm_six = {
 
 register_device_definition(moes_zm_six, {
   device_helpers.create_fingerprint("_TZE284_2fnssffc", "TS0601"),
+  device_helpers.create_fingerprint("_TZE28C1000000_2fnssffc", "TS0601"),
 })
 
 

@@ -70,6 +70,22 @@
         {
           "module": "contracts.families.zcl.plugs.eyzee_ts011f_gpo",
           "id": "zcl.plugs.eyzee_ts011f_gpo"
+        },
+        {
+          "module": "contracts.families.zcl.plugs.lupus_ls12136",
+          "id": "zcl.plugs.lupus_ls12136"
+        },
+        {
+          "module": "contracts.families.zcl.plugs.sercomm_telstra",
+          "id": "zcl.plugs.sercomm_telstra"
+        },
+        {
+          "module": "contracts.families.zcl.plugs.innr_osp240",
+          "id": "zcl.plugs.innr_osp240"
+        },
+        {
+          "module": "contracts.families.zcl.plugs.led_trading_9134",
+          "id": "zcl.plugs.led_trading_9134"
         }
       ]
     },
@@ -150,6 +166,10 @@
         {
           "module": "contracts.families.ef00.covers",
           "id": "ef00.covers"
+        },
+        {
+          "module": "contracts.families.ef00.covers.lqhqj73n",
+          "id": "ef00.covers.lqhqj73n"
         }
       ]
     },
@@ -178,6 +198,10 @@
         {
           "module": "contracts.families.ef00.switch_panel_t3e_mua6ucdj",
           "id": "ef00.switch.panel.t3e_mua6ucdj"
+        },
+        {
+          "module": "contracts.families.ef00.switches.nova_sa6",
+          "id": "ef00.switches.nova_sa6"
         }
       ]
     },
@@ -294,6 +318,18 @@
         {
           "module": "contracts.families.ef00.presence.general_2",
           "id": "ef00.presence.general.2"
+        },
+        {
+          "module": "contracts.families.ef00.presence.hs206z",
+          "id": "ef00.presence.hs206z"
+        },
+        {
+          "module": "contracts.families.ef00.presence.hs209z",
+          "id": "ef00.presence.hs209z"
+        },
+        {
+          "module": "contracts.families.ef00.presence.hs207z",
+          "id": "ef00.presence.hs207z"
         }
       ]
     },
@@ -366,6 +402,10 @@
         {
           "module": "contracts.families.ef00.thermostats.trv_2",
           "id": "ef00.thermostats.trv_2"
+        },
+        {
+          "module": "contracts.families.ef00.thermostats.sv60_tvr",
+          "id": "ef00.thermostats.sv60_tvr"
         }
       ]
     },
@@ -382,6 +422,10 @@
         {
           "module": "contracts.families.ef00.thermostats.floor_jrtvxwvy",
           "id": "ef00.thermostats.floor_jrtvxwvy"
+        },
+        {
+          "module": "contracts.families.ef00.thermostats.knockautx_wtfha025",
+          "id": "ef00.thermostats.knockautx_wtfha025"
         }
       ]
     },
@@ -398,6 +442,10 @@
         {
           "module": "contracts.families.ef00.thermostats.legacy",
           "id": "ef00.thermostats.legacy"
+        },
+        {
+          "module": "contracts.families.ef00.thermostats.hhst001_tenths",
+          "id": "ef00.thermostats.hhst001_tenths"
         }
       ]
     },
@@ -428,6 +476,14 @@
         {
           "module": "contracts.families.zcl.switches.emizb132",
           "id": "zcl.switches.emizb132"
+        },
+        {
+          "module": "contracts.families.zcl.switches.aurora_au_a1zbr16a",
+          "id": "zcl.switches.aurora_au_a1zbr16a"
+        },
+        {
+          "module": "contracts.families.zcl.switches.zbeacon_ts0721",
+          "id": "zcl.switches.zbeacon_ts0721"
         }
       ]
     },
@@ -474,6 +530,14 @@
         {
           "module": "contracts.families.zcl.lights.ikea_kajplats_ws_clear",
           "id": "zcl.lights.ikea_kajplats_ws_clear"
+        },
+        {
+          "module": "contracts.families.zcl.lights.awox_eglo_zmb_tw",
+          "id": "zcl.lights.awox_eglo_zmb_tw"
+        },
+        {
+          "module": "contracts.families.zcl.lights.philips_tento_wca",
+          "id": "zcl.lights.philips_tento_wca"
         }
       ]
     },
@@ -554,6 +618,14 @@
         {
           "module": "contracts.families.zcl.controls.ikea_bilresa_e2490",
           "id": "zcl.controls.ikea_bilresa_e2490"
+        },
+        {
+          "module": "contracts.families.zcl.controls.vimar_remote",
+          "id": "zcl.controls.vimar_remote"
+        },
+        {
+          "module": "contracts.families.zcl.controls.halemeier_ha_zgmw2_s",
+          "id": "zcl.controls.halemeier_ha_zgmw2_s"
         }
       ]
     },
@@ -612,6 +684,10 @@
         {
           "module": "contracts.families.zcl.thermostats.namron_edge",
           "id": "zcl.thermostats.namron_edge"
+        },
+        {
+          "module": "contracts.families.zcl.thermostats.namron_touch",
+          "id": "zcl.thermostats.namron_touch"
         },
         {
           "module": "contracts.families.zcl.thermostats.meg5779",
@@ -678,6 +754,10 @@
         {
           "module": "contracts.families.ef00.covers.sygonix_sy6872860",
           "id": "ef00.covers.sygonix_sy6872860"
+        },
+        {
+          "module": "contracts.families.ef00.covers.moes_zc301",
+          "id": "ef00.covers.moes_zc301"
         }
       ]
     },
@@ -725,7 +805,9 @@
       "description": "Category driver for newly absorbed exact EF00 switch, panel, and screen-switch fingerprints.",
       "protocol": "ef00",
       "generic_ids": [],
-      "runtime_features": ["dynamic_endpoint_children"],
+      "runtime_features": [
+        "dynamic_endpoint_children"
+      ],
       "catalogs": [
         {
           "module": "contracts.families.ef00.switch_basic_z2m_absorption",
@@ -774,6 +856,10 @@
         {
           "module": "contracts.families.ef00.switches.nova_swdz_1_b",
           "id": "ef00.switches.nova_swdz_1_b"
+        },
+        {
+          "module": "contracts.families.ef00.switches.nova_nd_4gang",
+          "id": "ef00.switches.nova_nd_4gang"
         }
       ]
     },
@@ -792,6 +878,10 @@
         {
           "module": "contracts.families.ef00.din_rail.wave19_energy",
           "id": "ef00.din_rail.wave19_energy"
+        },
+        {
+          "module": "contracts.families.ef00.din_rail.moes_zm7lt3",
+          "id": "ef00.din_rail.moes_zm7lt3"
         }
       ]
     },
@@ -902,6 +992,14 @@
         {
           "module": "contracts.families.ef00.sensors.jikaida_jkd839z",
           "id": "ef00.sensors.jikaida_jkd839z"
+        },
+        {
+          "module": "contracts.families.ef00.safety.xenon_x7633",
+          "id": "ef00.safety.xenon_x7633"
+        },
+        {
+          "module": "contracts.families.ef00.safety.lincukoo_g08a_z20t",
+          "id": "ef00.safety.lincukoo_g08a_z20t"
         }
       ]
     },
@@ -928,6 +1026,10 @@
         {
           "module": "contracts.families.ef00.valves.wave19",
           "id": "ef00.valves.wave19"
+        },
+        {
+          "module": "contracts.families.ef00.valves.hs308z",
+          "id": "ef00.valves.hs308z"
         }
       ]
     },
@@ -1062,6 +1164,10 @@
         {
           "module": "contracts.families.zcl.covers.somfy_tilt_lift",
           "id": "zcl.covers.somfy_tilt_lift"
+        },
+        {
+          "module": "contracts.families.zcl.covers.bubendorff_mono_id4",
+          "id": "zcl.covers.bubendorff_mono_id4"
         }
       ]
     },
@@ -1076,6 +1182,10 @@
         {
           "module": "contracts.families.zcl.sensors.simple_sensors",
           "id": "zcl.sensors.simple_sensors"
+        },
+        {
+          "module": "contracts.families.zcl.sensors.ekaza_ts0225_girier",
+          "id": "zcl.sensors.ekaza_ts0225_girier"
         },
         {
           "module": "contracts.families.zcl.sensors.shelly_environment",
@@ -1145,6 +1255,10 @@
         {
           "module": "contracts.families.zcl.switches.ts0003_three_gang",
           "id": "zcl.switches.ts0003_three_gang"
+        },
+        {
+          "module": "contracts.families.zcl.switches.ts0004_module3",
+          "id": "zcl.switches.ts0004_module3"
         }
       ]
     },
@@ -1211,6 +1325,18 @@
         {
           "module": "contracts.families.zcl.sensors.hysyiot_hs106z",
           "id": "zcl.sensors.hysyiot_hs106z"
+        },
+        {
+          "module": "contracts.families.zcl.sensors.owon_fds315_ah",
+          "id": "zcl.sensors.owon_fds315_ah"
+        },
+        {
+          "module": "contracts.families.zcl.sensors.tcl_p2_wt",
+          "id": "zcl.sensors.tcl_p2_wt"
+        },
+        {
+          "module": "contracts.families.zcl.sensors.zp01",
+          "id": "zcl.sensors.zp01"
         }
       ]
     },
@@ -1261,6 +1387,42 @@
         {
           "module": "contracts.families.zcl.lights.aqara_t1_floor_6207",
           "id": "zcl.lights.aqara_t1_floor_6207"
+        }
+      ]
+    },
+    {
+      "name": "zcl-sensors-7-wonjj6768",
+      "display_name": "ZCL Sensors 7 wonjj6768",
+      "description": "Lightpro 227A IAS motion and tamper sensor.",
+      "protocol": "zcl",
+      "generic_ids": [],
+      "runtime_features": [],
+      "catalogs": [
+        {
+          "module": "contracts.families.zcl.sensors.lightpro_227a",
+          "id": "zcl.sensors.lightpro_227a"
+        }
+      ]
+    },
+    {
+      "name": "zcl-lights-4-wonjj6768",
+      "display_name": "ZCL Lights 4 wonjj6768",
+      "description": "Supports Namron 4512788, Freelux FRX104, and Adeo ZBEK-30 lighting.",
+      "protocol": "zcl",
+      "generic_ids": [],
+      "runtime_features": [],
+      "catalogs": [
+        {
+          "module": "contracts.families.zcl.lights.hzc_d726_zg",
+          "id": "zcl.lights.hzc_d726_zg"
+        },
+        {
+          "module": "contracts.families.zcl.lights.freelux_frx104",
+          "id": "zcl.lights.freelux_frx104"
+        },
+        {
+          "module": "contracts.families.zcl.lights.adeo_zbek_30",
+          "id": "zcl.lights.adeo_zbek_30"
         }
       ]
     }

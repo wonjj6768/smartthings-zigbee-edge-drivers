@@ -380,6 +380,87 @@ for endpoint = 1, 2 do
 end
 nfzb2.configure = bind_on_off_endpoints(2)
 
+-- Tuya TS0002_basic variant for _TZ3210_jqg2a5yn. ZHC exposes the two
+-- countdowns, indicator, backlight, and private-cluster inching table, but no
+-- power-outage memory or switch-type control for this exact manufacturer.
+local nfzb2_basic = build_switch("switches-switch-2-ts0002-basic", 2)
+append_option_clusters(nfzb2_basic.zcl_clusters,
+  zcl.tuya_magic_packet(),
+  tuya_enum_mapping("nfzb2_indicator_mode", zcl.CLUSTER_ON_OFF, 0x8001,
+    emit.nfzbTwoIndicatorMode(),
+    { [0] = "off", [1] = "off/on", [2] = "on/off", [3] = "on" },
+    { off = 0, ["off/on"] = 1, ["on/off"] = 2, on = 3 }),
+  tuya_enum_mapping("nfzb2_backlight_mode", zcl.CLUSTER_ON_OFF, 0x5000,
+    emit.nfzbTwoBacklightMode(),
+    { [0] = "OFF", [1] = "ON" }, { OFF = 0, ON = 1 },
+    { data_type = data_types.Enum8, write_type = data_types.Enum8 })
+)
+for endpoint = 1, 2 do
+  local word = ({ "One", "Two" })[endpoint]
+  local suffix = word:lower()
+  local emitters = nfzb2_emitters[endpoint]
+  append_option_clusters(nfzb2_basic.zcl_clusters,
+    zcl.countdown_timer({
+      name = "nfzb2_countdown_" .. suffix,
+      endpoint = endpoint,
+      component = endpoint == 1 and "main" or "switch2",
+      emit = emitters.countdown,
+    }),
+    nfzb_inching_mapping(endpoint, "enabled", emitters.enabled, {
+      name_prefix = "nfzb2",
+      contracts = NFZB_TWO_INCHING,
+      raw_bytes = true,
+      enabled_values = { enabled = "ENABLE", disabled = "DISABLE" },
+    }),
+    nfzb_inching_mapping(endpoint, "time", emitters.time, {
+      name_prefix = "nfzb2",
+      contracts = NFZB_TWO_INCHING,
+      raw_bytes = true,
+      enabled_values = { enabled = "ENABLE", disabled = "DISABLE" },
+    })
+  )
+end
+nfzb2_basic.configure = bind_on_off_endpoints(2)
+
+-- TS0002_limited exacts that enable per-endpoint power-on behavior in
+-- addition to switch type, countdown, indicator, and backlight.
+local function ts0002_limited_power_on_behavior()
+  return zcl.cluster_attribute(0xE001, 0xD010, {
+    name = "power_on_behavior",
+    emit = emit.power_on_behavior(),
+    from_device = function(value)
+      return ({ [0] = "off", [1] = "on", [2] = "previous" })[value]
+    end,
+    to_device = function(value)
+      return ({ off = 0, on = 1, previous = 2 })[value]
+    end,
+    data_type = data_types.Enum8,
+    write_type = data_types.Enum8,
+    read_on_configure = true,
+  })
+end
+
+local ts0002_limited = build_switch("switches-switch-2-ts0002-limited", 2)
+append_option_clusters(ts0002_limited.zcl_clusters,
+  zcl.tuya_magic_packet(),
+  zcl.indicator_mode(),
+  tuya_enum_mapping("nfzb2_backlight_mode", zcl.CLUSTER_ON_OFF, 0x5000,
+    emit.nfzbTwoBacklightMode(),
+    { [0] = "OFF", [1] = "ON" }, { OFF = 0, ON = 1 },
+    { data_type = data_types.Enum8, write_type = data_types.Enum8 }),
+  zcl.countdown_timer({ name = "nfzb2_countdown_one", endpoint = 1, component = "main", emit = emit.nfzbTwoCountdownOne() }),
+  zcl.countdown_timer({ name = "nfzb2_countdown_two", endpoint = 2, component = "switch2", emit = emit.nfzbTwoCountdownTwo() }),
+  zcl.switch_type({ endpoint = 1, component = "main" }),
+  zcl.switch_type({ endpoint = 2, component = "switch2" })
+)
+for endpoint, component in ipairs({ "main", "switch2" }) do
+  local power_behavior = ts0002_limited_power_on_behavior()
+  power_behavior.endpoint = endpoint
+  power_behavior.component = component
+  append_option_clusters(ts0002_limited.zcl_clusters, power_behavior)
+end
+ts0002_limited.configure = bind_on_off_endpoints(2)
+
 -- Candeo C-ZB-SSFS (Z2M v26.99.0, candeo.ts): switched fused spur
 -- with fixed electrical-measurement scalers and two private OnOff attributes.
 -- The device clears its temporary child lock after every regular on/off command,
@@ -754,6 +835,12 @@ register_device_definition(ewelink_sw02,{device_helpers.create_fingerprint("eWeL
 register_device_definition(ewelink_sw03,{device_helpers.create_fingerprint("eWeLink","ZB-SW03")})
 register_device_definition(ewelink_sw04,{device_helpers.create_fingerprint("eWeLink","ZB-SW04")})
 
+register_device_definition(nfzb2_basic, {
+  device_helpers.create_fingerprint("_TZ3210_jqg2a5yn", "TS0002"),
+})
+register_device_definition(ts0002_limited, {
+  device_helpers.create_fingerprint("_TZ3000_sjb7pafq", "TS0002"),
+})
 
 -- ZCL REPORTING CAPABILITIES BEGIN
 zcl.attach_reporting_capabilities(device_definitions, {
@@ -765,6 +852,8 @@ zcl.attach_reporting_capabilities(device_definitions, {
   {6, "rpt-tgk"},
   {7, "rpt-tesc"},
   {9, "rpt-tjs"},
+  {17, "rpt-tax", {zr000600001 = "Switch", zr000600002 = "SwitchTwo"}},
+  {18, "rpt-taz", {zr000600001 = "Switch", zr000600002 = "SwitchTwo"}},
 })
 -- ZCL REPORTING CAPABILITIES END
 

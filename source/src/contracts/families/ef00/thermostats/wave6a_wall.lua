@@ -500,9 +500,8 @@ register_device_definition(ae5503_sauna_core, ef00_helpers.ts0601_fingerprints({
 }))
 
 -- Current Z2M 2d5e292 (2026-09-18): TS0601_wsek35um radiator
--- thermostat. Z2M exposes DP4 setpoint as writable and DP5 temperature as
--- readonly. DP2's five readonly vendor modes and DP7 child lock remain
--- separate follow-up items instead of being collapsed into standard modes.
+-- thermostat. Z2M exposes DP4 setpoint as writable, DP5 temperature as
+-- readonly, and DP7 child lock as a readonly boolean.
 local wsek35um_radiator_core = {
   profile = "thermostats-radiator-wsek35um-core",
   package_group = "wall",
@@ -520,6 +519,12 @@ local wsek35um_radiator_core = {
     scale = 10,
     read_only = true,
     emit = emit.temperature("C"),
+  }),
+  tuya.dp_child_lock(7, {
+    name = "child_lock",
+    read_only = true,
+    converter = converter.lookup_from_to({ off = false, on = true }),
+    emit = emit.childLock(),
   }),
 }
 thermostat_metadata.attach_setpoint_only(wsek35um_radiator_core, 5, 30, 0.5)

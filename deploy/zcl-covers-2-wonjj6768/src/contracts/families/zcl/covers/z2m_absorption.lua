@@ -25,7 +25,7 @@ if type(q)~="number"or q<1 or q>30 or q%1~=0 then return false end
 return c.send_raw_cluster_command(a,3,0,string.char(q,0),k.endpoint or 1)
 end
 local G={profile="covers-allesin-roller-shade",zcl_clusters={c.cover_position{endpoint=1,component="main",minimum_interval=1,maximum_interval=65000,reportable_change=1,converter=g},c.window_shade_state{endpoint=1,component="main",configure_reporting=false,read_on_configure=false,converter=B},c.cover_state{endpoint=1,component="main"},c.battery{endpoint=1,component="main",scale=1,minimum_interval=3600,maximum_interval=65000,reportable_change=10,
-converter={from=function(value)return value<255 and value or nil end}
+converter={from=function(value)return value<=100 and value or nil end}
 },c.cluster_attribute(3,nil,{name="allesin_identify",endpoint=1,component="main",write_only=true,sender=m})},capability_commands={{capability_id="concertmirror08464.allesinIdentify",command_name="identify",argument_name="seconds",mapping_name="allesin_identify"}},
 configure=function(x,a)
 local p=x.environment_info.hub_zigbee_eui

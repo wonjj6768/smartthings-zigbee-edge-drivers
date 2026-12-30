@@ -349,6 +349,8 @@ register_device_definition(cct_light, device_helpers.create_fingerprints("TS0502
   "_TZ3210_09hzmirw",
   "_TZ3000_6dwfra5l",
   "_TZ3210_claeh5ds",
+  "_TZ3210_rnj5wxxg",
+  "_TZ3210_3632cjza",
 }))
 
 register_device_definition(cct_light, {
@@ -403,6 +405,7 @@ register_device_definition(dimmer_light, {
 
 register_device_definition(cct_light, {
   device_helpers.create_fingerprint("_TZB210_lmqquxus", "TS0503B"),
+  device_helpers.create_fingerprint("_TZ3210_pz9zmxjj", "TS0503B"),
 })
 
 register_device_definition(color_light, device_helpers.create_fingerprints("TS0503A", {
@@ -414,7 +417,7 @@ register_device_definition(color_light, device_helpers.create_fingerprints("TS05
 }))
 
 register_device_definition(color_cct_light, device_helpers.create_fingerprints("TS0505A", {
-  
+
   "_TZ3000_odygigth",
   "_TZ3000_kdpxju99",
   "_TZ3000_dbou1ap4",
@@ -635,6 +638,48 @@ register_device_definition(tuya_ts0505a_led, {
   device_helpers.create_fingerprint("_TZ3000_sosdczdl", "TS0505A"),
 })
 
+-- ECD-48V-MGT and LUUMR G9 share the pinned TS0502B light contract.
+local ecodo_magtrac = build_cct_light(153, 500)
+ecodo_magtrac.profile = "lights-luumr-g9"
+ecodo_magtrac.auto_on_before_light_command = false
+ecodo_magtrac.zcl_clusters = {
+  zcl.tuya_magic_packet({endpoint = 1}),
+  zcl.switch({endpoint = 1, minimum_interval = 0, maximum_interval = 65000}),
+  zcl.level({endpoint = 1, minimum_interval = 5, maximum_interval = 65000, reportable_change = 1}),
+  zcl.color_temperature({
+    endpoint = 1, minimum_interval = 10, maximum_interval = 65000, reportable_change = 1,
+    to_device = function(value) return math.max(153, math.min(500, math.floor(1000000 / value + 0.5))) end,
+  }),
+  zcl.cluster_attribute(0x0008, 0xF000, {
+    name = "ecodo_magtrac_tuya_brightness", endpoint = 1, data_type = data_types.Uint16,
+    read_only = true, read_on_configure = false, read_on_refresh = false, emit = emit.level(),
+    from_device = function(value) return math.floor(value / 10 + 0.5) end,
+  }),
+  zcl.cluster_attribute(0x0300, 0xFFFE, {
+    name = "luumr_g9_do_not_disturb", endpoint = 1, write_only = true,
+    emit = emit.luumrG9DoNotDisturb(),
+    sender = function(device, _, value, context)
+      return zcl.send_raw_cluster_command(device, 0x0300, 0xFA, string.char(value == "enabled" and 1 or 0), context.endpoint)
+    end,
+  }),
+  zcl.cluster_attribute(0x0003, 0xFFFF, {
+    name = "luumr_g9_effect", endpoint = 1, write_only = true, suppress_optimistic_state = true,
+    emit = emit.luumrG9Effect(),
+    sender = function(device, _, value, context)
+      local effect = ({blink = 0, breathe = 1, okay = 2, channel_change = 11, finish_effect = 254, stop_effect = 255})[value]
+      return zcl.send_raw_cluster_command(device, 0x0003, 0x40, string.char(effect, 0), context.endpoint)
+    end,
+  }),
+}
+ecodo_magtrac.configure = function(driver, device)
+  for _, cluster in ipairs({0x0006, 0x0008, 0x0300}) do
+    zcl.bind_cluster(device, cluster, driver.environment_info.hub_zigbee_eui, 1)
+  end
+end
+register_device_definition(ecodo_magtrac, {
+  device_helpers.create_fingerprint("_TZ3210_tlwlmwm6", "TS0502B"),
+})
+
 -- ZCL REPORTING CAPABILITIES BEGIN
 zcl.attach_reporting_capabilities(device_definitions, {
   {1, "rpt-tmf"},
@@ -673,6 +718,7 @@ zcl.attach_reporting_capabilities(device_definitions, {
   {36, "rpt-tot"},
   {37, "rpt-tkj"},
   {38, "rpt-tkj"},
+  {40, "rpt-tcn"},
 })
 -- ZCL REPORTING CAPABILITIES END
 

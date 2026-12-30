@@ -451,6 +451,8 @@ local thermostat_hhst001 = {
 }
 register_device_definition(thermostat_hhst001, ef00_helpers.ts0601_fingerprints( {
   "_TZE204_q12rv9gj",
+  "_TZE284_zgisddrg",
+  "_TZE284_ksqviprv",
 }))
 local XIXLAZKG_POWER_FIELD = "xixlazkg_power_state"
 local XIXLAZKG_MODE_FIELD = "xixlazkg_system_mode_device"

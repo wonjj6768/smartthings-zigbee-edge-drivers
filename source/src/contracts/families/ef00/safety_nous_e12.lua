@@ -97,6 +97,7 @@ local definition = {
 
 register_device_definition(definition, {
   { manufacturer = "_TZE284_sonkaxrd", model = "TS0601" },
+  { manufacturer = "_TZE2841000000_sonkaxrd", model = "TS0601" },
 })
 
 return {

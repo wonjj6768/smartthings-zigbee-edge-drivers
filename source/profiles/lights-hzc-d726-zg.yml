@@ -1,0 +1,28 @@
+name: lights-hzc-d726-zg
+components:
+  - id: main
+    capabilities:
+      - id: switch
+        version: 1
+      - id: switchLevel
+        version: 1
+      - id: powerMeter
+        version: 1
+      - id: voltageMeasurement
+        version: 1
+      - id: currentMeasurement
+        version: 1
+      - id: energyMeter
+        version: 1
+      - id: concertmirror08464.hzcD726DimmingSpeed
+        version: 1
+      - id: concertmirror08464.hzcD726DimmerMode
+        version: 1
+      - id: concertmirror08464.hzcD726OnLevel
+        version: 1
+      - id: concertmirror08464.hzcD726ExecuteIfOff
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: Light

@@ -1,0 +1,18 @@
+name: lights-shada-0190015
+components:
+  - id: main
+    capabilities:
+      - id: switch
+        version: 1
+      - id: switchLevel
+        version: 1
+      - id: statelessPowerToggleButton
+        version: 1
+      - id: concertmirror08464.shadaDimmerPowerOnBehavior
+        version: 1
+      - id: concertmirror08464.shadaDimmerEffect
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: Light

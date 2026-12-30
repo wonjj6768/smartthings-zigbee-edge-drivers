@@ -12,6 +12,7 @@ local ias_settings = require "contracts.helpers.ias_motion_settings"
 local capabilities = require "st.capabilities"
 
 local fp = device_helpers.create_fingerprint
+local fps = device_helpers.create_fingerprints
 
 local device_definitions, register_device_definition = device_helpers.definition_registry()
 
@@ -323,14 +324,21 @@ local tuya_motion_illuminance_sensor = {
   },
 }
 
+-- Fantem ZB003-X and Immax 07502L share the ZHC 26.141.0 ZB003X report converter.
+-- EF00 carries temperature (signed tenths of Celsius) and humidity (whole percent).
 local motion_illuminance_temp_humidity_tamper_sensor = {
   profile = "safety-motion-illuminance-temp-humidity-tamper-battery",
   initial_custom_state_query = false,
   refresh_state_query = false,
   datapoints = {
     { dp = 107, datatype = 0x02, name = "temperature", read_only = true,
-      from_device = function(value) return value / 10 end, emit = emit.temperature("C") },
-    { dp = 108, datatype = 0x02, name = "humidity", read_only = true, emit = emit.humidity() },
+      from_device = function(value, _, dp)
+        if dp.datatype == 0x02 and dp.length == 4 then return value / 10 end
+      end, emit = emit.temperature("C") },
+    { dp = 108, datatype = 0x02, name = "humidity", read_only = true,
+      from_device = function(value, _, dp)
+        if dp.datatype == 0x02 and dp.length == 4 then return value end
+      end, emit = emit.humidity() },
   },
   zcl_clusters = {
     zcl.motion(),
@@ -612,7 +620,7 @@ register_device_definition(contact_tamper_battery_low_battery_voltage_sensor, {
   { manufacturer = "AOYAN  ", model = "AY-101Z" },
 })
 
-register_device_definition(contact_tamper_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_3, {
+register_device_definition(contact_tamper_battery_low_battery_voltage_sensor, fps(SHARED_VALUE_3, {
   "_TZ3000_7d8yme6f",
   "_TZ3000_8yhypbo7",
   "_TZ3000_decxrtwa",
@@ -623,13 +631,13 @@ register_device_definition(contact_tamper_battery_low_battery_voltage_sensor, de
   "_TZ3000_wbrlnkm9",
 }))
 
-register_device_definition(contact_tamper_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_3, {
+register_device_definition(contact_tamper_battery_voltage_sensor, fps(SHARED_VALUE_3, {
   "_TZ3000_26fmupbb",
   "_TZ3000_oxslv1c9",
   "_TZ3000_osu834un",
 }))
 
-register_device_definition(contact_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_3, {
+register_device_definition(contact_battery_low_battery_voltage_sensor, fps(SHARED_VALUE_3, {
   "_TZ3000_2mbfxlzr",
   "_TZ3000_4ugnzsli",
   "_TZ3000_996rpfy6",
@@ -641,15 +649,15 @@ register_device_definition(contact_battery_low_battery_voltage_sensor, device_he
   "_TZ3000_yfekcy3n",
 }))
 
-register_device_definition(contact_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_3, {
+register_device_definition(contact_battery_voltage_sensor, fps(SHARED_VALUE_3, {
   "_TZ3000_timx9ivq",
 }))
 
-register_device_definition(whd02_motion_sensor, device_helpers.create_fingerprints("TY0202", {
+register_device_definition(whd02_motion_sensor, fps("TY0202", {
   "_TZ1800_fcdjzz3s",
 }))
 
-register_device_definition(tuya_scene_contact_sensor, device_helpers.create_fingerprints(SHARED_VALUE_3, {
+register_device_definition(tuya_scene_contact_sensor, fps(SHARED_VALUE_3, {
   "_TZ3210_jowhpxop",
 }))
 
@@ -657,15 +665,15 @@ register_device_definition(contact_temp_battery_low_sensor, {
   fp("frient A/S", "WISZB-131"),
 })
 
-register_device_definition(c3007_pressure_sensor, device_helpers.create_fingerprints(SHARED_VALUE_3, {
+register_device_definition(c3007_pressure_sensor, fps(SHARED_VALUE_3, {
   "_TZ3000_pjb1ua0m",
 }))
 
-register_device_definition(tuya_motion_illuminance_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
+register_device_definition(tuya_motion_illuminance_sensor, fps(SHARED_VALUE_0, {
   "_TYZB01_vwqnz1sn",
 }))
 
-register_device_definition(motion_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
+register_device_definition(motion_battery_low_battery_voltage_sensor, fps(SHARED_VALUE_0, {
   "_TYZB01_jytabjkb",
   "_TZ3000_lltemgsf",
   "_TYZB01_5nr7ncpl",
@@ -673,7 +681,7 @@ register_device_definition(motion_battery_low_battery_voltage_sensor, device_hel
   "_TZ3000_bsvqrxru",
 }))
 
-register_device_definition(motion_tamper_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
+register_device_definition(motion_tamper_battery_low_battery_voltage_sensor, fps(SHARED_VALUE_0, {
   "_TZ3000_hktqahrq",
   "_TZ3040_wqmtjsyk",
   "_TZ3000_otvn3lne",
@@ -684,31 +692,31 @@ register_device_definition(motion_tamper_battery_low_battery_voltage_sensor, dev
   "_TZ3000_lf56vpxj",
 }))
 
-register_device_definition(motion_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
+register_device_definition(motion_battery_low_battery_voltage_sensor, fps(SHARED_VALUE_0, {
   "_TZ3000_nss8amz9",
 }))
 
-register_device_definition(zm35hq_motion_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
+register_device_definition(zm35hq_motion_sensor, fps(SHARED_VALUE_0, {
   "_TZ3040_fwxuzcf4",
   "_TZ3040_msl6wxk9",
 }))
 
-register_device_definition(ih012_rt01_motion_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
+register_device_definition(ih012_rt01_motion_sensor, fps(SHARED_VALUE_0, {
   "_TZ3000_mcxw5ehu",
   "_TZ3000_6ygjfyll",
   "_TZ3040_6ygjfyll",
   "_TZ3000_msl6wxk9",
 }))
 
-register_device_definition(ih012_rt02_motion_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
+register_device_definition(ih012_rt02_motion_sensor, fps(SHARED_VALUE_0, {
   "_TZ3000_o4mkahkc",
 }))
 
-register_device_definition(motion_tamper_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
+register_device_definition(motion_tamper_battery_low_battery_voltage_sensor, fps(SHARED_VALUE_0, {
   "_TYZB01_qjqgmqxr",
 }))
 
-register_device_definition(motion_battery_low_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
+register_device_definition(motion_battery_low_sensor, fps(SHARED_VALUE_0, {
   "_TZ3000_mwd3c2at",
 }))
 
@@ -716,11 +724,11 @@ register_device_definition(motion_sensor, {
   fp("TUYATEC-smmlguju", "RH3040"),
 })
 
-register_device_definition(motion_battery_voltage_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
+register_device_definition(motion_battery_voltage_sensor, fps(SHARED_VALUE_0, {
   "_TZ3210_cwamkvua",
 }))
 
-register_device_definition(motion_illuminance_temp_humidity_tamper_sensor, device_helpers.create_fingerprints(SHARED_VALUE_0, {
+register_device_definition(motion_illuminance_temp_humidity_tamper_sensor, fps(SHARED_VALUE_0, {
   "_TZ3210_0aqbrnts",
   "_TZ3210_jijr1sss",
   "_TZ3210_m3mxv66l",
@@ -743,12 +751,12 @@ register_device_definition(contact_tamper_battery_low_battery_sensor, {
   fp("TUYATEC-ktge2vqt", "RH3001"),
 })
 
-register_device_definition(contact_tamper_sensor, device_helpers.create_fingerprints("TY0203", {
+register_device_definition(contact_tamper_sensor, fps("TY0203", {
   "_TZ1800_ejwkn2h2",
   "_TZ1800_ho6i0zk9",
 }))
 
-register_device_definition(motion_battery_low_battery_voltage_sensor, device_helpers.create_fingerprints("SM0202", {
+register_device_definition(motion_battery_low_battery_voltage_sensor, fps("SM0202", {
   "_TYZB01_z2umiwvq",
   "_TYZB01_yr95mpib",
   "_TYZB01_2jzbhomb",
@@ -783,7 +791,7 @@ register_device_definition(whd02_motion_sensor, {
   fp("_TZ3000_hktqahrq", "WHD02"),
 })
 
-register_device_definition(water_tamper_battery_low_battery_sensor, device_helpers.create_fingerprints("TS0207", {
+register_device_definition(water_tamper_battery_low_battery_sensor, fps("TS0207", {
   "_TZ3000_kyb656no",
   "_TZ3000_abaplimj",
   "_TZ3000_mqiev3jk",
@@ -796,7 +804,7 @@ register_device_definition(water_tamper_battery_low_battery_sensor, device_helpe
   "_TZ3000_eit7p838",
 }))
 
-register_device_definition(water_battery_low_battery_sensor, device_helpers.create_fingerprints("TS0207", {
+register_device_definition(water_battery_low_battery_sensor, fps("TS0207", {
   "_TZ3000_kstbkt6a",
   "_TZ3000_k4ej3ww2",
   "_TZ3000_upgcbody",
@@ -807,6 +815,8 @@ register_device_definition(water_battery_low_battery_sensor, device_helpers.crea
 register_device_definition(water_tamper_battery_low_battery_sensor, {
   fp("AOYAN", "AY222Z"),
   { manufacturer = "AOYAN  ", model = "AY222Z" },
+  fp("HYSYIOT", "HS222Z"),
+  fp("HYSYIOT", "TS0207"),
 })
 
 register_device_definition(water_tamper_battery_low_battery_sensor, {
@@ -830,7 +840,7 @@ register_device_definition(sunricher_water_temp_sensor, {
   fp(SHARED_VALUE_2, "HK-SENSOR-WT2"),
 })
 
-register_device_definition(solar_rain_sensor, device_helpers.create_fingerprints("TS0207", {
+register_device_definition(solar_rain_sensor, fps("TS0207", {
   "_TZ3210_p68kms0l",
   "_TZ3210_tgvtvdoc",
 }))
@@ -851,7 +861,7 @@ register_device_definition(third_reality_vibration_sensor, {
   fp("Third Reality, Inc", "3RVS01031Z"),
 })
 
-register_device_definition(tuya_smoke_sensor, device_helpers.create_fingerprints("TS0205", {
+register_device_definition(tuya_smoke_sensor, fps("TS0205", {
   "_TZ3210_up3pngle",
   "_TYZB01_wqcac7lo",
 }))
@@ -895,11 +905,11 @@ register_device_definition(fireangel_co_sensor, {
   fp("Fireangel", "Alarm_SD_Device"),
 })
 
-register_device_definition(gas_tamper_sensor, device_helpers.create_fingerprints("TS0204", {
+register_device_definition(gas_tamper_sensor, fps("TS0204", {
   "_TYZB01_0w3d5uw3",
 }))
 
-register_device_definition(gas_tamper_alarm12_battery_low_sensor, device_helpers.create_fingerprints("SM0212", {
+register_device_definition(gas_tamper_alarm12_battery_low_sensor, fps("SM0212", {
   "_TZ3000_45y4bdjb",
 }))
 

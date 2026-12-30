@@ -338,6 +338,7 @@ local terncy = {
 
 register_device_definition(terncy, {
   device_helpers.create_fingerprint("Xiaoyan", "DIM003"),
+  device_helpers.create_fingerprint("Xiaoyan", "DIM002"),
 })
 
 -- ZCL REPORTING CAPABILITIES BEGIN

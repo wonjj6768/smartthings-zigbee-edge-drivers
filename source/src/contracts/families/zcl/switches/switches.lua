@@ -7,6 +7,7 @@ local device_helpers = require "contracts.helpers.family"
 local fps = device_helpers.create_fingerprints
 local fp = device_helpers.create_fingerprint
 local zcl_device_helpers = require "contracts.helpers.zcl"
+local outlet_child = require "contracts.helpers.outlet_child"
 local device_management = require "st.zigbee.device_management"
 local data_types = require "st.zigbee.data_types"
 local cluster_base = require "st.zigbee.cluster_base"
@@ -447,6 +448,18 @@ local mercator_spp02gip = build_tuya_dual_metered_plug("plugs-mercator-spp02gip"
   outage_memory = true,
   energy_ignore_reported_scaler = true,
 })
+-- Optional separate device for outlet 2 (preference "Outlet 2 as a separate
+-- device", off by default), so voice assistants can control it on its own.
+-- Both definitions build the rpt-too profile; the preference is on both base
+-- profiles (plugs-mercator-spp02gip, plugs-dual-metered-outage) and on rpt-too.
+for _, definition in ipairs({ tuya_dual_metered_outage, mercator_spp02gip }) do
+  outlet_child.attach(definition, {
+    component = "switch2",
+    endpoint = 2,
+    label = "Outlet 2",
+    preference = "outletChildDevices",
+  })
+end
 local mercator_spp04g = {
   profile = "plugs-mercator-spp04g",
   component_to_endpoint_map = { main = 1, switch2 = 2 },

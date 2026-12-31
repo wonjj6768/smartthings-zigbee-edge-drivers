@@ -125,3 +125,11 @@ deviceConfig:
     - component: main
       capability: energyMeter
       version: 1
+preferences:
+- name: outletChildDevices
+  title: Outlet 2 as a separate device
+  description: Adds a separate device for outlet 2, so voice assistants such as Alexa and Google Home can control it on its own.
+  required: false
+  preferenceType: boolean
+  definition:
+    default: false

@@ -1,0 +1,61 @@
+name: switches-schneider-545d6615
+components:
+  - id: main
+    capabilities:
+      - id: switch
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: Switch
+  - id: s1
+    label: Wall input
+    capabilities:
+      - id: concertmirror08464.schneider545d6615Action
+        version: 1
+      - id: concertmirror08464.schneider545d6615SwitchActions
+        version: 1
+    categories:
+      - name: Switch
+deviceConfig:
+  dashboard:
+    states:
+      - component: main
+        capability: switch
+        version: 1
+    actions:
+      - component: main
+        capability: switch
+        version: 1
+    basicPlus: []
+  detailView:
+    - component: main
+      capability: switch
+      version: 1
+    - component: main
+      capability: refresh
+      version: 1
+    - component: s1
+      capability: concertmirror08464.schneider545d6615Action
+      version: 1
+    - component: s1
+      capability: concertmirror08464.schneider545d6615SwitchActions
+      version: 1
+  automation:
+    conditions:
+      - component: main
+        capability: switch
+        version: 1
+      - component: s1
+        capability: concertmirror08464.schneider545d6615Action
+        version: 1
+      - component: s1
+        capability: concertmirror08464.schneider545d6615SwitchActions
+        version: 1
+    actions:
+      - component: main
+        capability: switch
+        version: 1
+      - component: s1
+        capability: concertmirror08464.schneider545d6615SwitchActions
+        version: 1

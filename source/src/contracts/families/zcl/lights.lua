@@ -5,6 +5,7 @@ local fans = require "contracts.families.zcl.lights.fans"
 local retail = require "contracts.families.zcl.lights.retail"
 local ikea = require "contracts.families.zcl.lights.ikea"
 local schneider = require "contracts.families.zcl.lights.schneider"
+local shada = require "contracts.families.zcl.lights.shada_0190015"
 
 
 local catalogs = {
@@ -15,6 +16,7 @@ local catalogs = {
   retail,
   ikea,
   schneider,
+  shada,
 
 }
 

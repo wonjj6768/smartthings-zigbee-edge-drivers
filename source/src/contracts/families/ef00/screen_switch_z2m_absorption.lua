@@ -184,7 +184,7 @@ local zms206us1 = build_zms206({
   mapping_prefix = "zms206_one",
   gang_count = 1,
   single_gang = true,
-  manufacturers = { "_TZE204_sa2ueffe", "_TZE204_zuepxzck", "_TZE284_lnyz4a6v" },
+  manufacturers = { "_TZE204_sa2ueffe", "_TZE204_zuepxzck", "_TZE284_lnyz4a6v", "_TZE28C1000000_lnyz4a6v" },
 })
 
 local zms206eu2 = build_zms206({

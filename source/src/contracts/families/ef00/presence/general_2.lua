@@ -353,6 +353,7 @@ register_presence_definition(presence_model_zy_m100_l, ts0601_fingerprints({
   "_TZE204_fwondbzy",
 
   "_TZE284_fwondbzy",
+  "_TZE28C1000000_fwondbzy",
 
   "_TZE284_xpq2rzhq",
 

@@ -6,6 +6,8 @@ components:
         version: 1
       - id: temperatureMeasurement
         version: 1
+      - id: concertmirror08464.childLock
+        version: 1
     categories:
       - name: Thermostat
 deviceConfig:
@@ -24,12 +26,18 @@ deviceConfig:
       capability: temperatureMeasurement
       version: 1
     - component: main
+      capability: concertmirror08464.childLock
+      version: 1
+    - component: main
       capability: thermostatHeatingSetpoint
       version: 1
   automation:
     conditions:
       - component: main
         capability: temperatureMeasurement
+        version: 1
+      - component: main
+        capability: concertmirror08464.childLock
         version: 1
       - component: main
         capability: thermostatHeatingSetpoint

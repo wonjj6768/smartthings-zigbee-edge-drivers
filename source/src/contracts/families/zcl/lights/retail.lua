@@ -421,6 +421,7 @@ register(dimmer_light, {
   device_helpers.create_fingerprint("Philips", "929003822801"),
   device_helpers.create_fingerprint("Philips", "929003845801"),
   device_helpers.create_fingerprint("Philips", "929003845901"),
+  device_helpers.create_fingerprint("Philips", "9290042959"),
 })
 
 register(dimmer_light, {
@@ -466,6 +467,7 @@ register(cct_light, {
   device_helpers.create_fingerprint("Philips", "5633030P9"),
   device_helpers.create_fingerprint("Philips", "929003099302"),
   device_helpers.create_fingerprint("Philips", "929003777201"),
+  device_helpers.create_fingerprint("Philips", "929003855201"),
 })
 
 register(cct_light, {
@@ -510,9 +512,14 @@ register(color_cct_light, {
   device_helpers.create_fingerprint("Philips", "929003115901"),
   device_helpers.create_fingerprint("Philips", "929003116201"),
   device_helpers.create_fingerprint("Philips", "929003853701"),
+  device_helpers.create_fingerprint("Philips", "9290038535A"),
+  device_helpers.create_fingerprint("Philips", "929003853601"),
+  device_helpers.create_fingerprint("Philips", "9290038538A"),
+  device_helpers.create_fingerprint("Philips", "929004291001"),
 })
 
 register(color_cct_light, {
+  device_helpers.create_fingerprint("Philips", "929003823501"),
   device_helpers.create_fingerprint("Philips", "929003823601"),
   device_helpers.create_fingerprint("Philips", "929003823701"),
   device_helpers.create_fingerprint("Philips", "929003823801"),
@@ -522,6 +529,7 @@ register(color_cct_light, {
   device_helpers.create_fingerprint("Philips", "929003846301"),
   device_helpers.create_fingerprint("Philips", "929003846601"),
   device_helpers.create_fingerprint("Philips", "929003846701"),
+  device_helpers.create_fingerprint("Philips", "929004320201"),
 })
 
 register(color_cct_light, {

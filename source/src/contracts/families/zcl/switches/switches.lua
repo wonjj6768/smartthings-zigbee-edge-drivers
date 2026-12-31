@@ -678,6 +678,11 @@ local tuya_single_countdown_indicator = build_tuya_single_switch_options(
   "switches-switch-1-countdown-indicator",
   { countdown = true, indicator_mode = true }
 )
+append_option_clusters(tuya_single_countdown_indicator.zcl_clusters,
+  tuya_enum_mapping("ts0001_bbeb_backlight_mode", zcl.CLUSTER_ON_OFF, 0x5000,
+    emit.ts0001BbebBacklightMode(), { [0] = "off", [1] = "on", [false] = "off", [true] = "on" },
+    { off = false, on = true }, { data_type = data_types.Boolean })
+)
 local tuya_single_poweron_indicator = build_tuya_single_switch_options(
   "switches-switch-1-poweron-indicator",
   { power_on_behavior_2 = true, indicator_mode = true }
@@ -685,6 +690,11 @@ local tuya_single_poweron_indicator = build_tuya_single_switch_options(
 local tuya_single_poweron = build_tuya_single_switch_options(
   "switches-switch-1-poweron",
   { power_on_behavior_2 = true }
+)
+append_option_clusters(tuya_single_poweron.zcl_clusters,
+  tuya_enum_mapping("ts0001_bbeb_backlight_mode", zcl.CLUSTER_ON_OFF, 0x5000,
+    emit.ts0001BbebBacklightMode(), { [0] = "off", [1] = "on", [false] = "off", [true] = "on" },
+    { off = false, on = true }, { data_type = data_types.Boolean })
 )
 local tuya_single_poweron_countdown = build_tuya_single_switch_options(
   "switches-switch-1-poweron-countdown",
@@ -866,6 +876,7 @@ register(single_power_switch, fps("TS0001", {
   "_TZ3000_zojh9vz7",
   "_TZ3000_gsat0axs",
   "_TZ3000_olo5jhjk",
+  "_TZ3000_g5pzotdr",
 }))
 
 register(dual_power_switch, fps("TS0002", {
@@ -920,6 +931,7 @@ register(tuya_single_poweron, fps("TS0001", {
   "_TZ3000_w1tcofu8",
   "_TZ3000_ma3mhpx2",
   "_TZ3000_wijoqjk1",
+  "_TZ3000_djhsq2ff",
 }))
 
 register(tuya_single_poweron_countdown_switch_type_indicator, fps("TS0001", {
@@ -938,6 +950,7 @@ register(tuya_single_module_options, fps("TS0001", {
   "_TZ3000_afgzktgb",
   "_TZ3000_qamj2vnn",
   "_TZ3000_n6fqajob",
+  "_TZ3000_9il3ag1z",
 }))
 
 register(tuya_single_outage_switch_type, fps("TS0001", {
@@ -948,6 +961,7 @@ register(tuya_single_countdown_indicator, fps("TS0001", {
   "_TZ3000_myaaknbq",
   "_TZ3000_cpozgbrx",
   "_TZ3000_drc9tuqb",
+  "_TZ3000_hk5bqzvk",
 }))
 
 register(tuya_single_poweron_indicator, fps("TS0001", {
@@ -1217,7 +1231,6 @@ register(tuya_dual_switch, fps("TS0002", {
   "_TZ3000_lmlsduws",
   "_TZ3000_fbjdkph9",
   "_TZ3000_zbfya6h0",
-  "_TZ3000_hznzbl0x",
   "_TZ3000_fisb3ajo",
   "_TZ3000_5gey1ohx",
   "_TZ3000_mtnpt6ws",
@@ -1449,7 +1462,7 @@ zcl.attach_reporting_capabilities(device_definitions, {
   {12, "rpt-tpl"},
   {13, "rpt-tmp"},
   {14, "rpt-tks"},
-  {15, "rpt-tet"},
+  {15, "rpt-tete"},
   {16, "rpt-tlp"},
   {17, "rpt-tma"},
   {18, "rpt-tce"},

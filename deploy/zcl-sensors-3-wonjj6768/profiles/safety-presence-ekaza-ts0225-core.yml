@@ -1,1 +1,0 @@
-{name: safety-presence-ekaza-ts0225-core,components:[{id: main,capabilities:[{id: presenceSensor,version: 1},{id: signalStrength,version: 1}],categories:[{name: PresenceSensor}]}]}

@@ -1,4 +1,4 @@
-local r,l,h,b,m,aa,ae,T,an,j="string","number","table",require"st.capabilities",require"runtime.capability_metadata",require"runtime.battery_refresh",require"runtime.energy_reset",require"runtime.utf8_text",require"log",{}local y,t,A,s=m.by_emit_name.last_power_response_time,"_tuya_last_power_response_at","waiting",require"runtime.capability_support".is_callable
+local r,l,h,b,m,aa,ae,U,an,j="string","number","table",require"st.capabilities",require"runtime.capability_metadata",require"runtime.battery_refresh",require"runtime.energy_reset",require"runtime.utf8_text",require"log",{}local y,t,A,s=m.by_emit_name.last_power_response_time,"_tuya_last_power_response_at","waiting",require"runtime.capability_support".is_callable
 
 local function i(z,P)
 local f=b[z]local o=f and f[P]or nil
@@ -14,9 +14,9 @@ local af=o.schema
 if type(af.properties)~=h or type(af.properties.value)~=h then
 return nil
 end
-local U,ad=af.properties.value,ak or"maximum"
-if type(U[ad])==l then
-return U[ad]end
+local V,ad=af.properties.value,ak or"maximum"
+if type(V[ad])==l then
+return V[ad]end
 return nil
 end
 local function S(e,z)
@@ -132,6 +132,13 @@ return function(_,a)
 if a then
 return b.occupancySensor.occupancy.occupied()else
 return b.occupancySensor.occupancy.unoccupied()end
+end
+end
+function j.acceleration()
+return function(_,a)
+if a then
+return b.accelerationSensor.acceleration.active()else
+return b.accelerationSensor.acceleration.inactive()end
 end
 end
 function j.alarm()
@@ -339,7 +346,7 @@ d(e,c,"capability")else
 d(e,c,"attribute")end
 return
 end
-local D=c.maximum_length or T.length(a)local Q=T.truncate(a,D)if Q==nil then
+local D=c.maximum_length or U.length(a)local Q=U.truncate(a,D)if Q==nil then
 return
 end
 return g{value=Q}
@@ -371,7 +378,7 @@ d(e,c,"attribute")end
 return
 end
 local D=c.maximum_length or 512
-local Q=T.truncate(a,D)if Q==nil then
+local Q=U.truncate(a,D)if Q==nil then
 return
 end
 return g{value=Q}end

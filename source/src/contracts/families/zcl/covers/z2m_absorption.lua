@@ -71,7 +71,8 @@ local allesin_cover = {
     zcl.battery({
       endpoint = 1, component = "main", scale = 1,
       minimum_interval = 3600, maximum_interval = 65000, reportable_change = 10,
-      converter = {from = function(value) return value < 255 and value or nil end},
+      -- This device reports whole percentages. Keep out-of-range readings out of battery events.
+      converter = {from = function(value) return value <= 100 and value or nil end},
     }),
     zcl.cluster_attribute(0x0003, nil, {
       name = "allesin_identify", endpoint = 1, component = "main",

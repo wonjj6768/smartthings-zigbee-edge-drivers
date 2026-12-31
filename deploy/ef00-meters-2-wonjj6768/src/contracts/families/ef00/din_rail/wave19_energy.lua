@@ -1,4 +1,4 @@
-local c,ar,I,o,S,C,aj=require"protocol.tuya",require"protocol.zcl",require"capabilities.events.all",require"contracts.helpers.family",require"contracts.helpers.ef00_din_rail",require"st.capabilities",require"base64"local L,j=o.definition_registry()local f,x,s,ah=c.converter,S.emit_metric_bundle,S.circuit_breaker_faults_converter,"concertmirror08464."
+local c,ar,I,k,S,C,aj=require"protocol.tuya",require"protocol.zcl",require"capabilities.events.all",require"contracts.helpers.family",require"contracts.helpers.ef00_din_rail",require"st.capabilities",require"base64"local L,j=k.definition_registry()local f,x,s,ah=c.converter,S.emit_metric_bundle,S.circuit_breaker_faults_converter,"concertmirror08464."
 
 
 
@@ -25,7 +25,7 @@ local M=f.from_only(function(a)
 if type(a)~="string"or #a<10 then return nil end
 return{voltage=P(a,3)/10,current=P(a,6)/1000,power=P(a,9)}
 end)
-local at={ON=true,OFF=false}local i=f.lookup_from_to(at)local ad={profile="meters-wave19-moes-zm6lt1",package_group="wave19-energy",magic_packet=true,query_on_configure=true,query_interval_seconds=60,named_datapoints=true,time_start="off",datapoints={c.dp_energy(1,{name="energy",scale=100,read_only=true,transaction=1,emit=I.energy()}),c.dp_numeric(2,{name="moes_zm_six_reverse_energy",read_only=true,transaction=1,converter=f.divide_by_pair(100),emit=b"moesZmSixReverseEnergy"}),c.dp_raw(6,{name="phase",read_only=true,transaction=1,fields={voltage=true,current=true,power=true},converter=M,emit=x{voltage=true,current=true,power=true}}),c.dp_numeric(10,{name="moes_zm_six_fault",read_only=true,transaction=1,emit=b"moesZmSixFault"}),c.dp_raw(17,{name="moes_zm_six_alarm_set_two",read_only=true,transaction=1}),c.dp_binary(20,{name="moes_zm_six_clear_event",transaction=1,converter=i,emit=b"moesZmSixClearEvent"}),c.dp_enum(44,{name="moes_zm_six_online_state",read_only=true,transaction=1,converter=f.lookup_from_to{offline=0,online=1},emit=b"moesZmSixOnlineState"}),c.dp_numeric(49,{name="moes_zm_six_ac_frequency",read_only=true,transaction=1,converter=f.divide_by_pair(100),emit=b"moesZmSixAcFrequency"}),c.dp_numeric(51,{name="moes_zm_six_active_energy",read_only=true,transaction=1,converter=f.divide_by_pair(100),emit=b"moesZmSixActiveEnergy"}),c.dp_numeric(101,{name="moes_zm_six_countdown",transaction=1,emit=b"moesZmSixCountdown"}),c.dp_binary(104,{name="moes_zm_six_device_restart",write_only=true,transaction=1,converter=i,emit=b"moesZmSixDeviceRestart"})}}j(ad,{o.create_fingerprint("_TZE284_2fnssffc","TS0601")})
+local at={ON=true,OFF=false}local i=f.lookup_from_to(at)local ad={profile="meters-wave19-moes-zm6lt1",package_group="wave19-energy",magic_packet=true,query_on_configure=true,query_interval_seconds=60,named_datapoints=true,time_start="off",datapoints={c.dp_energy(1,{name="energy",scale=100,read_only=true,transaction=1,emit=I.energy()}),c.dp_numeric(2,{name="moes_zm_six_reverse_energy",read_only=true,transaction=1,converter=f.divide_by_pair(100),emit=b"moesZmSixReverseEnergy"}),c.dp_raw(6,{name="phase",read_only=true,transaction=1,fields={voltage=true,current=true,power=true},converter=M,emit=x{voltage=true,current=true,power=true}}),c.dp_numeric(10,{name="moes_zm_six_fault",read_only=true,transaction=1,emit=b"moesZmSixFault"}),c.dp_raw(17,{name="moes_zm_six_alarm_set_two",read_only=true,transaction=1}),c.dp_binary(20,{name="moes_zm_six_clear_event",transaction=1,converter=i,emit=b"moesZmSixClearEvent"}),c.dp_enum(44,{name="moes_zm_six_online_state",read_only=true,transaction=1,converter=f.lookup_from_to{offline=0,online=1},emit=b"moesZmSixOnlineState"}),c.dp_numeric(49,{name="moes_zm_six_ac_frequency",read_only=true,transaction=1,converter=f.divide_by_pair(100),emit=b"moesZmSixAcFrequency"}),c.dp_numeric(51,{name="moes_zm_six_active_energy",read_only=true,transaction=1,converter=f.divide_by_pair(100),emit=b"moesZmSixActiveEnergy"}),c.dp_numeric(101,{name="moes_zm_six_countdown",transaction=1,emit=b"moesZmSixCountdown"}),c.dp_binary(104,{name="moes_zm_six_device_restart",write_only=true,transaction=1,converter=i,emit=b"moesZmSixDeviceRestart"})}}j(ad,{k.create_fingerprint("_TZE284_2fnssffc","TS0601"),k.create_fingerprint("_TZE28C1000000_2fnssffc","TS0601")})
 local function w(g,T)
 if T==nil then return end
 if type(T)=="table"and T[1]~=nil then
@@ -34,12 +34,12 @@ return
 end
 g:emit_event(T)
 end
-local k,F=b"nousDFiveCountdown",b"nousDFiveStatus"
+local l,F=b"nousDFiveCountdown",b"nousDFiveStatus"
 local function z(g,a,ae,D)
 local aa,ao=a and"on"or"off",g:get_latest_state("main",C.switch.ID,"switch")if not a then
 w(g,C.currentMeasurement.current{value=0,unit="A"})w(g,C.powerMeter.power{value=0,unit="W"})w(g,F(g,"off",ae,D))end
 if ao~=aa then
-w(g,k(g,0,ae,D))end
+w(g,l(g,0,ae,D))end
 end
 local function p(a)
 local v={}if type(a)~="string"then return v end
@@ -61,32 +61,32 @@ if R==nil then return nil end
 return U(g,R.capability,R.attribute,nil)
 end
 local function H(r,Y,q,a)
-local l=p(a)[Y]if l==nil then return nil end
+local m=p(a)[Y]if m==nil then return nil end
 if q=="enabled"then
-if l.enabled==1 then return"ON"end
-if l.enabled==0 then return"OFF"end
+if m.enabled==1 then return"ON"end
+if m.enabled==0 then return"OFF"end
 return nil
 end
 local R=r.records[Y].value
-return l.value/(R.scale or 1)
+return m.value/(R.scale or 1)
 end
 local function E(r,Y,q,a,g)
-local v,n=p(g:get_field(r.shadow)),r.records[Y]local m=v[Y]or{}if q=="enabled"then
+local v,o=p(g:get_field(r.shadow)),r.records[Y]local n=v[Y]or{}if q=="enabled"then
 if a~="ON"and a~="OFF"then return nil end
-m.enabled=a=="ON"and 1 or 0
+n.enabled=a=="ON"and 1 or 0
 else
-m.value=O(a,n.value.scale)end
-if m.enabled==nil then
-local G=y(g,n.enabled)if G~=nil then m.enabled=G=="ON"and 1 or 0 end
+n.value=O(a,o.value.scale)end
+if n.enabled==nil then
+local G=y(g,o.enabled)if G~=nil then n.enabled=G=="ON"and 1 or 0 end
 end
-if m.value==nil and n.value~=nil then
-m.value=O(y(g,n.value),n.value.scale)end
-if m.enabled==nil or(n.value~=nil and m.value==nil)then return nil end
-if m.value==nil then m.value=0 end
-v[Y]=m
+if n.value==nil and o.value~=nil then
+n.value=O(y(g,o.value),o.value.scale)end
+if n.enabled==nil or(o.value~=nil and n.value==nil)then return nil end
+if n.value==nil then n.value=0 end
+v[Y]=n
 local Z={}for _,W in ipairs(r.order)do
-local l=v[W]if l~=nil and l.enabled~=nil and l.value~=nil then
-Z[#Z+1]=string.char(W,l.enabled,math.floor(l.value/256)%256,l.value%256)end
+local m=v[W]if m~=nil and m.enabled~=nil and m.value~=nil then
+Z[#Z+1]=string.char(W,m.enabled,math.floor(m.value/256)%256,m.value%256)end
 end
 if #Z==0 then return nil end
 return table.concat(Z)
@@ -127,4 +127,4 @@ function(a)if a=="RESET"then return false end end
 ),emit=b"nousDFiveEnergyBalanceReset"}),c.dp_numeric(13,{name="nous_d_five_energy_balance",read_only=true,transaction=1,converter=f.divide_by_pair(100),emit=b"nousDFiveEnergyBalance"}),c.dp_numeric(14,{name="nous_d_five_energy_balance_add",transaction=1,converter=f.from_to(
 function()return 0 end,
 function(a)return math.floor((tonumber(a)or 0)*100+0.5)end
-),emit=b"nousDFiveEnergyBalanceAdd"}),c.dp_numeric(15,{name="nous_d_five_leakage_current",read_only=true,transaction=1,emit=b"nousDFiveLeakageCurrent"}),c.dp_on_off(16,{name="switch",component="main",transaction=1,handler=z,emit=I.switch()}),B(d.one,"nous_d_five_alarm_set_one_raw"),e(d.one,4,"enabled","nous_d_five_leakage_alarm",b"nousDFiveLeakageAlarm"),e(d.one,4,"value","nous_d_five_leakage_threshold",b"nousDFiveLeakageThreshold"),e(d.one,5,"enabled","nous_d_five_temperature_alarm",b"nousDFiveTemperatureAlarm"),e(d.one,5,"value","nous_d_five_temperature_threshold",b"nousDFiveTemperatureThreshold"),B(d.two,"nous_d_five_alarm_set_two_raw"),e(d.two,1,"enabled","nous_d_five_over_current_alarm",b"nousDFiveOverCurrentAlarm"),e(d.two,1,"value","nous_d_five_over_current_threshold",b"nousDFiveOverCurrentThreshold"),e(d.two,3,"enabled","nous_d_five_over_voltage_alarm",b"nousDFiveOverVoltageAlarm"),e(d.two,3,"value","nous_d_five_over_voltage_threshold",b"nousDFiveOverVoltageThreshold"),e(d.two,4,"enabled","nous_d_five_under_voltage_alarm",b"nousDFiveUnderVoltageAlarm"),e(d.two,4,"value","nous_d_five_under_voltage_threshold",b"nousDFiveUnderVoltageThreshold"),c.dp_numeric(102,{name="nous_d_five_reclosing_count",transaction=1,emit=b"nousDFiveReclosingCount"}),c.dp_temperature(103,{name="temperature",scale=1,read_only=true,transaction=1,emit=I.temperature"C"}),c.dp_binary(104,{name="nous_d_five_reclosing",transaction=1,converter=i,emit=b"nousDFiveReclosing"}),c.dp_numeric(105,{name="nous_d_five_countdown",transaction=1,emit=k}),c.dp_raw(106,{name="nous_d_five_cycle_schedule",read_only=true,transaction=1}),c.dp_numeric(107,{name="nous_d_five_reclosing_delay",transaction=1,emit=b"nousDFiveReclosingDelay"}),c.dp_numeric(108,{name="nous_d_five_random_timing",read_only=true,transaction=1}),t("state","nous_d_five_inching_state",b"nousDFiveInchingState"),t("minutes","nous_d_five_inching_minutes",b"nousDFiveInchingMinutes"),t("seconds","nous_d_five_inching_seconds",b"nousDFiveInchingSeconds"),c.dp_energy(110,{name="nous_d_five_produced_energy",scale=100,read_only=true,transaction=1,emit=b"nousDFiveProducedEnergy"}),c.dp_numeric(119,{name="nous_d_five_power_on_delay",read_only=true,transaction=1}),c.dp_numeric(124,{name="nous_d_five_over_current_time",transaction=1,emit=b"nousDFiveOverCurrentTime"}),c.dp_numeric(125,{name="nous_d_five_lost_flow_time",transaction=1,emit=b"nousDFiveLostFlowTime"}),B(d.three,"nous_d_five_alarm_set_three_raw"),e(d.three,3,"enabled","nous_d_five_lost_flow_alarm",b"nousDFiveLostFlowAlarm"),e(d.three,3,"value","nous_d_five_lost_flow_threshold",b"nousDFiveLostFlowThreshold"),c.dp_enum(127,{name="nous_d_five_status",read_only=true,transaction=1,converter=f.lookup_from_to{off=0,consumption=1,production=2},emit=b"nousDFiveStatus"}),c.dp_enum(134,{name="nous_d_five_power_on_behavior",transaction=1,converter=f.lookup_from_to{off=0,on=1,previous=2},emit=b"nousDFivePowerOnBehavior"})}}j(au,{o.create_fingerprint("_TZE204_t9ffmdin","TS0601")})local ap={profile="meters-wave19-qa-qaszp",package_group="wave19-energy",magic_packet=true,query_on_configure=false,named_datapoints=true,time_start="off",datapoints={c.dp_energy(17,{name="energy",scale=1000,read_only=true,command_id=c.SEND_DATA,transaction=1,emit=I.energy()}),c.dp_current(18,{name="current",scale=1000,read_only=true,command_id=c.SEND_DATA,transaction=1,emit=I.current()}),c.dp_numeric(19,{name="power",read_only=true,command_id=c.SEND_DATA,transaction=1,converter=f.divide_by_pair(10),emit=I.power()}),c.dp_voltage(20,{name="voltage",scale=10,read_only=true,command_id=c.SEND_DATA,transaction=1,emit=I.voltage()}),c.dp_numeric(101,{name="qa_qaszp_reactive_power_threshold",command_id=c.SEND_DATA,transaction=1,converter=f.divide_by_pair(10),emit=b"qaQaszpReactivePowerThreshold"}),c.dp_numeric(102,{name="qa_qaszp_max_effective_power",command_id=c.SEND_DATA,transaction=1,converter=f.divide_by_pair(10),emit=b"qaQaszpMaxEffectivePower"}),c.dp_binary(104,{name="qa_qaszp_status_report",command_id=c.SEND_DATA,transaction=1,converter=i,emit=b"qaQaszpStatusReport"}),c.dp_binary(105,{name="qa_qaszp_switch_status",read_only=true,command_id=c.SEND_DATA,transaction=1,converter=i,emit=b"qaQaszpSwitchStatus"})},zcl_clusters={ar.voltage{endpoint=1,read_only=true,configure_reporting=false,read_on_configure=false,poll_interval=60},ar.current{endpoint=1,read_only=true,configure_reporting=false,read_on_configure=false,poll_interval=60},ar.power{endpoint=1,read_only=true,configure_reporting=false,read_on_configure=false,poll_interval=60},ar.energy{endpoint=1,read_only=true,configure_reporting=false,read_on_configure=false,poll_interval=0}}}j(ap,{o.create_fingerprint("_TZ3218_kwht8j5m","TS011F")})return{id="ef00.din_rail.wave19_energy",registrations=L}
+),emit=b"nousDFiveEnergyBalanceAdd"}),c.dp_numeric(15,{name="nous_d_five_leakage_current",read_only=true,transaction=1,emit=b"nousDFiveLeakageCurrent"}),c.dp_on_off(16,{name="switch",component="main",transaction=1,handler=z,emit=I.switch()}),B(d.one,"nous_d_five_alarm_set_one_raw"),e(d.one,4,"enabled","nous_d_five_leakage_alarm",b"nousDFiveLeakageAlarm"),e(d.one,4,"value","nous_d_five_leakage_threshold",b"nousDFiveLeakageThreshold"),e(d.one,5,"enabled","nous_d_five_temperature_alarm",b"nousDFiveTemperatureAlarm"),e(d.one,5,"value","nous_d_five_temperature_threshold",b"nousDFiveTemperatureThreshold"),B(d.two,"nous_d_five_alarm_set_two_raw"),e(d.two,1,"enabled","nous_d_five_over_current_alarm",b"nousDFiveOverCurrentAlarm"),e(d.two,1,"value","nous_d_five_over_current_threshold",b"nousDFiveOverCurrentThreshold"),e(d.two,3,"enabled","nous_d_five_over_voltage_alarm",b"nousDFiveOverVoltageAlarm"),e(d.two,3,"value","nous_d_five_over_voltage_threshold",b"nousDFiveOverVoltageThreshold"),e(d.two,4,"enabled","nous_d_five_under_voltage_alarm",b"nousDFiveUnderVoltageAlarm"),e(d.two,4,"value","nous_d_five_under_voltage_threshold",b"nousDFiveUnderVoltageThreshold"),c.dp_numeric(102,{name="nous_d_five_reclosing_count",transaction=1,emit=b"nousDFiveReclosingCount"}),c.dp_temperature(103,{name="temperature",scale=1,read_only=true,transaction=1,emit=I.temperature"C"}),c.dp_binary(104,{name="nous_d_five_reclosing",transaction=1,converter=i,emit=b"nousDFiveReclosing"}),c.dp_numeric(105,{name="nous_d_five_countdown",transaction=1,emit=l}),c.dp_raw(106,{name="nous_d_five_cycle_schedule",read_only=true,transaction=1}),c.dp_numeric(107,{name="nous_d_five_reclosing_delay",transaction=1,emit=b"nousDFiveReclosingDelay"}),c.dp_numeric(108,{name="nous_d_five_random_timing",read_only=true,transaction=1}),t("state","nous_d_five_inching_state",b"nousDFiveInchingState"),t("minutes","nous_d_five_inching_minutes",b"nousDFiveInchingMinutes"),t("seconds","nous_d_five_inching_seconds",b"nousDFiveInchingSeconds"),c.dp_energy(110,{name="nous_d_five_produced_energy",scale=100,read_only=true,transaction=1,emit=b"nousDFiveProducedEnergy"}),c.dp_numeric(119,{name="nous_d_five_power_on_delay",read_only=true,transaction=1}),c.dp_numeric(124,{name="nous_d_five_over_current_time",transaction=1,emit=b"nousDFiveOverCurrentTime"}),c.dp_numeric(125,{name="nous_d_five_lost_flow_time",transaction=1,emit=b"nousDFiveLostFlowTime"}),B(d.three,"nous_d_five_alarm_set_three_raw"),e(d.three,3,"enabled","nous_d_five_lost_flow_alarm",b"nousDFiveLostFlowAlarm"),e(d.three,3,"value","nous_d_five_lost_flow_threshold",b"nousDFiveLostFlowThreshold"),c.dp_enum(127,{name="nous_d_five_status",read_only=true,transaction=1,converter=f.lookup_from_to{off=0,consumption=1,production=2},emit=b"nousDFiveStatus"}),c.dp_enum(134,{name="nous_d_five_power_on_behavior",transaction=1,converter=f.lookup_from_to{off=0,on=1,previous=2},emit=b"nousDFivePowerOnBehavior"})}}j(au,{k.create_fingerprint("_TZE204_t9ffmdin","TS0601")})local ap={profile="meters-wave19-qa-qaszp",package_group="wave19-energy",magic_packet=true,query_on_configure=false,named_datapoints=true,time_start="off",datapoints={c.dp_energy(17,{name="energy",scale=1000,read_only=true,command_id=c.SEND_DATA,transaction=1,emit=I.energy()}),c.dp_current(18,{name="current",scale=1000,read_only=true,command_id=c.SEND_DATA,transaction=1,emit=I.current()}),c.dp_numeric(19,{name="power",read_only=true,command_id=c.SEND_DATA,transaction=1,converter=f.divide_by_pair(10),emit=I.power()}),c.dp_voltage(20,{name="voltage",scale=10,read_only=true,command_id=c.SEND_DATA,transaction=1,emit=I.voltage()}),c.dp_numeric(101,{name="qa_qaszp_reactive_power_threshold",command_id=c.SEND_DATA,transaction=1,converter=f.divide_by_pair(10),emit=b"qaQaszpReactivePowerThreshold"}),c.dp_numeric(102,{name="qa_qaszp_max_effective_power",command_id=c.SEND_DATA,transaction=1,converter=f.divide_by_pair(10),emit=b"qaQaszpMaxEffectivePower"}),c.dp_binary(104,{name="qa_qaszp_status_report",command_id=c.SEND_DATA,transaction=1,converter=i,emit=b"qaQaszpStatusReport"}),c.dp_binary(105,{name="qa_qaszp_switch_status",read_only=true,command_id=c.SEND_DATA,transaction=1,converter=i,emit=b"qaQaszpSwitchStatus"})},zcl_clusters={ar.voltage{endpoint=1,read_only=true,configure_reporting=false,read_on_configure=false,poll_interval=60},ar.current{endpoint=1,read_only=true,configure_reporting=false,read_on_configure=false,poll_interval=60},ar.power{endpoint=1,read_only=true,configure_reporting=false,read_on_configure=false,poll_interval=60},ar.energy{endpoint=1,read_only=true,configure_reporting=false,read_on_configure=false,poll_interval=0}}}j(ap,{k.create_fingerprint("_TZ3218_kwht8j5m","TS011F")})return{id="ef00.din_rail.wave19_energy",registrations=L}

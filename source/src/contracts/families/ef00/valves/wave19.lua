@@ -248,14 +248,20 @@ local function emit_watering_state(device, value, dp_info, context)
     set_field(device, LIDL_TIME_LEFT_FIELD, 0, false)
     local left = time_left_event(device, 0, dp_info, context)
     if left ~= nil then events[#events + 1] = left end
-  elseif previous ~= true and (get_field(device, LIDL_TIME_LEFT_FIELD) or 0) == 0 then
-    local slot = scheduled_slot_now(device)
-    if slot ~= nil then
-      local minutes = get_field(device, slot_field(slot, "timer")) or 1
-      set_field(device, LIDL_TIME_LEFT_FIELD, minutes, false)
-      local left = time_left_event(device, minutes, dp_info, context)
-      if left ~= nil then events[#events + 1] = left end
-      start_lidl_minute_timer(device, minutes)
+  elseif previous ~= true then
+    local time_left = get_field(device, LIDL_TIME_LEFT_FIELD)
+    if time_left ~= nil and time_left > 0 then
+      -- A manual restart reports its own remaining time before the ON report.
+      set_field(device, LIDL_ACTIVE_SLOT_FIELD, nil, false)
+    elseif time_left == nil or time_left == 0 then
+      local slot = scheduled_slot_now(device)
+      if slot ~= nil then
+        local minutes = get_field(device, slot_field(slot, "timer")) or 1
+        set_field(device, LIDL_TIME_LEFT_FIELD, minutes, false)
+        local left = time_left_event(device, minutes, dp_info, context)
+        if left ~= nil then events[#events + 1] = left end
+        start_lidl_minute_timer(device, minutes)
+      end
     end
   end
   return events[1] ~= nil and events or nil

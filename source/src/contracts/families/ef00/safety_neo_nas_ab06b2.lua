@@ -94,6 +94,7 @@ register_device_definition(definition, {
   { manufacturer = "_TZE200_nlrfgpny", model = "TS0601" },
   { manufacturer = "_TZE284_nlrfgpny", model = "TS0601" },
   { manufacturer = "_TZE204_nlrfgpny", model = "TS0601" },
+  { manufacturer = "_TZE2841000000_nlrfgpny", model = "TS0601" },
 })
 
 return {

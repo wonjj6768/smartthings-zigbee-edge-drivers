@@ -541,6 +541,69 @@ for _, mapping in ipairs(zn2s_usc.datapoints) do
 end
 register_device_definition(zn2s_usc, exacts("TS0601", { "_TZE28C1000000_19jwhi8c" }))
 
+-- LM35E-10/17 tubular blind motor. DP8 reports inverted position and DP9
+-- writes the requested inverted position. A raw value above 100 is the
+-- device's sentinel until both end limits are set.
+local function lm35e_position(value)
+  if type(value) == "number" and value >= 0 and value <= 100 then
+    return 100 - value
+  end
+end
+
+local function lm35e_reported_position(value, _, dp_info)
+  if dp_info.datatype == tuya.DP_TYPE_VALUE then return lm35e_position(value) end
+end
+
+local lm35e_cover = {
+  profile = "covers-lm35e",
+  query_on_configure = true,
+  query_on_announce = false,
+  initial_custom_state_query = false,
+  time_start = "off",
+  datapoints = {
+    tuya.dp_enum(1, {
+      name = "cover_state", converter = cover_action_converter(), write_only = true,
+    }),
+    tuya.dp_enum(3, {
+      name = "lm35e_motor_state", read_only = true, field = false,
+      converter = motor_state_converter({opening = 0, closing = 1, stopped = 2}),
+      emit = emit.lm35eMotorState and emit.lm35eMotorState(),
+    }),
+    tuya.dp_numeric(8, {
+      name = "cover_position_report", read_only = true, field = false,
+      from_device = lm35e_reported_position, emit = emit.shade_level(),
+    }),
+    tuya.dp_numeric(8, {
+      name = "window_shade_state", read_only = true, field = false,
+      from_device = function(value, device, dp_info)
+        local position = lm35e_reported_position(value, device, dp_info)
+        if position == nil then return nil end
+        if position == 0 then return "closed" end
+        if position == 100 then return "open" end
+        return "partially open"
+      end,
+      emit = emit.shade_state(),
+    }),
+    tuya.dp_numeric(9, {
+      name = "cover_position", write_only = true, to_device = lm35e_position,
+    }),
+    tuya.dp_enum(11, {
+      name = "lm35e_motor_direction", field = false,
+      suppress_optimistic_state = true,
+      converter = tubular_direction_converter("normal", "reversed"),
+      emit = emit.lm35eMotorDirection and emit.lm35eMotorDirection(),
+    }),
+    tuya.dp_enum(16, {
+      name = "lm35e_cover_limit", field = false,
+      suppress_optimistic_state = true,
+      converter = converter.lookup_from_to({set_up = 0, set_down = 1}),
+      emit = emit.lm35eCoverLimit and emit.lm35eCoverLimit(),
+    }),
+  },
+}
+
+register_device_definition(lm35e_cover, exacts("TS0601", { "_TZE284_n4ekmbve" }))
+
 -- ZCL REPORTING CAPABILITIES BEGIN
 zcl.attach_reporting_capabilities(device_definitions, {
   {1, "rpt-thj"},

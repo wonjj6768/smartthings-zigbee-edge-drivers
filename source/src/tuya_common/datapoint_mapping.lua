@@ -536,7 +536,8 @@ local function sanitize_send_item(item, label)
     return type_check(value) == "number" and value >= 0 and value <= 0xFFFF and value % 1 == 0
   end
 
-  if not is_byte(item.dp) or not is_byte(datatype) then
+  local send_dp = item.send_dp or item.dp
+  if not is_byte(send_dp) or not is_byte(datatype) then
     warn_invalid_mapping(label)
     return nil
   end
@@ -610,7 +611,7 @@ local function sanitize_send_item(item, label)
   end
 
   return {
-    dp = item.dp,
+    dp = send_dp,
     datatype = datatype,
     value = item.value,
     command_id = item.command_id,

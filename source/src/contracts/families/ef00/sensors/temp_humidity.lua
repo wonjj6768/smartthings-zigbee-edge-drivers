@@ -1804,6 +1804,7 @@ register_sensor_definition({
   time_start = "off",
 }, ef00_helpers.ts0601_fingerprints({
   "_TZE284_8se38w3c",
+  "_TZE2841000000_8se38w3c",
 }))
 
 local function zt08_time_handler(device)
@@ -1852,6 +1853,7 @@ register_sensor_definition({
   time_handler = zt08_time_handler,
 }, ef00_helpers.ts0601_fingerprints({
   "_TZE284_hodyryli",
+  "_TZE2841000000_hodyryli",
 }))
 
 

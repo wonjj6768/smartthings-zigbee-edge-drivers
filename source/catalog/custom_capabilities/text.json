@@ -2356,5 +2356,47 @@
     true,
     "zmd208_screen_name_two",
     null
+  ],
+  [
+    "ts0004Module3Inching",
+    true,
+    "ts0004_module3_inching",
+    256
+  ],
+  [
+    "sv60MfgModel",
+    false,
+    "mfg_model",
+    null
+  ],
+  [
+    "sv60MotorData",
+    false,
+    "motor_data",
+    null
+  ],
+  [
+    "adeoZbek30ColorXy",
+    true,
+    "adeo_color_xy",
+    256
+  ],
+  [
+    "halemeierMw2RemoteAction",
+    false,
+    "halemeierMw2RemoteAction",
+    null
+  ],
+  [
+    "zm7lt3AlarmStatus",
+    false,
+    "zm7lt3AlarmStatus",
+    90
+  ],
+  [
+    "trColorBulbColorXy",
+    true,
+    "tr_color_bulb_xy",
+    256
   ]
 ]

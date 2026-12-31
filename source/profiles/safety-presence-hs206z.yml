@@ -1,0 +1,12 @@
+name: safety-presence-hs206z
+components:
+  - id: main
+    capabilities:
+      - {id: presenceSensor, version: 1}
+      - {id: battery, version: 1}
+      - {id: concertmirror08464.hs208zBatteryState, version: 1}
+      - {id: concertmirror08464.hs208zPirSensitivity, version: 1}
+      - {id: concertmirror08464.hs208zPirDelay, version: 1}
+      - {id: signalStrength, version: 1}
+    categories:
+      - name: PresenceSensor

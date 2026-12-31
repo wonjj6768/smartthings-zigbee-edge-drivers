@@ -818,6 +818,7 @@ register_device_definition(gas_value_alarm_time_ringtone, device_helpers.create_
   "_TZE204_yojqa8xn",
   "_TZE284_chbyv06x",
   "_TZE28C1000000_chbyv06x",
+  "_TZE28C1000000_z4octmnr",
 }))
 
 -- Z2M: _TZE200_nus5kk3n (TS0601_gas_sensor_3)
@@ -1587,6 +1588,8 @@ register_device_definition(water_illum_battery_model_zg_223z, device_helpers.cre
 
 register_device_definition(water_illum_battery_model_zg_223z, {
   device_helpers.create_fingerprint("HOBEIAN", "ZG-223Z"),
+  device_helpers.create_fingerprint("AOYAN", "AY-223Z"),
+  device_helpers.create_fingerprint("_TZD200_gt1gge3x", "TS0601"),
 })
 
 -- Z2M: _TZE200_kzm5w4iz (TS0601_vibration_sensor)

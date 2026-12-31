@@ -1,0 +1,15 @@
+name: switches-ekaza-ts0002
+components:
+  - id: main
+    capabilities:
+      - {id: switch, version: 1}
+      - {id: concertmirror08464.nfzbTwoCountdownOne, version: 1}
+      - {id: refresh, version: 1}
+    categories:
+      - {name: Switch}
+  - id: switch2
+    capabilities:
+      - {id: switch, version: 1}
+      - {id: concertmirror08464.nfzbTwoCountdownTwo, version: 1}
+    categories:
+      - {name: Switch}

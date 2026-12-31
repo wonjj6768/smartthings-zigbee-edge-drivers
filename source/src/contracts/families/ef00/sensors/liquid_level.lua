@@ -180,19 +180,23 @@ local function me201_level_from(_, device, _, context)
   if cache.result == nil then
     local values = {}
     for _, dp_info in ipairs(context.frame.datapoints) do
-      if dp_info.dp == 1 or dp_info.dp == 2 or dp_info.dp == 21 or dp_info.dp == 22 then
+      if dp_info.dp == 1 or dp_info.dp == 2 or dp_info.dp == 21 or dp_info.dp == 22
+          or dp_info.dp == 114 or dp_info.dp == 116 then
         values[dp_info.dp] = me201_dp_value(dp_info)
       end
     end
     local result = {}
     if values[1] ~= nil then result.liquid_state = ME201_STATES[values[1]] end
-    if values[2] ~= nil then result.liquid_depth = values[2] / 100 end
-    if values[22] ~= nil then result.liquid_level_percent = values[22] end
-    if device:get_manufacturer() == "_TZE284_mxujdmxo" and result.liquid_depth ~= nil then
-      local depth_max = values[21] ~= nil and values[21] / 100 or cache.state.liquid_depth_max
-      if type(depth_max) == "number" and depth_max > 0 then
+    local depth = values[2] or values[114]
+    if depth ~= nil then result.liquid_depth = depth / 100 end
+    if device:get_manufacturer() == "_TZE284_mxujdmxo" then
+      local reported_max = values[21] or values[116]
+      local depth_max = reported_max and reported_max / 100 or cache.state.liquid_depth_max
+      if result.liquid_depth ~= nil and type(depth_max) == "number" and depth_max > 0 then
         result.liquid_level_percent = math.max(0, math.min(100, math.floor(result.liquid_depth / depth_max * 100 + 0.5)))
       end
+    elseif values[22] ~= nil then
+      result.liquid_level_percent = values[22]
     end
     cache.result = me201_filter(device, result, cache.state)
   end
@@ -250,8 +254,37 @@ local function me201_numeric_setting(dp, name, event_emit, minimum, maximum, sca
   })
 end
 
+local function me201_geometry_setting(dp, alternate_dp, name, event_emit, maximum)
+  local mapping = me201_numeric_setting(dp, name, event_emit, 0.1, maximum, 100)
+  mapping.read_only = true
+  local function write(device, value)
+    local encoded = mapping.to_device(value)
+    if encoded == nil then return false end
+    -- ME201Z.x uses the alternate datapoint. Legacy firmware uses the original one.
+    local sent = tuya.send_datapoint(device, alternate_dp, tuya.DP_TYPE_VALUE,
+      encoded, tuya.SET_DATA, false, 0x0100)
+    if sent == nil then return false end
+    return tuya.send_datapoint(device, dp, tuya.DP_TYPE_VALUE,
+      encoded, tuya.SET_DATA, false, 0x0100) ~= nil
+  end
+  return mapping, write
+end
+
 local function me201_voltage_from(_, _, dp_info)
   return me201_dp_value(dp_info) / 10
+end
+
+local function me201_geometry_report(dp, field, event_emit)
+  return tuya.dp_numeric(dp, {
+    field = field,
+    emit = event_emit,
+    read_only = true,
+    persist = true,
+    from_device = function(_, device, dp_info, context)
+      me201_frame_cache(device, context)
+      return me201_dp_value(dp_info) / 100
+    end,
+  })
 end
 
 local me201_emit_level = me201_level_emitter(
@@ -261,11 +294,20 @@ local me202_emit_level = me201_level_emitter(
   emit.me202LiquidState(), emit.me202DepthV2(), emit.me202LevelPercent()
 )
 
+local me201_installation_height, write_me201_installation_height =
+  me201_geometry_setting(19, 115, "installation_height", emit.me201InstallationHeightV2(), 5)
+local me201_maximum_depth, write_me201_maximum_depth =
+  me201_geometry_setting(21, 116, "liquid_depth_max", emit.me201MaximumDepthV2(), 5)
+
 -- Z2M: _TZE284_kyyu8rbj
 local liquid_level_me201wz = {
   profile = "sensors-liquid-level-me201wz",
   force_time_updates = true,
   time_start = "off",
+  protocol_writers = {
+    installation_height = write_me201_installation_height,
+    liquid_depth_max = write_me201_maximum_depth,
+  },
   datapoints = {
     tuya.dp_enum(1, {
       name = "liquid_state",
@@ -281,6 +323,13 @@ local liquid_level_me201wz = {
       read_only = true,
       from_device = me201_level_from,
     }),
+    tuya.dp_numeric(114, {
+      name = "liquid_depth",
+      field = false,
+      emit = me201_emit_level,
+      read_only = true,
+      from_device = me201_level_from,
+    }),
     tuya.dp_numeric(5, {
       name = "voltage",
       emit = emit.voltage(),
@@ -289,8 +338,10 @@ local liquid_level_me201wz = {
     }),
     me201_numeric_setting(7, "max_set", emit.me201MaximumPercentV2(), 0, 100, 1),
     me201_numeric_setting(8, "min_set", emit.me201MinimumPercentV2(), 0, 100, 1),
-    me201_numeric_setting(19, "installation_height", emit.me201InstallationHeightV2(), 0.1, 5, 100),
-    me201_numeric_setting(21, "liquid_depth_max", emit.me201MaximumDepthV2(), 0.1, 5, 100),
+    me201_installation_height,
+    me201_maximum_depth,
+    me201_geometry_report(115, "installation_height", emit.me201InstallationHeightV2()),
+    me201_geometry_report(116, "liquid_depth_max", emit.me201MaximumDepthV2()),
     tuya.dp_numeric(22, {
       name = "liquid_level_percent",
       field = false,
@@ -320,6 +371,8 @@ local liquid_level_me201wz = {
 
 register_sensor_definition(liquid_level_me201wz, {
   device_helpers.create_fingerprint("_TZE284_kyyu8rbj", "TS0601"),
+  device_helpers.create_fingerprint("_TZE2841000000_kyyu8rbj", "TS0601"),
+  device_helpers.create_fingerprint("_TZE2841000000_7uqwvoua", "TS0601"),
 })
 
 -- Z2M: _TZE200_lvkk0hdg
@@ -369,11 +422,15 @@ register_sensor_definition(liquid_level_tlc2206, {
   device_helpers.create_fingerprint("_TZE200_lvkk0hdg", "TS0601"),
 })
 
+local me202_maximum_depth, write_me202_maximum_depth =
+  me201_geometry_setting(21, 116, "liquid_depth_max", emit.me202MaximumDepthV2(), 10)
+
 -- Z2M: _TZE284_mxujdmxo
 local liquid_level_me202wz = {
   profile = "sensors-liquid-level-me202wz",
   force_time_updates = true,
   time_start = "off",
+  protocol_writers = { liquid_depth_max = write_me202_maximum_depth },
   datapoints = {
     tuya.dp_enum(1, {
       name = "liquid_state",
@@ -397,9 +454,10 @@ local liquid_level_me202wz = {
     }),
     me201_numeric_setting(7, "max_set", emit.me202MaximumPercentV2(), 0, 100, 1),
     me201_numeric_setting(8, "min_set", emit.me202MinimumPercentV2(), 0, 100, 1),
-    me201_numeric_setting(21, "liquid_depth_max", emit.me202MaximumDepthV2(), 0.1, 10, 100),
-    tuya.dp_numeric(22, {
-      name = "liquid_level_percent",
+    me202_maximum_depth,
+    me201_geometry_report(116, "liquid_depth_max", emit.me202MaximumDepthV2()),
+    tuya.dp_numeric(114, {
+      name = "liquid_depth",
       field = false,
       emit = me202_emit_level,
       read_only = true,

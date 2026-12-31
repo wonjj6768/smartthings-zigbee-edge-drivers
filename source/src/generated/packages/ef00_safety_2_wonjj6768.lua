@@ -59,4 +59,14 @@ for _, entry in ipairs(registrations(catalog_9, "ef00.sensors.jikaida_jkd839z", 
   entries[#entries + 1] = entry
 end
 
+local catalog_10 = require "contracts.families.ef00.safety.xenon_x7633"
+for _, entry in ipairs(registrations(catalog_10, "ef00.safety.xenon_x7633", "contracts.families.ef00.safety.xenon_x7633")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_11 = require "contracts.families.ef00.safety.lincukoo_g08a_z20t"
+for _, entry in ipairs(registrations(catalog_11, "ef00.safety.lincukoo_g08a_z20t", "contracts.families.ef00.safety.lincukoo_g08a_z20t")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

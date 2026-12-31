@@ -1,0 +1,26 @@
+{
+  "name": "plugs-lupus-ls12136",
+  "components": [
+    {
+      "id": "main",
+      "label": "Left outlet",
+      "capabilities": [
+        {"id": "switch", "version": 1},
+        {"id": "concertmirror08464.lupusLs12136PowerMemory", "version": 1},
+        {"id": "concertmirror08464.lupusLs12136Indicator", "version": 1},
+        {"id": "concertmirror08464.lupusLs12136ChildLock", "version": 1},
+        {"id": "refresh", "version": 1}
+      ],
+      "categories": [{"name": "SmartPlug"}]
+    },
+    {
+      "id": "switch2",
+      "label": "Right outlet",
+      "capabilities": [
+        {"id": "switch", "version": 1},
+        {"id": "concertmirror08464.lupusLs12136RightPowerMemory", "version": 1}
+      ],
+      "categories": [{"name": "Switch"}]
+    }
+  ]
+}

@@ -1,9 +1,12 @@
 local function c(a,d,module_name)
-assert(type(a)=="table","Canonical catalog must return a table: "..module_name)for f in next,a do
-assert(f=="id"or f=="registrations","Canonical catalog has extra key: "..module_name ..":"..tostring(f))end
+assert(type(a)=="table","Canonical catalog must return a table: "..module_name)for h in next,a do
+assert(h=="id"or h=="registrations","Canonical catalog has extra key: "..module_name ..":"..tostring(h))end
 assert(a.id==d,"Canonical catalog id mismatch: "..module_name)assert(type(a.registrations)=="table","Canonical catalog registrations missing: "..module_name)return a.registrations
 end
-local b={}local e=require"contracts.families.ef00.covers"for _,h in ipairs(c(e,"ef00.covers","contracts.families.ef00.covers"))do
-b[#b+1]=h
+local b={}local f=require"contracts.families.ef00.covers"for _,e in ipairs(c(f,"ef00.covers","contracts.families.ef00.covers"))do
+b[#b+1]=e
+end
+local g=require"contracts.families.ef00.covers.lqhqj73n"for _,e in ipairs(c(g,"ef00.covers.lqhqj73n","contracts.families.ef00.covers.lqhqj73n"))do
+b[#b+1]=e
 end
 return b

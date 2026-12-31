@@ -1,0 +1,1 @@
+{name: plugs-sercomm-telstra,components:[{id: main,capabilities:[{id: switch,version: 1},{id: statelessPowerToggleButton,version: 1},{id: powerMeter,version: 1},{id: energyMeter,version: 1},{id: refresh,version: 1}],categories:[{name: SmartPlug}]}]}

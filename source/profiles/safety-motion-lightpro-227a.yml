@@ -1,0 +1,15 @@
+name: safety-motion-lightpro-227a
+components:
+  - id: main
+    capabilities:
+      - {id: concertmirror08464.ihRtTwoSensitivity, version: 1}
+      - {id: concertmirror08464.ihRtTwoKeepTime, version: 1}
+      - {id: motionSensor, version: 1}
+      - {id: tamperAlert, version: 1}
+      - {id: batteryLevel, version: 1}
+      - {id: battery, version: 1}
+      - {id: voltageMeasurement, version: 1}
+      - {id: refresh, version: 1}
+      - {id: signalStrength, version: 1}
+    categories:
+      - name: MotionSensor

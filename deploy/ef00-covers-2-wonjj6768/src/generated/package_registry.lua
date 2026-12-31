@@ -1,6 +1,6 @@
 local function b(d,e,module_name)
-assert(type(d)=="table","Canonical catalog must return a table: "..module_name)for k in next,d do
-assert(k=="id"or k=="registrations","Canonical catalog has extra key: "..module_name ..":"..tostring(k))end
+assert(type(d)=="table","Canonical catalog must return a table: "..module_name)for l in next,d do
+assert(l=="id"or l=="registrations","Canonical catalog has extra key: "..module_name ..":"..tostring(l))end
 assert(d.id==e,"Canonical catalog id mismatch: "..module_name)assert(type(d.registrations)=="table","Canonical catalog registrations missing: "..module_name)return d.registrations
 end
 local a={}local f=require"contracts.families.ef00.covers.z2m_absorption"for _,c in ipairs(b(f,"ef00.covers.z2m_absorption","contracts.families.ef00.covers.z2m_absorption"))do
@@ -16,6 +16,9 @@ local i=require"contracts.families.ef00.covers.wave19_legacy"for _,c in ipairs(b
 a[#a+1]=c
 end
 local j=require"contracts.families.ef00.covers.sygonix_sy6872860"for _,c in ipairs(b(j,"ef00.covers.sygonix_sy6872860","contracts.families.ef00.covers.sygonix_sy6872860"))do
+a[#a+1]=c
+end
+local k=require"contracts.families.ef00.covers.moes_zc301"for _,c in ipairs(b(k,"ef00.covers.moes_zc301","contracts.families.ef00.covers.moes_zc301"))do
 a[#a+1]=c
 end
 return a

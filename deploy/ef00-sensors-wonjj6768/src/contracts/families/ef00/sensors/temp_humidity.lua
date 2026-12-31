@@ -155,7 +155,7 @@ local Y=a.signed_number_pair(10)
 local X=a.from_to(function(s,e,_,ap)
 return Y.from(s,e,nil,ap)
 end,Y.to)
-local aR={u(1,c.temperature"C",X),b.dp_humidity(2,{emit=c.humidity(),scale=1,read_only=true}),G(c.tzzt01BatteryState()),u(38,c.tzzt01ProbeTemperature(),X)}h({profile="sensors-temp-humidity-probe-battery-state-tzzt01",datapoints=aR,query_on_configure=false,time_start="off"},f.ts0601_fingerprints{"_TZE284_8se38w3c"})
+local aR={u(1,c.temperature"C",X),b.dp_humidity(2,{emit=c.humidity(),scale=1,read_only=true}),G(c.tzzt01BatteryState()),u(38,c.tzzt01ProbeTemperature(),X)}h({profile="sensors-temp-humidity-probe-battery-state-tzzt01",datapoints=aR,query_on_configure=false,time_start="off"},f.ts0601_fingerprints{"_TZE284_8se38w3c","_TZE2841000000_8se38w3c"})
 local function ah(e)
 local W=os.time()local av=os.time(os.date("!*t",W))local aF=W+os.difftime(W,av)local aQ=b.send_time(e,W,aF)if aQ then
 e.thread:call_with_delay(0.5,function()
@@ -170,4 +170,4 @@ local V=ac%65536
 if V>=32768 then V=V-65536 end
 return V/10
 end)
-local aU={u(1,c.temperature"C",M),b.dp_humidity(2,{emit=c.humidity(),scale=1,read_only=true}),G(c.zt08BatteryState()),b.dp_enum(17,{name="time_format",emit=c.zt08TimeFormat(),read_only=true,converter=a.from_only(a.lookup_value{[0]="24h",[1]="12h"})}),u(38,c.temperatureProbe2aaa(),M)}h({profile="sensors-temp-humidity-probe-battery-state-clock-zt08",datapoints=aU,query_on_configure=false,time_handler=ah},f.ts0601_fingerprints{"_TZE284_hodyryli"})return{id="ef00.sensors.temp_humidity",registrations=ab}
+local aU={u(1,c.temperature"C",M),b.dp_humidity(2,{emit=c.humidity(),scale=1,read_only=true}),G(c.zt08BatteryState()),b.dp_enum(17,{name="time_format",emit=c.zt08TimeFormat(),read_only=true,converter=a.from_only(a.lookup_value{[0]="24h",[1]="12h"})}),u(38,c.temperatureProbe2aaa(),M)}h({profile="sensors-temp-humidity-probe-battery-state-clock-zt08",datapoints=aU,query_on_configure=false,time_handler=ah},f.ts0601_fingerprints{"_TZE284_hodyryli","_TZE2841000000_hodyryli"})return{id="ef00.sensors.temp_humidity",registrations=ab}

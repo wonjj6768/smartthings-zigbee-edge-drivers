@@ -494,8 +494,6 @@ local thermostat_hy08we = {
 register_device_definition(thermostat_hy08we, ef00_helpers.ts0601_fingerprints( {
   "_TZE200_znzs7yaw",
 }))
-local tervix_program_emit = emit.thermostatPresetTervixProgram()
-local tervix_mode_emit = emit.tervixMode()
 local thermostat_tervix = {
   profile = "thermostats-thermostat-tervix",
   tuya.dp_binary(1, {
@@ -508,9 +506,7 @@ local thermostat_tervix = {
   }),
   tuya.dp_enum(2, {
     name = "preset",
-    emit = function(device, value)
-      return { tervix_program_emit(device, value), tervix_mode_emit(device, value) }
-    end,
+    emit = emit.all(emit.thermostatPresetTervixProgram(), emit.tervixMode()),
     converter = converter.lookup_from_to({
       manual = 0,
       program = 1,
@@ -882,8 +878,13 @@ for _, mapping in ipairs(thermostat_floor) do
   elseif mapping.dp ~= 102 then
     local copied = {}
     for key, value in pairs(mapping) do copied[key] = value end
-    if mapping.name == "preset" then copied.emit = emit.floorSixPreset() end
-    if mapping.name == "device_temperature" then copied.emit = emit.floorSixDeviceTemperature() end
+    if mapping.name == "preset" then
+      copied.emit = emit.floorSixPreset()
+    elseif mapping.name == "device_temperature" then
+      copied.emit = function(device, value)
+        return emit.floorSixDeviceTemperature()(device, value)
+      end
+    end
     thermostat_floor_006[#thermostat_floor_006 + 1] = copied
   end
 end
@@ -917,7 +918,7 @@ thermostat_floor_006[#thermostat_floor_006 + 1] = tuya.dp_enum(43, {
   end,
 })
 thermostat_metadata.attach(thermostat_floor_006, { "off", "heat" }, 5, 35, 0.5)
-register_device_definition(thermostat_floor_006, ef00_helpers.ts0601_fingerprints({ "_TZE204_6a4vxfnv",
+register_device_definition(thermostat_floor_006, ef00_helpers.ts0601_fingerprints({ "_TZE204_6a4vxfnv", "_TZE204_0hhou4yj",
 }))
 -- `_TZE200_spyvfeti` is Z2M's separate HD-T1000 contract: DP24 is local
 -- temperature, DP102 is deadzone and its control/lifecycle surface differs.
@@ -1207,7 +1208,8 @@ end
 local function poboco_system_mode(device, value)
   local sent
   if value == "auto" then
-    sent = tuya.send_datapoint(device, 2, tuya.DP_TYPE_ENUM, 0, tuya.SET_DATA, false, 1) ~= nil
+    local result = tuya.send_datapoint(device, 2, tuya.DP_TYPE_ENUM, 0, tuya.SET_DATA, false, 1)
+    sent = result ~= nil
   elseif value == "off" then
     sent = poboco_send_manual(device, 5)
   elseif value == "heat" then

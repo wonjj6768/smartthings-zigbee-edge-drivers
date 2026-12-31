@@ -1,0 +1,166 @@
+name: thermostats-sv60-tvr
+components:
+  - id: main
+    capabilities:
+      - id: thermostatHeatingSetpoint
+        version: 1
+      - id: temperatureMeasurement
+        version: 1
+      - id: battery
+        version: 1
+      - id: refresh
+        version: 1
+      - id: concertmirror08464.sv60Mode
+        version: 1
+      - id: concertmirror08464.sv60ChildLock
+        version: 1
+      - id: concertmirror08464.sv60WindowDetection
+        version: 1
+      - id: concertmirror08464.sv60ValveWorkCode
+        version: 1
+      - id: concertmirror08464.sv60WindowStateCode
+        version: 1
+      - id: concertmirror08464.sv60MotorThrustCode
+        version: 1
+      - id: concertmirror08464.sv60ValveOpening
+        version: 1
+      - id: concertmirror08464.sv60SystemModeCode
+        version: 1
+      - id: concertmirror08464.sv60UpperTemperature
+        version: 1
+      - id: concertmirror08464.sv60LowerTemperature
+        version: 1
+      - id: concertmirror08464.sv60TemperatureCorrection
+        version: 1
+      - id: concertmirror08464.sv60Brightness
+        version: 1
+      - id: concertmirror08464.sv60ScreenOrientation
+        version: 1
+      - id: concertmirror08464.sv60VacationDuration
+        version: 1
+      - id: concertmirror08464.sv60BoostDuration
+        version: 1
+      - id: concertmirror08464.sv60ComfortTemperature
+        version: 1
+      - id: concertmirror08464.sv60EcoTemperature
+        version: 1
+      - id: concertmirror08464.sv60AntifreezeTemperature
+        version: 1
+      - id: concertmirror08464.sv60AntifreezeEnabled
+        version: 1
+      - id: concertmirror08464.sv60MfgModel
+        version: 1
+      - id: concertmirror08464.sv60AppTimestampRaw
+        version: 1
+      - id: concertmirror08464.sv60SwitchWrap
+        version: 1
+      - id: concertmirror08464.sv60MotorData
+        version: 1
+      - id: concertmirror08464.sv60TemporaryStartRaw
+        version: 1
+      - id: concertmirror08464.sv60SupportFeatureMask
+        version: 1
+      - id: concertmirror08464.sv60AppFeatureMask
+        version: 1
+    categories:
+      - name: Thermostat
+deviceConfig:
+  dashboard:
+    states:
+      - component: main
+        capability: thermostatHeatingSetpoint
+        version: 1
+        group: main
+    actions: []
+    basicPlus: []
+  detailView:
+    - component: main
+      capability: thermostatHeatingSetpoint
+      version: 1
+    - component: main
+      capability: temperatureMeasurement
+      version: 1
+    - component: main
+      capability: battery
+      version: 1
+    - component: main
+      capability: refresh
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60Mode
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60ChildLock
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60WindowDetection
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60ValveWorkCode
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60WindowStateCode
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60MotorThrustCode
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60ValveOpening
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60SystemModeCode
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60UpperTemperature
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60LowerTemperature
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60TemperatureCorrection
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60Brightness
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60ScreenOrientation
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60VacationDuration
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60BoostDuration
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60ComfortTemperature
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60EcoTemperature
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60AntifreezeTemperature
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60AntifreezeEnabled
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60MfgModel
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60AppTimestampRaw
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60SwitchWrap
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60MotorData
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60TemporaryStartRaw
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60SupportFeatureMask
+      version: 1
+    - component: main
+      capability: concertmirror08464.sv60AppFeatureMask
+      version: 1

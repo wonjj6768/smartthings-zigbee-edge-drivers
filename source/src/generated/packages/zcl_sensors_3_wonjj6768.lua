@@ -19,13 +19,18 @@ for _, entry in ipairs(registrations(catalog_1, "zcl.sensors.simple_sensors", "c
   entries[#entries + 1] = entry
 end
 
-local catalog_2 = require "contracts.families.zcl.sensors.shelly_environment"
-for _, entry in ipairs(registrations(catalog_2, "zcl.sensors.shelly_environment", "contracts.families.zcl.sensors.shelly_environment")) do
+local catalog_2 = require "contracts.families.zcl.sensors.ekaza_ts0225_girier"
+for _, entry in ipairs(registrations(catalog_2, "zcl.sensors.ekaza_ts0225_girier", "contracts.families.zcl.sensors.ekaza_ts0225_girier")) do
   entries[#entries + 1] = entry
 end
 
-local catalog_3 = require "contracts.families.zcl.sensors.sonoff_safety"
-for _, entry in ipairs(registrations(catalog_3, "zcl.sensors.sonoff_safety", "contracts.families.zcl.sensors.sonoff_safety")) do
+local catalog_3 = require "contracts.families.zcl.sensors.shelly_environment"
+for _, entry in ipairs(registrations(catalog_3, "zcl.sensors.shelly_environment", "contracts.families.zcl.sensors.shelly_environment")) do
+  entries[#entries + 1] = entry
+end
+
+local catalog_4 = require "contracts.families.zcl.sensors.sonoff_safety"
+for _, entry in ipairs(registrations(catalog_4, "zcl.sensors.sonoff_safety", "contracts.families.zcl.sensors.sonoff_safety")) do
   entries[#entries + 1] = entry
 end
 

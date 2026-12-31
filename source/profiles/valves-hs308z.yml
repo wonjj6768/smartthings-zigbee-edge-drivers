@@ -1,0 +1,16 @@
+name: valves-hs308z
+components:
+  - id: main
+    capabilities:
+      - {id: switch, version: 1}
+      - {id: battery, version: 1}
+      - {id: concertmirror08464.hs308zTotalIrrigationDuration, version: 1}
+      - {id: concertmirror08464.hs308zWeatherDelay, version: 1}
+      - {id: concertmirror08464.hs308zCountdown, version: 1}
+      - {id: concertmirror08464.hs308zValveStatus, version: 1}
+      - {id: concertmirror08464.hs308zCurrentWeather, version: 1}
+      - {id: concertmirror08464.hs308zWeatherOnOff, version: 1}
+      - {id: concertmirror08464.hs308zValveDuration, version: 1}
+      - {id: concertmirror08464.hs308zWeatherStatus, version: 1}
+      - {id: concertmirror08464.hs308zGetWeather, version: 1}
+    categories: [{name: WaterValve}]

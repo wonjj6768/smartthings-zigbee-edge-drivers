@@ -1,5 +1,5 @@
 local function A(p,L)
-local e,P,w,z,y,K=L.type_check,L.copy_keys,L.merge_options,p.converter,{"name","key","preference","field","fields","emit","handler","endpoint","component","persist","read_only","write_only","command_id","transaction","signed","batch_key","match_transaction","response_dp","response_dps","match_response","skip","value","optimistic_value","suppress_optimistic_state","converter","from_device","to_device"},{"command_id","transaction","batch_key","match_transaction","response_dp","response_dps","match_response"}
+local e,P,w,z,y,K=L.type_check,L.copy_keys,L.merge_options,p.converter,{"name","key","preference","field","fields","emit","handler","endpoint","component","send_dp","persist","read_only","write_only","command_id","transaction","signed","batch_key","match_transaction","response_dp","response_dps","match_response","skip","value","optimistic_value","suppress_optimistic_state","converter","from_device","to_device"},{"command_id","transaction","batch_key","match_transaction","response_dp","response_dps","match_response"}
 
 
 

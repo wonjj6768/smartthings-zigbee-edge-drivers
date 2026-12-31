@@ -29,4 +29,9 @@ for _, entry in ipairs(registrations(catalog_3, "zcl.covers.somfy_tilt_lift", "c
   entries[#entries + 1] = entry
 end
 
+local catalog_4 = require "contracts.families.zcl.covers.bubendorff_mono_id4"
+for _, entry in ipairs(registrations(catalog_4, "zcl.covers.bubendorff_mono_id4", "contracts.families.zcl.covers.bubendorff_mono_id4")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

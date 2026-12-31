@@ -24,4 +24,9 @@ for _, entry in ipairs(registrations(catalog_2, "ef00.thermostats.floor_jrtvxwvy
   entries[#entries + 1] = entry
 end
 
+local catalog_3 = require "contracts.families.ef00.thermostats.knockautx_wtfha025"
+for _, entry in ipairs(registrations(catalog_3, "ef00.thermostats.knockautx_wtfha025", "contracts.families.ef00.thermostats.knockautx_wtfha025")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

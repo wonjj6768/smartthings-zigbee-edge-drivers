@@ -1,0 +1,15 @@
+name: safety-presence-hs209z
+components:
+  - id: main
+    capabilities:
+      - {id: presenceSensor, version: 1}
+      - {id: battery, version: 1}
+      - {id: concertmirror08464.hs208zBatteryState, version: 1}
+      - {id: concertmirror08464.hs209zPirDelay, version: 1}
+      - {id: concertmirror08464.hs208zDetectionDistance, version: 1}
+      - {id: concertmirror08464.hs208zStaticSensitivity, version: 1}
+      - {id: concertmirror08464.hs208zDetectionSensitivity, version: 1}
+      - {id: concertmirror08464.hs208zIndicator, version: 1}
+      - {id: signalStrength, version: 1}
+    categories:
+      - {name: PresenceSensor}

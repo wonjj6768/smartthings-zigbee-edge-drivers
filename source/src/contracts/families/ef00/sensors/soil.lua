@@ -683,6 +683,7 @@ register_sensor_definition({
 }, {
 
   device_helpers.create_fingerprint("HOBEIAN", "ZG-303Z"),
+  device_helpers.create_fingerprint("Zbeacon", "ZG-303Z"),
 
 })
 
@@ -945,6 +946,12 @@ local soil_t10_h1_air_illum_fertility_cal = {
 
   tuya.dp_temperature(5, { emit = emit.temperature("C"), converter = converter.signed_number_pair(10), read_only = true }),
 
+  tuya.dp_enum(9, {
+    name = "temperature_unit",
+    emit = emit.tuyaSoilScaledTemperatureUnit(),
+    converter = converter.lookup_from_to({ celsius = 0, fahrenheit = 1 }),
+  }),
+
   tuya.dp_humidity(101, { emit = emit.humidity(), scale = 1, read_only = true }),
 
   tuya.dp_soil_moisture(3, { emit = emit.soil_moisture(), read_only = true }),
@@ -989,15 +996,29 @@ local soil_t10_h1_air_illum_fertility_cal = {
 
 
 
+local soil_zs300tf = {}
+for _, mapping in ipairs(soil_t10_h1_air_illum_fertility_cal) do
+  if mapping.dp ~= 9 then soil_zs300tf[#soil_zs300tf + 1] = mapping end
+end
+
+register_sensor_definition({
+  profile = "sensors-soil-temp-humidity-moisture-illuminance-ec-battery-fertility-cal-zs300tf",
+  datapoints = soil_zs300tf,
+  query_on_configure = false,
+}, ef00_helpers.ts0601_fingerprints({
+  "_TZE284_hdml1aav",
+  "_TZE2841000000_hdml1aav",
+}))
+
 register_sensor_definition({
   profile = "sensors-soil-temp-humidity-moisture-illuminance-ec-battery-fertility-cal",
   datapoints = soil_t10_h1_air_illum_fertility_cal,
   query_on_configure = false,
-}, ef00_helpers.ts0601_fingerprints( {
-
-  "_TZE284_hdml1aav",
-  "_TZE2841000000_hdml1aav",
-
+}, ef00_helpers.ts0601_fingerprints({
+  "_TZD200_7sa1ogeny",
+  "_TZE200_7sa1ogeny",
+  "_TZD200_sa1ogeny",
+  "_TZE200_sa1ogeny",
 }))
 
 

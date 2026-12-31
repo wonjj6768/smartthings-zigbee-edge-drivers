@@ -389,6 +389,7 @@ local thermostat_tgm50 = {
 register_device_definition(thermostat_tgm50, ef00_helpers.ts0601_fingerprints( {
   "_TZE204_cvub6xbb",
   "_TZE284_cvub6xbb",
+  "_TZE28C1000000_cvub6xbb",
   "_TZE204_mwomyz5n",
 }))
 local thermostat_po_thco = thermostat_metadata.attach_setpoint_only({

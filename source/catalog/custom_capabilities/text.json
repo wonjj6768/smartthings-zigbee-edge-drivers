@@ -2392,5 +2392,11 @@
     false,
     "zm7lt3AlarmStatus",
     90
+  ],
+  [
+    "trColorBulbColorXy",
+    true,
+    "tr_color_bulb_xy",
+    256
   ]
 ]

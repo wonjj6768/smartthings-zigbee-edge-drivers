@@ -1003,6 +1003,18 @@
       "catalogModule": "contracts.families.zcl.lights.philips_tento_wca",
       "oldOwner": "zcl-lights-2-wonjj6768",
       "newOwner": "zcl-lights-2-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.lights.third_reality_color_bulb",
+      "catalogModule": "contracts.families.zcl.lights.third_reality_color_bulb",
+      "oldOwner": "zcl-lights-2-wonjj6768",
+      "newOwner": "zcl-lights-2-wonjj6768"
+    },
+    {
+      "catalogId": "zcl.switches.ts0011_ts0012_on_off",
+      "catalogModule": "contracts.families.zcl.switches.ts0011_ts0012_on_off",
+      "oldOwner": "zcl-switch-2-wonjj6768",
+      "newOwner": "zcl-switch-2-wonjj6768"
     }
   ],
   "approvedFingerprintOnlyAliases": [
@@ -3469,6 +3481,17 @@
       "catalogModule": "contracts.families.zcl.lights",
       "profile": "lights-shada-0190015",
       "auditEvidence": "source/tools/test_shada_0190015_api16.lua#source-sdk"
+    },
+    {
+      "manufacturer": "_TZE28C1000000_lnyz4a6v",
+      "manufacturerUtf8Hex": "5f545a45323843313030303030305f6c6e797a34613676",
+      "model": "TS0601",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-switch-2-wonjj6768",
+      "catalogId": "ef00.screen_switch.z2m_absorption",
+      "catalogModule": "contracts.families.ef00.screen_switch_z2m_absorption",
+      "profile": "switches-screen-zms206us1",
+      "auditEvidence": "analysis/z2m_issue_devices_20261231.md#zemismart"
     }
   ],
   "approvedNewFamilyExacts": [
@@ -4839,6 +4862,114 @@
       "baseProfile": "lights-color-temperature-color",
       "auditEvidence": "analysis/recent_2026_hue_tento_wca_implementation_20261228.md",
       "profile": "lights-color-temperature-color"
+    },
+    {
+      "manufacturer": "Third Reality, Inc",
+      "model": "3RCB01057Z",
+      "manufacturerUtf8Hex": "5468697264205265616c6974792c20496e63",
+      "modelUtf8Hex": "3352434230313035375a",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.third_reality_color_bulb",
+      "catalogModule": "contracts.families.zcl.lights.third_reality_color_bulb",
+      "baseProfile": "lights-third-reality-color-bulb",
+      "auditEvidence": "analysis/z2m_issue_devices_20261231.md",
+      "profile": "lights-third-reality-color-bulb"
+    },
+    {
+      "manufacturer": "Third Reality, Inc",
+      "model": "3RCB02070Z",
+      "manufacturerUtf8Hex": "5468697264205265616c6974792c20496e63",
+      "modelUtf8Hex": "3352434230323037305a",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.third_reality_color_bulb",
+      "catalogModule": "contracts.families.zcl.lights.third_reality_color_bulb",
+      "baseProfile": "lights-third-reality-color-bulb",
+      "auditEvidence": "analysis/z2m_issue_devices_20261231.md",
+      "profile": "lights-third-reality-color-bulb"
+    },
+    {
+      "manufacturer": "Third Reality, Inc",
+      "model": "3RCB1095Z",
+      "manufacturerUtf8Hex": "5468697264205265616c6974792c20496e63",
+      "modelUtf8Hex": "33524342313039355a",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.third_reality_color_bulb",
+      "catalogModule": "contracts.families.zcl.lights.third_reality_color_bulb",
+      "baseProfile": "lights-third-reality-color-bulb",
+      "auditEvidence": "analysis/z2m_issue_devices_20261231.md",
+      "profile": "lights-third-reality-color-bulb"
+    },
+    {
+      "manufacturer": "Third Reality, Inc",
+      "model": "3RCB1097Z",
+      "manufacturerUtf8Hex": "5468697264205265616c6974792c20496e63",
+      "modelUtf8Hex": "33524342313039375a",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.third_reality_color_bulb",
+      "catalogModule": "contracts.families.zcl.lights.third_reality_color_bulb",
+      "baseProfile": "lights-third-reality-color-bulb",
+      "auditEvidence": "analysis/z2m_issue_devices_20261231.md",
+      "profile": "lights-third-reality-color-bulb"
+    },
+    {
+      "manufacturer": "Third Reality, Inc",
+      "model": "3RCB1106Z",
+      "manufacturerUtf8Hex": "5468697264205265616c6974792c20496e63",
+      "modelUtf8Hex": "33524342313130365a",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.third_reality_color_bulb",
+      "catalogModule": "contracts.families.zcl.lights.third_reality_color_bulb",
+      "baseProfile": "lights-third-reality-color-bulb",
+      "auditEvidence": "analysis/z2m_issue_devices_20261231.md",
+      "profile": "lights-third-reality-color-bulb"
+    },
+    {
+      "manufacturer": "Thirdreality",
+      "model": "3RCB01057Z",
+      "manufacturerUtf8Hex": "54686972647265616c697479",
+      "modelUtf8Hex": "3352434230313035375a",
+      "owner": "zcl-lights-2-wonjj6768",
+      "catalogId": "zcl.lights.third_reality_color_bulb",
+      "catalogModule": "contracts.families.zcl.lights.third_reality_color_bulb",
+      "baseProfile": "lights-third-reality-color-bulb",
+      "auditEvidence": "analysis/z2m_issue_devices_20261231.md",
+      "profile": "lights-third-reality-color-bulb"
+    },
+    {
+      "manufacturer": "_TZ3000_sqtauiry",
+      "model": "TS0011",
+      "manufacturerUtf8Hex": "5f545a333030305f7371746175697279",
+      "modelUtf8Hex": "545330303131",
+      "owner": "zcl-switch-2-wonjj6768",
+      "catalogId": "zcl.switches.ts0011_ts0012_on_off",
+      "catalogModule": "contracts.families.zcl.switches.ts0011_ts0012_on_off",
+      "baseProfile": "switches-switch-1",
+      "auditEvidence": "analysis/z2m_issue_devices_20261231.md",
+      "profile": "switches-switch-1"
+    },
+    {
+      "manufacturer": "_TZ3000_5sssic9d",
+      "model": "TS0012",
+      "manufacturerUtf8Hex": "5f545a333030305f3573737369633964",
+      "modelUtf8Hex": "545330303132",
+      "owner": "zcl-switch-2-wonjj6768",
+      "catalogId": "zcl.switches.ts0011_ts0012_on_off",
+      "catalogModule": "contracts.families.zcl.switches.ts0011_ts0012_on_off",
+      "baseProfile": "switches-switch-2",
+      "auditEvidence": "analysis/z2m_issue_devices_20261231.md",
+      "profile": "switches-switch-2"
+    },
+    {
+      "manufacturer": "_TZE204_ylthygdv",
+      "model": "TS0601",
+      "manufacturerUtf8Hex": "5f545a453230345f796c746879676476",
+      "modelUtf8Hex": "545330363031",
+      "owner": "ef00-switch-wonjj6768",
+      "catalogId": "ef00.switches.milfra_six_gang",
+      "catalogModule": "contracts.families.ef00.switches.milfra_six_gang",
+      "baseProfile": "switches-switch-6",
+      "auditEvidence": "analysis/z2m_issue_devices_20261231.md",
+      "profile": "switches-switch-6"
     }
   ],
   "approvedFailClosedExacts": [],
@@ -5343,6 +5474,10 @@
         {
           "module": "contracts.families.zcl.switches.zbeacon_ts0721",
           "id": "zcl.switches.zbeacon_ts0721"
+        },
+        {
+          "module": "contracts.families.zcl.switches.ts0011_ts0012_on_off",
+          "id": "zcl.switches.ts0011_ts0012_on_off"
         }
       ],
       "exactCount": 26,
@@ -5700,6 +5835,15 @@
           "moved": false,
           "exactCount": 0,
           "exacts": []
+        },
+        {
+          "catalogId": "zcl.switches.ts0011_ts0012_on_off",
+          "catalogModule": "contracts.families.zcl.switches.ts0011_ts0012_on_off",
+          "oldOwner": "zcl-switch-2-wonjj6768",
+          "newOwner": "zcl-switch-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
         }
       ]
     },
@@ -5749,6 +5893,10 @@
         {
           "module": "contracts.families.zcl.lights.philips_tento_wca",
           "id": "zcl.lights.philips_tento_wca"
+        },
+        {
+          "module": "contracts.families.zcl.lights.third_reality_color_bulb",
+          "id": "zcl.lights.third_reality_color_bulb"
         }
       ],
       "exactCount": 42,
@@ -6313,6 +6461,15 @@
         {
           "catalogId": "zcl.lights.philips_tento_wca",
           "catalogModule": "contracts.families.zcl.lights.philips_tento_wca",
+          "oldOwner": "zcl-lights-2-wonjj6768",
+          "newOwner": "zcl-lights-2-wonjj6768",
+          "moved": false,
+          "exactCount": 0,
+          "exacts": []
+        },
+        {
+          "catalogId": "zcl.lights.third_reality_color_bulb",
+          "catalogModule": "contracts.families.zcl.lights.third_reality_color_bulb",
           "oldOwner": "zcl-lights-2-wonjj6768",
           "newOwner": "zcl-lights-2-wonjj6768",
           "moved": false,
@@ -18687,13 +18844,13 @@
     "legacyExactCount": 3280,
     "legacyOwnerChangeCount": 0,
     "newPackageCount": 32,
-    "newCatalogCount": 167,
+    "newCatalogCount": 169,
     "newExactCount": 992,
-    "fingerprintOnlyAliasCount": 224,
-    "newFamilyExactCount": 114,
+    "fingerprintOnlyAliasCount": 225,
+    "newFamilyExactCount": 123,
     "failClosedExactCount": 0,
     "restoredLegacyExactCount": 5,
-    "runtimeExactCount": 4605,
+    "runtimeExactCount": 4615,
     "movedCatalogCount": 62,
     "movedExactCount": 540,
     "historicalPartitionCount": 17

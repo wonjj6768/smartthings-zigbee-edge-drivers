@@ -49,4 +49,9 @@ for _, entry in ipairs(registrations(catalog_7, "zcl.switches.zbeacon_ts0721", "
   entries[#entries + 1] = entry
 end
 
+local catalog_8 = require "contracts.families.zcl.switches.ts0011_ts0012_on_off"
+for _, entry in ipairs(registrations(catalog_8, "zcl.switches.ts0011_ts0012_on_off", "contracts.families.zcl.switches.ts0011_ts0012_on_off")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

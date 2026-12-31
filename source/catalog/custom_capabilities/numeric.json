@@ -22579,5 +22579,14 @@
     null,
     null,
     null
+  ],
+  [
+    "trColorBulbStartupCct",
+    true,
+    "tr_color_bulb_startup_cct",
+    142,
+    454,
+    1,
+    "mired"
   ]
 ]

@@ -24905,5 +24905,16 @@
       "relay",
       "pos"
     ]
+  ],
+  [
+    "trColorBulbPowerOnBehavior",
+    true,
+    "tr_color_bulb_power_on",
+    [
+      "off",
+      "on",
+      "toggle",
+      "previous"
+    ]
   ]
 ]

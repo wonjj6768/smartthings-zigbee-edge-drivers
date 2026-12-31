@@ -5050,6 +5050,9 @@ local ATTRIBUTE_OVERRIDES = {
   girierTs0225PresenceDelay = "presenceDelay",
   girierTs0225DetectionDistance = "detectionDistance",
   girierTs0225IlluminanceRaw = "illuminanceRaw",
+  trColorBulbColorXy = "colorXy",
+  trColorBulbPowerOnBehavior = "powerOnBehavior",
+  trColorBulbStartupCct = "startupColorTemperature",
 }
 
 local function attribute_name(capability_id)
@@ -7599,6 +7602,7 @@ local numeric_rows = {
   {"girierTs0225PresenceDelay",true,"girier_ts0225_presence_delay",1,300,1,"s"},
   {"girierTs0225DetectionDistance",true,"girier_ts0225_detection_distance",1,6,1,"m"},
   {"girierTs0225IlluminanceRaw",false,"girier_ts0225_illuminance_raw",nil,nil,nil,nil},
+  {"trColorBulbStartupCct",true,"tr_color_bulb_startup_cct",142,454,1,"mired"},
 }
 local enum_rows = {
   {"zmsFourBacklightSetting",true,"zms206_backlight_mode",{"OFF","ON"}},
@@ -10052,6 +10056,7 @@ local enum_rows = {
   {"zp01KeepTime",true,"zp01_keep_time",{"30","60","120"}},
   {"sa6PowerOnBehavior",true,"sa6PowerOnBehavior",{"off","on","previous"}},
   {"sa6IndicatorMode",true,"sa6IndicatorMode",{"none","relay","pos"}},
+  {"trColorBulbPowerOnBehavior",true,"tr_color_bulb_power_on",{"off","on","toggle","previous"}},
 }
 local text_rows = {
   {"zmsFourSwitchName",true,"zms206_switch_name",12},
@@ -10453,5 +10458,6 @@ local text_rows = {
   {"adeoZbek30ColorXy",true,"adeo_color_xy",256},
   {"halemeierMw2RemoteAction",false,"halemeierMw2RemoteAction",nil},
   {"zm7lt3AlarmStatus",false,"zm7lt3AlarmStatus",90},
+  {"trColorBulbColorXy",true,"tr_color_bulb_xy",256},
 }
 return { numeric = build(numeric_rows, numeric), enum = build(enum_rows, enum), text = build(text_rows, text) }

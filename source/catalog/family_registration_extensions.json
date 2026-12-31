@@ -1017,7 +1017,7 @@
           "utf8_text"
         ]
       },
-      "dynamicEventMemberSha256": "4078d475b778f6a76499580ea83fc570d5cf0e958aab5746db9e547173babfba"
+      "dynamicEventMemberSha256": "1c35b1cd15d48f9b64b2d7571b98820d7e19114fa30720dc5eeb8ec4151fdcd8"
     },
     "contracts.families.ef00.sensors.z2m_absorption": {
       "id": "ef00.sensors.z2m_absorption",
@@ -5799,6 +5799,97 @@
       ],
       "converterDeclarations": 0,
       "dynamicEventMemberSha256": "1f7914f0264deb5094af465b90826b96f7ac17b7eae7f7658cfac256b3759b21"
+    },
+    "contracts.families.zcl.lights.third_reality_color_bulb": {
+      "id": "zcl.lights.third_reality_color_bulb",
+      "sourceRelativeToSrc": "contracts/families/zcl/lights/third_reality_color_bulb.lua",
+      "requiredModules": [
+        "st.capabilities",
+        "st.zigbee.cluster_base",
+        "st.zigbee.data_types",
+        "capabilities.events.all",
+        "contracts.helpers.family",
+        "protocol.zcl"
+      ],
+      "externalDependencies": [
+        "st.capabilities",
+        "st.zigbee.cluster_base",
+        "st.zigbee.data_types",
+        "protocol.zcl"
+      ],
+      "aliasBindings": {
+        "st.capabilities": [
+          "capabilities"
+        ],
+        "st.zigbee.cluster_base": [
+          "cluster_base"
+        ],
+        "st.zigbee.data_types": [
+          "types"
+        ],
+        "capabilities.events.all": [
+          "emit"
+        ],
+        "contracts.helpers.family": [
+          "family"
+        ],
+        "protocol.zcl": [
+          "zcl"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "9f8a6d168715daba6a1a0a3e796ab6e176344109647bc7ec2d848ac9b6201abc"
+    },
+    "contracts.families.zcl.switches.ts0011_ts0012_on_off": {
+      "id": "zcl.switches.ts0011_ts0012_on_off",
+      "sourceRelativeToSrc": "contracts/families/zcl/switches/ts0011_ts0012_on_off.lua",
+      "requiredModules": [
+        "protocol.zcl",
+        "contracts.helpers.family"
+      ],
+      "externalDependencies": [
+        "protocol.zcl"
+      ],
+      "aliasBindings": {
+        "protocol.zcl": [
+          "zcl"
+        ],
+        "contracts.helpers.family": [
+          "family"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "670ae22a2b4c5773459c7bf9cd0e95e5c1a81161ec54be452d6d4d0a9a1e9c73"
+    },
+    "contracts.families.ef00.switches.milfra_six_gang": {
+      "id": "ef00.switches.milfra_six_gang",
+      "sourceRelativeToSrc": "contracts/families/ef00/switches/milfra_six_gang.lua",
+      "requiredModules": [
+        "protocol.tuya",
+        "contracts.helpers.family"
+      ],
+      "externalDependencies": [
+        "protocol.tuya"
+      ],
+      "aliasBindings": {
+        "protocol.tuya": [
+          "tuya"
+        ],
+        "contracts.helpers.family": [
+          "family"
+        ]
+      },
+      "contractHelpers": [
+        "contracts/helpers/family.lua"
+      ],
+      "converterDeclarations": 0,
+      "dynamicEventMemberSha256": "33d099e20108b1ee61ddc4b12a5440de6b77333d622bba2ae0cd299f4b2b3125"
     }
   },
   "composers": {}

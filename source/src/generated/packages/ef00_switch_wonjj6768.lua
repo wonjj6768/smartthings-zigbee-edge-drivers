@@ -29,4 +29,9 @@ for _, entry in ipairs(registrations(catalog_3, "ef00.switches.nova_sa6", "contr
   entries[#entries + 1] = entry
 end
 
+local catalog_4 = require "contracts.families.ef00.switches.milfra_six_gang"
+for _, entry in ipairs(registrations(catalog_4, "ef00.switches.milfra_six_gang", "contracts.families.ef00.switches.milfra_six_gang")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

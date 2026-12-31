@@ -20134,5 +20134,17 @@
   [
     "girierTs0225IlluminanceRaw",
     "illuminanceRaw"
+  ],
+  [
+    "trColorBulbColorXy",
+    "colorXy"
+  ],
+  [
+    "trColorBulbPowerOnBehavior",
+    "powerOnBehavior"
+  ],
+  [
+    "trColorBulbStartupCct",
+    "startupColorTemperature"
   ]
 ]

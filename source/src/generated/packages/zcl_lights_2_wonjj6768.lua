@@ -69,4 +69,9 @@ for _, entry in ipairs(registrations(catalog_11, "zcl.lights.philips_tento_wca",
   entries[#entries + 1] = entry
 end
 
+local catalog_12 = require "contracts.families.zcl.lights.third_reality_color_bulb"
+for _, entry in ipairs(registrations(catalog_12, "zcl.lights.third_reality_color_bulb", "contracts.families.zcl.lights.third_reality_color_bulb")) do
+  entries[#entries + 1] = entry
+end
+
 return entries

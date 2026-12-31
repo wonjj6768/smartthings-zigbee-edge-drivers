@@ -202,6 +202,10 @@
         {
           "module": "contracts.families.ef00.switches.nova_sa6",
           "id": "ef00.switches.nova_sa6"
+        },
+        {
+          "module": "contracts.families.ef00.switches.milfra_six_gang",
+          "id": "ef00.switches.milfra_six_gang"
         }
       ]
     },
@@ -484,6 +488,10 @@
         {
           "module": "contracts.families.zcl.switches.zbeacon_ts0721",
           "id": "zcl.switches.zbeacon_ts0721"
+        },
+        {
+          "module": "contracts.families.zcl.switches.ts0011_ts0012_on_off",
+          "id": "zcl.switches.ts0011_ts0012_on_off"
         }
       ]
     },
@@ -538,6 +546,10 @@
         {
           "module": "contracts.families.zcl.lights.philips_tento_wca",
           "id": "zcl.lights.philips_tento_wca"
+        },
+        {
+          "module": "contracts.families.zcl.lights.third_reality_color_bulb",
+          "id": "zcl.lights.third_reality_color_bulb"
         }
       ]
     },

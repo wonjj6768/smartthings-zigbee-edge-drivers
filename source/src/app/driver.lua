@@ -517,6 +517,9 @@ local function activate_expected_child(driver, device)
 
   -- Edge children do not carry a reliable Zigbee manufacturer/model pair.
   -- Cache the verified parent definition for child commands and refresh.
+  -- Map the parent first: a child command can run before the parent's init,
+  -- and an unmapped component would go to the parent's default endpoint.
+  component_mapping.apply(parent, definition)
   preset_cache[device] = definition
   if type(definition.child_runtime_start) == TYPE_FUNCTION then
     definition.child_runtime_start(device, definition, parent)
@@ -1237,7 +1240,10 @@ local driver_template = {
           return
         end
         schedule_unexpected_child_cleanup(driver, device, function()
-          return activate_expected_child(driver, device)
+          -- Without its parent there is no telling whether a child is expected.
+          -- Keep it: the parent's init decides.
+          return activate_expected_child(driver, device) or
+            driver:get_device_info(device.parent_device_id) == nil
         end)
         return
         -- BUILD_FEATURE dynamic_endpoint_children FALLBACK
